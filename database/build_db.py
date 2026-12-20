@@ -51,6 +51,11 @@ e.to_sql('europeans_qualification_routines',db,index=False)
 pd.read_csv(B+'data/acrobaticsports_champions_PARTIAL.csv').to_sql('acrobaticsports_champions_partial',db,index=False)
 # World Cup series: top 3 of each season and category from the official World Gymnastics World Ranking lists (rank 1 = series champion; a title shown apart, outside the importance ladder)
 pd.read_csv(B+'data/world_cup_series_top3.csv').to_sql('world_cup_series_top3',db,index=False)
+# results by event from the official World Gymnastics results pages (api/sportevents/<id>/results): qualification, SEMIFINAL and final rank and total score; one row per entry (a synchro pair or a team is one row, wg_ids joined by |)
+_er=pd.read_csv(B+'data/worldgymnastics_event_results.csv')
+_er['level']=_er.age_category.map(lambda a:'senior' if 'Senior' in a else 'junior' if 'Junior' in a else 'age_group')
+_er['year']=_er.start.str[:4].astype(int)
+_er.to_sql('event_results',db,index=False)
 db.executescript('''
 CREATE INDEX i_res_ath ON results(wg_id); CREATE INDEX i_res_comp ON results(competition_id); CREATE INDEX i_res_disc ON results(discipline,gender);
 CREATE INDEX i_eur ON europeans_qualification_routines(year,discipline,gender); CREATE UNIQUE INDEX i_ath ON athletes(wg_id);
