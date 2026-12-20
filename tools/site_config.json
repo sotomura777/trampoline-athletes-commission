@@ -1,6 +1,6 @@
 {
   "site_url": "https://trampoline-athletes-commission.pedro-r-f.workers.dev",
   "site_name": "Trampoline Athletes' Commission",
-  "indexable": false,
+  "indexable": true,
   "cloudflare_analytics_token": ""
 }
