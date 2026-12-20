@@ -185,6 +185,38 @@ if(py)py.addEventListener('click',e=>{const b=e.target.closest('.ybib');if(!b)re
 if(pt)pt.addEventListener('click',e=>{const b=e.target.closest('.chip2');if(!b)return;T=b.dataset.t;pt.querySelectorAll('.chip2').forEach(x=>x.classList.toggle('on',x===b));draw()});
 const pv=document.querySelector('.hm-pv');if(pv)pv.addEventListener('click',e=>{const b=e.target.closest('.chip2');if(!b)return;V=b.dataset.v;pv.querySelectorAll('.chip2').forEach(x=>x.classList.toggle('on',x===b));draw()});
 draw()}
+
+/* world cup race: standings and duels drawn from D.WR (all numbers arrive computed) */
+{const W=D.WR||{cats:{}},box=document.getElementById('wrbox'),TABS=[["tra", [["Women", "Women Individual"], ["Men", "Men Individual"]]], ["syn", [["Women", "Women Synchro"], ["Men", "Men Synchro"], ["Mixed", "Mixed Synchro"]]], ["dmt", [["Women", "Women Double-Mini"], ["Men", "Men Double-Mini"]]], ["tum", [["Women", "Women Tumbling"], ["Men", "Men Tumbling"]]]],ix=new Map(A.map((a,i)=>[String(a[0]),i]));
+let T='tra',G=0,R=-1;
+const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
+const nm=r=>{const ids=r[0].split('|'),ns=r[1].split(' & ');return ns.map((n,k)=>ix.has(ids[k])?`<button type="button" class="hm-n" data-wg="${ids[k]}">${esc(n)}</button>`:esc(n)).join(' <i class="amp">&amp;</i> ')};
+const cat=()=>{const t=TABS.find(x=>x[0]===T);return t[1][Math.min(G,t[1].length-1)]};
+function duel(d,S,C,last){const a=S.rows[d.a],b=S.rows[d.b];if(!a||!b)return '';const A1=esc(a[1]),B1=esc(b[1]),nx=C.rounds[R+1];let li=[];
+if(last)li.push(d.k==='title'?`<b>${A1}</b> won the series by ${d.gap} point${d.gap===1?'':'s'}.`:`<b>${A1}</b> took the last place on the podium by ${d.gap} point${d.gap===1?'':'s'}.`);
+else{const at=` in ${esc(nx[0])}`;
+if(d.gap===0)li.push('Level on points.');
+if(d.safe===99)li.push(`<b>${A1}</b> cannot be passed by ${B1}${at}, whatever happens.`);
+else{if(d.need>0)li.push(`<b>${B1}</b> goes ahead${at} with ${d.need===1?'a win':'a top '+d.need+' finish ('+ord(d.need)+' or better)'}, if ${A1} does not add points.`);
+if(d.safe>0)li.push(`<b>${A1}</b> stays ahead for sure with ${d.safe===1?'a win':ord(d.safe)+' place or better'}${at}.`);else li.push(`<b>${A1}</b> cannot make it safe alone: a win for ${B1} changes the order.`)}}
+return `<article class="wr-d ${T}"><h3>${d.k==='title'?(last?'The title':'Fight for the title'):(last?'The podium':'Fight for the podium')}</h3><div class="wr-vs"><div><small>${ord(d.a+1)} · ${fl(a[2])}${a[2]}</small><span class="nm">${nm(a)}</span><span class="pt">${a[3]}</span></div>
+<div class="wr-gap"><b>${d.gap}</b><small>point${d.gap===1?'':'s'} apart</small></div><div><small>${ord(d.b+1)} · ${fl(b[2])}${b[2]}</small><span class="nm">${nm(b)}</span><span class="pt">${b[3]}</span></div></div><ul>${li.map(x=>'<li>'+x+'</li>').join('')}</ul></article>`}
+function draw(){if(!box)return;const t=TABS.find(x=>x[0]===T),g=cat(),C=W.cats[g[1]];
+document.querySelector('.wr-gt').innerHTML=t[1].map((x,i)=>`<button type="button" class="chip2${i===Math.min(G,t[1].length-1)?' on':''}" data-g="${i}">${x[0]}</button>`).join('');
+const rd=document.querySelector('.wr-rd');if(!C){rd.innerHTML='';box.innerHTML='<p class="hm-src">No World Cup results for this event in the season.</p>';return}
+if(R<0||R>=C.rounds.length)R=C.rounds.length-1;const last=R===C.rounds.length-1,S=C.after[R];
+rd.innerHTML=C.rounds.map((r,i)=>`<button type="button" class="${i===R?'on':''}" data-r="${i}"><small>After round ${i+1} · ${r[1]}</small><b>${esc(r[0])}</b></button>`).join('');
+box.innerHTML='<div class="wr-du">'+S.duels.map(d=>duel(d,S,C,last)).join('')+'</div><div class="wr-sc"><table class="wr-tb"><thead><tr><th></th><th>'+(T==='syn'?'Pair':'Athlete')+'</th>'
++C.rounds.slice(0,R+1).map(r=>`<th>${esc(r[0])}</th>`).join('')+'<th>Points</th></tr></thead><tbody>'
++S.rows.map((r,k)=>`<tr class="${k===2?'cut':''}"><td>${k+1}</td><td>${nm(r)}<small>${fl(r[2])}${r[2]}</small></td>`+r[4].map((p,j)=>`<td class="pl">${p==null?'':`<i class="${r[5].includes(j)?(p===1?'g':''):'off'}">${p}</i>`}</td>`).join('')+`<td class="pts">${r[3]}</td></tr>`).join('')+'</tbody></table></div>'}
+const pg=document.getElementById('v-wr');
+if(pg)pg.addEventListener('click',e=>{let b;
+if(b=e.target.closest('.wr-vw .chip2')){pg.querySelectorAll('.wr-vw .chip2').forEach(x=>x.classList.toggle('on',x===b));pg.querySelectorAll('.wr-pane').forEach(x=>x.classList.toggle('on',x.dataset.p===b.dataset.v));return}
+if(b=e.target.closest('.wr-dt .chip2')){T=b.dataset.t;G=0;R=-1;pg.querySelectorAll('.wr-dt .chip2').forEach(x=>x.classList.toggle('on',x===b));draw();return}
+if(b=e.target.closest('.wr-gt .chip2')){G=+b.dataset.g;R=-1;draw();return}
+if(b=e.target.closest('.wr-rd button')){R=+b.dataset.r;draw()}});
+const cd=document.getElementById('wrcd');if(cd){const n=Math.ceil((new Date('2027-05-28T00:00:00')-new Date())/864e5);cd.textContent=n>1?n+' days':n===1?'1 day':'Under way'}
+draw()}
 function find(q){const t=nz(q).split(/\s+/).filter(Boolean);if(!t.length)return[];const o=[];for(let i=0;i<A.length;i++){if(t.every(x=>KEY[i].includes(x)))o.push(i)}return o.sort((a,b)=>D.R[b].length-D.R[a].length).slice(0,8)}
 function list(q){const r=find(q);box.innerHTML='<div class="axl on">'+(r.length?r.map(i=>`<button type="button" data-i="${i}">${fl(A[i][2])}<span class="cc">${esc(A[i][2])}</span>${esc(A[i][1])}<small>${A[i][3]==='W'?'Women':'Men'}${A[i][4]?' · born '+A[i][4]:''} · ${D.R[i].length} results</small></button>`).join(''):'<div class="none">No athlete found. Try a surname or a country code, like POR.</div>')+'</div>';box.querySelectorAll('button').forEach(b=>b.onclick=()=>{show(+b.dataset.i);inp.value='';box.innerHTML=''})}
 inp.placeholder='Search an athlete by name or country';inp.addEventListener('input',()=>inp.value.trim().length>1?list(inp.value):box.innerHTML='');
@@ -247,7 +279,7 @@ $$('#v-cal .ybib').forEach(b=>b.onclick=()=>{$$('#v-cal .ybib').forEach(x=>x.cla
 $$('#v-pr .mxpin').forEach(b=>b.onclick=()=>{$$('#v-pr .mxpin').forEach(x=>x.classList.toggle('on',x===b));$$('#v-pr .mxsd').forEach(s=>s.classList.toggle('on',s.dataset.s===b.dataset.s))});
 $$('#v-gd .mxeh').forEach(b=>b.onclick=()=>{const e=b.parentNode,o=e.classList.contains('on');$$('#v-gd .mxel').forEach(x=>x.classList.remove('on'));if(!o)e.classList.add('on')});}
 /* router */
-const R={home:'v-a',tra:'v-tra',dmt:'v-dmt',tum:'v-tum',roadmap:'v-roadmap',stats:'v-stats',commission:'v-commission',news:'v-news',hof:'v-hof',votes:'v-v4',awards:'v-aw',leaders:'v-ld',athlete:'v-at',legends:'v-lg',champions:'v-ch',ranking:'v-pk',live:'v-lv',rules:'v-rl',records:'v-rc',countries:'v-co',calendar:'v-cal',proposals:'v-pr',guide:'v-gd',data:'v-ab',submit:'v-submit'};
+const R={home:'v-a',tra:'v-tra',dmt:'v-dmt',tum:'v-tum',roadmap:'v-roadmap',stats:'v-stats',commission:'v-commission',news:'v-news',hof:'v-hof',votes:'v-v4',awards:'v-aw',leaders:'v-ld',athlete:'v-at',legends:'v-lg',champions:'v-ch',ranking:'v-pk',race:'v-wr',live:'v-lv',rules:'v-rl',records:'v-rc',countries:'v-co',calendar:'v-cal',proposals:'v-pr',guide:'v-gd',data:'v-ab',submit:'v-submit'};
 function route(){const h=(location.hash||'#home').slice(1);if(!R[h])return;document.querySelectorAll('.var').forEach(v=>v.classList.toggle('on',v.id===R[h]));document.querySelectorAll('[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===h));scrollTo(0,0);tc();if(h==='stats')_st();if(h==='roadmap')_rd()}
 addEventListener('hashchange',route);route();
 
