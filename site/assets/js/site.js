@@ -302,6 +302,33 @@ if(b=e.target.closest('.pv-gt .chip2')){C=b.dataset.c;pg.querySelectorAll('.pv-g
 if(b=e.target.closest('.pv-tg button')){pg.querySelectorAll('.pv-tg button').forEach(x=>x.classList.toggle('on',x===b));st.classList.toggle('post',b.dataset.m==='post')}});
 draw()}
 
+/* road to Paris 2024: replay drawn from D.OQ (all numbers arrive computed) */
+{const O=D.OQ||{cats:{}},box=document.getElementById('oqbox'),ix=new Map(A.map((a,i)=>[String(a[0]),i]));let C='Women Individual',R=-1;
+const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th'),ST={in:'In',out:'Out',W:'Via Worlds',X:'Country full'};
+const nm=r=>ix.has(r[1])?`<button type="button" class="hm-n" data-wg="${r[1]}">${esc(r[2])}</button>`:esc(r[2]);
+function big(r){const ps=r[2].split(' ');return `<small>${esc(ps.slice(0,-1).join(' '))}</small><span>${esc(ps.slice(-1)[0])}</span>`}
+function duel(d,S){if(!d)return '';const a=S.rows.find(r=>r[0]===d.a+1),b=S.rows.find(r=>r[0]===d.b+1);if(!a||!b)return '';const nx=d.next!=null?O.rounds[d.next]:null,sa=esc(a[2].split(' ').slice(-1)[0]),sb=esc(b[2].split(' ').slice(-1)[0]);
+const cor=(r,side,lab)=>`<div class="wr-co ${side}"><em>${lab} · ${ord(r[0])} in the ranking</em><p class="wr-fl">${fl(r[3])}<b>${r[3]}</b></p><h4>${big(r)}</h4><strong>${r[4]}<small>pts</small></strong><p class="wr-lk">${nm(r)}</p></div>`;
+let mv;if(!nx)mv=`<div class="wr-mv fin"><div><small>Final cut</small><b>${sa} goes to Paris</b><span>${d.gap} point${d.gap===1?'':'s'} ahead of ${sb}</span></div></div>`;
+else{const t=n=>n===1?'Win':'Top '+n,L=d.safe===99?['Safe','cannot be caught in '+esc(nx.city)]:d.safe>0?[t(d.safe),'keeps the place whatever '+sb+' does']:['Open duel','a win for '+sb+' changes it'],
+Rr=d.need>0?[t(d.need),'jumps above '+sa+' if '+sa+' adds no points']:['Out of reach','not even a win is enough'];
+mv=`<div class="wr-mv"><div><small>${sa} needs</small><b>${L[0]}</b><span>${L[1]}</span></div><p>Next World Cup<b>${esc(nx.city)}</b><span>${nx.date}</span></p><div><small>${sb} needs</small><b>${Rr[0]}</b><span>${Rr[1]}</span></div></div>`}
+return `<article class="wr-vx tra oq-du"><header><span>The bubble · last place in against first place out</span><b>${nx?'Fight for the last ticket':'The last ticket'}</b></header>
+<div class="wr-hp"><i style="--w:100%"></i><u>${d.gap}<small>pt${d.gap===1?'':'s'}</small></u><i class="r" style="--w:${a[4]?Math.round(100*b[4]/a[4]):0}%"></i></div>
+<div class="wr-ring">${cor(a,'l','Last in')}<div class="wr-vsb"><b>VS</b></div>${cor(b,'r','First out')}</div>${mv}</article>`}
+function draw(){if(!box)return;const A2=O.cats[C];if(!A2)return;if(R<0)R=A2.length-1;const S=A2[R];
+document.querySelector('.oq-rd').innerHTML=O.rounds.map((r,i)=>`<button type="button" class="${i===R?'on ':''}${r.kind}" data-r="${i}"><small>${r.kind==='wch'?'World Championships':'World Cup'} · ${r.date}</small><b>${esc(r.city)}</b></button>`).join('');
+const li=S.duel?S.duel.a+1:null,fo=S.duel?S.duel.b+1:null;let rows='';
+S.rows.forEach(r=>{const m=r[7],mv=m==null?'<i class="mv eq">new</i>':m>0?`<i class="mv up">▲${m}</i>`:m<0?`<i class="mv dn">▼${-m}</i>`:'<i class="mv eq">–</i>';
+rows+=`<div class="oq-r ${r[6]}${r[0]===li||r[0]===fo?' bub':''}"><span class="ps">${r[0]}</span>${mv}<span class="nm">${nm(r)}<small>${fl(r[3])}${r[3]}</small></span><span class="rs">${r[5]} result${r[5]===1?'':'s'}</span><span class="pt">${r[4]}</span><span class="st">${ST[r[6]]}</span></div>`;
+if(r[0]===li)rows+=`<div class="oq-cut">Cut line</div>`});
+box.innerHTML=(S.worlds.length?`<div class="oq-wq"><small>Qualified at the Worlds</small>${S.worlds.map(w=>`<span>${fl(w[2])}${esc(w[1])}</span>`).join('')}</div>`:'')+duel(S.duel,S)+`<div class="oq-grid">${rows}</div>`}
+const pg=document.getElementById('v-wr');
+if(pg)pg.addEventListener('click',e=>{let b;
+if(b=e.target.closest('.oq-gt .chip2')){C=b.dataset.c;R=-1;pg.querySelectorAll('.oq-gt .chip2').forEach(x=>x.classList.toggle('on',x===b));draw();return}
+if(b=e.target.closest('.oq-rd button')){R=+b.dataset.r;draw()}});
+draw()}
+
 /* live streams: state of each competition by today's date */
 {const day=864e5,n=new Date(),T=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime(),P=s=>{const a=s.split('-');return new Date(+a[0],a[1]-1,+a[2]).getTime()};
 document.querySelectorAll('.ls-ev').forEach(e=>{const s=P(e.dataset.s),f=P(e.dataset.e),l=e.querySelector('.ls-st');
