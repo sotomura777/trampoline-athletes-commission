@@ -53,4 +53,4 @@ To fix a wrong value, add one line to `database/corrections.csv` (date, table, c
 
 ## Hosting
 
-Static site on Cloudflare Pages. Build command: none. Build output directory: `site`.
+Static site on Cloudflare (Workers static assets), configured in `wrangler.jsonc`. Build command: none. Deploy command: `npx wrangler deploy`. The published folder is `site`.

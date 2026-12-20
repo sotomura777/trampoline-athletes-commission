@@ -1,0 +1,9 @@
+{
+  // Cloudflare: the site is plain static files in site/ (no server code yet).
+  "name": "trampoline-athletes-commission",
+  "compatibility_date": "2026-12-20",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page"
+  }
+}
