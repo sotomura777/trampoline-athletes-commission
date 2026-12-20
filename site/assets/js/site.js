@@ -167,6 +167,7 @@ if(n===0){e.classList.add('first');if(live)e.classList.add('live');st.textConten
 if(n>5)e.classList.add('off');n++});
 const al=document.querySelector('.hm-al.live');if(al&&lv.length){al.hidden=false;al.querySelector('span').textContent=lv.map(e=>e.querySelector('.hm-tt').textContent+' · '+e.querySelector('.hm-ci').textContent).join('  |  ')+' →'}
 if(!n){const b=document.querySelector('.hm-evs');if(b)b.innerHTML='<p class="hm-src">No competitions announced yet. See the full calendar.</p>'}
+const pt=document.querySelector('.hm-pt');if(pt)pt.addEventListener('click',e=>{const b=e.target.closest('.chip2');if(!b)return;pt.querySelectorAll('.chip2').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.hm-pp').forEach(p=>p.classList.toggle('on',p.dataset.t===b.dataset.t))});
 const tb=document.querySelector('.hm-tabs');if(tb)tb.addEventListener('click',e=>{const b=e.target.closest('.ybib');if(!b)return;tb.querySelectorAll('.ybib').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.hm-p').forEach(p=>p.classList.toggle('on',p.dataset.t===b.dataset.t))});
 document.addEventListener('click',e=>{const t=e.target.closest('button.hm-n');if(!t)return;const i=A.findIndex(a=>a[0]==t.dataset.wg);if(i>=0){show(i);location.hash='#athlete';scrollTo(0,0)}});}
 function find(q){const t=nz(q).split(/\s+/).filter(Boolean);if(!t.length)return[];const o=[];for(let i=0;i<A.length;i++){if(t.every(x=>KEY[i].includes(x)))o.push(i)}return o.sort((a,b)=>D.R[b].length-D.R[a].length).slice(0,8)}
@@ -230,7 +231,7 @@ $$('#v-cal .ybib').forEach(b=>b.onclick=()=>{$$('#v-cal .ybib').forEach(x=>x.cla
 $$('#v-pr .mxpin').forEach(b=>b.onclick=()=>{$$('#v-pr .mxpin').forEach(x=>x.classList.toggle('on',x===b));$$('#v-pr .mxsd').forEach(s=>s.classList.toggle('on',s.dataset.s===b.dataset.s))});
 $$('#v-gd .mxeh').forEach(b=>b.onclick=()=>{const e=b.parentNode,o=e.classList.contains('on');$$('#v-gd .mxel').forEach(x=>x.classList.remove('on'));if(!o)e.classList.add('on')});}
 /* router */
-const R={home:'v-a',tra:'v-tra',dmt:'v-dmt',tum:'v-tum',roadmap:'v-roadmap',stats:'v-stats',commission:'v-commission',news:'v-news',hof:'v-hof',votes:'v-v4',awards:'v-aw',leaders:'v-ld',athlete:'v-at',legends:'v-lg',champions:'v-ch',live:'v-lv',rules:'v-rl',records:'v-rc',countries:'v-co',calendar:'v-cal',proposals:'v-pr',guide:'v-gd',data:'v-ab',submit:'v-submit'};
+const R={home:'v-a',tra:'v-tra',dmt:'v-dmt',tum:'v-tum',roadmap:'v-roadmap',stats:'v-stats',commission:'v-commission',news:'v-news',hof:'v-hof',votes:'v-v4',awards:'v-aw',leaders:'v-ld',athlete:'v-at',legends:'v-lg',champions:'v-ch',ranking:'v-pk',live:'v-lv',rules:'v-rl',records:'v-rc',countries:'v-co',calendar:'v-cal',proposals:'v-pr',guide:'v-gd',data:'v-ab',submit:'v-submit'};
 function route(){const h=(location.hash||'#home').slice(1);if(!R[h])return;document.querySelectorAll('.var').forEach(v=>v.classList.toggle('on',v.id===R[h]));document.querySelectorAll('[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===h));scrollTo(0,0);tc();if(h==='stats')_st();if(h==='roadmap')_rd()}
 addEventListener('hashchange',route);route();
 
