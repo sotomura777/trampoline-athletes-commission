@@ -80,6 +80,26 @@ pd.read_csv(B+'context_changes.csv').to_sql('context_changes',db,index=False)
 # the average counts completed routines only. period_type = year | cycle | all time.
 _EFF="SELECT '{pt}' AS period_type,{pv} AS period,discipline,gender,athlete_name,country_code,wg_id,COUNT(*) AS routines,SUM(completed) AS completed_routines,ROUND(100.0*SUM(completed)/COUNT(*),1) AS hit_rate_pct,ROUND(AVG(CASE WHEN completed=1 THEN total END),3) AS avg_total_completed,MAX(completed_source) AS completed_source FROM europeans_qualification_routines WHERE completed IS NOT NULL GROUP BY {pv},discipline,gender,athlete_name,country_code"
 db.executescript('CREATE VIEW v_efficiency AS '+' UNION ALL '.join(_EFF.format(pt=a,pv=b) for a,b in (('year','CAST(year AS TEXT)'),('cycle','olympic_cycle'),('all time',"'all time'")))+';')
+# Efficiency over ALL major competitions (Pedro, 20/12: not only the Europeans qualification). TRAMPOLINE INDIVIDUAL, seniors.
+# A routine = one exercise with its own score: every SEMIFINAL (Q2) and FINAL score of event_results (one exercise each), plus the Europeans qualification routines we have one by one.
+# Qualification scores of other events are left out: they are the best of two exercises (2022+) or the sum of two (before), so a missed routine cannot be seen.
+# Completed (ESTIMATED from the score): score >= 88% of the median of the better half of that event, category and phase. Scores of 0 or missing = not performed, not counted.
+_mr=pd.read_sql("select event_id,year,event,category,wg_ids,gymnasts,country,score_semifinal,score_final from event_results where level='senior' and category in ('Men Individual','Women Individual') and wg_ids not like '%|%'",db)
+_mr=_mr[_mr.event.str.contains('Olympiad|World Championships|World Cup|World Games|European Games|Asian Games|Championships')&~_mr.event.str.contains('Youth')]
+_ph=[]
+for _p in ('semifinal','final'):
+    _x=_mr[_mr['score_'+_p]>0].rename(columns={'score_'+_p:'total'})[['event_id','year','event','category','wg_ids','gymnasts','country','total']].copy(); _x['phase']=_p
+    _x['_m']=_x.groupby(['event_id','category']).total.transform(lambda v:v[v>=v.median()].median()); _x['completed']=(_x.total>=0.88*_x._m).astype(int); _x['completed_source']='estimated from the score of the phase'
+    _ph.append(_x.drop(columns='_m'))
+_x=pd.concat(_ph); _x['wg_id']=_x.wg_ids.astype(int); _x['gender']=_x.category.str.split().str[0]; _x=_x.rename(columns={'gymnasts':'athlete_name','country':'country_code'})
+_q=pd.read_sql("select year,athlete_name,country_code,gender,wg_id,total,completed,completed_source from europeans_qualification_routines where discipline='TRA' and completed is not null and wg_id is not null",db)
+_q['phase']='qualification'; _q['event']='European Championships'; _q['event_id']=None
+_K=['wg_id','athlete_name','country_code','gender','year','event_id','event','phase','total','completed','completed_source']
+_all=pd.concat([_x[_K],_q[_K]]); _all['discipline']='TRA'
+_all['olympic_cycle']=pd.cut(_all.year,[0,2012,2016,2021,2024,2028],labels=['2009-2012','2013-2016','2017-2021','2022-2024','2025-2028']).astype(str)
+_all.to_sql('major_routines',db,index=False)
+_EFM="SELECT '{pt}' AS period_type,{pv} AS period,discipline,wg_id,COUNT(*) AS routines,SUM(completed) AS completed_routines,ROUND(100.0*SUM(completed)/COUNT(*),1) AS hit_rate_pct,ROUND(AVG(CASE WHEN completed=1 THEN total END),3) AS avg_total_completed,SUM(phase='final') AS finals,SUM(phase='semifinal') AS semifinals,SUM(phase='qualification') AS qualification_routines FROM major_routines GROUP BY {pv},discipline,wg_id"
+db.executescript('CREATE VIEW v_efficiency_major AS '+' UNION ALL '.join(_EFM.format(pt=a,pv=b) for a,b in (('year','CAST(year AS TEXT)'),('cycle','olympic_cycle'),('all time',"'all time'")))+';')
 db.executescript('''CREATE VIEW v_season_calendar AS SELECT year,family,COUNT(*) AS competitions,GROUP_CONCAT(name,' | ') AS names FROM competitions GROUP BY year,family;
 CREATE VIEW v_season_size AS SELECT c.year,r.discipline,r.gender,COUNT(DISTINCT c.competition_id) AS competitions,COUNT(DISTINCT r.wg_id) AS athletes
   FROM results r JOIN competitions c USING(competition_id) WHERE r.discipline IS NOT NULL AND r.is_team=0 GROUP BY 1,2,3;''')
