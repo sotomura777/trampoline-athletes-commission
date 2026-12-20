@@ -1,0 +1,63 @@
+# Trampoline gymnastics database
+
+`trampoline.sqlite` is one SQLite file with everything collected so far. It opens in any SQLite tool (DB Browser for SQLite, DBeaver, Python, R, Excel via ODBC) and can be loaded into Cloudflare D1 or Postgres later without changes to the structure.
+
+## Tables
+
+| Table | What one row is | Rows |
+| --- | --- | --- |
+| `athletes` | One athlete registered with World Gymnastics (id `wg_id`) | 9,420 |
+| `competitions` | One competition (family, year, name, host country) | 132 |
+| `results` | One athlete in one event of one competition: rank and total score, final and qualification | 22,817 |
+| `europeans_qualification_routines` | One routine or pass in qualification at the senior European Championships 2016-2026, with execution, difficulty, time of flight, horizontal displacement, penalty and total | 2,064 |
+| `acrobaticsports_champions_partial` | Champions listed on acrobaticsports.com (first page of each table only, not verified) | 352 |
+| `context_changes` | One change in the Code of Points, the apparatus, the competition format or the calendar, with the years it applies to and what it means for analysis | 16 |
+| `sources` | Where each table comes from, what it covers and its limits | 4 |
+| `corrections` | Log of every manual correction applied | 0 |
+
+Every statistic is split by `discipline` (TRA, SYN, DMT, TUM) and `gender` (Women, Men, Mixed). `is_team` marks team events. `is_olympic_event` marks individual trampoline, the only Olympic event: all senior medals count, and individual trampoline is shown apart because it counts more. Rows of `results` with no discipline are from other gymnastics disciplines found in a few profiles.
+
+## Ready-made views
+
+- `v_results`: results joined with athlete and competition names.
+- `v_medals`: the same, only ranks 1 to 3 in finals. `v_medals_senior`: senior competitions only.
+- `competitions.level` separates `senior`, `junior` and `age_group` (World Age Group Competitions). Always filter by it: senior and age-group results are never mixed.
+- `v_europeans_best`: best total, difficulty, execution, time of flight and horizontal displacement per athlete and year.
+
+- `v_season_calendar`: number of competitions per year and family (from the competitions found in the downloaded profiles).
+- `v_season_size`: competitions and athletes per year, discipline and gender.
+
+## Changes that affect analysis
+
+`context_changes.csv` lists changes in the code, apparatus, competition format and calendar. Columns: years it applies to, type (`code`, `apparatus`, `format`, `calendar`), discipline, description, effect on analysis, status (`verified`, `stated by Pedro`, `observed in data`, `to confirm`) and source. Add a line and run `python3 build_db.py`.
+
+## Correcting an error
+
+Never edit the database file by hand: it is rebuilt from the source files. Add one line to `corrections.csv` and run `python3 build_db.py`.
+
+```
+date,table_name,where_sql,column_name,new_value,reason
+2026-12-20,athletes,wg_id=12345,year_of_birth,1998,Wrong year on the profile
+```
+
+The build stops if a correction matches no rows, and every correction stays listed in the `corrections` table.
+
+## Example questions
+
+```sql
+-- Stat leaders: best total at the Europeans 2026, trampoline men
+SELECT athlete_name, country_code, best_total FROM v_europeans_best
+WHERE year=2026 AND discipline='TRA' AND gender='Men' ORDER BY best_total DESC LIMIT 5;
+
+-- World Championships gold medals in tumbling by country
+SELECT country_code, COUNT(*) FROM v_medals
+WHERE rank_final=1 AND family='World Championships' AND discipline='TUM' AND is_team=0 GROUP BY 1 ORDER BY 2 DESC;
+
+-- Average difficulty per year, trampoline women, Europeans qualification
+SELECT year, ROUND(AVG(difficulty),2) FROM europeans_qualification_routines
+WHERE discipline='TRA' AND gender='Women' GROUP BY year;
+```
+
+## Known gaps
+
+See the `sources` table and the data catalogue: no component scores outside the Europeans, no synchro or finals for the Europeans, European Championships 2016 and 2022 almost absent from World Gymnastics profiles, about 3,100 active non-European profiles not downloaded.

@@ -1,0 +1,2 @@
+date,table_name,where_sql,column_name,new_value,reason
+2026-12-20,competitions,name='53rd Nissen Cup 2026 Junior Competition AROSA (SUI)',level,junior,Junior competition filed by the source under International Tournaments (was counted as senior)
