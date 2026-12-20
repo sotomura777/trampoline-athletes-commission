@@ -39,9 +39,18 @@ def match(row):
     return look.get((k,row.gender))
 e['wg_id']=e.apply(match,axis=1).astype('Int64')
 e=e.rename(columns={'apparatus':'discipline','athlete':'athlete_name','noc':'country_code','routine':'routine_no','E':'execution','ToF':'time_of_flight','D':'difficulty','HD':'horizontal_displacement','routine_total':'total'})
+# Completed routine (Pedro, 20/12): the files have no element count, so for TRAMPOLINE it is ESTIMATED from time of flight:
+# complete when ToF >= 85% of the median ToF of the full routines (ToF > 10 s) of that championships and gender AND horizontal displacement > 8.0
+# (HD cannot exceed the number of elements; no HD in 2016). Rule tightened 20/12 after Pedro spotted an 8-element routine counted as complete. Still an estimate: a 9-element routine can pass.
+# Double mini and tumbling stay NULL until the result books give the elements of each pass.
+_t=e.discipline=='TRA'; _med=e[_t&(e.time_of_flight>10)].groupby(['year','gender']).time_of_flight.median().rename('_m')
+e=e.join(_med,on=['year','gender']); e['completed']=(((e.time_of_flight>=0.85*e._m)&~(e.horizontal_displacement<=8.0)).astype('Int64')).where(_t); e['completed_source']=pd.Series('estimated from time of flight and horizontal displacement',index=e.index).where(_t); e=e.drop(columns='_m')
+e['code_cycle']=pd.cut(e.year,[0,2016,2021,2024,2028],labels=['2013-2016','2017-2021','2022-2024','2025-2028']).astype(str)
 e.to_sql('europeans_qualification_routines',db,index=False)
 # champions tables from acrobaticsports.com (first page of each table only)
 pd.read_csv(B+'data/acrobaticsports_champions_PARTIAL.csv').to_sql('acrobaticsports_champions_partial',db,index=False)
+# World Cup series: top 3 of each season and category from the official World Gymnastics World Ranking lists (rank 1 = series champion; a title shown apart, outside the importance ladder)
+pd.read_csv(B+'data/world_cup_series_top3.csv').to_sql('world_cup_series_top3',db,index=False)
 db.executescript('''
 CREATE INDEX i_res_ath ON results(wg_id); CREATE INDEX i_res_comp ON results(competition_id); CREATE INDEX i_res_disc ON results(discipline,gender);
 CREATE INDEX i_eur ON europeans_qualification_routines(year,discipline,gender); CREATE UNIQUE INDEX i_ath ON athletes(wg_id);
@@ -62,6 +71,10 @@ INSERT INTO sources VALUES
 ''')
 # context: changes in the code, apparatus, competition format and calendar that affect how results are read (edit context_changes.csv)
 pd.read_csv(B+'context_changes.csv').to_sql('context_changes',db,index=False)
+# Efficiency and average score (trampoline, Europeans qualification): hit rate = completed routines / routines performed;
+# the average counts completed routines only. period_type = year | cycle | all time.
+_EFF="SELECT '{pt}' AS period_type,{pv} AS period,discipline,gender,athlete_name,country_code,wg_id,COUNT(*) AS routines,SUM(completed) AS completed_routines,ROUND(100.0*SUM(completed)/COUNT(*),1) AS hit_rate_pct,ROUND(AVG(CASE WHEN completed=1 THEN total END),3) AS avg_total_completed,MAX(completed_source) AS completed_source FROM europeans_qualification_routines WHERE completed IS NOT NULL GROUP BY {pv},discipline,gender,athlete_name,country_code"
+db.executescript('CREATE VIEW v_efficiency AS '+' UNION ALL '.join(_EFF.format(pt=a,pv=b) for a,b in (('year','CAST(year AS TEXT)'),('cycle','code_cycle'),('all time',"'all time'")))+';')
 db.executescript('''CREATE VIEW v_season_calendar AS SELECT year,family,COUNT(*) AS competitions,GROUP_CONCAT(name,' | ') AS names FROM competitions GROUP BY year,family;
 CREATE VIEW v_season_size AS SELECT c.year,r.discipline,r.gender,COUNT(DISTINCT c.competition_id) AS competitions,COUNT(DISTINCT r.wg_id) AS athletes
   FROM results r JOIN competitions c USING(competition_id) WHERE r.discipline IS NOT NULL AND r.is_team=0 GROUP BY 1,2,3;''')
