@@ -95,10 +95,22 @@ _x=pd.concat(_ph); _x['wg_id']=_x.wg_ids.astype(int); _x['gender']=_x.category.s
 _q=pd.read_sql("select year,athlete_name,country_code,gender,wg_id,total,completed,completed_source from europeans_qualification_routines where discipline='TRA' and completed is not null and wg_id is not null",db)
 _q['phase']='qualification'; _q['event']='European Championships'; _q['event_id']=None
 _K=['wg_id','athlete_name','country_code','gender','year','event_id','event','phase','total','completed','completed_source']
+# Qualification exercises one by one from the result books (World Championships 2018-2026 so far; data/wg_events/parse_books.py): D, E, T (time of flight), H, total.
+# Completed (ESTIMATED): time-of-flight score >= 85% of the median of the full exercises of that event and gender AND H score > 8.0 (same rule as the Europeans). Not performed exercises are not counted.
+# Compulsory first exercises (until 2021) count for the hit rate but not for the average score (different scale).
+_b=pd.read_csv(B+'data/worldgymnastics_qualification_exercises.csv'); _b=_b[(_b.performed==1)&(_b.n_values>=5)].copy()
+_v=_b['values'].str.split(' ',expand=True).astype(float); _b['T']=_v[2]; _b['H']=_v[3]; _b['total']=_b.exercise_score
+_b['_m']=_b[_b['T']>10].groupby(['event_id','gender'])['T'].median().reindex(pd.MultiIndex.from_frame(_b[['event_id','gender']])).values
+_b['completed']=((_b['T']>=0.85*_b._m)&(_b['H']>8.0)).astype(int); _b['completed_source']='estimated from time of flight and horizontal displacement'
+_ids=pd.read_sql("select event_id,upper(gymnasts) k,wg_ids from event_results where level='senior' and category in ('Men Individual','Women Individual')",db).drop_duplicates(['event_id','k'])
+_b['k']=_b.athlete.str.upper(); _b=_b.merge(_ids,on=['event_id','k'],how='left'); _b=_b[_b.wg_ids.notna()].copy(); _b['wg_id']=_b.wg_ids.astype(int)
+_b['phase']='qualification'; _b=_b.rename(columns={'athlete':'athlete_name','noc':'country_code'}); _b['compulsory']=((_b.year<=2021)&(_b.exercise==1)).astype(int)
+_x['compulsory']=0; _q['compulsory']=0; _K=_K+['compulsory']
+_q=pd.concat([_q[_K],_b[_K]])
 _all=pd.concat([_x[_K],_q[_K]]); _all['discipline']='TRA'
 _all['olympic_cycle']=pd.cut(_all.year,[0,2012,2016,2021,2024,2028],labels=['2009-2012','2013-2016','2017-2021','2022-2024','2025-2028']).astype(str)
 _all.to_sql('major_routines',db,index=False)
-_EFM="SELECT '{pt}' AS period_type,{pv} AS period,discipline,wg_id,COUNT(*) AS routines,SUM(completed) AS completed_routines,ROUND(100.0*SUM(completed)/COUNT(*),1) AS hit_rate_pct,ROUND(AVG(CASE WHEN completed=1 THEN total END),3) AS avg_total_completed,SUM(phase='final') AS finals,SUM(phase='semifinal') AS semifinals,SUM(phase='qualification') AS qualification_routines FROM major_routines GROUP BY {pv},discipline,wg_id"
+_EFM="SELECT '{pt}' AS period_type,{pv} AS period,discipline,wg_id,COUNT(*) AS routines,SUM(completed) AS completed_routines,ROUND(100.0*SUM(completed)/COUNT(*),1) AS hit_rate_pct,ROUND(AVG(CASE WHEN completed=1 AND compulsory=0 THEN total END),3) AS avg_total_completed,SUM(phase='final') AS finals,SUM(phase='semifinal') AS semifinals,SUM(phase='qualification') AS qualification_routines FROM major_routines GROUP BY {pv},discipline,wg_id"
 db.executescript('CREATE VIEW v_efficiency_major AS '+' UNION ALL '.join(_EFM.format(pt=a,pv=b) for a,b in (('year','CAST(year AS TEXT)'),('cycle','olympic_cycle'),('all time',"'all time'")))+';')
 db.executescript('''CREATE VIEW v_season_calendar AS SELECT year,family,COUNT(*) AS competitions,GROUP_CONCAT(name,' | ') AS names FROM competitions GROUP BY year,family;
 CREATE VIEW v_season_size AS SELECT c.year,r.discipline,r.gender,COUNT(DISTINCT c.competition_id) AS competitions,COUNT(DISTINCT r.wg_id) AS athletes
