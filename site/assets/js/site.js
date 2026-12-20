@@ -301,6 +301,11 @@ if(pg)pg.addEventListener('click',e=>{let b;
 if(b=e.target.closest('.pv-gt .chip2')){C=b.dataset.c;pg.querySelectorAll('.pv-gt .chip2').forEach(x=>x.classList.toggle('on',x===b));draw();return}
 if(b=e.target.closest('.pv-tg button')){pg.querySelectorAll('.pv-tg button').forEach(x=>x.classList.toggle('on',x===b));st.classList.toggle('post',b.dataset.m==='post')}});
 draw()}
+
+/* live streams: state of each competition by today's date */
+{const day=864e5,n=new Date(),T=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime(),P=s=>{const a=s.split('-');return new Date(+a[0],a[1]-1,+a[2]).getTime()};
+document.querySelectorAll('.ls-ev').forEach(e=>{const s=P(e.dataset.s),f=P(e.dataset.e),l=e.querySelector('.ls-st');
+if(T>f){e.classList.add('past');l.textContent='Finished'}else if(T>=s){e.classList.add('now');l.textContent='Live now'}else{const d=Math.round((s-T)/day);l.textContent=d===1?'Tomorrow':'In '+d+' days'}})}
 function find(q){const t=nz(q).split(/\s+/).filter(Boolean);if(!t.length)return[];const o=[];for(let i=0;i<A.length;i++){if(t.every(x=>KEY[i].includes(x)))o.push(i)}return o.sort((a,b)=>D.R[b].length-D.R[a].length).slice(0,8)}
 function list(q){const r=find(q);box.innerHTML='<div class="axl on">'+(r.length?r.map(i=>`<button type="button" data-i="${i}">${fl(A[i][2])}<span class="cc">${esc(A[i][2])}</span>${esc(A[i][1])}<small>${A[i][3]==='W'?'Women':'Men'}${A[i][4]?' · born '+A[i][4]:''} · ${D.R[i].length} results</small></button>`).join(''):'<div class="none">No athlete found. Try a surname or a country code, like POR.</div>')+'</div>';box.querySelectorAll('button').forEach(b=>b.onclick=()=>{show(+b.dataset.i);inp.value='';box.innerHTML=''})}
 inp.placeholder='Search an athlete by name or country';inp.addEventListener('input',()=>inp.value.trim().length>1?list(inp.value):box.innerHTML='');

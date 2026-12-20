@@ -978,4 +978,18 @@ button.hm-n{cursor:pointer}button.hm-n:hover{color:#0f23a0;text-decoration:under
 @keyframes pvin{from{opacity:0;transform:translateY(18px)}}@keyframes pvg{from{width:0}}
 @media (prefers-reduced-motion:reduce){.pv-c,.pv-pw i{animation:none}}
 @media (max-width:1000px){.pv-top,.pv-ls{grid-template-columns:1fr}.pv-st{padding:18px 14px 18px;border-radius:20px}}
+
+.ls-list{display:grid;gap:14px}
+.ls-ev{display:grid;grid-template-columns:auto minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.2fr);gap:22px;align-items:start;background:#fff;border-radius:18px;padding:20px 22px;color:#000f3c;box-shadow:0 18px 40px -32px rgba(0,15,60,.5)}
+.ls-ev.past{opacity:.6}.ls-ev.now{box-shadow:0 0 0 2px #e60046,0 18px 40px -28px rgba(230,0,70,.5)}
+.ls-st{display:block;font:800 10.5px 'Inter Tight';font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:#1f4fd8;margin-bottom:4px}.ls-ev.now .ls-st{color:#e60046}
+.ls-t h3{margin:0 0 6px;font:800 23px/1.05 'Barlow Condensed';text-transform:uppercase}.ls-t p{margin:0 0 8px;font:600 14px 'Inter Tight';color:#333d5c}
+.ls-tg{display:flex;gap:6px;margin-bottom:8px}.ls-of{font:700 12.5px 'Inter Tight';color:#0f23a0}
+.ls-w>small,.ls-i>small{display:block;font:800 10.5px 'Inter Tight';letter-spacing:.16em;text-transform:uppercase;color:#4a5578;margin-bottom:10px}
+.ls-w>div,.ls-i>div{display:flex;flex-wrap:wrap;gap:8px}
+.ls-no{font:600 13.5px 'Inter Tight';color:#6b7699;padding:9px 0}
+.ls-ig{display:grid;gap:1px;padding:8px 14px;border-radius:12px;background:#f3f5fc;color:#000f3c;text-decoration:none}
+.ls-ig b{font:800 15px 'Inter Tight'}.ls-ig small{font:500 11.5px 'Inter Tight';color:#4a5578}.ls-ig:hover{background:#e6ebfb}
+.ls-tell{margin-top:22px}
+@media (max-width:900px){.ls-ev{grid-template-columns:auto minmax(0,1fr);gap:14px 16px}.ls-w,.ls-i{grid-column:1/-1}}
 .ng>button .ldot{width:7px;height:7px;border:0;transform:none;opacity:1}.blogo{display:block}.blogo svg{display:block;height:42px;width:auto}.top .btn{white-space:nowrap}@media (max-width:1500px) and (min-width:1241px){.top-in{padding-left:28px;padding-right:28px;gap:14px}.blogo svg{height:38px}}@media (max-width:1400px) and (min-width:1241px){.blogo{width:37px;overflow:hidden}}.hsym{display:block;width:54px;margin:0 auto 6px}.hsym svg{display:block;width:100%}.flogo{flex:0 0 100%;margin-bottom:6px}.flogo svg{display:block;height:104px;width:auto}.flogo .fd{display:none}@media (max-width:700px){.blogo svg{height:38px}.flogo .fa{display:none}.flogo .fd{display:block}.flogo .fd svg{height:190px;margin:0 auto 10px}.fin{text-align:center;justify-content:center}}
