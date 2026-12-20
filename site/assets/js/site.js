@@ -221,6 +221,26 @@ if(b=e.target.closest('.wr-gt .chip2')){G=+b.dataset.g;R=-1;draw();return}
 if(b=e.target.closest('.wr-rd button')){R=+b.dataset.r;draw()}});
 const cd=document.getElementById('wrcd');if(cd){const n=Math.ceil((new Date('2027-05-28T00:00:00')-new Date())/864e5);cd.textContent=n>1?n+' days':n===1?'1 day':'Under way'}
 draw()}
+
+/* preview: cards drawn from D.PV (all numbers arrive computed) */
+{const P=D.PV||{cats:{}},box=document.getElementById('pvbox'),st=document.querySelector('.pv-st'),ix=new Map(A.map((a,i)=>[String(a[0]),i]));let C=Object.keys(P.cats)[0];
+const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th'),ROLE=k=>k<3?'Title contender':k<8?'Final contender':'Outsider';
+function card(r,k,S,mx){const ps=r.n.split(' '),ln=esc(ps.slice(-1)[0]),fn=esc(ps.slice(0,-1).join(' ')),bd=Object.keys(S.badges).filter(b=>S.badges[b]===r.id);
+const nm=ix.has(r.id)?`<button type="button" class="hm-n" data-wg="${r.id}"><small>${fn}</small>${ln}</button>`:`<small>${fn}</small>${ln}`;
+const res=r.act<=3?['md','Medal'] :r.act<=8?['','Final']:['out','No final'];
+return `<article class="pv-c" style="--k:${k}"><span class="rk">${k+1}</span><em>${ROLE(k)}</em><p class="pv-cc">${fl(r.cc)}${r.cc}</p><h4>${nm}</h4><div class="pv-bd">${bd.map(b=>`<span>${b}</span>`).join('')}</div>
+<div class="pv-l5"><small>Last five</small>${r.l5.map(p=>`<i class="${p<=3?'p':p<=8?'f':''}">${p}</i>`).join('')||'<small>no results</small>'}</div>
+<div class="pv-pw"><i style="--w:${Math.round(100*r.idx/mx)}%"></i></div>
+<div class="pv-mt"><div><small>Form</small><b>${r.idx}</b></div><div><small>Completed</small><b>${r.rt?r.done+'<u>of '+r.rt+'</u>':'—'}</b></div><div><small>Average</small><b>${r.avg==null?'—':r.avg.toFixed(2)}</b></div><div><small>Best</small><b>${r.best==null?'—':r.best.toFixed(2)}</b></div></div>
+<div class="pv-rs ${res[0]}"><b>${ord(r.act)}</b>${res[1]} in the real competition</div></article>`}
+function draw(){if(!box)return;const S=P.cats[C];if(!S){box.innerHTML='';return}const mx=S.rows[0].idx||1;
+box.innerHTML=`<p class="pv-sum"><b>${S.called} of 8</b>finalists were called by the form index, and ${S.medalsIn} of the 3 medallists were among the eight favourites. Podium: ${S.medals.map(esc).join(', ')}. ${S.entries} athletes took part.</p>
+<div class="pv-top">${S.rows.slice(0,3).map((r,k)=>card(r,k,S,mx)).join('')}</div><div class="pv-ls">${S.rows.slice(3).map((r,k)=>card(r,k+3,S,mx)).join('')}</div>`}
+const pg=document.getElementById('v-pv');
+if(pg)pg.addEventListener('click',e=>{let b;
+if(b=e.target.closest('.pv-gt .chip2')){C=b.dataset.c;pg.querySelectorAll('.pv-gt .chip2').forEach(x=>x.classList.toggle('on',x===b));draw();return}
+if(b=e.target.closest('.pv-tg button')){pg.querySelectorAll('.pv-tg button').forEach(x=>x.classList.toggle('on',x===b));st.classList.toggle('post',b.dataset.m==='post')}});
+draw()}
 function find(q){const t=nz(q).split(/\s+/).filter(Boolean);if(!t.length)return[];const o=[];for(let i=0;i<A.length;i++){if(t.every(x=>KEY[i].includes(x)))o.push(i)}return o.sort((a,b)=>D.R[b].length-D.R[a].length).slice(0,8)}
 function list(q){const r=find(q);box.innerHTML='<div class="axl on">'+(r.length?r.map(i=>`<button type="button" data-i="${i}">${fl(A[i][2])}<span class="cc">${esc(A[i][2])}</span>${esc(A[i][1])}<small>${A[i][3]==='W'?'Women':'Men'}${A[i][4]?' · born '+A[i][4]:''} · ${D.R[i].length} results</small></button>`).join(''):'<div class="none">No athlete found. Try a surname or a country code, like POR.</div>')+'</div>';box.querySelectorAll('button').forEach(b=>b.onclick=()=>{show(+b.dataset.i);inp.value='';box.innerHTML=''})}
 inp.placeholder='Search an athlete by name or country';inp.addEventListener('input',()=>inp.value.trim().length>1?list(inp.value):box.innerHTML='');
@@ -283,7 +303,7 @@ $$('#v-cal .ybib').forEach(b=>b.onclick=()=>{$$('#v-cal .ybib').forEach(x=>x.cla
 $$('#v-pr .mxpin').forEach(b=>b.onclick=()=>{$$('#v-pr .mxpin').forEach(x=>x.classList.toggle('on',x===b));$$('#v-pr .mxsd').forEach(s=>s.classList.toggle('on',s.dataset.s===b.dataset.s))});
 $$('#v-gd .mxeh').forEach(b=>b.onclick=()=>{const e=b.parentNode,o=e.classList.contains('on');$$('#v-gd .mxel').forEach(x=>x.classList.remove('on'));if(!o)e.classList.add('on')});}
 /* router */
-const R={home:'v-a',tra:'v-tra',dmt:'v-dmt',tum:'v-tum',roadmap:'v-roadmap',stats:'v-stats',commission:'v-commission',news:'v-news',hof:'v-hof',votes:'v-v4',awards:'v-aw',leaders:'v-ld',athlete:'v-at',legends:'v-lg',champions:'v-ch',ranking:'v-pk',race:'v-wr',live:'v-lv',rules:'v-rl',records:'v-rc',countries:'v-co',calendar:'v-cal',proposals:'v-pr',guide:'v-gd',data:'v-ab',submit:'v-submit'};
+const R={home:'v-a',tra:'v-tra',dmt:'v-dmt',tum:'v-tum',roadmap:'v-roadmap',stats:'v-stats',commission:'v-commission',news:'v-news',hof:'v-hof',votes:'v-v4',awards:'v-aw',leaders:'v-ld',athlete:'v-at',legends:'v-lg',champions:'v-ch',ranking:'v-pk',race:'v-wr',preview:'v-pv',live:'v-lv',rules:'v-rl',records:'v-rc',countries:'v-co',calendar:'v-cal',proposals:'v-pr',guide:'v-gd',data:'v-ab',submit:'v-submit'};
 function route(){const h=(location.hash||'#home').slice(1);if(!R[h])return;document.querySelectorAll('.var').forEach(v=>v.classList.toggle('on',v.id===R[h]));document.querySelectorAll('[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===h));scrollTo(0,0);tc();if(h==='stats')_st();if(h==='roadmap')_rd()}
 addEventListener('hashchange',route);route();
 
