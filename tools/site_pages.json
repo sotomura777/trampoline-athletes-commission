@@ -1,0 +1,110 @@
+{
+ "home": {
+  "title": "Home",
+  "description": "The Trampoline Athletes' Commission: the voice of European trampoline, double mini-trampoline and tumbling athletes. Proposals, statistics, results and news."
+ },
+ "roadmap": {
+  "title": "Vision and roadmap",
+  "description": "What the Trampoline Athletes' Commission is working on: visibility and media, competitions and athletes."
+ },
+ "tra": {
+  "title": "Trampoline",
+  "description": "Trampoline gymnastics: the apparatus, the history, the milestones and the athletes of reference."
+ },
+ "dmt": {
+  "title": "Double mini-trampoline",
+  "description": "Double mini-trampoline: the apparatus, the history, the milestones and the athletes of reference."
+ },
+ "tum": {
+  "title": "Tumbling",
+  "description": "Tumbling: the track, the history, the milestones and the athletes of reference."
+ },
+ "ranking": {
+  "title": "Power ranking",
+  "description": "Trampoline power ranking by season: every final, semifinal and place weighed by the importance of the competition, by discipline, for women and men."
+ },
+ "race": {
+  "title": "World Cup race",
+  "description": "Trampoline World Cup series standings after every round, the duels for the title and the podium, and the road to the Los Angeles 2028 Olympic Games."
+ },
+ "preview": {
+  "title": "Competition preview",
+  "description": "Who arrives in form at the big trampoline competitions: last results, completed routines, scores and contenders."
+ },
+ "leaders": {
+  "title": "Stat leaders",
+  "description": "Leaders in total score, difficulty, execution, time of flight and horizontal displacement in trampoline, double mini-trampoline and tumbling."
+ },
+ "records": {
+  "title": "Record book",
+  "description": "Best scores, difficulty, execution and time of flight at the European Championships in trampoline, double mini-trampoline and tumbling."
+ },
+ "athlete": {
+  "title": "Athletes",
+  "description": "Search any trampoline, double mini-trampoline or tumbling athlete: results, medals, finals, best scores and head-to-head comparison."
+ },
+ "countries": {
+  "title": "Countries",
+  "description": "Trampoline gymnastics by country: medals by discipline, the most decorated athletes and the national records for score and difficulty."
+ },
+ "stats": {
+  "title": "Evolution and scores",
+  "description": "How trampoline gymnastics has evolved: athletes and countries per apparatus and scores at the European Championships."
+ },
+ "rules": {
+  "title": "Rule changes",
+  "description": "Timeline of the rule changes in trampoline, double mini-trampoline and tumbling and how they affect the scores."
+ },
+ "data": {
+  "title": "About the data",
+  "description": "Where the statistics of the Trampoline Athletes' Commission come from, how they are checked and how to report a mistake."
+ },
+ "awards": {
+  "title": "Season awards",
+  "description": "Season awards of European trampoline gymnastics: teams of the year and individual awards."
+ },
+ "hof": {
+  "title": "Hall of Fame",
+  "description": "Hall of Fame of European trampoline, double mini-trampoline and tumbling."
+ },
+ "legends": {
+  "title": "Legends",
+  "description": "The legends of European trampoline, synchronised trampoline, double mini-trampoline and tumbling, ranked by their medals."
+ },
+ "champions": {
+  "title": "Reigning champions",
+  "description": "The current world, European and World Cup series champions in trampoline, synchronised, double mini-trampoline and tumbling."
+ },
+ "votes": {
+  "title": "Votes",
+  "description": "Votes of the athletes on competitions, visibility and the future of trampoline gymnastics."
+ },
+ "proposals": {
+  "title": "Proposal status",
+  "description": "Follow the proposals of the athletes from the commission to the Trampoline Committee and the Executive Committee."
+ },
+ "guide": {
+  "title": "Athlete guide",
+  "description": "A guide for trampoline athletes: how scores are built, the competition format and what the rules say."
+ },
+ "calendar": {
+  "title": "Calendar",
+  "description": "Calendar of trampoline, double mini-trampoline and tumbling competitions, season by season."
+ },
+ "live": {
+  "title": "Live streams",
+  "description": "Where to watch trampoline, double mini-trampoline and tumbling competitions live, and the replays."
+ },
+ "commission": {
+  "title": "The Commission",
+  "description": "Who the Trampoline Athletes' Commission is and how the voice of the athletes reaches the Trampoline Committee and the Executive Committee."
+ },
+ "news": {
+  "title": "News",
+  "description": "News from the Trampoline Athletes' Commission and from trampoline, double mini-trampoline and tumbling."
+ },
+ "submit": {
+  "title": "Submit a proposal",
+  "description": "Send a proposal to the Trampoline Athletes' Commission. Any athlete can do it, with or without a name."
+ }
+}

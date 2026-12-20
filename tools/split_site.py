@@ -12,6 +12,7 @@ What it does
 - site/_headers with the security and cache rules for Cloudflare Pages
 """
 import base64, hashlib, json, os, re, shutil, sys
+import seo
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
@@ -68,9 +69,10 @@ document.querySelectorAll('form.tsearch').forEach(f=>f.addEventListener('submit'
 html = html.replace('<h3>Thank you!</h3><p style="color:#3b4570">Your proposal reached the commission. We review every proposal at our next meeting.</p>',
                     '<h3>Not sent yet</h3><p style="color:#3b4570">The proposal form is not connected yet, so nothing was sent. It goes live with the next step of the site.</p>')
 assert 'Not sent yet' in html
+js = seo.rewrite_js(js)
 write('assets/js/site.js', js.strip() + '\n')
 m = re.search(r'<script>(.*?)</script>\s*</body>', html, flags=re.S)
-html = html[:m.start()] + '<script src="data/athletes.js"></script><script src="assets/js/site.js"></script></body>' + html[m.end():]
+html = html[:m.start()] + '<script src="data/athletes.js"></script><script src="assets/js/site.js"></script>' + seo.body_tags() + '</body>' + html[m.end():]
 assert '<script>' not in html
 
 # ---- head: fonts, icons, description
@@ -80,7 +82,11 @@ html = re.sub(r'<link rel="icon"[^>]*>', '', html)
 html = re.sub(r'<meta name="claude:search"[^>]*>', '', html)
 DESC = "The Trampoline Athletes' Commission: the voice of European trampoline, double mini-trampoline and tumbling athletes. Proposals, statistics, results and news."
 html = html.replace('</head>', f'<meta name="description" content="{DESC}"><meta property="og:title" content="Trampoline Athletes\' Commission"><meta property="og:description" content="{DESC}"><meta property="og:type" content="website"><meta name="theme-color" content="#0f23a0"><link rel="icon" type="image/svg+xml" href="assets/logo/symbol.svg"><link rel="apple-touch-icon" href="assets/logo/icon-180.png"></head>', 1)
+html = seo.rewrite_html(html).replace('</head>', seo.head_tags() + '</head>')
 write('index.html', html)
+write('sitemap.xml', seo.sitemap(data['A']))
+for f in ('share.png', 'icon-512.png'):
+    shutil.copy(os.path.join(ROOT, 'assets/logo', f), os.path.join(SITE, 'assets/img' if f == 'share.png' else 'assets/logo', f))
 
 # ---- logo files used by the page
 strip = lambda s: re.sub(r'\s+xmlns:c2pa="[^"]*"', '', re.sub(r'<metadata>.*?</metadata>', '', s, flags=re.S))
@@ -103,14 +109,15 @@ for lic in ('OFL-BarlowCondensed.txt', 'OFL-InterTight.txt'):
     shutil.copy(os.path.join(ROOT, 'tools/fonts-src', lic), os.path.join(SITE, 'assets/fonts', lic))
 
 # ---- hosting rules (Cloudflare Pages)
+SCRIPT_SRC, CONNECT_SRC = seo.csp_extra()
 write('_headers', """/*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self'""" + SCRIPT_SRC + """; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'""" + CONNECT_SRC + """; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Cross-Origin-Opener-Policy: same-origin
-
+""" + seo.robots_header() + """
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
@@ -126,7 +133,7 @@ write('_headers', """/*
 /data/*
   Cache-Control: public, max-age=600
 """)
-write('robots.txt', 'User-agent: *\nAllow: /\n')
+write('robots.txt', seo.robots_txt())
 write('404.html', '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found · Trampoline Athletes\' Commission</title><link rel="stylesheet" href="/assets/css/fonts.css"><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#0f23a0;color:#fff;font-family:\'Inter Tight\',system-ui,sans-serif;text-align:center"><div><img src="/assets/logo/symbol.svg" alt="" width="96" height="96"><h1 style="font:italic 900 64px/1 \'Barlow Condensed\',sans-serif;text-transform:uppercase;margin:18px 0 8px">Out of bounds</h1><p>This page does not exist.</p><p><a href="/" style="color:#fff;font-weight:700">Back to the home page</a></p></div></body></html>\n')
 sizes = {os.path.relpath(os.path.join(dp, f), SITE): os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(SITE) for f in fs}
 for k in sorted(sizes): print(f'{sizes[k]:>9,}  {k}')

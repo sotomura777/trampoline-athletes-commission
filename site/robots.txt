@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://trampoline-athletes-commission.pedro-r-f.workers.dev/sitemap.xml

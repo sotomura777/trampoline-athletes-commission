@@ -4,6 +4,7 @@
   "compatibility_date": "2026-12-20",
   "assets": {
     "directory": "./site",
-    "not_found_handling": "404-page"
+    // every page has a real address (/ranking, /athlete...) and all of them are served by index.html
+    "not_found_handling": "single-page-application"
   }
 }

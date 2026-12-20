@@ -1,3 +1,63 @@
+/* Router: one real address per page (History API). Built into site.js by tools/seo.py. */
+const TAC_PAGES={"home":["Trampoline Athletes' Commission","The Trampoline Athletes' Commission: the voice of European trampoline, double mini-trampoline and tumbling athletes. Proposals, statistics, results and news."],"roadmap":["Vision and roadmap · Trampoline Athletes' Commission","What the Trampoline Athletes' Commission is working on: visibility and media, competitions and athletes."],"tra":["Trampoline · Trampoline Athletes' Commission","Trampoline gymnastics: the apparatus, the history, the milestones and the athletes of reference."],"dmt":["Double mini-trampoline · Trampoline Athletes' Commission","Double mini-trampoline: the apparatus, the history, the milestones and the athletes of reference."],"tum":["Tumbling · Trampoline Athletes' Commission","Tumbling: the track, the history, the milestones and the athletes of reference."],"ranking":["Power ranking · Trampoline Athletes' Commission","Trampoline power ranking by season: every final, semifinal and place weighed by the importance of the competition, by discipline, for women and men."],"race":["World Cup race · Trampoline Athletes' Commission","Trampoline World Cup series standings after every round, the duels for the title and the podium, and the road to the Los Angeles 2028 Olympic Games."],"preview":["Competition preview · Trampoline Athletes' Commission","Who arrives in form at the big trampoline competitions: last results, completed routines, scores and contenders."],"leaders":["Stat leaders · Trampoline Athletes' Commission","Leaders in total score, difficulty, execution, time of flight and horizontal displacement in trampoline, double mini-trampoline and tumbling."],"records":["Record book · Trampoline Athletes' Commission","Best scores, difficulty, execution and time of flight at the European Championships in trampoline, double mini-trampoline and tumbling."],"athlete":["Athletes · Trampoline Athletes' Commission","Search any trampoline, double mini-trampoline or tumbling athlete: results, medals, finals, best scores and head-to-head comparison."],"countries":["Countries · Trampoline Athletes' Commission","Trampoline gymnastics by country: medals by discipline, the most decorated athletes and the national records for score and difficulty."],"stats":["Evolution and scores · Trampoline Athletes' Commission","How trampoline gymnastics has evolved: athletes and countries per apparatus and scores at the European Championships."],"rules":["Rule changes · Trampoline Athletes' Commission","Timeline of the rule changes in trampoline, double mini-trampoline and tumbling and how they affect the scores."],"data":["About the data · Trampoline Athletes' Commission","Where the statistics of the Trampoline Athletes' Commission come from, how they are checked and how to report a mistake."],"awards":["Season awards · Trampoline Athletes' Commission","Season awards of European trampoline gymnastics: teams of the year and individual awards."],"hof":["Hall of Fame · Trampoline Athletes' Commission","Hall of Fame of European trampoline, double mini-trampoline and tumbling."],"legends":["Legends · Trampoline Athletes' Commission","The legends of European trampoline, synchronised trampoline, double mini-trampoline and tumbling, ranked by their medals."],"champions":["Reigning champions · Trampoline Athletes' Commission","The current world, European and World Cup series champions in trampoline, synchronised, double mini-trampoline and tumbling."],"votes":["Votes · Trampoline Athletes' Commission","Votes of the athletes on competitions, visibility and the future of trampoline gymnastics."],"proposals":["Proposal status · Trampoline Athletes' Commission","Follow the proposals of the athletes from the commission to the Trampoline Committee and the Executive Committee."],"guide":["Athlete guide · Trampoline Athletes' Commission","A guide for trampoline athletes: how scores are built, the competition format and what the rules say."],"calendar":["Calendar · Trampoline Athletes' Commission","Calendar of trampoline, double mini-trampoline and tumbling competitions, season by season."],"live":["Live streams · Trampoline Athletes' Commission","Where to watch trampoline, double mini-trampoline and tumbling competitions live, and the replays."],"commission":["The Commission · Trampoline Athletes' Commission","Who the Trampoline Athletes' Commission is and how the voice of the athletes reaches the Trampoline Committee and the Executive Committee."],"news":["News · Trampoline Athletes' Commission","News from the Trampoline Athletes' Commission and from trampoline, double mini-trampoline and tumbling."],"submit":["Submit a proposal · Trampoline Athletes' Commission","Send a proposal to the Trampoline Athletes' Commission. Any athlete can do it, with or without a name."]},TAC_URL='https://trampoline-athletes-commission.pedro-r-f.workers.dev',TAC_NAME='Trampoline Athletes\' Commission';
+let TAC_LAST=null;
+function TAC_ROUTE(){
+  const p=location.pathname.replace(/^\/+|\/+$/g,'');
+  return p||'home';
+}
+function TAC_HEAD(title,description,path){
+  document.title=title;
+  const set=(sel,attr,v)=>{const e=document.querySelector(sel);if(e)e.setAttribute(attr,v)};
+  set('meta[name="description"]','content',description);
+  set('meta[property="og:title"]','content',title);
+  set('meta[property="og:description"]','content',description);
+  set('meta[property="og:url"]','content',TAC_URL+path);
+  set('link[rel="canonical"]','href',TAC_URL+path);
+}
+function TAC_META(){
+  const r=TAC_ROUTE(),m=TAC_PAGES[r];
+  if(!m)return;
+  if(r==='athlete'&&TAC_LAST&&/[?&]id=/.test(location.search)){
+    const a=TAC_LAST;
+    TAC_HEAD(a[1]+' ('+a[2]+') · results, medals and scores · '+TAC_NAME,
+      'Results, medals, finals and best scores of '+a[1]+' ('+a[2]+') in trampoline gymnastics, from the official World Gymnastics records.',
+      '/athlete'+TAC_ASEARCH(a));
+  }else TAC_HEAD(m[0],m[1],r==='home'?'/':'/'+r);
+}
+function TAC_ASEARCH(a){
+  return '?a='+encodeURIComponent(a[1])+'&id='+a[0];
+}
+function TAC_GO(route){
+  let u=route==='home'?'/':'/'+route;
+  if(route==='athlete'&&TAC_LAST)u+=TAC_ASEARCH(TAC_LAST);
+  if(u!==location.pathname+location.search)history.pushState(null,'',u);
+  dispatchEvent(new Event('tac:route'));
+}
+function TAC_ATHLETE(a){
+  const first=TAC_LAST===null;
+  TAC_LAST=a;
+  if(TAC_ROUTE()!=='athlete')return;
+  if(first&&!/[?&](id|a)=/.test(location.search))return;
+  history.replaceState(null,'','/athlete'+TAC_ASEARCH(a));
+  TAC_META();
+}
+if(location.hash.length>1&&TAC_PAGES[location.hash.slice(1)]){
+  const r=location.hash.slice(1);
+  history.replaceState(null,'',(r==='home'?'/':'/'+r)+location.search);
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href]');
+  if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target)return;
+  const m=/^\/([a-z]*)$/.exec(a.getAttribute('href'));
+  if(!m||!TAC_PAGES[m[1]||'home'])return;
+  e.preventDefault();
+  TAC_GO(m[1]||'home');
+});
+addEventListener('popstate',()=>dispatchEvent(new Event('tac:route')));
+addEventListener('tac:route',TAC_META);
+addEventListener('DOMContentLoaded',TAC_META);
+
+
 if(/shot/.test(location.search))document.documentElement.classList.add('shot');
 const T=document.querySelector('.top');function tc(){T.classList.toggle('clear',scrollY<40)}addEventListener('scroll',tc);tc();
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -44,7 +104,7 @@ const [,T,A,Hp,Kn,hy]=pose(ph),hip=[0,-hy],sh=pt(hip,T,15),head=pt(sh,T,6.5),han
 const legs=`M${S(hip)}L${S(knee)}L${S(foot)}`,arm=`M${S(sh)}L${S(hand)}`,tor=`M${S(hip)}L${S(sh)}`;
 $('fo').setAttribute('d',legs+tor+arm);$('fl').setAttribute('d',legs);$('fa').setAttribute('d',arm);$('ft').setAttribute('d',tor);
 ['ho','hi'].forEach(i=>{$(i).setAttribute('cx',head[0]);$(i).setAttribute('cy',head[1])});f.style.left=(x-30)+'px'}
-addEventListener('scroll',u,{passive:true});addEventListener('resize',u);addEventListener('hashchange',()=>setTimeout(u,0));u()})();
+addEventListener('scroll',u,{passive:true});addEventListener('resize',u);addEventListener('tac:route',()=>setTimeout(u,0));u()})();
 /* round table */
 (function(){const rt=document.querySelector('.rt');if(!rt)return;const seats=[...rt.querySelectorAll('.seat')];function sel(s){rt.classList.add('sel');seats.forEach(x=>x.classList.toggle('on',x===s));rt.querySelector('.hk').textContent=s.dataset.app;rt.querySelector('.hn').textContent=s.querySelector('b').textContent}
 seats.forEach(s=>{s.addEventListener('mouseenter',()=>sel(s));s.addEventListener('focus',()=>sel(s));s.addEventListener('click',()=>sel(s))});rt.addEventListener('mouseleave',()=>{rt.classList.remove('sel');seats.forEach(x=>x.classList.remove('on'))})})();
@@ -95,8 +155,8 @@ document.querySelectorAll('#v-v4,#v-aw,#v-ld,#v-at,#v-lv').forEach(v=>{v.querySe
 const ngs=[...document.querySelectorAll('.ng')];ngs.forEach(g=>{g.querySelector('button').onclick=e=>{e.stopPropagation();ngs.forEach(x=>x.classList.toggle('open',x===g&&!g.classList.contains('open')))};g.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{g.classList.remove('open');a.blur()}))});
 addEventListener('click',()=>ngs.forEach(x=>x.classList.remove('open')));
 const sh=document.getElementById('msheet'),mm=document.querySelector('.mmore');mm.onclick=e=>{e.preventDefault();sh.classList.toggle('open');mm.classList.toggle('on',sh.classList.contains('open'))};
-function grpOn(){const h=(location.hash||'#home').slice(1);ngs.forEach(g=>g.classList.toggle('on',g.dataset.rg.split(',').includes(h)));sh.classList.remove('open');mm.classList.remove('on')}
-addEventListener('hashchange',grpOn);grpOn();
+function grpOn(){const h=TAC_ROUTE();ngs.forEach(g=>g.classList.toggle('on',g.dataset.rg.split(',').includes(h)));sh.classList.remove('open');mm.classList.remove('on')}
+addEventListener('tac:route',grpOn);grpOn();
 }
 
 /* athlete search + card (real data) */
@@ -158,7 +218,7 @@ for(const id in P){const x=P[id];if(x.m.some(Boolean))LP[x.g].push(x)}for(const 
 const sn=j=>esc(A[j][1].slice(A[j][6]||0).trim()||A[j][1]);
 function prow(g){const L=LP[g].slice(0,6),gn={W:'Women',M:'Men',X:'Mixed'}[g];if(g==='X'&&!L.length)return '';return `<div class="sx-lh">Synchronised pairs · ${gn}</div>`+(L.length?`<div class="sx-lw">${L.map((x,n)=>`<div class="sx-lc pr"><span class="rk">${n+1}</span><span class="in"><span>${SXF}${SXS.TRA}</span><span>${SXF}${SXS.TRA}</span></span><b><button type="button" data-lg="${x.a}">${sn(x.a)}</button><button type="button" data-lg="${x.b}">${sn(x.b)}</button></b><small>${fl(A[x.a][2])}${esc(A[x.a][2])} · ${Math.min(...x.y)}–${Math.max(...x.y)}</small><span class="m"><i class="g">${x.m[0]}</i><i class="s">${x.m[1]}</i><i class="b">${x.m[2]}</i><em>${x.f} final${x.f===1?'':'s'}</em></span></div>`).join('')}</div>`:'<p class="sx-le">No retired pair with a medal in our records yet.</p>')}
 function ldraw(d){if(d==='SYN'){document.querySelectorAll('#sxlch button').forEach(b=>b.classList.toggle('on',b.dataset.d===d));lb.innerHTML=prow('W')+prow('M')+prow('X');return}document.querySelectorAll('#sxlch button').forEach(b=>b.classList.toggle('on',b.dataset.d===d));lb.innerHTML=lrow(d,'W')+lrow(d,'M')}
-document.querySelectorAll('#sxlch button').forEach(b=>b.onclick=()=>ldraw(b.dataset.d));lb.addEventListener('click',e=>{const t=e.target.closest('[data-lg]');if(t){show(+t.dataset.lg);location.hash='#athlete';scrollTo(0,0)}});
+document.querySelectorAll('#sxlch button').forEach(b=>b.onclick=()=>ldraw(b.dataset.d));lb.addEventListener('click',e=>{const t=e.target.closest('[data-lg]');if(t){show(+t.dataset.lg);TAC_GO('athlete');scrollTo(0,0)}});
 ldraw(/[?&]ld=(\w+)/.exec(location.search)?.[1]||'TRA')}
 
 /* home: next competitions, live now; champions page */
@@ -171,7 +231,7 @@ if(n>5)e.classList.add('off');n++});
 const al=document.querySelector('.hm-al.live');if(al&&lv.length){al.hidden=false;al.querySelector('span').textContent=lv.map(e=>e.querySelector('.hm-tt').textContent+' · '+e.querySelector('.hm-ci').textContent).join('  |  ')+' →'}
 if(!n){const b=document.querySelector('.hm-evs');if(b)b.innerHTML='<p class="hm-src">No competitions announced yet. See the full calendar.</p>'}
 const tb=document.querySelector('.hm-tabs');if(tb)tb.addEventListener('click',e=>{const b=e.target.closest('.ybib');if(!b)return;tb.querySelectorAll('.ybib').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.hm-p').forEach(p=>p.classList.toggle('on',p.dataset.t===b.dataset.t))});
-document.addEventListener('click',e=>{const t=e.target.closest('button.hm-n');if(!t)return;const i=A.findIndex(a=>a[0]==t.dataset.wg);if(i>=0){show(i);location.hash='#athlete';scrollTo(0,0)}});}
+document.addEventListener('click',e=>{const t=e.target.closest('button.hm-n');if(!t)return;const i=A.findIndex(a=>a[0]==t.dataset.wg);if(i>=0){show(i);TAC_GO('athlete');scrollTo(0,0)}});}
 
 /* power ranking: boards drawn from D.PK */
 {const box=document.getElementById('hmpk'),TABS=[["tra", "Individual \u00b7 Olympic event", [["Women", "Women Individual"], ["Men", "Men Individual"]]], ["syn", "Pairs", [["Women", "Women Synchro"], ["Men", "Men Synchro"], ["Mixed", "Mixed Synchro"]]], ["dmt", "", [["Women", "Women Double-Mini"], ["Men", "Men Double-Mini"]]], ["tum", "", [["Women", "Women Tumbling"], ["Men", "Men Tumbling"]]]],ix=new Map(A.map((a,i)=>[String(a[0]),i]));let V='ath',Y='2026',T='tra';
@@ -257,7 +317,7 @@ card.innerHTML=`${SXV({a,i,ds,med,omed,oly,rs,ag,amed,es,e,yrs,best,ord,euro,DN}
 <div class="axtb"><div class="axth"><h3>Results</h3><div class="axy" style="margin:0"><button type="button" data-l="s" class="${tb===rs?'on':''}"${rs.length?'':' disabled'}>Senior · ${rs.length}</button><button type="button" data-l="a" class="${tb===ag?'on':''}"${ag.length?'':' disabled'}>Juniors and age groups · ${ag.length}</button></div></div><div class="axscroll"><table><thead><tr><th>Year</th><th>Competition</th><th>Event</th><th class="n">Qualif.</th><th class="n">Score</th><th class="n">Final</th><th class="n">Score</th></tr></thead><tbody>${tb.map((r,k)=>{const c=D.C[r[0]],ny=k===0||D.C[tb[k-1][0]][0]!==c[0],f=v=>v==null?'—':v.toFixed(2),pod=r[2]&&r[2]<4?`<span class="pod p${r[2]}">${r[2]}</span>`:(r[2]||'—');return `<tr><td class="y">${ny?c[0]:''}</td><td>${esc(c[2])}<small>${esc(D.F[c[1]])}</small></td><td>${esc(D.K[r[1]])}</td><td class="n">${r[4]||'—'}</td><td class="n">${f(r[5])}</td><td class="n">${pod}</td><td class="n">${f(r[3])}</td></tr>`}).join('')}</tbody></table></div></div>`;
 card.insertAdjacentHTML('beforeend',`<div class="axtb axcmp"><h3>Compare with another athlete</h3><div class="cmpin"><input id="cmpq" placeholder="Type a name" aria-label="Compare with"><div id="cmpl"></div></div><div id="cmpout"></div></div>`);
 const cq=card.querySelector('#cmpq'),cl=card.querySelector('#cmpl');cq.oninput=()=>{const r=cq.value.trim().length>1?find(cq.value).filter(j=>j!==i):[];cl.innerHTML=r.map(j=>`<button type="button" data-j="${j}">${fl(A[j][2])}<span class="cc">${esc(A[j][2])}</span>${esc(A[j][1])}</button>`).join('');cl.querySelectorAll('button').forEach(b=>b.onclick=()=>{cmp(i,+b.dataset.j);cq.value='';cl.innerHTML=''})};
-card.querySelectorAll('.axy button[data-e]').forEach(b=>b.onclick=()=>show(i,+b.dataset.e));card.querySelectorAll('.axy button[data-l]').forEach(b=>b.onclick=()=>{lvl=b.dataset.l;show(i,ei);card.querySelector('.axth').scrollIntoView({block:'nearest'})});cur=i}
+card.querySelectorAll('.axy button[data-e]').forEach(b=>b.onclick=()=>show(i,+b.dataset.e));card.querySelectorAll('.axy button[data-l]').forEach(b=>b.onclick=()=>{lvl=b.dataset.l;show(i,ei);card.querySelector('.axth').scrollIntoView({block:'nearest'})});cur=i;TAC_ATHLETE(a)}
 let cur=0;
 function facts(i){const a=A[i],rs=D.R[i].filter(isSen),yrs=rs.map(r=>D.C[r[0]][0]),best=f=>{const v=rs.filter(r=>D.F[D.C[r[0]][1]]===f&&/^(Men|Women) (Individual|Double-Mini|Tumbling)$/.test(D.K[r[1]])).map(r=>r[2]||r[4]).filter(Boolean);return v.length?Math.min(...v):null};
 return {a,seasons:yrs.length?Math.max(...yrs)-Math.min(...yrs)+1:0,comps:new Set(rs.map(r=>r[0])).size,finals:rs.filter(r=>r[2]).length,g:rs.filter(r=>r[2]===1).length,s:rs.filter(r=>r[2]===2).length,b:rs.filter(r=>r[2]===3).length,om:rs.filter(r=>isOly(r)&&r[2]&&r[2]<4).length,og:best('Olympic Games'),wc:best('World Championships'),ec:best('Continental Championships'),es:(D.E[a[0]]||[])}}
@@ -277,9 +337,9 @@ card.querySelector('#cmpout').innerHTML=`<article class="wr-vx cmpvx"><header><s
 window.axShow=q=>{const r=find(q);if(r.length)show(r[0])};
 const sug=['Gabriel Albuquerque','Bryony Page','Kirsty Way','Vasco Peso','Lea Labrousse','Fabian Vogel'].map(n=>find(n)[0]).filter(i=>i!=null);
 document.getElementById('axsug').innerHTML='Try: '+sug.map(i=>`<button type="button" data-i="${i}">${esc(A[i][1])}</button>`).join('');document.querySelectorAll('#axsug button').forEach(b=>b.onclick=()=>show(+b.dataset.i));
-const aq=/[?&]a=([^&#]+)/.exec(location.search);if(aq)axShow(decodeURIComponent(aq[1]));else if(sug.length)show(sug[0]);
+const iq=/[?&]id=(\d+)/.exec(location.search),ii=iq?A.findIndex(a=>a[0]==iq[1]):-1;addEventListener('popstate',()=>{const q=/[?&]id=(\d+)/.exec(location.search),k=q?A.findIndex(a=>a[0]==q[1]):-1;if(k>=0&&k!==cur)show(k)});const aq=/[?&]a=([^&#]+)/.exec(location.search);if(ii>=0)show(ii);else if(aq)axShow(decodeURIComponent(aq[1]));else if(sug.length)show(sug[0]);
 /* home search goes to the athlete card */
-const hs=document.querySelector('#v-a .tsearch');if(hs){hs.querySelector('.sq').placeholder='Search an athlete by name or country';hs.onsubmit=e=>{e.preventDefault();const v=hs.querySelector('.sq').value;if(v.trim()){axShow(v);location.hash='#athlete'}}}
+const hs=document.querySelector('#v-a .tsearch');if(hs){hs.querySelector('.sq').placeholder='Search an athlete by name or country';hs.onsubmit=e=>{e.preventDefault();const v=hs.querySelector('.sq').value;if(v.trim()){axShow(v);TAC_GO('athlete')}}}
 /* record book */
 {const ST=[['Total score',5,''],['Difficulty',6,''],['Execution',7,''],['Time of flight',8,' s'],['Horizontal displacement',9,'']];let rd='TRA',rg='W';
 function rec(){const rows=D.EB.filter(r=>r[1]===rd&&r[2]===rg),ys=[...new Set(rows.map(r=>r[0]))].sort((a,b)=>b-a),st=ST.filter(s=>rows.some(r=>r[s[1]]!=null));
@@ -313,8 +373,8 @@ $$('#v-pr .mxpin').forEach(b=>b.onclick=()=>{$$('#v-pr .mxpin').forEach(x=>x.cla
 $$('#v-gd .mxeh').forEach(b=>b.onclick=()=>{const e=b.parentNode,o=e.classList.contains('on');$$('#v-gd .mxel').forEach(x=>x.classList.remove('on'));if(!o)e.classList.add('on')});}
 /* router */
 const R={home:'v-a',tra:'v-tra',dmt:'v-dmt',tum:'v-tum',roadmap:'v-roadmap',stats:'v-stats',commission:'v-commission',news:'v-news',hof:'v-hof',votes:'v-v4',awards:'v-aw',leaders:'v-ld',athlete:'v-at',legends:'v-lg',champions:'v-ch',ranking:'v-pk',race:'v-wr',preview:'v-pv',live:'v-lv',rules:'v-rl',records:'v-rc',countries:'v-co',calendar:'v-cal',proposals:'v-pr',guide:'v-gd',data:'v-ab',submit:'v-submit'};
-function route(){const h=(location.hash||'#home').slice(1);if(!R[h])return;document.querySelectorAll('.var').forEach(v=>v.classList.toggle('on',v.id===R[h]));document.querySelectorAll('[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===h));scrollTo(0,0);tc();if(h==='stats')_st();if(h==='roadmap')_rd()}
-addEventListener('hashchange',route);route();
+function route(){const h=TAC_ROUTE();if(!R[h])return;document.querySelectorAll('.var').forEach(v=>v.classList.toggle('on',v.id===R[h]));document.querySelectorAll('[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===h));scrollTo(0,0);tc();if(h==='stats')_st();if(h==='roadmap')_rd()}
+addEventListener('tac:route',route);route();
 
 /* forms (were inline handlers) */
 document.querySelectorAll('form.tsearch').forEach(f=>f.addEventListener('submit',e=>e.preventDefault()));
