@@ -157,6 +157,18 @@ function prow(g){const L=LP[g].slice(0,6),gn={W:'Women',M:'Men',X:'Mixed'}[g];if
 function ldraw(d){if(d==='SYN'){document.querySelectorAll('#sxlch button').forEach(b=>b.classList.toggle('on',b.dataset.d===d));lb.innerHTML=prow('W')+prow('M')+prow('X');return}document.querySelectorAll('#sxlch button').forEach(b=>b.classList.toggle('on',b.dataset.d===d));lb.innerHTML=lrow(d,'W')+lrow(d,'M')}
 document.querySelectorAll('#sxlch button').forEach(b=>b.onclick=()=>ldraw(b.dataset.d));lb.addEventListener('click',e=>{const t=e.target.closest('[data-lg]');if(t){show(+t.dataset.lg);location.hash='#athlete';scrollTo(0,0)}});
 ldraw(/[?&]ld=(\w+)/.exec(location.search)?.[1]||'TRA')}
+
+/* home: next competitions, live now; champions page */
+{const D0=new Date(),T=new Date(D0.getFullYear(),D0.getMonth(),D0.getDate()).getTime(),day=864e5,P=s=>{const a=s.split('-');return new Date(+a[0],a[1]-1,+a[2]).getTime()};
+const es=[...document.querySelectorAll('.hm-ev')];let n=0,lv=[];
+es.forEach(e=>{const s=P(e.dataset.s),x=P(e.dataset.e);if(x<T){e.classList.add('past');return}
+const live=s<=T,d=Math.round((s-T)/day),st=e.querySelector('.hm-st b');if(live)lv.push(e);
+if(n===0){e.classList.add('first');if(live)e.classList.add('live');st.textContent=live?'Live now':d===1?'Next up · tomorrow':'Next up · in '+d+' days'}
+if(n>5)e.classList.add('off');n++});
+const al=document.querySelector('.hm-al.live');if(al&&lv.length){al.hidden=false;al.querySelector('span').textContent=lv.map(e=>e.querySelector('.hm-tt').textContent+' · '+e.querySelector('.hm-ci').textContent).join('  |  ')+' →'}
+if(!n){const b=document.querySelector('.hm-evs');if(b)b.innerHTML='<p class="hm-src">No competitions announced yet. See the full calendar.</p>'}
+const tb=document.querySelector('.hm-tabs');if(tb)tb.addEventListener('click',e=>{const b=e.target.closest('.ybib');if(!b)return;tb.querySelectorAll('.ybib').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.hm-p').forEach(p=>p.classList.toggle('on',p.dataset.t===b.dataset.t))});
+document.addEventListener('click',e=>{const t=e.target.closest('button.hm-n');if(!t)return;const i=A.findIndex(a=>a[0]==t.dataset.wg);if(i>=0){show(i);location.hash='#athlete';scrollTo(0,0)}});}
 function find(q){const t=nz(q).split(/\s+/).filter(Boolean);if(!t.length)return[];const o=[];for(let i=0;i<A.length;i++){if(t.every(x=>KEY[i].includes(x)))o.push(i)}return o.sort((a,b)=>D.R[b].length-D.R[a].length).slice(0,8)}
 function list(q){const r=find(q);box.innerHTML='<div class="axl on">'+(r.length?r.map(i=>`<button type="button" data-i="${i}">${fl(A[i][2])}<span class="cc">${esc(A[i][2])}</span>${esc(A[i][1])}<small>${A[i][3]==='W'?'Women':'Men'}${A[i][4]?' · born '+A[i][4]:''} · ${D.R[i].length} results</small></button>`).join(''):'<div class="none">No athlete found. Try a surname or a country code, like POR.</div>')+'</div>';box.querySelectorAll('button').forEach(b=>b.onclick=()=>{show(+b.dataset.i);inp.value='';box.innerHTML=''})}
 inp.placeholder='Search an athlete by name or country';inp.addEventListener('input',()=>inp.value.trim().length>1?list(inp.value):box.innerHTML='');
@@ -218,7 +230,7 @@ $$('#v-cal .ybib').forEach(b=>b.onclick=()=>{$$('#v-cal .ybib').forEach(x=>x.cla
 $$('#v-pr .mxpin').forEach(b=>b.onclick=()=>{$$('#v-pr .mxpin').forEach(x=>x.classList.toggle('on',x===b));$$('#v-pr .mxsd').forEach(s=>s.classList.toggle('on',s.dataset.s===b.dataset.s))});
 $$('#v-gd .mxeh').forEach(b=>b.onclick=()=>{const e=b.parentNode,o=e.classList.contains('on');$$('#v-gd .mxel').forEach(x=>x.classList.remove('on'));if(!o)e.classList.add('on')});}
 /* router */
-const R={home:'v-a',tra:'v-tra',dmt:'v-dmt',tum:'v-tum',roadmap:'v-roadmap',stats:'v-stats',commission:'v-commission',news:'v-news',hof:'v-hof',votes:'v-v4',awards:'v-aw',leaders:'v-ld',athlete:'v-at',legends:'v-lg',live:'v-lv',rules:'v-rl',records:'v-rc',countries:'v-co',calendar:'v-cal',proposals:'v-pr',guide:'v-gd',data:'v-ab',submit:'v-submit'};
+const R={home:'v-a',tra:'v-tra',dmt:'v-dmt',tum:'v-tum',roadmap:'v-roadmap',stats:'v-stats',commission:'v-commission',news:'v-news',hof:'v-hof',votes:'v-v4',awards:'v-aw',leaders:'v-ld',athlete:'v-at',legends:'v-lg',champions:'v-ch',live:'v-lv',rules:'v-rl',records:'v-rc',countries:'v-co',calendar:'v-cal',proposals:'v-pr',guide:'v-gd',data:'v-ab',submit:'v-submit'};
 function route(){const h=(location.hash||'#home').slice(1);if(!R[h])return;document.querySelectorAll('.var').forEach(v=>v.classList.toggle('on',v.id===R[h]));document.querySelectorAll('[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===h));scrollTo(0,0);tc();if(h==='stats')_st();if(h==='roadmap')_rd()}
 addEventListener('hashchange',route);route();
 
