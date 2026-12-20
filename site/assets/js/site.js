@@ -192,15 +192,19 @@ let T='tra',G=0,R=-1;
 const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
 const nm=r=>{const ids=r[0].split('|'),ns=r[1].split(' & ');return ns.map((n,k)=>ix.has(ids[k])?`<button type="button" class="hm-n" data-wg="${ids[k]}">${esc(n)}</button>`:esc(n)).join(' <i class="amp">&amp;</i> ')};
 const cat=()=>{const t=TABS.find(x=>x[0]===T);return t[1][Math.min(G,t[1].length-1)]};
-function duel(d,S,C,last){const a=S.rows[d.a],b=S.rows[d.b];if(!a||!b)return '';const A1=esc(a[1]),B1=esc(b[1]),nx=C.rounds[R+1];let li=[];
-if(last)li.push(d.k==='title'?`<b>${A1}</b> won the series by ${d.gap} point${d.gap===1?'':'s'}.`:`<b>${A1}</b> took the last place on the podium by ${d.gap} point${d.gap===1?'':'s'}.`);
-else{const at=` in ${esc(nx[0])}`;
-if(d.gap===0)li.push('Level on points.');
-if(d.safe===99)li.push(`<b>${A1}</b> cannot be passed by ${B1}${at}, whatever happens.`);
-else{if(d.need>0)li.push(`<b>${B1}</b> goes ahead${at} with ${d.need===1?'a win':'a top '+d.need+' finish ('+ord(d.need)+' or better)'}, if ${A1} does not add points.`);
-if(d.safe>0)li.push(`<b>${A1}</b> stays ahead for sure with ${d.safe===1?'a win':ord(d.safe)+' place or better'}${at}.`);else li.push(`<b>${A1}</b> cannot make it safe alone: a win for ${B1} changes the order.`)}}
-return `<article class="wr-d ${T}"><h3>${d.k==='title'?(last?'The title':'Fight for the title'):(last?'The podium':'Fight for the podium')}</h3><div class="wr-vs"><div><small>${ord(d.a+1)} · ${fl(a[2])}${a[2]}</small><span class="nm">${nm(a)}</span><span class="pt">${a[3]}</span></div>
-<div class="wr-gap"><b>${d.gap}</b><small>point${d.gap===1?'':'s'} apart</small></div><div><small>${ord(d.b+1)} · ${fl(b[2])}${b[2]}</small><span class="nm">${nm(b)}</span><span class="pt">${b[3]}</span></div></div><ul>${li.map(x=>'<li>'+x+'</li>').join('')}</ul></article>`}
+function duel(d,S,C,last){const a=S.rows[d.a],b=S.rows[d.b];if(!a||!b)return '';const nx=C.rounds[R+1],sh=x=>esc(x[1].split(' & ').map(n=>n.split(' ').slice(-1)[0]).join(' & '));
+const big=x=>{const ps=x[1].split(' & ');return ps.length>1?ps.map(n=>`<span>${esc(n.split(' ').slice(-1)[0])}</span>`).join('<i>&amp;</i>'):`<small>${esc(ps[0].split(' ').slice(0,-1).join(' '))}</small><span>${esc(ps[0].split(' ').slice(-1)[0])}</span>`};
+const cor=(x,i,side)=>`<div class="wr-co ${side}"><em>${ord(i+1)} place</em><p class="wr-fl">${fl(x[2])}<b>${x[2]}</b></p><h4>${big(x)}</h4><strong>${x[3]}<small>pts</small></strong><p class="wr-lk">${nm(x)}</p></div>`;
+const LB=['Wins','Podiums','Finals','Best place','World Cups'],tape=LB.map((l,k)=>{const x=d.ta[k],y=d.tb[k],w=k===3?(x<y?1:y<x?2:0):k===4?0:(x>y?1:y>x?2:0),f=v=>k===3?ord(v):v;
+return `<li><b class="${w===1?'w':''}">${f(x)}</b><span>${l}</span><b class="${w===2?'w':''}">${f(y)}</b></li>`}).join('');
+const tgt=n=>n===1?'Win':'Top '+n;let mv;
+if(last)mv=`<div class="wr-mv fin"><div><small>${d.k==='title'?'Series winner':'On the podium'}</small><b>${sh(a)}</b><span>by ${d.gap} point${d.gap===1?'':'s'} after ${C.rounds.length} round${C.rounds.length===1?'':'s'}</span></div></div>`;
+else{const L=d.safe===99?['Safe','cannot be passed in '+esc(nx[0])]:d.safe>0?[tgt(d.safe),'keeps the place whatever '+sh(b)+' does']:['Open duel','a win for '+sh(b)+' changes the order'];
+const Rr=d.safe===99?['Out of reach','not even a win is enough in '+esc(nx[0])]:d.need>0?[tgt(d.need),'goes ahead if '+sh(a)+' adds no points']:['Needs help','a win is not enough alone'];
+mv=`<div class="wr-mv"><div><small>${sh(a)} needs</small><b>${L[0]}</b><span>${L[1]}</span></div><p>Next round<b>${esc(nx[0])}</b><span>${nx[1]}</span></p><div><small>${sh(b)} needs</small><b>${Rr[0]}</b><span>${Rr[1]}</span></div></div>`}
+return `<article class="wr-vx ${T}"><header><span>Round ${R+1} of ${C.rounds.length} · ${esc(C.rounds[R][0])}</span><b>${d.k==='title'?(last?'The title':'Fight for the title'):(last?'The podium':'Fight for the podium')}</b></header>
+<div class="wr-hp"><i style="--w:100%"></i><u>${d.gap}<small>pt${d.gap===1?'':'s'}</small></u><i class="r" style="--w:${Math.round(100*b[3]/a[3])}%"></i></div>
+<div class="wr-ring">${cor(a,d.a,'l')}<div class="wr-vsb"><b>VS</b></div>${cor(b,d.b,'r')}</div><ul class="wr-tp">${tape}</ul>${mv}</article>`}
 function draw(){if(!box)return;const t=TABS.find(x=>x[0]===T),g=cat(),C=W.cats[g[1]];
 document.querySelector('.wr-gt').innerHTML=t[1].map((x,i)=>`<button type="button" class="chip2${i===Math.min(G,t[1].length-1)?' on':''}" data-g="${i}">${x[0]}</button>`).join('');
 const rd=document.querySelector('.wr-rd');if(!C){rd.innerHTML='';box.innerHTML='<p class="hm-src">No World Cup results for this event in the season.</p>';return}
