@@ -108,7 +108,17 @@ _b['phase']='qualification'; _b=_b.rename(columns={'athlete':'athlete_name','noc
 _x['compulsory']=0; _q['compulsory']=0; _K=_K+['compulsory']
 _q=pd.concat([_q[_K],_b[_K]])
 _all=pd.concat([_x[_K],_q[_K]]); _all['discipline']='TRA'
-_all['olympic_cycle']=pd.cut(_all.year,[0,2012,2016,2021,2024,2028],labels=['2009-2012','2013-2016','2017-2021','2022-2024','2025-2028']).astype(str)
+# OLYMPIC CYCLE (Pedro, 20/12): a cycle ends with its Olympic Games. In an Olympic year, everything up to the closing day of the Games belongs to the
+# cycle that ends there; everything after it already belongs to the next cycle (e.g. the World Championships of November 2021 are in the Paris cycle).
+OLYMPIC_GAMES_END=[('2012-08-12','2008-2012'),('2016-08-21','2012-2016'),('2021-08-08','2016-2021'),('2024-08-11','2021-2024'),('2028-07-30','2024-2028')]  # Los Angeles 2028: planned closing day
+def _cycle(d):
+    for end,lab in OLYMPIC_GAMES_END:
+        if d<=end: return lab
+    return 'after 2028'
+_st=dict(db.execute("select event_id,min(start) from event_results group by 1").fetchall())
+_all['date']=[_st.get(i) if i==i and i is not None else None for i in _all.event_id]
+_all['date']=_all['date'].fillna(_all.year.astype(int).astype(str)+'-05-01')   # Europeans qualification rows have no event id: the Europeans are always held in spring, before the Games
+_all['olympic_cycle']=_all['date'].map(_cycle)
 _all.to_sql('major_routines',db,index=False)
 _EFM="SELECT '{pt}' AS period_type,{pv} AS period,discipline,wg_id,COUNT(*) AS routines,SUM(completed) AS completed_routines,ROUND(100.0*SUM(completed)/COUNT(*),1) AS hit_rate_pct,ROUND(AVG(CASE WHEN completed=1 AND compulsory=0 THEN total END),3) AS avg_total_completed,SUM(phase='final') AS finals,SUM(phase='semifinal') AS semifinals,SUM(phase='qualification') AS qualification_routines FROM major_routines GROUP BY {pv},discipline,wg_id"
 db.executescript('CREATE VIEW v_efficiency_major AS '+' UNION ALL '.join(_EFM.format(pt=a,pv=b) for a,b in (('year','CAST(year AS TEXT)'),('cycle','olympic_cycle'),('all time',"'all time'")))+';')
