@@ -106,5 +106,9 @@
  "submit": {
   "title": "Submit a proposal",
   "description": "Send a proposal to the Trampoline Athletes' Commission. Any athlete can do it, with or without a name."
+ },
+ "rivalries": {
+  "title": "Rivalries",
+  "description": "The great rivalries of trampoline, double mini-trampoline and tumbling: the athletes who shared the most finals and their head to head."
  }
 }
