@@ -228,7 +228,7 @@ const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th'),ROLE=
 function card(r,k,S,mx){const ps=r.n.split(' '),ln=esc(ps.slice(-1)[0]),fn=esc(ps.slice(0,-1).join(' ')),bd=Object.keys(S.badges).filter(b=>S.badges[b]===r.id);
 const nm=ix.has(r.id)?`<button type="button" class="hm-n" data-wg="${r.id}"><small>${fn}</small>${ln}</button>`:`<small>${fn}</small>${ln}`;
 const res=r.act<=3?['md','Medal'] :r.act<=8?['','Final']:['out','No final'];
-return `<article class="pv-c" style="--k:${k}"><span class="rk">${k+1}</span><em>${ROLE(k)}</em><p class="pv-cc">${fl(r.cc)}${r.cc}</p><h4>${nm}</h4><div class="pv-bd">${bd.map(b=>`<span>${b}</span>`).join('')}</div>
+return `<article class="pv-c" style="--k:${k}"><span class="pv-rk">${k+1}</span><em>${ROLE(k)}</em><p class="pv-cc">${fl(r.cc)}${r.cc}</p><h4>${nm}</h4><div class="pv-bd">${bd.map(b=>`<span>${b}</span>`).join('')}</div>
 <div class="pv-l5"><small>Last five</small>${r.l5.map(p=>`<i class="${p<=3?'p':p<=8?'f':''}">${p}</i>`).join('')||'<small>no results</small>'}</div>
 <div class="pv-pw"><i style="--w:${Math.round(100*r.idx/mx)}%"></i></div>
 <div class="pv-mt"><div><small>Form</small><b>${r.idx}</b></div><div><small>Completed</small><b>${r.rt?r.done+'<u>of '+r.rt+'</u>':'—'}</b></div><div><small>Average</small><b>${r.avg==null?'—':r.avg.toFixed(2)}</b></div><div><small>Best</small><b>${r.best==null?'—':r.best.toFixed(2)}</b></div></div>

@@ -960,7 +960,7 @@ button.hm-n{cursor:pointer}button.hm-n:hover{color:#0f23a0;text-decoration:under
 .pv-sum{margin:0 0 18px;padding:14px 18px;border-radius:14px;background:linear-gradient(160deg,#fff1b8,#f0c040);color:#3a2703;font:600 15px/1.45 'Inter Tight'}.pv-sum b{font:italic 900 22px 'Barlow Condensed';margin-right:6px}
 .pv-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .pv-c{position:relative;border-radius:18px;padding:18px 18px 16px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);display:grid;gap:10px;align-content:start;overflow:hidden;animation:pvin .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k)*60ms)}
-.pv-c .rk{position:absolute;right:10px;top:-8px;font:italic 900 96px/1 'Barlow Condensed';color:rgba(255,255,255,.1)}
+.pv-c .pv-rk{position:absolute;right:10px;top:-8px;font:italic 900 96px/1 'Barlow Condensed';color:rgba(255,255,255,.1)}
 .pv-c em{font:800 10.5px 'Inter Tight';font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:#9fb2ff}
 .pv-c h4{margin:0;font:italic 900 34px/.9 'Barlow Condensed';text-transform:uppercase}.pv-c h4 small{display:block;font-size:.5em;opacity:.8;margin-bottom:2px}.pv-c h4 .hm-n{font:inherit;text-transform:inherit;color:inherit}
 .pv-cc{margin:0;font:800 12px 'Inter Tight';letter-spacing:.14em;display:flex;align-items:center}
@@ -973,7 +973,7 @@ button.hm-n{cursor:pointer}button.hm-n:hover{color:#0f23a0;text-decoration:under
 .pv-rs{display:none;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:#fff;color:#000f3c;font:700 13px 'Inter Tight'}
 .pv-rs b{font:italic 900 30px/1 'Barlow Condensed'}.pv-rs.md{background:linear-gradient(160deg,#fff1b8,#f0c040);color:#3a2703}.pv-rs.out{background:rgba(255,255,255,.16);color:#fff}
 .pv-st.post .pv-rs{display:flex}.pv-st:not(.post) .pv-sum{display:none}
-.pv-ls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.pv-ls .pv-c{padding:14px 14px 12px}.pv-ls .pv-c h4{font-size:26px}.pv-ls .pv-c .rk{font-size:64px;top:-4px}.pv-ls .pv-mt b{font-size:21px}
+.pv-top .pv-c h4{font-size:46px}.pv-ls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.pv-ls .pv-c{padding:14px 14px 12px}.pv-ls .pv-c h4{font-size:26px}.pv-ls .pv-c .pv-rk{font-size:64px;top:-4px}.pv-ls .pv-mt b{font-size:21px}
 @keyframes pvin{from{opacity:0;transform:translateY(18px)}}@keyframes pvg{from{width:0}}
 @media (prefers-reduced-motion:reduce){.pv-c,.pv-pw i{animation:none}}
 @media (max-width:1000px){.pv-top,.pv-ls{grid-template-columns:1fr}.pv-st{padding:18px 14px 18px;border-radius:20px}}
