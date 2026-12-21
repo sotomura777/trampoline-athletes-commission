@@ -1,0 +1,102 @@
+/* Animations and icons approved by the owner (21 December 2026). Written by hand, loaded after the prototype's files.
+   Prefixes: fl (line at the bottom), pp (path of a proposal), ft (time of flight), md (medals), pc (page change), mi (icons). */
+
+/* ---- line at the bottom of the page, with the gymnast */
+.fl-line { position: fixed; left: 0; right: 0; bottom: 0; z-index: 48; height: 150px; pointer-events: none; }
+.fl-line canvas { display: block; width: 100%; height: 100%; }
+.fl-on .foot { padding-bottom: 150px; }
+.fl-on .cb-open { bottom: 92px; }
+
+@media (max-width: 1240px) {
+  /* on phones the gymnast runs along the top of the menu */
+  .fl-line { left: 26px; right: 26px; bottom: 74px; height: 116px; }
+  .fl-on .cb-open { bottom: 150px; }
+}
+@media (max-width: 680px) {
+  .fl-on .cb-open { gap: 0; padding: 0 12px; }
+  .fl-on .cb-open span { max-width: 0; opacity: 0; }
+}
+
+/* ---- home: the gymnast on the path of a proposal */
+.pp-holder { overflow: hidden; }
+.pp-scene { position: relative; padding-top: 5.9%; }
+.pp-scene canvas { position: absolute; left: 0; bottom: 0; width: 100%; aspect-ratio: 1200 / 370; pointer-events: none; }
+.pp-on #ath { display: none; }
+@media (max-width: 680px) { .pp-scene { width: 230%; padding-top: 13.5%; } }
+
+/* ---- athlete page: time of flight */
+.ft-panel {
+  position: relative;
+  margin-top: 22px;
+  border-radius: 24px;
+  overflow: hidden;
+  color: #fff;
+  background: radial-gradient(circle at 66% 40%, #2347d6, #0f23a0 55%, #081463);
+}
+.ft-panel canvas { display: block; width: 100%; height: 500px; }
+.ft-text { position: absolute; left: 30px; top: 26px; z-index: 1; max-width: 300px; }
+.ft-text h4 { margin: 0; font: 800 26px/1.1 'Barlow Condensed', sans-serif; }
+.ft-text h4 small { display: block; font: 500 14px/1.4 'Inter Tight', sans-serif; color: #cdd8ff; }
+.ft-clock { margin-top: 12px; font: italic 900 104px/1 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums; }
+.ft-clock b { font-weight: inherit; }
+.ft-clock i { margin-left: 6px; font-size: 0.36em; }
+.ft-jumps { display: flex; gap: 5px; margin-top: 8px; }
+.ft-jumps i { width: 20px; height: 9px; border-radius: 2px; background: rgba(255, 255, 255, 0.22); transform: skewX(-14deg); }
+.ft-jumps i.on { background: #fff; }
+.ft-where { margin: 12px 0 16px; font-size: 14px; line-height: 1.45; color: #cdd8ff; }
+.ft-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.ft-buttons button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  color: #0f23a0;
+  font: 700 15px 'Inter Tight', sans-serif;
+  cursor: pointer;
+}
+.ft-buttons button + button { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.ft-buttons button[aria-pressed='true'] { background: #e60046; }
+.ft-buttons button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.ft-note { margin: 0; padding: 14px 30px 20px; font-size: 13px; line-height: 1.5; color: #cdd8ff; }
+
+@media (max-width: 760px) {
+  .ft-text { position: static; max-width: none; padding: 22px 20px 0; }
+  .ft-clock { font-size: 84px; }
+  .ft-panel canvas { height: 380px; }
+  .ft-note { padding: 12px 20px 18px; }
+}
+
+/* ---- athlete page: medals */
+.sx-md.md-row { display: block; }
+.md-canvas { display: block; width: min(300px, 100%); height: 150px; cursor: pointer; }
+.sx-md.md-row em { display: block; margin: 4px 0 0; }
+
+/* ---- between two pages */
+.pc-curtain { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
+.pc-bed {
+  transform: translateY(-104%);
+  border: 22px solid #1f4fd8;
+  border-top: 0;
+  border-radius: 0 0 28px 28px;
+  background:
+    linear-gradient(#e60046, #e60046) 0 28% / 100% 5px no-repeat,
+    linear-gradient(#e60046, #e60046) 0 72% / 100% 5px no-repeat,
+    linear-gradient(#e60046, #e60046) 22% 0 / 5px 100% no-repeat,
+    linear-gradient(#e60046, #e60046) 78% 0 / 5px 100% no-repeat,
+    linear-gradient(#e60046, #e60046) 50% 50% / 70px 6px no-repeat,
+    linear-gradient(#e60046, #e60046) 50% 50% / 6px 70px no-repeat,
+    repeating-linear-gradient(0deg, #b9c4e2 0 1.5px, transparent 1.5px 9px),
+    repeating-linear-gradient(90deg, #b9c4e2 0 1.5px, transparent 1.5px 9px),
+    #f7f9ff;
+}
+.pc-track {
+  transform: translateX(-104%);
+  border-right: 90px solid #1f4fd8;
+  background:
+    linear-gradient(#fff, #fff) 0 50% / 100% 12px no-repeat,
+    linear-gradient(#f6c3cc, #f6c3cc) 0 14% / 100% 4px no-repeat,
+    linear-gradient(#f6c3cc, #f6c3cc) 0 86% / 100% 4px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 116px, rgba(90, 0, 20, 0.24) 116px 119px),
+    #d81e3a;
+}

@@ -5,9 +5,8 @@
 .disclaim { display: block; position: relative; padding-left: 20px; line-height: 1.5; }
 .disclaim i { position: absolute; left: 0; top: 0.4em; }
 
-/* ---- the landing: the red track no longer covers the line above the title */
-.heroA { height: 746px; }
-.heroA .htxt { position: relative; top: 26px; }
+/* ---- the track of the landing moved to the bottom of the screen (assets/js/anim/floor-line.js) */
+.tprog { display: none; }
 
 /* ---- power ranking: two cards share the whole width */
 #hmpk .pgrid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
@@ -31,6 +30,9 @@
 .ls-tell > * { min-width: 0; }
 
 @media (max-width: 1240px) {
+  /* the "More" list scrolls instead of leaving the top of the screen */
+  .msheet { max-height: calc(100dvh - 190px); overflow-y: auto; overscroll-behavior: contain; }
+
   .cogrid { grid-template-columns: minmax(0, 1fr); }
   .arsec { grid-template-columns: minmax(0, 1fr) !important; }
   .axtb { overflow-x: auto; }
