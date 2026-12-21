@@ -1,0 +1,11 @@
+group,era_id,name,from_year,to_year,tagline,changes
+TRA,pioneer,Pioneer Era,1964,1999,"Before the Olympic Games: the sport finds its feet","First World Championships, London 1964;International Trampoline Federation (FIT) until 1998;Score: difficulty + execution"
+TRA,dawn,Olympic Dawn,2000,2010,"Trampoline enters the Olympic Games at Sydney 2000","Olympic event from Sydney 2000;Score: difficulty + execution;4x4 mm competition bed from 2010 (6x4 mm before)"
+TRA,hangtime,Hang Time Era,2011,2016,"Time in the air becomes part of the score","Time of flight added to the score (World Championships 2011);Semifinals from 2013;First routine: 2 elements count for difficulty"
+TRA,bullseye,Bullseye Era,2017,2021,"Every landing is measured: stay on the red cross","Horizontal displacement added to the score;Execution out of 20 instead of 30;First routine: 4 elements count for difficulty"
+TRA,allout,All-Out Era,2022,2024,"The simple first routine is gone: two free routines","Two free routines in qualification;Best of the two counts"
+TRA,quad,Quad Era,2025,2028,"New difficulty bonuses reward the biggest somersaults","Bonuses for double, triple and quadruple somersaults;Qualification 1 and 2, final from zero"
+DT,oldschool,Old School Era,1964,2016,"Execution out of 30, two passes added up","Execution out of 30;Final: two passes added up"
+DT,thirty,Thirty Club,2017,2021,"The last years of execution out of 30","Code of Points 2017;Execution still out of 30"
+DT,reset,Reset Era,2022,2024,"A new scale: execution out of 20","Execution out of 20;Scores not comparable with earlier eras"
+DT,showdown,Showdown Era,2025,2028,"One pass decides it","Tumbling: Final 2 with the best 4 decides the medals;Code of Points 2025"

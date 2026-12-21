@@ -110,5 +110,9 @@
   "predict": {
     "title": "Predictions",
     "description": "Predict the World Cup series champions, the finalists and the final top 8 of every trampoline, double mini-trampoline and tumbling competition."
+  },
+  "eras": {
+    "title": "Eras of the sport",
+    "description": "The eras of trampoline, double mini-trampoline and tumbling: what changed in the rules, the records of each era and the athletes who ruled it."
   }
 }
