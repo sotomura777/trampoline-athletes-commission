@@ -68,7 +68,8 @@ const L1=[seg(780,150,1300,150),seg(1300,150,1300,412),seg(1300,412,780,412),seg
 let mx=1040,my=281,d=0,v=0,tgt=0,inside=false;
 function draw(){const s=110;function P(L){return L.map(pts=>'M'+pts.map(([x,y])=>{const dx=mx-x,dy=my-y,r2=dx*dx+dy*dy,k=d*Math.exp(-r2/(2*s*s))/100;return (x+dx*k).toFixed(1)+' '+(y+dy*k+d*.25*Math.exp(-r2/(2*s*s))).toFixed(1)}).join('L')).join('')}
 mk.setAttribute('d',P(L1));mk2.setAttribute('d',P(L2));mk3.setAttribute('d',P(L3));sh.setAttribute('cx',mx);sh.setAttribute('cy',my);sh.setAttribute('opacity',Math.min(1,d/40));sh.setAttribute('r',120+d)}
-function loop(){const a=(tgt-d)*.12-v*.18;v+=a;d+=v;draw();if(Math.abs(v)>.01||Math.abs(tgt-d)>.05)requestAnimationFrame(loop);else{d=tgt;draw()}}
+let raf=0;function loop(){if(!raf)raf=requestAnimationFrame(step)}
+function step(){raf=0;const a=(tgt-d)*.12-v*.18;v+=a;d+=v;draw();if(Math.abs(v)>.01||Math.abs(tgt-d)>.05)loop();else{d=tgt;draw()}}
 function pt(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());mx=q.x;my=Math.min(q.y,520)}
 hero.addEventListener('pointermove',e=>{if(e.target.closest('a,button'))return;pt(e);tgt=24;loop()});
 hero.addEventListener('pointerleave',()=>{tgt=0;loop()});
@@ -130,7 +131,7 @@ kn.addEventListener('keydown',e=>{if(e.key==='ArrowRight')set(1);if(e.key==='Arr
 labs.forEach((l,i)=>l.onclick=()=>set(i));window._st=()=>{sx=snaps()[cur];draw(sx);labs.forEach((l,j)=>l.classList.toggle('on',j===cur))};addEventListener('resize',window._st)})();
 /* submit: progress down the track */
 (function(){const f=document.getElementById('pform'),r=document.getElementById('frun'),tr=r.parentElement;const fs=[...f.querySelectorAll('input,select,textarea')];
-function u(done){const n=fs.filter(x=>x.tagName==='SELECT'?x.selectedIndex>0:x.value.trim()).length,w=tr.clientWidth-150-70;r.style.left=(done?tr.clientWidth-90:40+w*n/fs.length)+'px';r.style.transform='rotate('+(n*180)+'deg)'}
+function u(done){const n=fs.filter(x=>x.tagName==='SELECT'?x.selectedIndex>0:x.value.trim()).length,w=tr.clientWidth-(innerWidth<=1240?110:150)-70;r.style.left=(done?tr.clientWidth-90:40+w*n/fs.length)+'px';r.style.transform='rotate('+(n*180)+'deg)'}
 fs.forEach(x=>{x.addEventListener('input',()=>u());x.addEventListener('change',()=>u())});f.addEventListener('submit',()=>u(true));
 const an=document.getElementById('anon');an.onclick=()=>{an.classList.toggle('on');document.querySelectorAll('.opt').forEach(o=>o.textContent=an.classList.contains('on')?'(hidden)':'(optional)')}})();
 /* news filter */

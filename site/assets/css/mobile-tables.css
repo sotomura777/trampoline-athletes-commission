@@ -1,0 +1,108 @@
+/* Tables on a phone. Loaded after mobile.css. The mb classes are added by assets/js/mobile.js:
+   mb-results (results of an athlete), mb-people (athletes of a country), mb-more (there is more to the right). */
+@media (max-width: 680px) {
+  .axtb table.mb-results,
+  .axtb table.mb-people { display: block; min-width: 0; }
+  .mb-results tbody, .mb-people tbody { display: block; }
+  .mb-results thead, .mb-people thead { display: none; }
+
+  /* ---- results: competition and event, then qualification and final with their scores */
+  .mb-results tr {
+    display: grid;
+    grid-template-columns: 50px repeat(4, minmax(0, 1fr));
+    padding: 12px 0;
+    border-bottom: 1px solid #e3e7f5;
+  }
+  .axtb .mb-results td { padding: 0; border: 0; text-align: left; }
+  .axtb .mb-results td:nth-child(1) { grid-row: 1 / 4; }
+  .mb-results td:nth-child(2) { grid-column: 2 / -1; font-weight: 700; font-size: 14px; line-height: 1.3; }
+  .mb-results td:nth-child(3) { grid-column: 2 / -1; color: #0f23a0; font-weight: 600; }
+  .mb-results td.n { margin-top: 8px; font-weight: 700; font-size: 15px; line-height: 24px; }
+  .mb-results td.n::before {
+    content: attr(data-label);
+    display: block;
+    font: 700 10.5px/1.5 'Inter Tight';
+    letter-spacing: 0.06em;
+    color: #5a6490;
+  }
+  .mb-results tr.mb-hidden { display: none; }
+  .mb-all {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 14px;
+    border: 0;
+    border-radius: 12px;
+    background: #eef1fb;
+    color: #0f23a0;
+    font: 800 18px 'Barlow Condensed';
+  }
+
+  /* ---- athletes of a country: name and medals, then disciplines and finals */
+  .mb-people tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e3e7f5;
+  }
+  .axtb .mb-people td { padding: 0; border: 0; }
+  .mb-people td:nth-child(4) { grid-area: 1 / 2; }
+  .mb-people td:nth-child(3) { grid-area: 2 / 2; color: #5a6490; font-weight: 600; }
+  .mb-people td:nth-child(3)::after { content: ' finals'; }
+
+  /* ---- wide tables slide sideways with the first column always in sight */
+  .axscroll, .wr-sc { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  .axscroll.mb-more {
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), rgba(0, 0, 0, 0.15));
+    mask-image: linear-gradient(90deg, #000 calc(100% - 44px), rgba(0, 0, 0, 0.15));
+  }
+  .axtb .nrt, .axtb .rct { width: max-content; min-width: 100%; border-collapse: separate; border-spacing: 0; }
+  .axtb .nrt td, .axtb .nrt th, .axtb .rct td, .axtb .rct th { text-align: left; white-space: normal; padding-left: 0; }
+  .axtb .nrt td:not(:first-child), .axtb .rct td:not(:first-child) { width: 128px; min-width: 128px; }
+  .nrt td:not(:first-child) b { font: italic 900 24px/1 'Barlow Condensed'; }
+  .nrt td:first-child, .nrt th:first-child, .rct td.y, .rct th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: #fff;
+    box-shadow: 1px 0 #e3e7f5;
+  }
+  .axtb .nrt td:first-child { width: 92px; min-width: 92px; padding-right: 8px; }
+  .axtb .nrt td:nth-child(2), .axtb .nrt th:nth-child(2), .axtb .rct td:nth-child(2), .axtb .rct th:nth-child(2) {
+    padding-left: 12px;
+  }
+  .axtb .rct td.y { width: 92px; min-width: 92px; padding-right: 8px; }
+  .rct td.y small { white-space: normal; }
+  .rct tr.xsp td.y, .nrt tr.xsp td:first-child { background: #f3f5fb; }
+  .axtb .rct tr.era td { padding: 7px 0; }
+  .rct tr.era td::before { content: ''; padding-left: 12px; }
+
+  /* ---- World Cup race: the athlete stays on the left and the points on the right */
+  .wr-tb { border-collapse: separate; border-spacing: 0; overflow: visible; }
+  .wr-sc { border-radius: 18px; }
+  .wr-tb td, .wr-tb th { padding: 9px 5px; }
+  .wr-tb td:first-child, .wr-tb th:first-child { position: sticky; left: 0; z-index: 1; width: 28px; min-width: 28px; background: #fff; }
+  .wr-tb td:nth-child(2), .wr-tb th:nth-child(2) {
+    position: sticky;
+    left: 28px;
+    z-index: 1;
+    width: 108px;
+    min-width: 108px;
+    max-width: 108px;
+    background: #fff;
+    box-shadow: 1px 0 #dfe4f3;
+  }
+  .wr-tb td:nth-child(2) small { display: block; margin: 2px 0 0; }
+  .wr-tb td.pts, .wr-tb th:last-child { position: sticky; right: 0; z-index: 1; background: #fff; box-shadow: -1px 0 #dfe4f3; }
+
+  /* ---- points of the ranking */
+  .hm-tb { font-size: 13px; }
+  .hm-tb td, .hm-tb th { padding: 9px 6px; }
+  .hm-tb th { letter-spacing: 0.04em; }
+  .hm-tb:not(:has(th:nth-child(5))) { display: table; white-space: normal; }
+  .hm-tb:has(th:nth-child(5)) td:first-child, .hm-tb:has(th:nth-child(5)) th:first-child {
+    position: sticky;
+    left: 0;
+    background: #edf2fb;
+  }
+}
