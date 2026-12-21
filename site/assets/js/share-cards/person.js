@@ -19,7 +19,40 @@ function loadFigure() {
   return figureScript;
 }
 
-export const sitePhoto = (file) => picture(`/assets/img/${file}`);
+const sitePhoto = (photo) => picture(photo.src);
+
+// the licences ask for the name of the author on every copy; a photo sent by the athlete has no source page
+export function creditOf({ credit }) {
+  return credit.source ? `Photo: ${credit.author}, ${credit.licence}, edited` : '';
+}
+
+// The portrait of the site: a half body fills the width, a whole body shows from the head to the legs.
+export async function sitePortrait(ctx, portrait) {
+  const image = await sitePhoto(portrait);
+  if (!image) return;
+  const shape = portrait.width / portrait.height;
+  const height = Math.min(640, Math.max(430, 345 / shape));
+  const width = height * shape;
+  ctx.drawImage(image, 206 - width / 2, 66, width, height);
+}
+
+// The flight photo of the site, with its shadow on the bed. A body that is straight upside down leans a little.
+export async function siteFlight(ctx, flight) {
+  const image = await sitePhoto(flight);
+  if (!image) return;
+  const shape = flight.width / flight.height;
+  const height = Math.min(566 * flight.size, 215 / shape);
+  const width = height * shape;
+  ctx.save();
+  const upright = shape < 0.5;
+  ctx.translate(Math.min(244, 356 - width / 2), upright ? 297 : 345);
+  if (upright) ctx.rotate(Math.PI / 20);
+  ctx.shadowColor = 'rgba(15, 35, 160, .2)';
+  ctx.shadowOffsetX = -48;
+  ctx.shadowOffsetY = 60;
+  ctx.drawImage(image, -width / 2, -height / 2, width, height);
+  ctx.restore();
+}
 
 function sheet(width, height) {
   const canvas = document.createElement('canvas');

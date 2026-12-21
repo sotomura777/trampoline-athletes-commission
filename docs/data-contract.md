@@ -1,27 +1,102 @@
 # Data contract
 
-The shape of every file in `site/data/` that has a module in `stats/`. A change here goes with the writer, the reader and the test.
+The shape of every file in `site/data/`. Whoever writes a file and whoever reads it both follow this page.
+Changing a shape means changing this page, the writer, the reader and the test in the same commit.
 
-## `share_cards.json`
+## Rules for new files
+
+- JSON with named keys: `{"place": 3}`, never a list where the meaning depends on the position.
+- One file per statistic, 300 KB at most. What grows with the number of athletes is one small file per athlete: `site/data/athletes/<wg_id>.json`.
+- A page downloads only the files it draws.
+- Athletes are identified by `wg_id` and competitions by `event_id`. Names are only for display.
+- Every file says where it comes from and what it covers: `{"updated": "2026-12-21", "coverage": "...", "estimated": false, "rows": [...]}`.
+
+## Files
+
+| File | Written by | Read by |
+|---|---|---|
+| `site/data/athletes.js` | the prototype generator, then `tools/split_site.py` | `site/assets/js/site.js` |
+| `site/data/share_cards.json`, `site/data/share_cards/<wg_id>.json` | `stats/share_cards.py` | `site/assets/js/share-cards/window.js` |
+| `site/data/photos.json` | `tools/photos/build.py` | `site/assets/js/photos.js`, `site/assets/js/eras/people.js` |
+
+### `site/data/athletes.js` (to be retired)
+
+One 1.6 MB script that every page of `index.html` downloads whole. It predates the rules above. Do not add keys to it:
+a new statistic goes in a file of its own.
+
+It sets `window.TAC_DATA`. Lists are read by position; the order is written here because the code does not say it.
+`athlete index` is the position of the athlete in `A`. `null` means the source has no value.
+
+| Key | Content | Shape |
+|---|---|---|
+| `A` | Athletes of European federations | `[wg_id, name, country, "W" or "M", year of birth or 0, 1 if retired, length of the first name]` |
+| `C` | Competitions | `[year, index in F, name]` |
+| `F` | Families of competitions | text |
+| `K` | Categories | text |
+| `R` | Results, by athlete index | `[index in C, index in K, final place, final score, qualification place, qualification score]` |
+| `E` | Best marks at each Europeans, by `wg_id` | `[year, discipline, total, difficulty, execution, time of flight, horizontal displacement]` |
+| `M` | Best marks of each Europeans, by year + discipline + gender (`2016DMTM`) | `[total, difficulty, execution, time of flight, horizontal displacement]` |
+| `EB` | Best marks at the Europeans, all athletes | `[year, discipline, gender, name, country, total, difficulty, execution, time of flight, horizontal displacement, wg_id, 1 if the simple first routine, era]` |
+| `CN` | Country names, by code | text |
+| `EF` | Completed routines (estimate), by `wg_id` | `["y", "c" or "a" (year, cycle, all time), period, routines, completed, % completed, average of the completed]` |
+| `WS` | World Cup series titles, by `wg_id` | `[season, category]` |
+| `PB` | Personal bests by era, by `wg_id` | `[discipline, era, 1 if the simple first routine, mark, value, index in EVN, year, first letter of the phase]` |
+| `NR` | National records by era, by country | `[discipline, gender, era, 1 if the simple first routine, mark, value, wg_id, index in EVN, year]` |
+| `EVN` | Short competition names used by `PB` and `NR` | text |
+| `QT` | Times left out by the limit per country, by `wg_id` | `[year, competition, category, phase missed, place]` |
+| `RF` | Last five individual competitions, by `wg_id` | `[date, competition, city, place, phase, score]` |
+| `PK` | Power ranking, by year and category | `[wg_id, name, country, points]` first; the rest is defined in `site_home.py` of the generator |
+| `WR` | World Cup race | `{season, cats}`, defined in `site_race.py` |
+| `OQ` | Road to Paris 2024 | `{cats, rounds}`, defined in `site_olympic.py` |
+| `PV` | Preview of the next event | `{cats}`, defined in `site_preview.py` |
+| `PD` | Predictions: contests, categories and candidates | `{season, contests, cats, cands, candsEU, picks}`, defined in `site_predict.py` |
+
+`mark` in `PB` and `NR`: 0 total, 1 execution, 2 difficulty, 3 time of flight, 4 horizontal displacement.
+
+### `site/data/photos.json`
+
+Photos of athletes. Written by `tools/photos/build.py` from `database/sources/photos.csv`.
+Read by `site/assets/js/photos.js` (select screen, golden cards, legends) and `site/assets/js/eras/people.js` (eras story).
+
+An object with one entry per athlete. The key is the World Gymnastics id (`wg_id`), as text.
+
+| Key | What it is | When |
+| --- | --- | --- |
+| `portrait` | photo of the athlete on the ground: a picture and its `credit` | if there is one |
+| `flight` | photo in the air: a picture with `turn` and `size`, and its `credit` | if there is one |
+| `sequence` | one jump in real photos: `frames`, a list of pictures with `turn` and `size` in the order of the jump, and one `credit` | if there is one |
+| `thumb` | small picture without dots, for lists | always |
+
+- picture: `src` (address in the site), `width`, `height` in pixels.
+- `turn`: how far the body is turned in the photo, in degrees. 0 is standing up, 180 is head down, negative turns to the left.
+- `size`: height of the picture as a share of the height of the same athlete standing up.
+- `credit`: `author`, `licence`, `licence_url` (empty for public domain) and `source`, the page of the original photo
+  (empty for a photo sent by the athlete).
+
+Only photos with a free licence (Creative Commons BY or BY-SA, or public domain) or sent by the athlete enter the list.
+The edited versions of BY-SA photos keep that licence, and the credit is shown next to the photo.
+
+### `site/data/share_cards.json` and `site/data/share_cards/<wg_id>.json`
 
 Written by `stats/share_cards.py`, read by `site/assets/js/share-cards/`. Rules: `database/rules/share_cards.json`,
-`world_records.csv` (only confirmed ones, each with its source), `card_photos.csv` (only photos with permission) and
-`european_federations.csv`.
+`world_records.csv` (only confirmed ones, each with its source) and `european_federations.csv`. The first file is the list used to
+choose a rival; the small one is loaded when the card of that athlete is opened. Photos come from `site/data/photos.json`.
 
 | Key | What it is |
 |---|---|
 | `season` | Year of the latest World Cup series |
 | `metrics[discipline][metric]` | `name`, `caption` and `decimals` of each measure |
-| `athletes[wg_id]` | One card owner, European federations only |
+| `athletes[wg_id]` | One athlete, European federations only |
 
 An athlete has `first`, `last`, `country`, `country_name`, `gender` (`male`, `female`), `discipline` (`TRA`, `DMT`, `TUM`) and:
 
-- `moments`: what can go on a card, the most important first. Each has `id`, `kind` (`world_record`, `national_best`,
-  `personal_best`, `medal`, `result`), `discipline`, `label`, `value` (ready to show), `caption` and `event`.
-  Bests also have `metric` and `era`.
-- `bests[discipline][metric]`: `value` and `era`, to compare two athletes. Never compare different eras.
-- `photos` (optional): `stand` and `flight`, paths under `/assets/img/`.
+- `bests[discipline]`: `era` and the best `score`, `difficulty`, `execution` and `time_of_flight`, ready to show.
+  Never compare different eras.
 - `series_points` (optional): points in the latest World Cup series, only for the top three of an individual event.
+
+The small file has `moments`: what can go on a card, the most important first. Each has `id`, `kind` (`world_record`, `national_best`,
+`personal_best`, `medal`, `result`), `discipline`, `label`, `value` (ready to show), `caption` and `event`.
+Bests also have `metric` and `era`.
 
 What the bests cover: scores from every semifinal, final and (trampoline, since 2022) qualification we hold; difficulty, execution and
 time of flight only from qualifications of the World Championships and European Championships. Double mini and tumbling components

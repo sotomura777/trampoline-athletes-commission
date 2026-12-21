@@ -1,12 +1,14 @@
 """Share cards: for each athlete, the moments worth posting (records, bests, results, medals).
 
-Writes site/data/share_cards.json. Its shape is in docs/data-contract.md, its decisions in database/rules/share_cards.json.
+Writes site/data/share_cards.json (everybody, to compare) and site/data/share_cards/<wg_id>.json (the moments of one athlete).
+Their shape is in docs/data-contract.md, the decisions in database/rules/share_cards.json.
 """
-from collections import Counter, defaultdict
+from collections import Counter
 
 from stats import common, share_card_bests as bests, share_card_results as results
 
 FILE = 'share_cards.json'
+FOLDER = 'share_cards'
 
 
 def names(row):
@@ -44,7 +46,7 @@ def series_points(db):
     }
 
 
-def athlete_card(row, moments, own_bests, photos, points):
+def athlete_card(row, moments, own_bests, points):
     first, last = names(row)
     disciplines = Counter(moment['discipline'] for moment in moments)
     main = disciplines.most_common(1)[0][0]
@@ -61,8 +63,6 @@ def athlete_card(row, moments, own_bests, photos, points):
         'moments': moments,
         'bests': own_bests,
     }
-    if photos:
-        card['photos'] = photos
     if points is not None:
         card['series_points'] = points
     return card
@@ -78,9 +78,6 @@ def collect(db):
     records = common.rule_rows('world_records.csv')
     for record in records:
         record['event'] = results.event_title(db, int(record['event_id']), rules)
-    photos = defaultdict(dict)
-    for photo in common.rule_rows('card_photos.csv'):
-        photos[int(photo['wg_id'])][photo['pose']] = photo['file']
     season, points = series_points(db)
     event_of = {'TRA': 'Individual', 'DMT': 'Double-Mini', 'TUM': 'Tumbling'}
 
@@ -98,10 +95,15 @@ def collect(db):
         ranked = [points.get((f'{gender} {event_of[code]}', f"{row['lastname']} {row['firstname']}"))
                   for code in event_of]
         athletes[wg_id] = athlete_card(
-            row, moments, bests.for_duel(wg_id, top, rules), photos.get(wg_id),
+            row, moments, bests.for_duel(wg_id, top, rules),
             next((value for value in ranked if value is not None), None))
     return {'season': int(season), 'metrics': rules['metrics'], 'athletes': athletes}
 
 
 def build():
-    return common.write_site_data(FILE, collect(common.database()))
+    data = collect(common.database())
+    for old in (common.SITE_DATA / FOLDER).glob('*.json'):
+        old.unlink()
+    for wg_id, card in data['athletes'].items():
+        common.write_site_data(f'{FOLDER}/{wg_id}.json', {'moments': card.pop('moments')})
+    return common.write_site_data(FILE, data)

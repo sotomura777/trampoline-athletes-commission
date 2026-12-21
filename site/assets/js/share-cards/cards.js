@@ -2,7 +2,9 @@
 // view = { card, moment, stats, rival, duel, photo, photoFrame, checked }
 import { COLOURS, HEIGHT, WIDTH, bigText, brand, flag, flagPicture, nameText, picture, smallText } from './kit.js';
 import { drawBackground, drawShaft, drawStage, drawStrip } from './equipment.js';
-import { coverPhoto, flyingFigure, photoOnStage, sitePhoto, standingFigure } from './person.js';
+import {
+  coverPhoto, creditOf, flyingFigure, photoOnStage, siteFlight, sitePortrait, standingFigure,
+} from './person.js';
 
 const DISCIPLINES = { TRA: 'trampoline', DMT: 'double mini', TUM: 'tumbling' };
 const UNCHECKED = 'Entered by the athlete';
@@ -15,17 +17,17 @@ async function selectScreen(ctx, view) {
   drawShaft(ctx);
   if (view.photo) {
     photoOnStage(ctx, view.photo, { x: 0, y: 40, width: WIDTH, height: 400 }, view.photoFrame);
-  } else if (card.photos?.stand) {
-    const photo = await sitePhoto(card.photos.stand);
-    ctx.drawImage(photo, 4, 62, 370, 370 * (photo.height / photo.width));
+  } else if (card.photos?.portrait) {
+    await sitePortrait(ctx, card.photos.portrait);
   } else {
     await standingFigure(ctx, card, 226, 300, 440);
   }
-  const shade = ctx.createLinearGradient(0, 250, 0, 440);
+  const shade = ctx.createLinearGradient(0, 230, 0, 420);
   shade.addColorStop(0, 'rgba(8, 20, 105, 0)');
+  shade.addColorStop(0.5, 'rgba(8, 20, 105, .74)');
   shade.addColorStop(1, 'rgba(8, 20, 105, .97)');
   ctx.fillStyle = shade;
-  ctx.fillRect(0, 250, WIDTH, HEIGHT - 250);
+  ctx.fillRect(0, 230, WIDTH, HEIGHT - 230);
   await brand(ctx, 22, 24);
   const shift = flag(ctx, await flagPicture(card.country), 22, 322);
   smallText(ctx, `${card.country_name}, ${DISCIPLINES[card.discipline]}`, 22 + shift, 336);
@@ -36,6 +38,7 @@ async function selectScreen(ctx, view) {
     smallText(ctx, stat.caption, x, 520, { size: 12, width: 146 });
   });
   await drawStrip(ctx, card.discipline);
+  if (!view.photo && card.photos?.portrait) smallText(ctx, creditOf(card.photos.portrait), 22, 630, { size: 8.5 });
 }
 
 // '18.01' is split after the units, so it can be as large as the card allows
@@ -63,7 +66,7 @@ async function inFlight(ctx, view) {
   ctx.fillRect(0, HEIGHT - 118, WIDTH, 118);
   ctx.fillStyle = '#3a5cf0';
   ctx.fillRect(0, HEIGHT - 118, WIDTH, 5);
-  if (!view.photo && card.photos?.flight) await flightPhoto(ctx, card.photos.flight);
+  if (!view.photo && card.photos?.flight) await siteFlight(ctx, card.photos.flight);
   else if (!view.photo) await flyingFigure(ctx, card, moment.discipline, 248, 270, moment.discipline === 'TUM' ? 390 : 430);
 
   const lines = numberLines(moment.value);
@@ -78,21 +81,8 @@ async function inFlight(ctx, view) {
   nameText(ctx, card, 22, 608, { size: 54, first: 32, width: 208 });
   flag(ctx, await flagPicture(card.country), WIDTH - 47, 540);
   smallText(ctx, moment.event, WIDTH - 20, 576, { size: 12, width: 104, align: 'right' });
-  if (!view.checked) smallText(ctx, UNCHECKED, 22, 628, { size: 10 });
-}
-
-async function flightPhoto(ctx, file) {
-  const photo = await sitePhoto(file);
-  const height = 566;
-  const width = height * (photo.width / photo.height);
-  ctx.save();
-  ctx.translate(150 + width / 2, 14 + height / 2);
-  ctx.rotate(Math.PI / 20);
-  ctx.shadowColor = 'rgba(15, 35, 160, .2)';
-  ctx.shadowOffsetX = -48;
-  ctx.shadowOffsetY = 60;
-  ctx.drawImage(photo, -width / 2, -height / 2, width, height);
-  ctx.restore();
+  const credit = !view.photo && card.photos?.flight ? creditOf(card.photos.flight) : '';
+  smallText(ctx, [view.checked ? '' : UNCHECKED, credit].filter(Boolean).join('. '), 22, 630, { size: 8.5 });
 }
 
 async function brandOnly(ctx, x, y) {

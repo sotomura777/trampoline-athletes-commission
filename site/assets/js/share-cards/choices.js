@@ -42,14 +42,15 @@ export function sharedMeasures(card, rival, data) {
       values: [String(card[SERIES]), String(rival[SERIES])],
     });
   }
+  const era = card.bests[discipline]?.era;
   for (const [metric, meta] of Object.entries(data.metrics[discipline])) {
     const [one, other] = [card.bests[discipline]?.[metric], rival.bests[discipline]?.[metric]];
-    if (one && other && one.era === other.era) {
+    if (one && other && era === rival.bests[discipline].era) {
       measures.push({
         id: metric,
         name: meta.name,
-        caption: `${meta.name}, ${one.era.replace('-', '–')} rules`,
-        values: [one.value, other.value],
+        caption: `${meta.name}, ${era.replace('-', '–')} rules`,
+        values: [one, other],
       });
     }
   }
@@ -98,7 +99,7 @@ export function ownResult({ measure, value, event }, card, data) {
   const meta = data.metrics[card.discipline][measure];
   if (!meta || !/^\d{1,2}(\.\d{1,3})?$/.test(typed) || Number(typed) === 0) return null;
   const best = card.bests[card.discipline]?.[measure];
-  const isBest = best && Number(typed) > Number(best.value);
+  const isBest = best && Number(typed) > Number(best);
   const decimals = Math.max(meta.decimals, (typed.split('.')[1] || '').length);
   return {
     ...base,

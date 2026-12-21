@@ -81,6 +81,7 @@ def as_moment(row, wg_id, rules):
     phase, label, place, score = reached
     medal = phase == 'final' and place <= 3
     rule = competition(row['event'], rules)
+    event_order = 'olympic' if kind == 'Individual' else 'other'
     if medal:
         label = rule['champion'] if place == 1 and rule else MEDALS[place]
     return {
@@ -93,7 +94,7 @@ def as_moment(row, wg_id, rules):
         'event': city_title(competition_title(row['event'], rules), row['year'], row['city']),
         'place': place,
         'individual': kind in INDIVIDUAL,
-        'importance': rule['importance'] if rule else len(rules['competitions']),
+        'importance': rule['importance'][event_order] if rule else len(rules['competitions']),
     }
 
 

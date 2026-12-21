@@ -127,7 +127,7 @@ def for_duel(wg_id, top, rules):
     out = {}
     for discipline, own in top.get(wg_id, {}).items():
         out[discipline] = {
-            metric: {'value': show(item['value'], rules['metrics'][discipline][metric]['decimals']), 'era': item['era']}
-            for metric, item in own.items()
+            metric: show(item['value'], rules['metrics'][discipline][metric]['decimals']) for metric, item in own.items()
         }
+        out[discipline]['era'] = next(iter(own.values()))['era']
     return out

@@ -7,6 +7,8 @@ import {
 } from './choices.js';
 
 const DATA_FILE = '/data/share_cards.json';
+const PHOTO_FILE = '/data/photos.json';
+const momentsFile = (id) => `/data/share_cards/${id}.json`;
 const tabs = Object.entries(CARDS)
   .map(([id, kind]) => `<label><input type="radio" name="card" value="${id}"><span>${kind.name}</span></label>`)
   .join('');
@@ -58,11 +60,14 @@ const find = (selector) => dialog.querySelector(selector);
 const field = (name) => find('form').elements[name];
 const card = () => data.athletes[state.id];
 
-export function loadData() {
-  dataPromise ||= fetch(DATA_FILE).then((answer) => {
-    if (!answer.ok) throw new Error('data');
-    return answer.json();
-  }).catch((problem) => {
+async function readJson(address) {
+  const answer = await fetch(address);
+  if (!answer.ok) throw new Error(address);
+  return answer.json();
+}
+
+function loadData() {
+  dataPromise ||= readJson(DATA_FILE).catch((problem) => {
     dataPromise = null;
     throw problem;
   });
@@ -246,7 +251,8 @@ function create() {
 
 export async function openWindow(id) {
   data = await loadData();
-  if (!data.athletes[id]) return;
+  const [own, photos] = await Promise.all([readJson(momentsFile(id)), readJson(PHOTO_FILE).catch(() => ({}))]);
+  Object.assign(data.athletes[id], own, { photos: photos[id] });
   if (!dialog) create();
   if (state.id !== id) {
     state.id = id;

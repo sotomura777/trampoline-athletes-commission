@@ -4,8 +4,9 @@ import test from 'node:test';
 // the site folder has no package.json, so the module is read as text
 const source = readFileSync(new URL('../site/assets/js/share-cards/choices.js', import.meta.url), 'utf8');
 const choices = await import(`data:text/javascript,${encodeURIComponent(source)}`);
-const data = JSON.parse(readFileSync(new URL('../site/data/share_cards.json', import.meta.url), 'utf8'));
-const gabriel = data.athletes['68540'];
+const readData = (name) => JSON.parse(readFileSync(new URL(`../site/data/${name}`, import.meta.url), 'utf8'));
+const data = readData('share_cards.json');
+const gabriel = Object.assign(data.athletes['68540'], readData('share_cards/68540.json'));
 
 test('the select screen shows the record and then the best score', () => {
   assert.deepEqual(choices.headlineStats(gabriel, data.metrics).map((stat) => stat.value), ['24.3', '65.90']);
@@ -29,7 +30,7 @@ test('rivals have the same gender, discipline and era', () => {
   assert.ok(rivals.every((rival) => rival.card.gender === 'male' && rival.id !== '68540'));
   assert.equal(new Set(rivals.map((rival) => rival.label)).size, rivals.length);
   const old = structuredClone(gabriel);
-  for (const best of Object.values(old.bests.TRA)) best.era = '2017-2021';
+  old.bests.TRA.era = '2017-2021';
   assert.deepEqual(choices.sharedMeasures(gabriel, old, data), []);
 });
 

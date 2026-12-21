@@ -30,5 +30,6 @@ def european_federations():
 
 def write_site_data(name, content):
     path = SITE_DATA / name
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(content, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     return f'{path.relative_to(ROOT)} {path.stat().st_size} bytes'
