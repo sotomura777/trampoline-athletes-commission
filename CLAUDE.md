@@ -37,7 +37,7 @@ adding a page, a statistic or a data source.
 | `site/eras.html`, `site/inbox.html` | Pages of their own, written by hand, not made by `tools/split_site.py`. Their code is in `site/assets/js/eras/`, `site/assets/js/inbox.js` | |
 | `site/assets/js/contribute.js` | The "Fix or add data" button of every page. An accepted contribution becomes a line in `database/corrections.csv` with its source: nothing changes the data by itself | |
 | `site/assets/css/polish.css`, `site/assets/js/motion.js` | Fixes and movement shared by every page, written by hand and loaded after the prototype's files, so a new build keeps them | Rules of one page only |
-| `site/assets/js/anim/`, `site/assets/css/anim.css`, `icons.css` | Animations and icons approved by the owner, written by hand: the gymnast at the bottom of every page (`floor-line.js`, movements in `passes.js`), path of a proposal, time of flight, medals, page change, icons | Statistics, rules |
+| `site/assets/js/anim/`, `site/assets/css/anim.css`, `icons.css` | Animations and icons approved by the owner, written by hand: the gymnast that follows the scroll on computers (`floor-line.js`) and waits at the end of the page on phones (`page-end.js`), movements in `passes.js`, apparatus in `apparatus.js`, time of flight, medals, page change, icons | Statistics, rules |
 | `tests/` | One test file per statistic and per parser | |
 | `docs/data-contract.md` | The shape of every file in `site/data/` | |
 | `docs/architecture.md` | How it is today, what it can take, the steps ahead | Rules |

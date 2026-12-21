@@ -37,7 +37,8 @@ function go(route) {
   }, COVERED_AFTER);
 }
 
-if (!still && typeof goNow === 'function') {
+// on phones the page changes at once
+if (!still && matchMedia('(min-width: 1241px)').matches && typeof goNow === 'function') {
   document.body.append(curtain);
   window.TAC_GO = go;
 }

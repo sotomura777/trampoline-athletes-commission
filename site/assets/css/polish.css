@@ -5,7 +5,7 @@
 .disclaim { display: block; position: relative; padding-left: 20px; line-height: 1.5; }
 .disclaim i { position: absolute; left: 0; top: 0.4em; }
 
-/* ---- the track of the landing moved to the bottom of the screen (assets/js/anim/floor-line.js) */
+/* ---- the track of the landing gave way to the gymnast that follows the scroll (assets/js/anim/floor-line.js) */
 .tprog { display: none; }
 
 /* ---- power ranking: two cards share the whole width */
