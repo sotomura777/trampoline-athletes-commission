@@ -59,6 +59,11 @@
   .msheet a { font-size: 17.5px; letter-spacing: 0.01em; }
   .msheet a.mi-link { gap: 7px; }
 
+  /* ---- a calm screen: the gymnast above the menu only on the home page, so the other pages keep the space to read */
+  body:not(:has(.var.on .heroA)) .fl-line { display: none; }
+  .fl-on:not(:has(.var.on .heroA)) .cb-open { bottom: 96px; }
+  .fl-on .foot { padding-bottom: 110px; }
+
   /* ---- header: a little smaller */
   .top-in { align-items: flex-start; padding-top: 7px; }
   .blogo svg { height: 38px; }
