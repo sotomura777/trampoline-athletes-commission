@@ -26,7 +26,7 @@
     .join('');
 
   const html = `
-    <button class="cb-open" type="button" aria-haspopup="dialog">${PEN}<span>Fix or add data</span></button>
+    <button class="cb-open" type="button" aria-haspopup="dialog" aria-label="Fix or add data">${PEN}<span>Fix or add data</span></button>
     <dialog class="cb-window" aria-labelledby="cb-title">
       <div class="cb-head">
         <h2 id="cb-title">Built by athletes. Made better by you.</h2>
@@ -135,6 +135,9 @@
   }
 
   find('.cb-open').addEventListener('click', () => open());
+  const shrink = () => find('.cb-open').classList.toggle('small', scrollY > 160);
+  addEventListener('scroll', shrink, { passive: true });
+  addEventListener('tac:route', shrink);
   find('.cb-close').addEventListener('click', () => dialog.close());
   find('.cb-again').addEventListener('click', showForm);
   form.addEventListener('change', showKind);

@@ -1,0 +1,93 @@
+/* Fixes and small motion shared by every page. Loaded after site.css, so it survives a new build of the prototype.
+   Class prefix of its own classes: mv (movement, see assets/js/motion.js). */
+
+/* ---- notes under a section: the text flows as one paragraph, with the dot on its first line */
+.disclaim { display: block; position: relative; padding-left: 20px; line-height: 1.5; }
+.disclaim i { position: absolute; left: 0; top: 0.4em; }
+
+/* ---- the landing: the red track no longer covers the line above the title */
+.heroA { height: 746px; }
+.heroA .htxt { position: relative; top: 26px; }
+
+/* ---- power ranking: two cards share the whole width */
+#hmpk .pgrid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+
+/* ---- the length of a spring always follows its number: the room for the number is kept apart,
+   so the longest springs are no longer squeezed to the same size */
+.lead .sline { padding-right: 135px; }
+.lead .sline .sp { flex: none; }
+.a-mid .sline .sp { width: calc(var(--p) * 1.6); }
+
+/* ---- a spring is only as long as it still looks like a spring */
+.mxbars .sline { max-width: 620px; }
+
+/* ---- menu: the open group keeps its blue name after scrolling (it was white on white) */
+.top:not(.clear) .ng.on > button { color: #0f23a0; }
+
+/* ---- grids that let a wide table push the page out of the screen */
+.cogrid > *,
+.arsec > *,
+.ls-list > *,
+.ls-tell > * { min-width: 0; }
+
+@media (max-width: 1240px) {
+  .cogrid { grid-template-columns: minmax(0, 1fr); }
+  .arsec { grid-template-columns: minmax(0, 1fr) !important; }
+  .axtb { overflow-x: auto; }
+  .nrow .tg { justify-self: start; }
+  .hm-rc.ls-tell > span b { white-space: normal; }
+  .sx-side,
+  .sx-nm { min-width: 0; max-width: 100%; }
+  .arow2 { flex-wrap: wrap; }
+
+  /* proposal form: the track stays a track, with the runner and the landing mat at its end */
+  .tsel.fprog { flex-direction: row; height: 74px; padding: 0 110px 0 0; }
+  .tsel.fprog > i { display: block; right: 110px; }
+  .tsel.fprog .tend { left: auto; right: 0; top: -6px; bottom: -6px; width: 110px; height: auto; }
+}
+
+@media (max-width: 680px) {
+  /* season bibs: as many as fit in a line, all of the same size */
+  .ytabs { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
+  .ytabs .ybib { min-width: 0; padding: 8px 6px; }
+  .ytabs .ybib b { font-size: 30px; }
+  .ytabs .ybib small { letter-spacing: 0.1em; }
+
+  .ytabs.hm-tabs .ybib b { font-size: 21px; }
+
+  /* the bed of the landing stays behind the text */
+  .heroA .dent { opacity: 0.32; }
+
+  /* roadmap: the "coming soon" box reads as text, not as a column of single words */
+  .empty { flex-wrap: wrap; gap: 14px; }
+  .empty > div:not(.trackstrip) { flex: 1 1 180px; }
+  .empty .btn { margin-left: 0; }
+
+  /* the floor of the landing: the three apparatus one under the other, none of them cut */
+  .arena { height: auto; overflow: hidden; }
+
+  /* apparatus pages: the note stays above the springs */
+  .heroT,
+  .heroF { padding-bottom: 215px; }
+
+  /* medals of a country: women and men fit on the screen without dragging the table */
+  .cogrid .axtb table { min-width: 0; }
+  .cogrid .axtb td.n,
+  .cogrid .axtb th.n { padding-left: 4px; padding-right: 2px; }
+
+  /* round table: only the symbol in the centre, the words did not fit */
+  .hub0 b,
+  .hub0 small { display: none; }
+}
+
+/* ---- movement */
+.btn { transition: transform 0.35s cubic-bezier(0.3, 1.9, 0.5, 1), background 0.2s, box-shadow 0.2s; }
+.btn:active { transform: translateY(3px) scale(0.97); transition-duration: 0.08s; }
+.sline .sp.mv-wait { width: 40px; }
+.lane .fill.mv-wait { width: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
