@@ -15,7 +15,7 @@ Changing a shape means changing this page, the writer, the reader and the test i
 
 | File | Written by | Read by |
 |---|---|---|
-| `site/data/athletes.js` | the prototype generator, then `tools/split_site.py` | `site/assets/js/site.js` |
+| `site/data/athletes.js` | `generator/build_site.py`, through `tools/split_site.py` | `site/assets/js/site.js` |
 | `site/data/photos.json` | `tools/photos/build.py` | `site/assets/js/photos.js`, `site/assets/js/eras/people.js` |
 
 ### `site/data/athletes.js` (to be retired)

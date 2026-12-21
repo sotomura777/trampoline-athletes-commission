@@ -1,0 +1,7 @@
+{
+  "_how": "One entry per competition, by World Gymnastics event id. stream/replay: full links or null. instagram: accounts that go live at the competition, as {\"handle\": \"account_name\", \"who\": \"Federation of X\"}. Only accounts confirmed by the commission.",
+  "events": {
+    "18659": {"stream": null, "replay": null, "instagram": []},
+    "18672": {"stream": null, "replay": null, "instagram": []}
+  }
+}
