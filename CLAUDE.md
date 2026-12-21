@@ -35,6 +35,7 @@ If a change forces you to edit files in three or more of these layers, stop and 
 | `site/assets/js/contribute.js` | The "Fix or add data" button of every page. An accepted contribution becomes a line in `database/corrections.csv` with its source: nothing changes the data by itself | |
 | `site/assets/css/polish.css`, `site/assets/js/motion.js` | Fixes and movement shared by every page, written by hand and loaded after the prototype's files, so a new build keeps them | Rules of one page only |
 | `site/assets/css/mobile.css`, `mobile-tables.css`, `site/assets/js/mobile.js` | The phone version of every page: only rules for narrow screens, loaded last. Check 320, 360 and 390 px | Anything that changes the desktop |
+| `site/assets/js/anim/`, `site/assets/css/anim.css`, `icons.css` | Animations and icons approved by the owner, written by hand: the gymnast at the bottom of every page (`floor-line.js`, movements in `passes.js`), path of a proposal, time of flight, medals, page change, icons | Statistics, rules |
 | `tests/` | One test file per statistic and per parser | |
 | `docs/data-contract.md` | The shape of every file in `site/data/` | |
 

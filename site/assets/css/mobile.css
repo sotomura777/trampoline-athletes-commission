@@ -54,20 +54,17 @@
   .zone text { font-size: 10px; }
   .bigdmt .zone text, .bigtum .zone text { font-size: 10.5px; }
 
-  /* ---- home: the track with the runner sits on the edge of the header and covers no text */
-  .tprog { top: 71px !important; height: 5px; z-index: 51; box-shadow: none; pointer-events: none; }
-  .tprog .tl { top: 2px; height: 1px; margin: 0; }
-  .tprog .tmat { top: -2px; width: 26px; height: 9px; }
-  .tprog .tfig { top: -28px; width: 32px; height: 32px; margin-left: 15px; }
+  /* ---- menu "More": the names beside the icons fit in one line */
+  .msheet { padding: 16px 14px 8px; column-gap: 10px; }
+  .msheet a { font-size: 17.5px; letter-spacing: 0.01em; }
+  .msheet a.mi-link { gap: 7px; }
+
+  /* ---- header: a little smaller */
   .top-in { align-items: flex-start; padding-top: 7px; }
   .blogo svg { height: 38px; }
 
-  /* ---- home: the pass of a proposal, close enough to be seen; the picture follows the chosen step */
+  /* ---- home: the pass of a proposal, only the chosen step open */
   .dmtbox { padding: 18px 16px 16px; border-radius: 22px; overflow: hidden; }
-  .dmtsvg { width: 210%; max-width: none; transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  .dmtbox:has(.dstep:nth-child(2).on) .dmtsvg { transform: translateX(-26%); }
-  .dmtbox:has(.dstep:nth-child(3).on) .dmtsvg { transform: translateX(-42%); }
-  .dmtbox:has(.dstep:nth-child(4).on) .dmtsvg { transform: translateX(-52.4%); }
   .dsteps { gap: 8px; }
   .dstep { display: grid; grid-template-columns: 28px 1fr; align-items: baseline; min-height: 48px; padding: 11px 14px; }
   .dstep b { margin: 0; font-size: 20px; }

@@ -47,7 +47,7 @@ css = m.group(1).replace('@@IMG@@', '../img/')
 # the two fonts of the first screen are asked for at once, so the text does not jump when they arrive
 PRELOAD = ''.join(f'<link rel="preload" href="/assets/fonts/{name}.woff2" as="font" type="font/woff2" crossorigin>'
                   for name in ('BarlowCondensed-BlackItalic', 'InterTight'))
-html = html[:m.start()] + PRELOAD + '<link rel="stylesheet" href="assets/css/fonts.css"><link rel="stylesheet" href="assets/css/site.css"><link rel="stylesheet" href="assets/css/contribute.css"><link rel="stylesheet" href="assets/css/polish.css"><link rel="stylesheet" href="assets/css/mobile.css"><link rel="stylesheet" href="assets/css/mobile-tables.css">' + html[m.end():]
+html = html[:m.start()] + PRELOAD + '<link rel="stylesheet" href="assets/css/fonts.css"><link rel="stylesheet" href="assets/css/site.css"><link rel="stylesheet" href="assets/css/contribute.css"><link rel="stylesheet" href="assets/css/polish.css"><link rel="stylesheet" href="assets/css/anim.css"><link rel="stylesheet" href="assets/css/icons.css"><link rel="stylesheet" href="assets/css/mobile.css"><link rel="stylesheet" href="assets/css/mobile-tables.css">' + html[m.end():]
 html = html.replace('@@IMG@@', 'assets/img/')
 write('assets/css/site.css', css.strip() + '\n')
 
@@ -75,7 +75,7 @@ assert 'Not sent yet' in html
 js = seo.rewrite_js(js)
 write('assets/js/site.js', js.strip() + '\n')
 m = re.search(r'<script>(.*?)</script>\s*</body>', html, flags=re.S)
-html = html[:m.start()] + '<script src="data/athletes.js"></script><script src="assets/js/site.js"></script><script src="assets/js/contribute.js"></script><script src="assets/js/motion.js"></script><script src="assets/js/mobile.js"></script>' + seo.body_tags() + '</body>' + html[m.end():]
+html = html[:m.start()] + '<script src="data/athletes.js"></script><script src="assets/js/site.js"></script><script src="assets/js/contribute.js"></script><script src="assets/js/motion.js"></script><script src="assets/js/eras/draw.js"></script><script src="assets/js/eras/bed.js"></script><script src="assets/js/mobile.js"></script><script type="module" src="assets/js/anim/floor-line.js"></script><script type="module" src="assets/js/anim/proposal-path.js"></script><script type="module" src="assets/js/anim/athlete-page.js"></script><script type="module" src="assets/js/anim/page-change.js"></script><script type="module" src="assets/js/anim/icons.js"></script>' + seo.body_tags() + '</body>' + html[m.end():]
 assert '<script>' not in html
 
 # ---- head: fonts, icons, description
