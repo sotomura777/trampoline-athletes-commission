@@ -33,9 +33,9 @@ What holds growth back, most serious first:
 5. **Styles and scripts keep the same name after a change** and browsers hold them for 10 minutes, so a visitor can get the new page
    with the old style. Images are held for a year: a changed image needs a new name.
 6. **An address that does not exist answers with the home page** and "200 ok", so search engines may index wrong addresses.
-7. **A mistake in the data that is on the site.** The medals of the juniors at the Europeans of 2018 (Baku) and 2021 (Sochi) are stored
-   as senior medals, because the source files both under one competition. To fix in the build, with a test that a senior event never has
-   two gold medals for different athletes except in a tie.
+7. **The generator reads its own copy of the database.** The medals of juniors at the Europeans of 2018 and 2021 and the African
+   Championships of 2018 were counted as senior. `database/build/junior_results.py` separates them, but the pages only change when
+   the site is generated again.
 
 ## How many visitors it takes
 

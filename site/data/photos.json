@@ -1,0 +1,384 @@
+{
+ "67041": {
+  "portrait": {
+   "src": "/assets/img/athletes/67041-portrait.webp",
+   "width": 741,
+   "height": 1000,
+   "credit": {
+    "author": "Sandro Halank",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ivan_Litvinovich_%28BLR%29_2018-2.jpg"
+   }
+  },
+  "thumb": {
+   "src": "/assets/img/athletes/67041-thumb.webp",
+   "width": 178,
+   "height": 240
+  },
+  "sequence": {
+   "frames": [
+    {
+     "src": "/assets/img/athletes/67041-sequence-01.webp",
+     "width": 206,
+     "height": 640,
+     "turn": 0.0,
+     "size": 1.0
+    },
+    {
+     "src": "/assets/img/athletes/67041-sequence-02.webp",
+     "width": 309,
+     "height": 352,
+     "turn": -55.0,
+     "size": 0.55
+    },
+    {
+     "src": "/assets/img/athletes/67041-sequence-03.webp",
+     "width": 300,
+     "height": 358,
+     "turn": -110.0,
+     "size": 0.56
+    },
+    {
+     "src": "/assets/img/athletes/67041-sequence-04.webp",
+     "width": 285,
+     "height": 333,
+     "turn": -195.0,
+     "size": 0.52
+    },
+    {
+     "src": "/assets/img/athletes/67041-sequence-05.webp",
+     "width": 235,
+     "height": 358,
+     "turn": -360.0,
+     "size": 0.56
+    },
+    {
+     "src": "/assets/img/athletes/67041-sequence-02.webp",
+     "width": 309,
+     "height": 352,
+     "turn": -415.0,
+     "size": 0.55
+    },
+    {
+     "src": "/assets/img/athletes/67041-sequence-07.webp",
+     "width": 357,
+     "height": 333,
+     "turn": -450.0,
+     "size": 0.52
+    },
+    {
+     "src": "/assets/img/athletes/67041-sequence-08.webp",
+     "width": 311,
+     "height": 608,
+     "turn": -515.0,
+     "size": 0.95
+    },
+    {
+     "src": "/assets/img/athletes/67041-sequence-09.webp",
+     "width": 181,
+     "height": 640,
+     "turn": -540.0,
+     "size": 1.0
+    },
+    {
+     "src": "/assets/img/athletes/67041-sequence-10.webp",
+     "width": 330,
+     "height": 576,
+     "turn": -560.0,
+     "size": 0.9
+    },
+    {
+     "src": "/assets/img/athletes/67041-sequence-11.webp",
+     "width": 211,
+     "height": 576,
+     "turn": -710.0,
+     "size": 0.9
+    },
+    {
+     "src": "/assets/img/athletes/67041-sequence-12.webp",
+     "width": 367,
+     "height": 640,
+     "turn": -720.0,
+     "size": 1.0
+    }
+   ],
+   "credit": {
+    "author": "Sandro Halank",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018-10-14_Boys%27_Trampoline_Gymnastics_Final_at_2018_Summer_Youth_Olympics_by_Sandro_Halank%E2%80%93240.jpg"
+   }
+  }
+ },
+ "30152": {
+  "portrait": {
+   "src": "/assets/img/athletes/30152-portrait.webp",
+   "width": 921,
+   "height": 1000,
+   "credit": {
+    "author": "Gérald Garitan",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bryony_Page_%28GBR%29_2024.jpg"
+   }
+  },
+  "thumb": {
+   "src": "/assets/img/athletes/30152-thumb.webp",
+   "width": 221,
+   "height": 240
+  }
+ },
+ "697": {
+  "portrait": {
+   "src": "/assets/img/athletes/697-portrait.webp",
+   "width": 704,
+   "height": 1000,
+   "credit": {
+    "author": "Андрей Голованов / PhotoXPress",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%98%D1%80%D0%B8%D0%BD%D0%B0_%D0%9A%D0%B0%D1%80%D0%B0%D0%B2%D0%B0%D0%B5%D0%B2%D0%B0.jpg"
+   }
+  },
+  "thumb": {
+   "src": "/assets/img/athletes/697-thumb.webp",
+   "width": 169,
+   "height": 240
+  }
+ },
+ "18489": {
+  "portrait": {
+   "src": "/assets/img/athletes/18489-portrait.webp",
+   "width": 928,
+   "height": 900,
+   "credit": {
+    "author": "Alexander Siebelt",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Anna_Dogonadze.jpg"
+   }
+  },
+  "thumb": {
+   "src": "/assets/img/athletes/18489-thumb.webp",
+   "width": 248,
+   "height": 240
+  }
+ },
+ "27967": {
+  "portrait": {
+   "src": "/assets/img/athletes/27967-portrait.webp",
+   "width": 709,
+   "height": 1000,
+   "credit": {
+    "author": "Elena Medved, stamp of Belarus 2016",
+    "licence": "Public domain",
+    "licence_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Uladzislau_Hancharou_2016_stamp_of_Belarus.jpg"
+   }
+  },
+  "thumb": {
+   "src": "/assets/img/athletes/27967-thumb.webp",
+   "width": 170,
+   "height": 240
+  }
+ },
+ "23617": {
+  "portrait": {
+   "src": "/assets/img/athletes/23617-portrait.webp",
+   "width": 584,
+   "height": 1000,
+   "credit": {
+    "author": "Mikhail Zalomin",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D0%BB%D0%BE%D0%BC%D0%B8%D0%BD_%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%87.jpg"
+   }
+  },
+  "thumb": {
+   "src": "/assets/img/athletes/23617-thumb.webp",
+   "width": 140,
+   "height": 240
+  }
+ },
+ "23982": {
+  "portrait": {
+   "src": "/assets/img/athletes/23982-portrait.webp",
+   "width": 835,
+   "height": 1000,
+   "credit": {
+    "author": "СпортКоманда63",
+    "licence": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Andrey_Yudin%2C_2017.jpg"
+   }
+  },
+  "thumb": {
+   "src": "/assets/img/athletes/23982-thumb.webp",
+   "width": 200,
+   "height": 240
+  },
+  "flight": {
+   "src": "/assets/img/athletes/23982-flight.webp",
+   "width": 329,
+   "height": 680,
+   "turn": -360.0,
+   "size": 0.68,
+   "credit": {
+    "author": "Miriam Jeske",
+    "licence": "CC BY 3.0 BR",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0/br/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Andrey_Yudin_Olympics_Test_Event_2.jpg"
+   }
+  }
+ },
+ "23725": {
+  "flight": {
+   "src": "/assets/img/athletes/23725-flight.webp",
+   "width": 997,
+   "height": 1000,
+   "turn": 133.0,
+   "size": 1.0,
+   "credit": {
+    "author": "Miriam Jeske",
+    "licence": "CC BY 3.0 BR",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0/br/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Diogo_Abreu_Olympics_Test_Event.jpg"
+   }
+  },
+  "thumb": {
+   "src": "/assets/img/athletes/23725-thumb.webp",
+   "width": 239,
+   "height": 240
+  }
+ },
+ "18118": {
+  "flight": {
+   "src": "/assets/img/athletes/18118-flight.webp",
+   "width": 446,
+   "height": 800,
+   "turn": -160.0,
+   "size": 0.8,
+   "credit": {
+    "author": "Miriam Jeske",
+    "licence": "CC BY 3.0 BR",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0/br/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Ana_Rente_Olympics_Test_Event_2.jpg"
+   }
+  },
+  "thumb": {
+   "src": "/assets/img/athletes/18118-thumb.webp",
+   "width": 134,
+   "height": 240
+  }
+ },
+ "18192": {
+  "flight": {
+   "src": "/assets/img/athletes/18192-flight.webp",
+   "width": 353,
+   "height": 1000,
+   "turn": 180.0,
+   "size": 1.0,
+   "credit": {
+    "author": "Miriam Jeske",
+    "licence": "CC BY 3.0 BR",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0/br/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Nicolas_Schori_Olympics_Test_Event_1.jpg"
+   }
+  },
+  "thumb": {
+   "src": "/assets/img/athletes/18192-thumb.webp",
+   "width": 85,
+   "height": 240
+  }
+ },
+ "22412": {
+  "flight": {
+   "src": "/assets/img/athletes/22412-flight.webp",
+   "width": 349,
+   "height": 950,
+   "turn": -172.0,
+   "size": 0.95,
+   "credit": {
+    "author": "Miriam Jeske",
+    "licence": "CC BY 3.0 BR",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0/br/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Leonie_Adam_Olympics_Test_Event.jpg"
+   }
+  },
+  "thumb": {
+   "src": "/assets/img/athletes/22412-thumb.webp",
+   "width": 88,
+   "height": 240
+  }
+ },
+ "24056": {
+  "flight": {
+   "src": "/assets/img/athletes/24056-flight.webp",
+   "width": 350,
+   "height": 680,
+   "turn": -360.0,
+   "size": 0.68,
+   "credit": {
+    "author": "Miriam Jeske",
+    "licence": "CC BY 3.0 BR",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0/br",
+    "source": "https://commons.wikimedia.org/wiki/File:Nataliia_Moskvina_Olympics_Test_Event_1.jpg"
+   }
+  },
+  "thumb": {
+   "src": "/assets/img/athletes/24056-thumb.webp",
+   "width": 124,
+   "height": 240
+  }
+ },
+ "34051": {
+  "portrait": {
+   "src": "/assets/img/athletes/34051-portrait.webp",
+   "width": 893,
+   "height": 1000,
+   "credit": {
+    "author": "Gérald Garitan",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Isabelle_Songhurst_%28GBR%29_2024.jpg"
+   }
+  },
+  "thumb": {
+   "src": "/assets/img/athletes/34051-thumb.webp",
+   "width": 214,
+   "height": 240
+  }
+ },
+ "30376": {
+  "portrait": {
+   "src": "/assets/img/athletes/30376-portrait.webp",
+   "width": 361,
+   "height": 1000,
+   "credit": {
+    "author": "courtesy of the athlete",
+    "licence": "Used with permission",
+    "licence_url": "",
+    "source": ""
+   }
+  },
+  "thumb": {
+   "src": "/assets/img/athletes/30376-thumb.webp",
+   "width": 87,
+   "height": 240
+  },
+  "flight": {
+   "src": "/assets/img/athletes/30376-flight.webp",
+   "width": 290,
+   "height": 1000,
+   "turn": 180.0,
+   "size": 1.0,
+   "credit": {
+    "author": "courtesy of the athlete",
+    "licence": "Used with permission",
+    "licence_url": "",
+    "source": ""
+   }
+  }
+ }
+}

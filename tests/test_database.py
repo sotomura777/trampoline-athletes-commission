@@ -43,3 +43,19 @@ def test_corrections_are_applied(db):
     assert value(db, 'SELECT COUNT(*) FROM corrections') > 0
     assert value(db, 'SELECT COUNT(*) FROM corrections WHERE rows_changed < 1') == 0
     assert value(db, "SELECT level FROM competitions WHERE name LIKE '53rd Nissen Cup 2026 Junior%'") == 'junior'
+
+
+def test_juniors_never_win_senior_medals(db):
+    """Europeans 2018 and 2021 and the African Championships 2018 had juniors and seniors in one event (found on 21/12)."""
+    events = db.execute("""SELECT c.year, c.name, r.category, COUNT(*) FROM results r JOIN competitions c USING(competition_id)
+        WHERE c.level = 'senior' AND c.family = 'Continental Championships' AND r.is_team = 0 AND r.discipline <> 'SYN'
+          AND r.rank_final = 1 GROUP BY 1, 2, 3 HAVING COUNT(*) > 1""").fetchall()
+    assert events == []
+    level = """SELECT level FROM v_medals WHERE year = 2018 AND family LIKE '%Continental%' AND category = 'Men Individual'
+        AND rank_final = 1 AND lastname = ?"""
+    assert value(db, level, 'LITVINOVICH') == 'junior'
+    assert value(db, level, 'GANCHINHO') == 'senior'
+
+
+def test_separating_juniors_loses_no_result(db):
+    assert value(db, 'SELECT COUNT(*) FROM results') == 22817
