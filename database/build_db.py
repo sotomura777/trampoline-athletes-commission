@@ -38,6 +38,9 @@ def match(row):
     p=row.athlete.split(' '); k=key(' '.join(w for w in p if w.isupper()))+key(' '.join(w for w in p if not w.isupper()))
     return look.get((k,row.gender))
 e['wg_id']=e.apply(match,axis=1).astype('Int64')
+# Names shared by two athletes, settled by hand: (name, country) -> wg_id. Pedro Ferreira born 1997 (30376); the one born 2004 (82953) has no senior Europeans.
+EUROPEANS_ALIAS={('FERREIRA Pedro','POR'):30376}
+for (_n,_c),_w in EUROPEANS_ALIAS.items(): e.loc[(e.athlete==_n)&(e.noc==_c),'wg_id']=_w
 e=e.rename(columns={'apparatus':'discipline','athlete':'athlete_name','noc':'country_code','routine':'routine_no','E':'execution','ToF':'time_of_flight','D':'difficulty','HD':'horizontal_displacement','routine_total':'total'})
 # Completed routine (Pedro, 20/12): the files have no element count, so for TRAMPOLINE it is ESTIMATED from time of flight:
 # complete when ToF >= 85% of the median ToF of the full routines (ToF > 10 s) of that championships and gender AND horizontal displacement > 8.0
@@ -46,6 +49,17 @@ e=e.rename(columns={'apparatus':'discipline','athlete':'athlete_name','noc':'cou
 _t=e.discipline=='TRA'; _med=e[_t&(e.time_of_flight>10)].groupby(['year','gender']).time_of_flight.median().rename('_m')
 e=e.join(_med,on=['year','gender']); e['completed']=(((e.time_of_flight>=0.85*e._m)&~(e.horizontal_displacement<=8.0)).astype('Int64')).where(_t); e['completed_source']=pd.Series('estimated from time of flight and horizontal displacement',index=e.index).where(_t); e=e.drop(columns='_m')
 e['olympic_cycle']=pd.cut(e.year,[0,2016,2021,2024,2028],labels=['2013-2016','2017-2021','2022-2024','2025-2028']).astype(str)
+# CODE OF POINTS ERAS (Pedro, 21/12): records and personal bests are kept per era of the rules, never across eras
+# (execution out of 30 until 2016 in trampoline and until 2018 in double mini and tumbling, horizontal displacement from 2017, new difficulty values from 2025).
+CODE_ERAS=[(2012,'2009-2012'),(2016,'2013-2016'),(2021,'2017-2021'),(2024,'2022-2024'),(2028,'2025-2028')]
+def code_era(y):
+    for last,lab in CODE_ERAS:
+        if y<=last: return lab
+    return 'after 2028'
+e['code_era']=e.year.map(code_era)
+# Until 2021 the FIRST trampoline qualification routine had special requirements (only some elements counted for difficulty): a simpler routine,
+# with more time of flight, execution and HD. Flagged (compulsory=1) so it is kept apart from the free routines in averages, bests and records.
+e['compulsory']=((e.discipline=='TRA')&(e.year<=2021)&(e.routine_no==1)).astype(int)
 e.to_sql('europeans_qualification_routines',db,index=False)
 # champions tables from acrobaticsports.com (first page of each table only)
 pd.read_csv(B+'data/acrobaticsports_champions_PARTIAL.csv').to_sql('acrobaticsports_champions_partial',db,index=False)
@@ -65,8 +79,11 @@ CREATE VIEW v_results AS SELECT a.lastname,a.firstname,a.country_code,a.year_of_
 CREATE VIEW v_medals AS SELECT * FROM v_results WHERE rank_final BETWEEN 1 AND 3;
 CREATE VIEW v_medals_senior AS SELECT * FROM v_medals WHERE level='senior';
 CREATE VIEW v_europeans_best AS SELECT year,discipline,gender,athlete_name,country_code,wg_id,MAX(total) AS best_total,MAX(difficulty) AS best_difficulty,
-  MAX(execution) AS best_execution,MAX(time_of_flight) AS best_time_of_flight,MAX(horizontal_displacement) AS best_horizontal_displacement,COUNT(*) AS routines
-  FROM europeans_qualification_routines GROUP BY year,discipline,gender,athlete_name,country_code;
+  MAX(execution) AS best_execution,MAX(time_of_flight) AS best_time_of_flight,MAX(horizontal_displacement) AS best_horizontal_displacement,COUNT(*) AS routines,MAX(code_era) AS code_era
+  FROM europeans_qualification_routines WHERE compulsory=0 GROUP BY year,discipline,gender,athlete_name,country_code;
+CREATE VIEW v_europeans_best_special AS SELECT year,discipline,gender,athlete_name,country_code,wg_id,MAX(total) AS best_total,MAX(difficulty) AS best_difficulty,
+  MAX(execution) AS best_execution,MAX(time_of_flight) AS best_time_of_flight,MAX(horizontal_displacement) AS best_horizontal_displacement,COUNT(*) AS routines,MAX(code_era) AS code_era
+  FROM europeans_qualification_routines WHERE compulsory=1 GROUP BY year,discipline,gender,athlete_name,country_code;
 CREATE TABLE sources(table_name TEXT,source TEXT,coverage TEXT,notes TEXT);
 INSERT INTO sources VALUES
  ('athletes','World Gymnastics athlete search and profiles (gymnastics.sport)','All 9,420 trampoline gymnastics athletes; year of birth only where profile_downloaded=1 (European federations and all retired)','Personal biography text not stored; see profile_url'),
@@ -92,20 +109,21 @@ for _p in ('semifinal','final'):
     _x['_m']=_x.groupby(['event_id','category']).total.transform(lambda v:v[v>=v.median()].median()); _x['completed']=(_x.total>=0.88*_x._m).astype(int); _x['completed_source']='estimated from the score of the phase'
     _ph.append(_x.drop(columns='_m'))
 _x=pd.concat(_ph); _x['wg_id']=_x.wg_ids.astype(int); _x['gender']=_x.category.str.split().str[0]; _x=_x.rename(columns={'gymnasts':'athlete_name','country':'country_code'})
-_q=pd.read_sql("select year,athlete_name,country_code,gender,wg_id,total,completed,completed_source,difficulty,time_of_flight from europeans_qualification_routines where discipline='TRA' and completed is not null and wg_id is not null",db)
+_q=pd.read_sql("select year,athlete_name,country_code,gender,wg_id,total,completed,completed_source,compulsory,difficulty,execution,time_of_flight,horizontal_displacement from europeans_qualification_routines where discipline='TRA' and completed is not null and wg_id is not null",db)
 _q['phase']='qualification'; _q['event']='European Championships'; _q['event_id']=None
 _K=['wg_id','athlete_name','country_code','gender','year','event_id','event','phase','total','completed','completed_source']
 # Qualification exercises one by one from the result books (World Championships 2018-2026 so far; data/wg_events/parse_books.py): D, E, T (time of flight), H, total.
 # Completed (ESTIMATED): time-of-flight score >= 85% of the median of the full exercises of that event and gender AND H score > 8.0 (same rule as the Europeans). Not performed exercises are not counted.
 # Compulsory first exercises (until 2021) count for the hit rate but not for the average score (different scale).
 _b=pd.read_csv(B+'data/worldgymnastics_qualification_exercises.csv'); _b=_b[(_b.performed==1)&(_b.n_values>=5)].copy()
-_v=_b['values'].str.split(' ',expand=True).astype(float); _b['T']=_v[2]; _b['H']=_v[3]; _b['difficulty']=_v[0]; _b['time_of_flight']=_v[2]; _b['total']=_b.exercise_score
+_v=_b['values'].str.split(' ',expand=True).astype(float); _b['T']=_v[2]; _b['H']=_v[3]; _b['difficulty']=_v[0]; _b['execution']=_v[1]; _b['time_of_flight']=_v[2]; _b['horizontal_displacement']=_v[3]; _b['total']=_b.exercise_score
 _b['_m']=_b[_b['T']>10].groupby(['event_id','gender'])['T'].median().reindex(pd.MultiIndex.from_frame(_b[['event_id','gender']])).values
 _b['completed']=((_b['T']>=0.85*_b._m)&(_b['H']>8.0)).astype(int); _b['completed_source']='estimated from time of flight and horizontal displacement'
 _ids=pd.read_sql("select event_id,upper(gymnasts) k,wg_ids from event_results where level='senior' and category in ('Men Individual','Women Individual')",db).drop_duplicates(['event_id','k'])
 _b['k']=_b.athlete.str.upper(); _b=_b.merge(_ids,on=['event_id','k'],how='left'); _b=_b[_b.wg_ids.notna()].copy(); _b['wg_id']=_b.wg_ids.astype(int)
 _b['phase']='qualification'; _b=_b.rename(columns={'athlete':'athlete_name','noc':'country_code'}); _b['compulsory']=((_b.year<=2021)&(_b.exercise==1)).astype(int)
-_x['compulsory']=0; _q['compulsory']=0; _x['difficulty']=None; _x['time_of_flight']=None; _K=_K+['compulsory','difficulty','time_of_flight']
+_x['compulsory']=0; _K=_K+['compulsory','difficulty','execution','time_of_flight','horizontal_displacement']
+for _c in _K[-4:]: _x[_c]=None
 _q=pd.concat([_q[_K],_b[_K]])
 _all=pd.concat([_x[_K],_q[_K]]); _all['discipline']='TRA'
 # OLYMPIC CYCLE (Pedro, 20/12): a cycle ends with its Olympic Games. In an Olympic year, everything up to the closing day of the Games belongs to the
@@ -119,6 +137,7 @@ _st=dict(db.execute("select event_id,min(start) from event_results group by 1").
 _all['date']=[_st.get(i) if i==i and i is not None else None for i in _all.event_id]
 _all['date']=_all['date'].fillna(_all.year.astype(int).astype(str)+'-05-01')   # Europeans qualification rows have no event id: the Europeans are always held in spring, before the Games
 _all['olympic_cycle']=_all['date'].map(_cycle)
+_all['code_era']=_all.year.astype(int).map(code_era)
 _all.to_sql('major_routines',db,index=False)
 _EFM="SELECT '{pt}' AS period_type,{pv} AS period,discipline,wg_id,COUNT(*) AS routines,SUM(completed) AS completed_routines,ROUND(100.0*SUM(completed)/COUNT(*),1) AS hit_rate_pct,ROUND(AVG(CASE WHEN completed=1 AND compulsory=0 THEN total END),3) AS avg_total_completed,SUM(phase='final') AS finals,SUM(phase='semifinal') AS semifinals,SUM(phase='qualification') AS qualification_routines FROM major_routines GROUP BY {pv},discipline,wg_id"
 db.executescript('CREATE VIEW v_efficiency_major AS '+' UNION ALL '.join(_EFM.format(pt=a,pv=b) for a,b in (('year','CAST(year AS TEXT)'),('cycle','olympic_cycle'),('all time',"'all time'")))+';')
