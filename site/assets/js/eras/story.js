@@ -1,6 +1,6 @@
 // The story of each era as beats. One beat = one jump of the athlete on screen.
 // kind: open (title of the era), feat (a moment), rule (who ruled it and the records of the era)
-// who: the athletes on screen {name, trick, top: leotard colour, hair, woman}
+// who: the athletes on screen {id: World Gymnastics id, for the photo when there is one; name, trick, top: leotard colour, hair, woman}
 const RED = '#e60046',
   BLUE = '#2348ff',
   SKY = '#58b6ff',
@@ -44,6 +44,7 @@ const ERAS = [
         kind: 'rule',
         who: [
           {
+            id: 697,
             name: 'Irina Karavaeva',
             note: '3 world titles and 1 European',
             trick: 'up',
@@ -81,7 +82,7 @@ const ERAS = [
         title: 'The first Olympic champions',
         text: 'Sydney. Irina Karavaeva and Alexander Moskalenko become the first two people ever to win Olympic gold on a trampoline.',
         who: [
-          { name: 'Irina Karavaeva', trick: 'pike', top: RED, hair: 'bun', woman: 1 },
+          { id: 697, name: 'Irina Karavaeva', trick: 'pike', top: RED, hair: 'bun', woman: 1 },
           { name: 'Alexander Moskalenko', trick: 'pike', top: RED, hair: 'short' },
         ],
       },
@@ -91,8 +92,8 @@ const ERAS = [
         title: 'The gold she gave back',
         text: 'Karavaeva is named world champion because of a judging mistake. She hands the medal to Anna Dogonadze, the rightful winner, and receives the International Fair Play award.',
         who: [
-          { name: 'Irina Karavaeva', trick: 'up', top: RED, hair: 'bun', woman: 1 },
-          { name: 'Anna Dogonadze', trick: 'up', top: NAVY, hair: 'tail', woman: 1 },
+          { id: 697, name: 'Irina Karavaeva', trick: 'up', top: RED, hair: 'bun', woman: 1 },
+          { id: 18489, name: 'Anna Dogonadze', trick: 'up', top: NAVY, hair: 'tail', woman: 1 },
         ],
       },
       {
@@ -113,6 +114,7 @@ const ERAS = [
         kind: 'rule',
         who: [
           {
+            id: 697,
             name: 'Irina Karavaeva',
             note: '1 Olympic, 2 world and 5 European titles',
             trick: 'up',
@@ -162,20 +164,21 @@ const ERAS = [
         year: 2016,
         title: 'The streak ends in Rio',
         text: 'China had not lost an Olympic or world men’s title for nine years. Uladzislau Hancharou, twenty years old, ends it, only months after his second European title.',
-        who: [{ name: 'Uladzislau Hancharou', trick: 'tuck', top: GREEN, hair: 'short' }],
+        who: [{ id: 27967, name: 'Uladzislau Hancharou', trick: 'tuck', top: GREEN, hair: 'short' }],
       },
       {
         kind: 'feat',
         year: 2016,
         title: 'Britain’s first Olympic medal',
         text: 'On the day before, Bryony Page wins silver, the first Olympic trampoline medal for Great Britain. It is not the last we hear of her.',
-        who: [{ name: 'Bryony Page', trick: 'pike', top: BLUE, hair: 'tail', woman: 1 }],
+        who: [{ id: 30152, name: 'Bryony Page', trick: 'pike', top: BLUE, hair: 'tail', woman: 1 }],
       },
       {
         kind: 'rule',
         who: [
           { name: 'Yana Pavlova', note: 'European champion 2016', trick: 'up', top: RED, hair: 'bun', woman: 1 },
           {
+            id: 27967,
             name: 'Uladzislau Hancharou',
             note: '1 Olympic and 2 European titles',
             trick: 'up',
@@ -231,13 +234,13 @@ const ERAS = [
         year: 2021,
         title: 'Tokyo crowns a new king',
         text: 'Ivan Litvinovich wins the Olympic title with 61.715. Belarus has won it twice in a row, with two different men.',
-        who: [{ name: 'Ivan Litvinovich', trick: 'tuck', top: GREEN, hair: 'short' }],
+        who: [{ id: 67041, name: 'Ivan Litvinovich', trick: 'tuck', top: GREEN, hair: 'short' }],
       },
       {
         kind: 'rule',
         who: [
-          { name: 'Bryony Page', note: 'World champion 2021', trick: 'up', top: '#fff', hair: 'tail', woman: 1 },
-          { name: 'Ivan Litvinovich', note: 'Olympic champion, Tokyo', trick: 'up', top: GREEN, hair: 'short' },
+          { id: 30152, name: 'Bryony Page', note: 'World champion 2021', trick: 'up', top: '#fff', hair: 'tail', woman: 1 },
+          { id: 67041, name: 'Ivan Litvinovich', note: 'Olympic champion, Tokyo', trick: 'up', top: GREEN, hair: 'short' },
         ],
         records: [
           ['Best final score', '57.635', 'Yana Pavlova, 2017', '62.505', 'Uladzislau Hancharou, 2021'],
@@ -270,19 +273,20 @@ const ERAS = [
         year: 2024,
         title: 'The full set',
         text: 'Silver in Rio, bronze in Tokyo and now gold in Paris. Bryony Page is Olympic champion, one year after winning the Worlds at home in Birmingham.',
-        who: [{ name: 'Bryony Page', trick: 'pike', top: NAVY, hair: 'tail', woman: 1 }],
+        who: [{ id: 30152, name: 'Bryony Page', trick: 'pike', top: NAVY, hair: 'tail', woman: 1 }],
       },
       {
         kind: 'feat',
         year: 2024,
         title: 'No man had ever done it twice',
         text: 'Ivan Litvinovich keeps his Olympic title with 63.090, the first man to win trampoline gold at two Games.',
-        who: [{ name: 'Ivan Litvinovich', trick: 'tuck', top: NAVY, hair: 'short' }],
+        who: [{ id: 67041, name: 'Ivan Litvinovich', trick: 'tuck', top: NAVY, hair: 'short' }],
       },
       {
         kind: 'rule',
         who: [
           {
+            id: 30152,
             name: 'Bryony Page',
             note: '1 Olympic, 1 world and 2 European titles',
             trick: 'up',
@@ -290,7 +294,7 @@ const ERAS = [
             hair: 'tail',
             woman: 1,
           },
-          { name: 'Ivan Litvinovich', note: 'Olympic champion, Paris', trick: 'up', top: NAVY, hair: 'short' },
+          { id: 67041, name: 'Ivan Litvinovich', note: 'Olympic champion, Paris', trick: 'up', top: NAVY, hair: 'short' },
         ],
         records: [
           ['Best final score', '57.03', 'Anzhela Bladtseva, 2024', '63.09', 'Ivan Litvinovich, 2024'],
@@ -330,7 +334,7 @@ const ERAS = [
         year: 2026,
         title: 'Twenty-one years of waiting',
         text: 'No European man had been world champion since 2005. Ivan Litvinovich wins in Nanjing with 66.30, the only title he was missing.',
-        who: [{ name: 'Ivan Litvinovich', trick: 'tuck', top: GREEN, hair: 'short' }],
+        who: [{ id: 67041, name: 'Ivan Litvinovich', trick: 'tuck', top: GREEN, hair: 'short' }],
       },
       {
         kind: 'rule',
@@ -344,6 +348,7 @@ const ERAS = [
             woman: 1,
           },
           {
+            id: 67041,
             name: 'Ivan Litvinovich',
             note: 'World and European champion 2026',
             trick: 'up',

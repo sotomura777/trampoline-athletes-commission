@@ -10,6 +10,7 @@ An independent project by the athletes, for the athletes.
 | `site/` | The site that gets published. Plain HTML, CSS and JavaScript: no build step on the host. |
 | `site/assets/` | Styles, scripts, images, fonts (self-hosted) and logo. |
 | `site/data/athletes.js` | The athletes and results the pages read. Built from the database. |
+| `site/assets/img/athletes/` | Athlete photos, cut out and printed in two inks by `tools/photos/build.py` from the list in `database/sources/photos.csv` (author and licence of each one). |
 | `site/_headers` | Security and cache rules applied by Cloudflare Pages. |
 | `database/` | The data: source CSV files, the corrections list, the rule changes and the script that builds the SQLite database. |
 | `assets/logo/` | The logo in SVG (main, one line, stacked and symbol; colour and white). |

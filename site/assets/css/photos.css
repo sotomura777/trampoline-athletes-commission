@@ -1,0 +1,171 @@
+/* Athlete photos (ph-): the stage of the select screen, thumbnails and golden cards */
+.ph-stage {
+  position: relative;
+  z-index: 1;
+  height: 460px;
+  margin-bottom: -34px;
+}
+.ph-stage img {
+  position: absolute;
+  max-width: none;
+  width: auto;
+  visibility: hidden;
+}
+.ph-portrait {
+  left: 4%;
+  bottom: 0;
+}
+.ph-stage .ph-portrait {
+  width: 92%;
+  height: 97%;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+.ph-flying {
+  left: 50%;
+  top: 0;
+  will-change: transform;
+}
+.ph-stage[data-view='portrait'] .ph-portrait,
+.ph-stage[data-view='flight'] .ph-flying {
+  visibility: visible;
+}
+/* the red ink of the screen print slides out from behind the navy one */
+.ph-stage[data-view='portrait'] {
+  -webkit-mask-image: linear-gradient(#000 80%, transparent 97%);
+  mask-image: linear-gradient(#000 80%, transparent 97%);
+  animation: ph-print 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.ph-stage[data-view='flight'],
+.ph-stage[data-view='sequence'] {
+  filter: drop-shadow(-7px 5px 0 #e60046);
+}
+@keyframes ph-print {
+  from {
+    opacity: 0;
+    transform: translateY(46px);
+    filter: drop-shadow(0 0 0 #e60046);
+  }
+  45% {
+    opacity: 1;
+  }
+  to {
+    transform: none;
+    filter: drop-shadow(-11px 7px 0 #e60046);
+  }
+}
+.ph-press {
+  animation: ph-press 0.34s ease-out;
+  transform-origin: 50% 100%;
+}
+@keyframes ph-press {
+  40% {
+    transform: scaleY(0.93);
+  }
+}
+.ph-tools {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-top: 12px;
+}
+.ph-button {
+  border: 0;
+  cursor: pointer;
+  border-radius: 9px;
+  padding: 11px 18px;
+  font: 800 13px 'Inter Tight';
+  color: #000f3c;
+  background: #fff;
+}
+.ph-button:hover {
+  background: #dfe6ff;
+}
+.ph-button:focus-visible {
+  outline: 3px solid #ff4d82;
+  outline-offset: 2px;
+}
+.ph-credit {
+  margin: 9px 0 0;
+  font: 500 12px/1.4 'Inter Tight';
+  color: #b9c4ef;
+}
+.ph-credit a {
+  color: inherit;
+}
+.ph-thumb {
+  display: block;
+  width: 100%;
+  height: 70px;
+  margin: 0 0 4px;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+.sx.lgd .ph-thumb {
+  height: 80px;
+  padding-top: 6px;
+  margin-bottom: 6px;
+  border-radius: 9px;
+  background: linear-gradient(170deg, #1f4fd8, #000f3c);
+}
+/* golden card: the photo moves a little against the frame when the card tilts */
+.sx-gc .ph-stage {
+  height: 330px;
+  margin-bottom: -20px;
+  left: calc(var(--sx, 0%) * -0.12);
+}
+.sx-gc .ph-stage[data-view='portrait'] {
+  animation-name: ph-print-gold;
+}
+.sx-gc .ph-stage[data-view='flight'] {
+  filter: drop-shadow(-6px 4px 0 #f0c040);
+}
+@keyframes ph-print-gold {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+    filter: drop-shadow(0 0 0 #f0c040);
+  }
+  to {
+    transform: none;
+    filter: drop-shadow(-8px 5px 0 #f0c040);
+  }
+}
+@media (max-width: 700px) {
+  .ph-stage {
+    height: 380px;
+    margin-bottom: -26px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ph-stage[data-view='portrait'] {
+    animation-duration: 0.01s;
+  }
+}
+/* legends page */
+.ph-card {
+  display: block;
+  position: relative;
+  max-width: none;
+}
+.ph-card-portrait .ph-card {
+  width: 100%;
+  height: 186px;
+  margin: 0 auto;
+  object-fit: contain;
+  object-position: 50% 100%;
+  filter: drop-shadow(-5px 4px 0 #f0c040);
+}
+.ph-card-portrait .sx-stage {
+  display: none;
+}
+.ph-card-flight .ph-card {
+  height: 150px;
+  width: auto;
+  margin: 0 auto -9px;
+  filter: drop-shadow(-4px 3px 0 #f0c040);
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ph-card-flight:hover .ph-card {
+  transform: translateY(-6px) rotate(8deg);
+}
