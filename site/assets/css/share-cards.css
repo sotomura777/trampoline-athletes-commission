@@ -1,0 +1,131 @@
+/* Share cards: the button on the page of an athlete and its window. Class prefix: sk */
+.sk-open {
+  display: block;
+  width: fit-content;
+  min-height: 48px;
+  margin: 18px 0 0;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 13px;
+  background: #fff;
+  color: #000f3c;
+  font: italic 900 21px/1 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.sk-open:hover { background: #e60046; color: #fff; }
+.sk-open:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.sk-window {
+  width: min(900px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  overflow: auto;
+  background: #fff;
+  color: #000f3c;
+  font: 16px/1.45 'Inter Tight', system-ui, sans-serif;
+}
+.sk-window * { box-sizing: border-box; }
+.sk-window [hidden] { display: none; }
+.sk-window::backdrop { background: rgba(0, 15, 60, 0.6); }
+.sk-window :focus-visible { outline: 3px solid #1f4fd8; outline-offset: 2px; }
+
+.sk-form { display: grid; grid-template-columns: auto minmax(0, 1fr); margin: 0; }
+.sk-view { position: sticky; top: 0; align-self: start; padding: 24px; background: #e3eafb; border-radius: 22px 0 0 22px; }
+.sk-view canvas {
+  display: block;
+  height: min(680px, calc(100dvh - 80px));
+  aspect-ratio: 9 / 16;
+  border-radius: 12px;
+}
+.sk-drag canvas { cursor: grab; touch-action: none; }
+
+.sk-side { position: relative; display: grid; align-content: start; gap: 16px; padding: 24px; }
+.sk-side h2 {
+  margin: 0;
+  padding-right: 52px;
+  font: italic 900 36px/0.92 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+}
+.sk-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: #eef1fb;
+  color: #000f3c;
+  font: 400 28px/1 'Inter Tight', sans-serif;
+  cursor: pointer;
+}
+
+.sk-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0; padding: 0; border: 0; }
+.sk-tabs label { position: relative; cursor: pointer; }
+.sk-tabs input, .sk-file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.sk-tabs span, .sk-file span {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  padding: 6px 14px;
+  border-radius: 12px;
+  background: #eef1fb;
+  font: italic 900 19px/1 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  text-align: center;
+}
+.sk-tabs input:checked + span { background: #0f23a0; color: #fff; }
+.sk-tabs input:focus-visible + span, .sk-file input:focus-visible + span { outline: 3px solid #1f4fd8; outline-offset: 2px; }
+
+.sk-field { display: grid; gap: 6px; min-width: 0; font-weight: 600; font-size: 15px; }
+.sk-field input:not([type='range']), .sk-field select {
+  width: 100%;
+  height: 48px;
+  padding: 0 13px;
+  border: 1.5px solid #b9c1dc;
+  border-radius: 12px;
+  background: #fff;
+  color: #000f3c;
+  font: 400 16px/1.4 'Inter Tight', system-ui, sans-serif;
+}
+.sk-field input[type='range'] { width: 100%; height: 28px; margin: 0; accent-color: #0f23a0; }
+.sk-own { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sk-wide { grid-column: 1 / -1; }
+.sk-photo { display: grid; grid-template-columns: 1fr auto; gap: 10px 12px; align-items: center; }
+.sk-photo .sk-zoom, .sk-photo .sk-note { grid-column: 1 / -1; }
+.sk-file { position: relative; }
+.sk-plain { height: 46px; border: 0; background: none; color: #0f23a0; font: 600 15px 'Inter Tight', sans-serif; cursor: pointer; }
+.sk-note { margin: 0; color: #3b4570; font-size: 13.5px; }
+.sk-error { margin: 0; color: #c4003c; font-weight: 600; }
+.sk-error:empty { display: none; }
+
+.sk-actions { display: flex; gap: 10px; }
+.sk-main {
+  flex: 1;
+  height: 54px;
+  border: 0;
+  border-radius: 14px;
+  background: #e60046;
+  color: #fff;
+  font: italic 900 23px/1 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.sk-main.sk-second { background: #0f23a0; }
+.sk-main:hover { background: #000f3c; }
+.sk-main:disabled { background: #6d7597; cursor: default; }
+
+@media (max-width: 760px) {
+  .sk-window { width: 100%; max-height: 100dvh; height: 100dvh; margin: 0; border-radius: 0; }
+  .sk-form { grid-template-columns: minmax(0, 1fr); }
+  .sk-view { position: static; padding: 14px; border-radius: 0; }
+  .sk-view canvas { height: min(52dvh, 480px); margin: 0 auto; }
+  .sk-close { position: fixed; z-index: 1; background: #fff; }
+  .sk-side { padding: 18px 16px 0; }
+  .sk-actions { position: sticky; bottom: 0; order: 9; margin: 0 -16px; padding: 12px 16px; background: #fff; }
+}

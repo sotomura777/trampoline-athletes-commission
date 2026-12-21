@@ -1,0 +1,42 @@
+{
+  "recent_results": 5,
+  "best_medals": 4,
+  "single_routine_scores_from": 2022,
+  "smallest_score_shown": { "TRA": 45, "DMT": 22, "TUM": 20 },
+  "plausible_maximum": {
+    "TRA": { "score": 70, "difficulty": 26, "execution": 20, "time_of_flight": 19.5 },
+    "DMT": { "score": 45, "difficulty": 15, "execution": 30 },
+    "TUM": { "score": 45, "difficulty": 15, "execution": 30 }
+  },
+  "left_out": [
+    { "wg_id": 30235, "athlete_name": "ZENKIN Dmitrii", "year": 2018, "metric": "time_of_flight",
+      "reason": "18.11 is repeated in both routines of the result book: the extraction needs checking" }
+  ],
+  "metrics": {
+    "TRA": {
+      "score": { "name": "Best score", "caption": "points in one routine", "decimals": 2 },
+      "difficulty": { "name": "Difficulty", "caption": "difficulty in ten skills", "decimals": 1 },
+      "time_of_flight": { "name": "Time of flight", "caption": "seconds in the air in ten skills", "decimals": 2 },
+      "execution": { "name": "Execution", "caption": "for execution", "decimals": 1 }
+    },
+    "DMT": {
+      "score": { "name": "Best score", "caption": "points in one pass", "decimals": 1 },
+      "difficulty": { "name": "Difficulty", "caption": "difficulty in two skills", "decimals": 1 },
+      "execution": { "name": "Execution", "caption": "for execution", "decimals": 1 }
+    },
+    "TUM": {
+      "score": { "name": "Best score", "caption": "points in one pass", "decimals": 1 },
+      "difficulty": { "name": "Difficulty", "caption": "difficulty in eight skills", "decimals": 1 },
+      "execution": { "name": "Execution", "caption": "for execution", "decimals": 1 }
+    }
+  },
+  "competitions": [
+    { "pattern": "Test Event", "name": "Olympic Test Event", "champion": "Test Event winner", "importance": 6 },
+    { "pattern": "Games of the|Olympic Games", "name": "Olympic Games", "champion": "Olympic champion", "importance": 0 },
+    { "pattern": "World Championships", "name": "World Championships", "champion": "World champion", "importance": 1 },
+    { "pattern": "European Championships", "name": "European Championships", "champion": "European champion", "importance": 2 },
+    { "pattern": "World Games", "name": "World Games", "champion": "World Games champion", "importance": 3 },
+    { "pattern": "European Games", "name": "European Games", "champion": "European Games champion", "importance": 4 },
+    { "pattern": "World Cup", "name": "World Cup", "champion": "World Cup winner", "importance": 5 }
+  ]
+}

@@ -75,6 +75,11 @@ m = re.search(r'<script>(.*?)</script>\s*</body>', html, flags=re.S)
 html = html[:m.start()] + '<script src="data/athletes.js"></script><script src="assets/js/site.js"></script><script src="assets/js/contribute.js"></script>' + seo.body_tags() + '</body>' + html[m.end():]
 assert '<script>' not in html
 
+# ---- share cards: a module, so its place in the page does not matter
+SHARE_CARDS = '<script type="module" src="/assets/js/share-cards/button.js"></script>\n'
+assert html.count('<template id="sxfig">') == 1
+html = html.replace('<template id="sxfig">', SHARE_CARDS + '<template id="sxfig">')
+
 # ---- head: fonts, icons, description
 html = re.sub(r'<link href="https://fonts\.googleapis\.com[^>]*>', '', html)
 html = re.sub(r'<link rel="preconnect"[^>]*>', '', html)

@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+// the site folder has no package.json, so the module is read as text
+const source = readFileSync(new URL('../site/assets/js/share-cards/choices.js', import.meta.url), 'utf8');
+const choices = await import(`data:text/javascript,${encodeURIComponent(source)}`);
+const data = JSON.parse(readFileSync(new URL('../site/data/share_cards.json', import.meta.url), 'utf8'));
+const gabriel = data.athletes['68540'];
+
+test('the select screen shows the record and then the best score', () => {
+  assert.deepEqual(choices.headlineStats(gabriel, data.metrics).map((stat) => stat.value), ['24.3', '65.90']);
+});
+
+test('a new result is a personal best only when it beats the one we hold', () => {
+  const typed = (value) => choices.ownResult({ measure: 'score', value, event: 'World Cup 2027' }, gabriel, data);
+  assert.equal(typed('66,2').label, 'New personal best');
+  assert.equal(typed('66,2').value, '66.20');
+  assert.equal(typed('60').label, 'New result');
+  for (const wrong of ['', 'abc', '0', '1000', '<b>']) assert.equal(typed(wrong), null);
+});
+
+test('a place typed by the athlete is written in words of the sport', () => {
+  assert.equal(choices.ownResult({ measure: 'place', value: '2', event: '' }, gabriel, data).value, '2nd');
+});
+
+test('rivals have the same gender, discipline and era', () => {
+  const rivals = choices.rivalsOf('68540', data);
+  assert.ok(rivals.length > 10);
+  assert.ok(rivals.every((rival) => rival.card.gender === 'male' && rival.id !== '68540'));
+  assert.equal(new Set(rivals.map((rival) => rival.label)).size, rivals.length);
+  const old = structuredClone(gabriel);
+  for (const best of Object.values(old.bests.TRA)) best.era = '2017-2021';
+  assert.deepEqual(choices.sharedMeasures(gabriel, old, data), []);
+});
+
+test('file names have no accents or spaces', () => {
+  assert.equal(choices.fileName({ first: 'Zoé', last: 'De Sá' }, 'number'), 'zoe-de-sa-number.png');
+});
