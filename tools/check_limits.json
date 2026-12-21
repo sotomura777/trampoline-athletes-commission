@@ -1,0 +1,49 @@
+{
+  "lines": 300,
+  "line_length": 140,
+  "site_files": 15000,
+  "allowed_hosts": [
+    "static.cloudflareinsights.com"
+  ],
+  "weight_kb": {
+    "site/data/": 300,
+    "site/assets/js/": 60,
+    "site/assets/css/": 60,
+    "site/assets/img/": 300,
+    "site/": 200,
+    "database/": 5000
+  },
+  "generated": [
+    "site/index.html",
+    "site/404.html",
+    "site/assets/css/site.css",
+    "site/assets/css/fonts.css",
+    "site/assets/js/site.js",
+    "site/data/athletes.js"
+  ],
+  "older_weight": {
+    "site/index.html": 1100,
+    "site/sitemap.xml": 700,
+    "site/data/athletes.js": 1800,
+    "site/assets/css/site.css": 155,
+    "site/assets/js/site.js": 100,
+    "site/assets/img/share.png": 710,
+    "database/data/worldgymnastics_event_results.csv": 7000
+  },
+  "older_code": {
+    "database/build_db.py": { "lines": 300, "long_lines": 58 },
+    "database/data/parse_wg_profiles.py": { "lines": 300, "long_lines": 6 },
+    "database/data/wg_events/flat.py": { "lines": 300, "long_lines": 2 },
+    "database/data/wg_events/parse_books.py": { "lines": 300, "long_lines": 3 },
+    "database/stats/parse.py": { "lines": 300, "long_lines": 2 },
+    "site/assets/css/eras.css": { "lines": 593, "long_lines": 0 },
+    "site/assets/js/contribute.js": { "lines": 300, "long_lines": 2 },
+    "site/assets/js/eras/data-view.js": { "lines": 300, "long_lines": 8 },
+    "site/assets/js/eras/story-view.js": { "lines": 300, "long_lines": 4 },
+    "site/assets/js/eras/story.js": { "lines": 362, "long_lines": 11 },
+    "site/eras.html": { "lines": 300, "long_lines": 5 },
+    "tools/router.js": { "lines": 300, "long_lines": 1 },
+    "tools/seo.py": { "lines": 300, "long_lines": 1 },
+    "tools/split_site.py": { "lines": 300, "long_lines": 13 }
+  }
+}
