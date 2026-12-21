@@ -1,0 +1,281 @@
+/* the data page: everything hangs from one centre line, women on the left and men on the right */
+#data {
+  display: none;
+  color: var(--ink);
+  background: var(--bg);
+  --ink: #0a0f3c;
+  --hot: #d3003f;
+}
+.is-data #data {
+  display: block;
+}
+.is-data #eras,
+.is-data #finale {
+  display: none;
+}
+#data.pioneer {
+  --bg: #dcdad3;
+}
+#data.dawn {
+  --bg: #ffb08a;
+  --hot: #a80034;
+}
+#data.hangtime {
+  --bg: #bfe3ff;
+}
+#data.bullseye {
+  --bg: #1b3fe0;
+  --ink: #fffaf4;
+  --hot: #ffd84d;
+}
+#data.allout {
+  --bg: #e60046;
+  --ink: #fffaf4;
+  --hot: #0a0f3c;
+}
+#data.quad {
+  --bg: #0b1047;
+  --ink: #fffaf4;
+  --hot: #ff7aa5;
+}
+#data header {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+#data header .words {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#data section {
+  padding: 0 6vw clamp(90px, 13vh, 150px);
+}
+#data section:nth-of-type(1) {
+  padding-top: 90px;
+}
+#data h2 {
+  font: italic 900 clamp(44px, 6.4vw, 104px)/0.86 BC;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin-bottom: clamp(22px, 4vh, 44px);
+}
+.sum {
+  display: flex;
+  gap: clamp(20px, 5vw, 90px);
+}
+.sum p {
+  position: relative;
+  flex: 0 1 250px;
+}
+.sum b {
+  display: block;
+  font: italic 900 clamp(110px, 17vw, 270px)/0.8 BC;
+}
+.sum p + p::before {
+  content: '+';
+  position: absolute;
+  left: clamp(-46px, -3.6vw, -22px);
+  top: clamp(24px, 5vw, 80px);
+  font: 900 clamp(30px, 4vw, 60px)/1 BC;
+}
+.sum span {
+  display: block;
+  margin-top: 16px;
+  font-weight: 600;
+  max-width: 13em;
+}
+.fresh b,
+.sum em {
+  color: var(--hot);
+}
+.sum em {
+  font: italic 900 20px/1 BC;
+  text-transform: uppercase;
+}
+.changes {
+  list-style: none;
+}
+.changes li {
+  display: grid;
+  grid-template-columns: minmax(120px, 24%) 1fr;
+  align-items: baseline;
+  border-top: 2px solid;
+  padding: 14px 0 16px;
+}
+.changes b {
+  font: italic 900 clamp(40px, 5vw, 80px)/0.9 BC;
+}
+.changes span {
+  font-size: clamp(18px, 1.9vw, 28px);
+  line-height: 1.3;
+  max-width: 28em;
+}
+.mirror h2 {
+  text-align: center;
+}
+.mirror {
+  background: linear-gradient(var(--ink), var(--ink)) center/2px 100% no-repeat;
+}
+.mirror h2,
+.mirror .none,
+.mirror .key {
+  background: var(--bg);
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr minmax(170px, 17vw) 1fr;
+  align-items: center;
+  padding: 14px 0;
+}
+.row > :first-child {
+  text-align: right;
+}
+.row > p {
+  font-size: 18px;
+}
+.row > p > b {
+  display: block;
+  font: italic 900 clamp(70px, 11.5vw, 184px)/0.8 BC;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+  font-variant-numeric: lining-nums;
+}
+.row h3 {
+  background: var(--bg);
+  font: 700 21px/1.05 BC;
+  text-align: center;
+  text-transform: uppercase;
+  margin: 0;
+  padding: 12px 8px;
+}
+.row svg {
+  display: block;
+  width: 46px;
+  margin: 0 auto 10px;
+  fill: var(--hot);
+}
+.head {
+  padding: 0;
+}
+.head p {
+  font: italic 900 30px/1 BC;
+  text-transform: uppercase;
+  padding: 0 26px;
+  color: var(--hot);
+}
+.row > p,
+.most {
+  padding: 0 26px;
+}
+.none {
+  text-align: center;
+  font-size: 20px;
+  padding: 10px;
+}
+.tops {
+  align-items: start;
+}
+.count {
+  display: block;
+  font: italic 900 clamp(150px, 25vw, 400px)/0.76 BC;
+  letter-spacing: -0.04em;
+  color: var(--hot);
+  margin: 10px 0 22px;
+}
+.most h4 {
+  font: italic 900 clamp(34px, 4.2vw, 68px)/0.9 BC;
+  text-transform: uppercase;
+}
+.most .next {
+  margin-top: 20px;
+  opacity: 0.8;
+}
+.discs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 12px 0 8px;
+}
+.tops > :first-child .discs {
+  justify-content: flex-end;
+}
+.discs i {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 4px solid var(--ink);
+}
+.discs .O {
+  background: #ffc21a;
+}
+.discs .W {
+  background: var(--ink);
+}
+.key {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 34px 0 0;
+}
+.key .discs {
+  margin: 0 0 0 18px;
+}
+.key .discs i {
+  width: 20px;
+  height: 20px;
+}
+.year-row {
+  padding: 9px 0;
+}
+.year-row p span {
+  display: block;
+  font: italic 900 clamp(23px, 2.5vw, 38px)/1.08 BC;
+  text-transform: uppercase;
+}
+.year-row small {
+  font: 600 13px/1 IT;
+  opacity: 0.75;
+}
+.year-row p .away {
+  font: 400 15px/1.3 IT;
+  text-transform: none;
+  opacity: 0.7;
+}
+.year-row h3 {
+  font: 600 14px/1.2 IT;
+  text-transform: none;
+  padding: 4px;
+}
+.year-row h3 b {
+  display: block;
+  font: italic 900 40px/0.9 BC;
+}
+.year-row.O h3 b {
+  color: var(--hot);
+}
+.onward a {
+  display: block;
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  font-size: 20px;
+}
+.onward .big {
+  margin-top: 44px;
+  font: italic 900 clamp(56px, 10.5vw, 170px)/0.82 BC;
+  text-transform: uppercase;
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+.onward .big small {
+  display: block;
+  font: italic 900 28px/1.3 BC;
+  letter-spacing: 0;
+  color: var(--hot);
+}
+.onward .big:hover {
+  color: var(--hot);
+}

@@ -112,7 +112,8 @@
     "description": "Predict the World Cup series champions, the finalists and the final top 8 of every trampoline, double mini-trampoline and tumbling competition."
   },
   "eras": {
-    "title": "Eras of the sport",
-    "description": "The eras of trampoline, double mini-trampoline and tumbling: what changed in the rules, the records of each era and the athletes who ruled it."
+    "title": "Eras of trampoline",
+    "description": "The story of trampoline from 1964 to today, era by era: the feats, the rules, the records and every European champion.",
+    "standalone": true
   }
 }

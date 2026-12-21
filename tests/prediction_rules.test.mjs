@@ -1,8 +1,8 @@
-// node --test tests/ : checks of one prediction, with the real contests.json
+// node --test tests/*.mjs : checks of one prediction, with the real contests.json
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { checkPrediction, summarise } from '../worker/rules.js';
+import { checkPrediction, summarise } from '../worker/prediction_rules.js';
 
 const config = JSON.parse(readFileSync(new URL('../worker/contests.json', import.meta.url)));
 const before = Date.parse('2027-01-01T00:00:00Z');

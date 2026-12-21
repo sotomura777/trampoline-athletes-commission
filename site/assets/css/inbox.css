@@ -1,0 +1,26 @@
+/* The inbox of the commission (/inbox) */
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { background: #f4f6fd; color: #000f3c; font: 17px/1.5 'Inter Tight', system-ui, sans-serif; }
+header { padding: 28px max(20px, calc(50vw - 440px)) 32px; background: #0f23a0; color: #fff; }
+h1 { margin-top: 16px; font: italic 900 72px/0.85 'Barlow Condensed', sans-serif; text-transform: uppercase; }
+header p { margin-top: 12px; }
+main { max-width: 920px; margin: 0 auto; padding: 28px 20px 80px; }
+button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: #e3e8f8; color: #000f3c; cursor: pointer;
+  font: italic 900 19px/1 'Barlow Condensed', sans-serif; text-transform: uppercase; }
+button:hover, button[aria-pressed='true'] { background: #0f23a0; color: #fff; }
+:focus-visible { outline: 3px solid #1f4fd8; outline-offset: 2px; }
+#door { display: grid; gap: 12px; max-width: 420px; font-weight: 600; }
+#door input { padding: 12px; border: 1.5px solid #b9c1dc; border-radius: 12px; font: inherit; }
+#door p { color: #c4003c; }
+#filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+#items { padding: 0; list-style: none; }
+#items li { padding: 24px 0; border-top: 2px solid #000f3c; }
+#items h2 { font: italic 900 30px/1 'Barlow Condensed', sans-serif; text-transform: uppercase; }
+#items p { margin-top: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+#items .meta { font-size: 14.5px; color: #3b4570; }
+#items a { color: #0f23a0; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.empty { padding: 40px 0; }
+#leave { margin-top: 30px; }
+header img { display: block; padding: 5px; border-radius: 12px; background: #fff; }

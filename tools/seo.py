@@ -11,6 +11,7 @@ What it does
 - every page gets a real address (/ranking instead of #ranking); the browser moves between them
   without reloading (History API) and old #links are redirected
 - title, description and canonical link per page, and one address per athlete (/athlete?id=...)
+- pages marked "standalone" in site_pages.json have their own file in site/ (eras.html) and are not routed by the browser
 - sitemap.xml, robots.txt, sharing tags (Open Graph), organisation data (JSON-LD)
 """
 import json, os, re
@@ -56,7 +57,7 @@ def rewrite_js(js):
     for old, new, count in swaps:
         assert js.count(old) == count, (old, js.count(old))
         js = js.replace(old, new)
-    meta = {r: [full_title(r), p['description']] for r, p in PAGES.items()}
+    meta = {r: [full_title(r), p['description']] for r, p in PAGES.items() if not p.get('standalone')}
     head = ROUTER.replace('__PAGES__', json.dumps(meta, ensure_ascii=False, separators=(',', ':')))
     head = head.replace('__SITE_URL__', CONFIG['site_url']).replace('__SITE_NAME__', CONFIG['site_name'].replace("'", "\\'"))
     return head + '\n' + js

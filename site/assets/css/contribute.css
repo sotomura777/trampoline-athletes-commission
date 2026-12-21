@@ -1,0 +1,141 @@
+/* "Fix or add data": the button that is on every page and its window. Class prefix: cb */
+.cb-open {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 58;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 20px 0 16px;
+  border: 0;
+  border-radius: 14px;
+  background: #e60046;
+  color: #fff;
+  font: italic 900 21px/1 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 14px 30px -12px rgba(0, 15, 60, 0.6);
+  transition: background 0.2s, transform 0.2s;
+}
+.cb-open:hover { background: #000f3c; transform: translateY(-3px); }
+.cb-open svg { width: 24px; height: 24px; }
+.cb-open:focus-visible,
+.cb-window :focus-visible { outline: 3px solid #1f4fd8; outline-offset: 2px; }
+
+.cb-window {
+  position: fixed;
+  inset: auto 24px 24px auto;
+  width: min(460px, calc(100vw - 24px));
+  max-height: min(760px, calc(100dvh - 48px));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  overflow: auto;
+  background: #fff;
+  color: #000f3c;
+  font: 16px/1.45 'Inter Tight', system-ui, sans-serif;
+  box-shadow: 0 40px 90px -30px rgba(0, 15, 60, 0.7);
+}
+.cb-window * { box-sizing: border-box; }
+.cb-window::backdrop { background: rgba(0, 15, 60, 0.45); }
+.cb-window[open] { animation: cb-rise 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.15); }
+@keyframes cb-rise { from { transform: translateY(40px); opacity: 0; } }
+
+/* the head is a piece of the bed: blue pad, white mesh, red lines */
+.cb-head {
+  position: relative;
+  padding: 24px 70px 22px 24px;
+  background:
+    linear-gradient(#e60046, #e60046) 0 100% / 100% 3px no-repeat,
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.1) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0 1px, transparent 1px 7px),
+    #0f23a0;
+  color: #fff;
+}
+.cb-head h2 {
+  margin: 0;
+  color: #fff;
+  font: italic 900 36px/0.92 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+}
+.cb-head p { margin: 10px 0 0; color: #fff; font-size: 15px; }
+.cb-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font: 400 28px/1 'Inter Tight', sans-serif;
+  cursor: pointer;
+}
+
+.cb-form { display: grid; gap: 16px; padding: 20px 24px 24px; }
+.cb-form[hidden], .cb-done[hidden], .cb-form [hidden] { display: none; }
+.cb-kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0; padding: 0; border: 0; }
+.cb-kinds label { position: relative; cursor: pointer; }
+.cb-kinds input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.cb-kinds span {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 6px;
+  border-radius: 12px;
+  background: #eef1fb;
+  text-align: center;
+  font: italic 900 19px/1 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+}
+.cb-kinds input:checked + span { background: #0f23a0; color: #fff; }
+.cb-kinds input:focus-visible + span { outline: 3px solid #1f4fd8; outline-offset: 2px; }
+.cb-about { margin: 0; font-size: 14px; color: #3b4570; }
+.cb-about b { color: #000f3c; }
+.cb-field { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
+.cb-field small { font-weight: 400; font-size: 13.5px; color: #3b4570; }
+.cb-field input,
+.cb-field textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1.5px solid #b9c1dc;
+  border-radius: 12px;
+  background: #fff;
+  color: #000f3c;
+  font: 400 16px/1.4 'Inter Tight', system-ui, sans-serif;
+}
+.cb-field textarea { min-height: 92px; resize: vertical; }
+.cb-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cb-trap { position: absolute; left: -9999px; }
+.cb-note { margin: 0; font-size: 13.5px; color: #3b4570; }
+.cb-error { margin: 0; font-weight: 600; color: #c4003c; }
+.cb-send,
+.cb-again {
+  height: 54px;
+  border: 0;
+  border-radius: 14px;
+  background: #e60046;
+  color: #fff;
+  font: italic 900 23px/1 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.cb-send:hover, .cb-again:hover { background: #000f3c; }
+.cb-send:disabled { background: #6d7597; cursor: default; }
+.cb-done { display: grid; gap: 14px; padding: 28px 24px; }
+.cb-done h3 { margin: 0; font: italic 900 40px/0.95 'Barlow Condensed', sans-serif; text-transform: uppercase; }
+.cb-done p { margin: 0; }
+
+/* above the menu bar on phones and tablets */
+@media (max-width: 1240px) { .cb-open { right: 14px; bottom: 90px; } }
+@media (max-width: 560px) {
+  .cb-open { height: 46px; padding: 0 14px 0 12px; gap: 8px; font-size: 18px; }
+  .cb-window { inset: auto 0 0; width: 100%; max-width: 100%; max-height: 92dvh; border-radius: 22px 22px 0 0; }
+}
+@media (prefers-reduced-motion: reduce) { .cb-window[open] { animation: none; } .cb-open { transition: none; } }
+@media print { .cb-open { display: none; } }

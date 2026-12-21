@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Inbox · Trampoline Athletes' Commission</title>
+<link rel="icon" type="image/svg+xml" href="/assets/logo/symbol.svg">
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/inbox.css">
+</head>
+<body>
+<header>
+  <a href="/" aria-label="Back to the site"><img src="/assets/logo/symbol.svg" alt="" width="52" height="52"></a>
+  <h1>Inbox</h1>
+  <p>Corrections, new data and feedback from athletes and the community.</p>
+</header>
+<main>
+  <form id="door" hidden>
+    <label for="key">Key of the commission</label>
+    <input id="key" type="password" autocomplete="current-password" required>
+    <button type="submit">Open</button>
+    <p id="door-error" role="alert"></p>
+  </form>
+  <div id="room" hidden>
+    <div id="filters" role="group" aria-label="Show"></div>
+    <ol id="items"></ol>
+    <button id="leave" type="button">Close the inbox on this device</button>
+  </div>
+</main>
+<script src="/assets/js/inbox.js"></script>
+</body>
+</html>

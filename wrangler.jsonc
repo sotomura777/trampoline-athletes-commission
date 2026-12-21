@@ -9,7 +9,12 @@
     // every page has a real address (/ranking, /athlete...) and all of them are served by index.html
     "not_found_handling": "single-page-application",
     "run_worker_first": ["/api/*"]
+  },
+  // Predictions and contributions are saved here (worker/store.js). The deploy creates the storage by itself.
+  "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }],
+  "vars": {
+    // SHA-256 of the key that opens /inbox. The key itself (random, 48 characters) is only with the commission.
+    "INBOX_KEY_HASH": "4ef223cdc2a41f6297a1fa28d5da20a14e13b62a65cfbbd0658db5d8c866a378"
   }
-  // Predictions are saved in Cloudflare D1. Once the database exists in the Cloudflare account, add:
-  // "d1_databases": [{ "binding": "DB", "database_name": "tac-predictions", "database_id": "<id from the dashboard>" }]
 }

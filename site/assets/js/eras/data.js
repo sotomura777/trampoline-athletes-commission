@@ -1,0 +1,183 @@
+// The fixed page of each era: how a routine was scored, what changed, the records, who won most and every European champion.
+// Individual trampoline, athletes of European federations. Champions: published lists of the Games, Worlds and Europeans.
+const KIND = {
+  O: ['Olympic Games', 'Olympic'],
+  W: ['World Championships', 'World'],
+  E: ['European Championships', 'European'],
+};
+const T = (year, kind, women, men) => ({
+  year,
+  kind,
+  women: women ? women.split(' & ') : [],
+  men: men ? men.split(' & ') : [],
+});
+const DATA = {
+  pioneer: {
+    score: [
+      ['D', 'Difficulty'],
+      ['E', 'Execution, out of 30'],
+    ],
+    changes: [
+      [1964, 'London hosts the first World Championships.'],
+      [1969, 'Paris hosts the first European Championships.'],
+      [1994, 'The 6×4 mm string bed becomes the standard.'],
+      [1998, 'The last year of the sport’s own international federation. Trampoline joins gymnastics.'],
+    ],
+    records: [],
+    titles: [
+      T(1969, 'E', 'Ute Czech, FRG', 'Paul Luxon, GBR'),
+      T(1971, 'E', 'Margarete Duell, FRG', 'Paul Luxon, GBR'),
+      T(1972, 'W', '', 'Paul Luxon, GBR'),
+      T(1973, 'E', 'Olga Starikova, URS', 'Richard Tison, FRA'),
+      T(1974, 'W', '', 'Richard Tison, FRA'),
+      T(1975, 'E', 'Svetlana Levina, URS', 'Evgeni Jakovenko, URS'),
+      T(1976, 'W', 'Svetlana Levina, URS', 'Evgeni Janes, URS & Richard Tison, FRA'),
+      T(1977, 'E', 'Victoria Belyayeva, URS', 'Evgeni Janes, URS'),
+      T(1978, 'W', 'Tatiana Anismova, URS', 'Evgeni Janes, URS'),
+      T(1979, 'E', 'Ludmilla Karpova, URS', 'Stewart Matthews, GBR'),
+      T(1980, 'W', 'Ruth Keller, SUI', 'Stewart Matthews, GBR'),
+      T(1981, 'E', 'Ruth Keller, SUI', 'Carl Furrer, GBR'),
+      T(1982, 'W', 'Ruth Keller, SUI', 'Carl Furrer, GBR'),
+      T(1983, 'E', 'Andrea Holmes, GBR & Susan Shotton, GBR', 'Igor Bogachev, URS'),
+      T(1984, 'W', 'Susan Shotton, GBR', 'Lionel Pioline, FRA'),
+      T(1985, 'E', 'Andrea Holmes, GBR', 'Vadim Krasnoshapka, URS'),
+      T(1986, 'W', 'Tatiana Lushina, URS', 'Lionel Pioline, FRA'),
+      T(1987, 'E', 'Elena Kolomejez, URS', 'Vadim Krasnoshapka, URS'),
+      T(1988, 'W', 'Rusudan Khoperia, URS', 'Vadim Krasnoshapka, URS'),
+      T(1989, 'E', 'Tatiana Lushina, URS', 'Alexander Moskalenko, URS'),
+      T(1990, 'W', 'Yelena Merkulova, URS', 'Alexander Moskalenko, URS'),
+      T(1991, 'E', 'Andrea Holmes, GBR', 'Alexander Moskalenko, URS'),
+      T(1992, 'W', 'Yelena Merkulova, RUS', 'Alexander Moskalenko, RUS'),
+      T(1993, 'E', 'Susan Challis, GBR', 'Fabrice Schwertz, FRA'),
+      T(1994, 'W', 'Irina Karavaeva, RUS', 'Alexander Moskalenko, RUS'),
+      T(1995, 'E', 'Irina Karavaeva, RUS', 'Dmitri Poliaroush, BLR'),
+      T(1996, 'W', 'Tatyana Kovaleva, RUS', 'Dmitri Poliaroush, BLR'),
+      T(1997, 'E', 'Galina Lebedeva, BLR', 'David Martin, FRA'),
+      T(1998, 'W', 'Irina Karavaeva, RUS', 'German Khnytchev, RUS'),
+      T(1998, 'E', 'Anna Dogonadze, GER', 'German Khnytchev, RUS'),
+      T(1999, 'W', 'Irina Karavaeva, RUS', 'Alexander Moskalenko, RUS'),
+    ],
+  },
+  dawn: {
+    score: [
+      ['D', 'Difficulty'],
+      ['E', 'Execution, out of 30'],
+    ],
+    changes: [
+      [2000, 'Trampoline becomes an Olympic event in Sydney.'],
+      [2010, 'The 4×4 mm string bed becomes the standard and athletes fly higher.'],
+    ],
+    records: [['score', '39.6', 'Anna Dogonadze, 2004', '41.7', 'Alexander Moskalenko, 2000']],
+    titles: [
+      T(2000, 'O', 'Irina Karavaeva, RUS', 'Alexander Moskalenko, RUS'),
+      T(2000, 'E', 'Irina Karavaeva, RUS', 'German Khnytchev, RUS'),
+      T(2001, 'W', 'Anna Dogonadze, GER', 'Alexander Moskalenko, RUS'),
+      T(2002, 'E', 'Natalia Chernova, RUS', 'Alexander Moskalenko, RUS'),
+      T(2003, 'W', '', 'Henrik Stehlik, GER'),
+      T(2004, 'O', 'Anna Dogonadze, GER', 'Yuriy Nikitin, UKR'),
+      T(2004, 'E', 'Irina Karavaeva, RUS', 'Yuriy Nikitin, UKR'),
+      T(2005, 'W', 'Irina Karavaeva, RUS', 'Alexander Rusakov, RUS'),
+      T(2006, 'E', 'Irina Karavaeva, RUS', 'Alexander Rusakov, RUS'),
+      T(2007, 'W', 'Irina Karavaeva, RUS', ''),
+      T(2008, 'E', 'Irina Karavaeva, RUS', 'Yuriy Nikitin, UKR'),
+      T(2010, 'E', 'Irina Karavaeva, RUS', 'Grégoire Pennes, FRA'),
+    ],
+  },
+  hangtime: {
+    score: [
+      ['D', 'Difficulty'],
+      ['E', 'Execution, out of 30'],
+      ['T', 'Time of flight, in seconds', 1],
+    ],
+    changes: [
+      [2011, 'Time of flight is added to the score.'],
+      [2013, 'The World Championships get a semifinal.'],
+      [2016, 'Until this year, only two skills of the first routine count for difficulty.'],
+    ],
+    records: [
+      ['score', '56.04', 'Bryony Page, 2016', '61.769', 'Dmitrii Ushakov, 2012'],
+      ['D', '15.0', 'Yana Pavlova and Pamela Clark, 2016', '17.5', 'Uladzislau Hancharou, 2016'],
+      ['E', '25.8', 'Nana Gogashvili, 2016', '25.8', 'Dmitrii Ushakov, 2016'],
+      ['T', '16.38', 'Luba Golovina, 2016', '18.04', 'Dmitrii Ushakov, 2016'],
+    ],
+    titles: [
+      T(2012, 'E', 'Tatsiana Piatrenia, BLR', 'Dmitrii Ushakov, RUS'),
+      T(2014, 'E', 'Hanna Harchonak, BLR', 'Uladzislau Hancharou, BLR'),
+      T(2016, 'E', 'Yana Pavlova, RUS', 'Uladzislau Hancharou, BLR'),
+      T(2016, 'O', '', 'Uladzislau Hancharou, BLR'),
+    ],
+  },
+  bullseye: {
+    score: [
+      ['D', 'Difficulty'],
+      ['E', 'Execution, now out of 20', 1],
+      ['H', 'Horizontal displacement, out of 10', 1],
+      ['T', 'Time of flight, in seconds'],
+    ],
+    changes: [
+      [2017, 'Every landing is measured. The closer to the cross, the more points.'],
+      [2017, 'Four skills of the first routine now count for difficulty.'],
+      [2021, 'The last year of the easier first routine.'],
+    ],
+    records: [
+      ['score', '57.635', 'Yana Pavlova, 2017', '62.505', 'Uladzislau Hancharou, 2021'],
+      ['D', '15.4', 'Yana Pavlova, 2018', '18.2', 'Ivan Litvinovich, 2021'],
+      ['E', '17.1', 'Maryia Makharynskaya, 2018', '17.0', 'Dmitrii Ushakov, 2018, and Andrew Stamp, 2019'],
+      ['T', '16.55', 'Luba Golovina, 2018', '18.035', 'Ivan Litvinovich, 2019'],
+      ['H', '9.9', 'Luba Golovina, 2021', '9.9', 'Allan Morante, 2021'],
+    ],
+    titles: [
+      T(2017, 'W', 'Tatsiana Piatrenia, BLR', ''),
+      T(2018, 'E', 'Yana Pavlova, RUS', 'Diogo Ganchinho, POR'),
+      T(2021, 'E', 'Iana Lebedeva, RUS', 'Aleh Rabtsau, BLR'),
+      T(2021, 'O', '', 'Ivan Litvinovich, BLR'),
+      T(2021, 'W', 'Bryony Page, GBR', ''),
+    ],
+  },
+  allout: {
+    score: [
+      ['D', 'Difficulty'],
+      ['E', 'Execution, out of 20'],
+      ['H', 'Horizontal displacement, out of 10'],
+      ['T', 'Time of flight, in seconds'],
+    ],
+    changes: [
+      [2022, 'The easier first routine is gone. Qualification is two free routines.'],
+      [2022, 'Only the better of the two counts.'],
+    ],
+    records: [
+      ['score', '57.03', 'Anzhela Bladtseva, 2024', '63.09', 'Ivan Litvinovich, 2024'],
+      ['D', '15.2', 'Bryony Page, 2023', '17.4', 'Benny Wizani, 2023, and David Franco, 2024'],
+      ['E', '17.9', 'Luba Golovina, 2022', '16.6', 'Tyler Cole-Dyer, 2022'],
+      ['T', '16.43', 'Luba Golovina, 2022', '17.67', 'Jorge Martin, 2023'],
+      ['H', '9.8', 'Diana Sarafova, 2022, and two more', '9.8', 'Fabian Vogel, 2022, and three more'],
+    ],
+    titles: [
+      T(2022, 'E', 'Bryony Page, GBR', 'Allan Morante, FRA'),
+      T(2023, 'W', 'Bryony Page, GBR', ''),
+      T(2024, 'E', 'Bryony Page, GBR', 'Pedro Ferreira, POR'),
+      T(2024, 'O', 'Bryony Page, GBR', 'Ivan Litvinovich, AIN'),
+    ],
+  },
+  quad: {
+    score: [
+      ['D', 'Difficulty, with new values', 1],
+      ['E', 'Execution, out of 20'],
+      ['H', 'Horizontal displacement, out of 10'],
+      ['T', 'Time of flight, in seconds'],
+    ],
+    changes: [
+      [2025, 'Double, triple and quadruple somersaults earn a bonus.'],
+      [2025, 'Two rounds of qualification, and a final that starts from zero.'],
+    ],
+    records: [
+      ['score', '58.81', 'Anzhela Bladtseva, 2026', '66.39', 'Ivan Litvinovich, 2025'],
+      ['D', '15.9', 'Anzhela Bladtseva, 2026', '24.3', 'Gabriel Albuquerque, 2026'],
+      ['E', '18.3', 'Iana Lebedeva, 2026', '18.2', 'Stanislau Yaskevich, 2026'],
+      ['T', '16.55', 'Mariia Mikhailova, 2026', '18.48', 'Ivan Litvinovich, 2026'],
+      ['H', '9.8', 'Isabelle Songhurst, 2026, and two more', '9.8', 'Oleksandr Ishchenko, 2026'],
+    ],
+    titles: [T(2026, 'E', 'Anzhela Bladtseva, AIN', 'Ivan Litvinovich, AIN'), T(2026, 'W', '', 'Ivan Litvinovich, BLR')],
+    open: 1,
+  },
+};

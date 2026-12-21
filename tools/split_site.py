@@ -44,7 +44,7 @@ html = re.sub(r'data:(image/(?:webp|jpeg|png));base64,([A-Za-z0-9+/=]+)', image,
 # ---- styles
 m = re.search(r'<style[^>]*>(.*?)</style>', html, flags=re.S)
 css = m.group(1).replace('@@IMG@@', '../img/')
-html = html[:m.start()] + '<link rel="stylesheet" href="assets/css/fonts.css"><link rel="stylesheet" href="assets/css/site.css">' + html[m.end():]
+html = html[:m.start()] + '<link rel="stylesheet" href="assets/css/fonts.css"><link rel="stylesheet" href="assets/css/site.css"><link rel="stylesheet" href="assets/css/contribute.css">' + html[m.end():]
 html = html.replace('@@IMG@@', 'assets/img/')
 write('assets/css/site.css', css.strip() + '\n')
 
@@ -72,7 +72,7 @@ assert 'Not sent yet' in html
 js = seo.rewrite_js(js)
 write('assets/js/site.js', js.strip() + '\n')
 m = re.search(r'<script>(.*?)</script>\s*</body>', html, flags=re.S)
-html = html[:m.start()] + '<script src="data/athletes.js"></script><script src="assets/js/site.js"></script>' + seo.body_tags() + '</body>' + html[m.end():]
+html = html[:m.start()] + '<script src="data/athletes.js"></script><script src="assets/js/site.js"></script><script src="assets/js/contribute.js"></script>' + seo.body_tags() + '</body>' + html[m.end():]
 assert '<script>' not in html
 
 # ---- head: fonts, icons, description
