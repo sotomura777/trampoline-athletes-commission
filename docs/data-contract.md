@@ -1,0 +1,52 @@
+# Data contract
+
+The shape of every file in `site/data/`. Whoever writes a file and whoever reads it both follow this page.
+Changing a shape means changing this page, the writer, the reader and the test in the same commit.
+
+## Rules for new files
+
+- JSON with named keys: `{"place": 3}`, never a list where the meaning depends on the position.
+- One file per statistic, 300 KB at most. What grows with the number of athletes is one small file per athlete: `site/data/athletes/<wg_id>.json`.
+- A page downloads only the files it draws.
+- Athletes are identified by `wg_id` and competitions by `event_id`. Names are only for display.
+- Every file says where it comes from and what it covers: `{"updated": "2026-12-21", "coverage": "...", "estimated": false, "rows": [...]}`.
+
+## Files
+
+| File | Written by | Read by |
+|---|---|---|
+| `site/data/athletes.js` | the prototype generator, then `tools/split_site.py` | `site/assets/js/site.js` |
+
+### `site/data/athletes.js` (to be retired)
+
+One 1.6 MB script that every page of `index.html` downloads whole. It predates the rules above. Do not add keys to it:
+a new statistic goes in a file of its own.
+
+It sets `window.TAC_DATA`. Lists are read by position; the order is written here because the code does not say it.
+`athlete index` is the position of the athlete in `A`. `null` means the source has no value.
+
+| Key | Content | Shape |
+|---|---|---|
+| `A` | Athletes of European federations | `[wg_id, name, country, "W" or "M", year of birth or 0, 1 if retired, length of the first name]` |
+| `C` | Competitions | `[year, index in F, name]` |
+| `F` | Families of competitions | text |
+| `K` | Categories | text |
+| `R` | Results, by athlete index | `[index in C, index in K, final place, final score, qualification place, qualification score]` |
+| `E` | Best marks at each Europeans, by `wg_id` | `[year, discipline, total, difficulty, execution, time of flight, horizontal displacement]` |
+| `M` | Best marks of each Europeans, by year + discipline + gender (`2016DMTM`) | `[total, difficulty, execution, time of flight, horizontal displacement]` |
+| `EB` | Best marks at the Europeans, all athletes | `[year, discipline, gender, name, country, total, difficulty, execution, time of flight, horizontal displacement, wg_id, 1 if the simple first routine, era]` |
+| `CN` | Country names, by code | text |
+| `EF` | Completed routines (estimate), by `wg_id` | `["y", "c" or "a" (year, cycle, all time), period, routines, completed, % completed, average of the completed]` |
+| `WS` | World Cup series titles, by `wg_id` | `[season, category]` |
+| `PB` | Personal bests by era, by `wg_id` | `[discipline, era, 1 if the simple first routine, mark, value, index in EVN, year, first letter of the phase]` |
+| `NR` | National records by era, by country | `[discipline, gender, era, 1 if the simple first routine, mark, value, wg_id, index in EVN, year]` |
+| `EVN` | Short competition names used by `PB` and `NR` | text |
+| `QT` | Times left out by the limit per country, by `wg_id` | `[year, competition, category, phase missed, place]` |
+| `RF` | Last five individual competitions, by `wg_id` | `[date, competition, city, place, phase, score]` |
+| `PK` | Power ranking, by year and category | `[wg_id, name, country, points]` first; the rest is defined in `site_home.py` of the generator |
+| `WR` | World Cup race | `{season, cats}`, defined in `site_race.py` |
+| `OQ` | Road to Paris 2024 | `{cats, rounds}`, defined in `site_olympic.py` |
+| `PV` | Preview of the next event | `{cats}`, defined in `site_preview.py` |
+| `PD` | Predictions: contests, categories and candidates | `{season, contests, cats, cands, candsEU, picks}`, defined in `site_predict.py` |
+
+`mark` in `PB` and `NR`: 0 total, 1 execution, 2 difficulty, 3 time of flight, 4 horizontal displacement.
