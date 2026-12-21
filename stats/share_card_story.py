@@ -8,7 +8,7 @@ def first_times(moments, earlier_finals, rules):
     earlier_finals = {(discipline, 'final' or 'medal'): year} from the official profiles: if that is earlier, we lack a result.
     """
     found = []
-    for discipline in {moment['discipline'] for moment in moments}:
+    for discipline in sorted({moment['discipline'] for moment in moments}):
         own = [moment for moment in moments if moment['individual'] and moment['discipline'] == discipline]
         finals = sorted((moment for moment in own if moment['final']), key=lambda moment: moment['date'])
         medals = [moment for moment in finals if moment['kind'] == 'medal']

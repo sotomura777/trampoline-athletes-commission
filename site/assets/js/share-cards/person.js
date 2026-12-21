@@ -8,7 +8,9 @@ const LIGHT = [255, 255, 255];
 const LONGEST_SIDE = 1600;
 let figureScript = null;
 
+// the animations of the page may have loaded the figure already, and it cannot be declared twice
 function loadFigure() {
+  if (typeof POSES !== 'undefined') return Promise.resolve();
   figureScript ||= new Promise((resolve, reject) => {
     const script = document.createElement('script');
     script.src = FIGURE_SCRIPT;
