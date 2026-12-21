@@ -339,7 +339,6 @@ draw()}
 {const pdGo=()=>{const P=D.PD,API='/api/predictions',LS=localStorage,el=id=>document.getElementById(id);if(P&&el('pdbody')){
 const tok=LS.getItem('tac_pd_token')||(()=>{const a=new Uint8Array(16);crypto.getRandomValues(a);const t=[...a].map(b=>b.toString(16).padStart(2,'0')).join('');LS.setItem('tac_pd_token',t);return t})();
 let mine=JSON.parse(LS.getItem('tac_pd_picks')||'{}'),sum={},cur=P.contests.find(c=>Date.parse(c.lock)>Date.now()&&c.kind==='event')||P.contests[0],cat=cur.cats[0],kind=cur.kinds[0],q='',note=null;
-const nick=el('pdnick');nick.value=LS.getItem('tac_pd_nick')||'';
 const key=(c,k,t)=>c.id+'|'+k+'|'+t,locked=c=>Date.parse(c.lock)<=Date.now(),MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],dd=s=>{const a=s.split('-');return +a[2]+' '+MON[a[1]-1]};
 const list=c=>c.europe?P.candsEU[cat]:P.cands[cat],who=(id)=>P.cands[cat].find(x=>x[0]===id)||P.candsEU[cat].find(x=>x[0]===id)||[id,'—',''];
 const json=r=>(r.headers.get('content-type')||'').includes('application/json')?r.json():Promise.reject(new Error('offline'));
@@ -363,15 +362,14 @@ const qi=el('pdq');qi.oninput=()=>{q=qi.value.trim().toLowerCase();const p=qi.se
 const sv=el('pdsave');if(sv)sv.onclick=save}
 function keep(){note=null;LS.setItem('tac_pd_picks',JSON.stringify(mine))}
 function say(t,c){note=c?[t,c]:null;const m=el('pdmsg');m.textContent=t;m.className='pd-msg '+(c||'')}
-function save(){const nm=nick.value.trim(),todo=cur.kind==='series'?cur.cats.map(c=>[c,'champion']).filter(z=>(mine[key(cur,z[0],z[1])]||[]).length):[[cat,kind]];
-if(!/^[\p{L}\p{N} _.-]{3,20}$/u.test(nm)){say('Choose a nickname of 3 to 20 letters or numbers first.','err');nick.focus();return}
+function save(){const todo=cur.kind==='series'?cur.cats.map(c=>[c,'champion']).filter(z=>(mine[key(cur,z[0],z[1])]||[]).length):[[cat,kind]];
 const bad=todo.find(z=>(mine[key(cur,z[0],z[1])]||[]).length!==P.picks[z[1]]);if(!todo.length||bad){say(`Pick ${P.picks[kind]} athletes before saving.`,'err');return}
-LS.setItem('tac_pd_nick',nm);say('Saving…');
-Promise.all(todo.map(z=>fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:tok,nickname:nm,contest:cur.id,category:z[0],kind:z[1],picks:mine[key(cur,z[0],z[1])]})}).then(r=>json(r).then(j=>r.ok?j:Promise.reject(new Error(j.error||'error'))))))
+say('Saving…');
+Promise.all(todo.map(z=>fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:tok,contest:cur.id,category:z[0],kind:z[1],picks:mine[key(cur,z[0],z[1])]})}).then(r=>json(r).then(j=>r.ok?j:Promise.reject(new Error(j.error||'error'))))))
 .then(()=>{say('Saved. You can change your picks until the competition starts.','ok');loadSum()})
 .catch(e=>say(e.message==='offline'?'Saving opens very soon. Your picks are kept on this device.':e.message,'err'))}
 tabs();draw();loadSum();
-fetch(API+'/mine',{headers:{'x-player-token':tok}}).then(json).then(m=>{if(m.nickname&&!nick.value)nick.value=m.nickname;(m.picks||[]).forEach(p=>{mine[p.contest+'|'+p.category+'|'+p.kind]=p.picks});keep();draw()}).catch(()=>{})}};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',pdGo):setTimeout(pdGo)}
+fetch(API+'/mine',{headers:{'x-player-token':tok}}).then(json).then(m=>{(m.picks||[]).forEach(p=>{mine[p.contest+'|'+p.category+'|'+p.kind]=p.picks});keep();draw()}).catch(()=>{})}};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',pdGo):setTimeout(pdGo)}
 
 /* live streams: state of each competition by today's date */
 {const day=864e5,n=new Date(),T=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime(),P=s=>{const a=s.split('-');return new Date(+a[0],a[1]-1,+a[2]).getTime()};

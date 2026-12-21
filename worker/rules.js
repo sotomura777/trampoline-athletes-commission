@@ -1,22 +1,14 @@
 // Checks for one prediction sent by the Predictions page. Pure functions: no database, no network.
 // The list of competitions, categories and candidates comes from contests.json, written by the site generator.
 
-export const NICKNAME = /^[\p{L}\p{N} _.-]{3,20}$/u;
 export const TOKEN = /^[0-9a-f]{32}$/;
-export const LIMITS = { bodyBytes: 4096, writesPerDay: 80, newPlayersPerDay: 5 };
-
-export function nicknameKey(nickname) {
-  return nickname.normalize('NFKC').trim().toLowerCase().replace(/\s+/g, ' ');
-}
+export const LIMITS = { bodyBytes: 4096, writesPerDay: 80, newDevicesPerDay: 5 };
 
 // Returns an error message for the person, or null when the prediction can be saved.
 export function checkPrediction(config, body, now) {
   if (!body || typeof body !== 'object') return 'Nothing was sent.';
-  const { token, nickname, contest, category, kind, picks } = body;
+  const { token, contest, category, kind, picks } = body;
   if (typeof token !== 'string' || !TOKEN.test(token)) return 'This device has no valid key. Reload the page.';
-  if (typeof nickname !== 'string' || !NICKNAME.test(nickname.trim())) {
-    return 'Choose a nickname of 3 to 20 letters or numbers.';
-  }
   const c = config.contests[contest];
   if (!c) return 'Unknown competition.';
   if (now >= Date.parse(c.lock)) return 'This competition has started: picks are locked.';
