@@ -104,3 +104,10 @@ export async function brand(ctx, x, y, colour = '#fff') {
   ctx.fillText('TRAMPOLINE', x + 34, y + 11.5);
   ctx.fillText("ATHLETES' COMMISSION", x + 34, y + 25);
 }
+
+// The address of the site at the bottom of every card, with the credit of the photo under it.
+export function footer(ctx, note = '') {
+  const official = document.querySelector('link[rel="canonical"]')?.href || window.location.href;
+  smallText(ctx, new URL(official).host, 22, 621, { size: 10.5, weight: 700 });
+  if (note) smallText(ctx, note, 22, 633, { size: 8 });
+}

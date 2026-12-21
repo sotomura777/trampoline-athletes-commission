@@ -67,3 +67,26 @@ def test_every_moment_can_be_drawn(athletes):
 def test_words():
     assert [ordinal(place) for place in (1, 2, 3, 11, 22)] == ['1st', '2nd', '3rd', '11th', '22nd']
     assert person('ALBUQUERQUE Gabriel') == 'Gabriel Albuquerque'
+
+
+def test_first_medal_is_the_individual_one(athletes):
+    first = moment(athletes, PEDRO_FERREIRA, 'first-medal-tra')
+    assert (first['label'], first['event']) == ('First individual medal', 'European Championships 2024, Guimaraes')
+
+
+def test_season_in_numbers(athletes):
+    season = athletes[GABRIEL_ALBUQUERQUE]['season']
+    assert (season['year'], season['competitions'], season['finals'], season['medals']) == (2026, 6, 6, 3)
+    assert season['best_score'] == '65.90'
+
+
+def test_pair_has_the_partner_of_that_day(athletes):
+    partners = {item['event']: item['partner']['last'] for item in athletes[PEDRO_FERREIRA]['pairs'] if item['value'] == '3rd'}
+    assert partners['World Cup 2026, Cottbus'] == 'Abreu'
+
+
+def test_button_offers_the_latest_moment(athletes):
+    assert athletes[GABRIEL_ALBUQUERQUE]['highlight'] == {'moment': 'record-difficulty', 'button': 'Share the world record'}
+    for card in athletes.values():
+        if card['highlight']:
+            assert card['highlight']['moment'] in {item['id'] for item in card['moments']}

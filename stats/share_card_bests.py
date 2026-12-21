@@ -17,17 +17,18 @@ def era_of_year(db):
                            'UNION SELECT DISTINCT year, code_era FROM europeans_qualification_routines'))
 
 
-def european_cities(db):
-    rows = db.execute("SELECT DISTINCT year, city FROM event_results WHERE level = 'senior' "
+def european_events(db):
+    rows = db.execute("SELECT DISTINCT year, city, start FROM event_results WHERE level = 'senior' "
                       "AND event LIKE '%European Championships%'")
-    return {row['year']: row['city'] for row in rows}
+    return {row['year']: (row['city'], row['start']) for row in rows}
 
 
 def routine_rows(db):
     """Routines and passes with components: free ones only, completed ones only."""
-    yield from db.execute("SELECT m.*, (SELECT city FROM event_results e WHERE e.event_id = m.event_id LIMIT 1) AS city "
+    yield from db.execute("SELECT m.*, m.date AS start, "
+                          '(SELECT city FROM event_results e WHERE e.event_id = m.event_id LIMIT 1) AS city '
                           'FROM major_routines m WHERE completed = 1 AND compulsory = 0 AND wg_id IS NOT NULL')
-    yield from db.execute("SELECT *, 'European Championships' AS event, NULL AS city FROM europeans_qualification_routines "
+    yield from db.execute("SELECT *, 'European Championships' AS event, NULL AS city, NULL AS start FROM europeans_qualification_routines "
                           "WHERE discipline IN ('DMT', 'TUM') AND wg_id IS NOT NULL AND total > 0")
 
 
@@ -36,22 +37,26 @@ def performances(db, rules):
     limits = rules['plausible_maximum']
     left_out = {(row['wg_id'], row['year'], row['metric']) for row in rules['left_out']}
     eras = era_of_year(db)
-    cities = european_cities(db)
+    europeans = european_events(db)
     found = []
 
-    def add(wg_id, discipline, metric, value, year, event, city):
+    def add(wg_id, discipline, metric, value, row, place):
         if value is None or value <= 0 or value > limits[discipline].get(metric, 0):
             return
+        year = row['year']
         if (wg_id, year, metric) in left_out:
             return
         found.append({'wg_id': wg_id, 'discipline': discipline, 'metric': metric, 'value': round(value, 3),
-                      'year': year, 'era': eras[year], 'event': event, 'city': city})
+                      'year': year, 'era': eras[year], 'event': row['event'],
+                      'city': place[0], 'date': place[1]})
 
     for row in routine_rows(db):
-        city = row['city'] or (cities.get(row['year']) if 'European Championships' in row['event'] else None)
+        place = row['city'], row['start']
+        if not row['city'] and 'European Championships' in row['event']:
+            place = europeans.get(row['year'], (None, None))
         for metric, column in METRIC_COLUMNS.items():
             if metric in rules['metrics'][row['discipline']] and column in row.keys():
-                add(int(row['wg_id']), row['discipline'], metric, row[column], row['year'], row['event'], city)
+                add(int(row['wg_id']), row['discipline'], metric, row[column], row, place)
 
     # since this year the score of a phase is the score of one routine, so World Cup qualifications count too
     for row in db.execute("SELECT * FROM event_results WHERE level = 'senior' AND year >= ? AND wg_ids NOT LIKE '%|%'",
@@ -61,7 +66,7 @@ def performances(db, rules):
             continue
         phases = ['score_semifinal', 'score_final'] + (['score_qualif'] if discipline == 'TRA' else [])
         for phase in phases:
-            add(int(row['wg_ids']), discipline, 'score', row[phase], row['year'], row['event'], row['city'])
+            add(int(row['wg_ids']), discipline, 'score', row[phase], row, (row['city'], row['start']))
     return found
 
 
@@ -118,6 +123,7 @@ def moments(wg_id, top, national, rules, taken):
                 'caption': meta['caption'],
                 'event': city_title(competition_title(item['event'], rules), item['year'], item['city']),
                 'era': item['era'].replace('-', '–'),
+                'date': item['date'],
             })
     return sorted(out, key=lambda moment: moment['kind'] != 'national_best')
 

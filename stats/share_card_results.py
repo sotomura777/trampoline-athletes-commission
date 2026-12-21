@@ -1,4 +1,4 @@
-"""Results worth posting: the latest individual results, and the best medals of a career."""
+"""Results worth posting: the latest individual results, the best medals of a career and the synchronised pairs."""
 import re
 from collections import defaultdict
 
@@ -73,6 +73,24 @@ def caption(row, gender, kind, wg_id, score, rules):
     return text
 
 
+def partner_of(row, wg_id):
+    for name, other in zip(row['gymnasts'].split(' / '), row['wg_ids'].split('|')):
+        if other.isdigit() and int(other) != wg_id:
+            words = name.split()
+            return {'id': other, 'first': ' '.join(word for word in words if not word.isupper()),
+                    'last': ' '.join(word.title() for word in words if word.isupper()), 'country': row['country']}
+    return None
+
+
+def single_scores(row, kind, rules):
+    """The scores of single routines in this competition, for the best score of the season."""
+    if row['year'] < rules['single_routine_scores_from'] or kind not in INDIVIDUAL:
+        return []
+    phases = ['score_semifinal', 'score_final'] + (['score_qualif'] if kind == 'Individual' else [])
+    limit = rules['plausible_maximum'][EVENT_NAMES[kind][0]]['score']
+    return [row[phase] for phase in phases if row[phase] and row[phase] <= limit]
+
+
 def as_moment(row, wg_id, rules):
     gender, _, kind = row['category'].partition(' ')
     reached = last_phase(row)
@@ -84,7 +102,7 @@ def as_moment(row, wg_id, rules):
     event_order = 'olympic' if kind == 'Individual' else 'other'
     if medal:
         label = rule['champion'] if place == 1 and rule else MEDALS[place]
-    return {
+    moment = {
         'id': f"{row['event_id']}-{row['category']}".lower().replace(' ', '-'),
         'kind': 'medal' if medal else 'result',
         'discipline': EVENT_NAMES[kind][0],
@@ -95,24 +113,36 @@ def as_moment(row, wg_id, rules):
         'place': place,
         'individual': kind in INDIVIDUAL,
         'importance': rule['importance'][event_order] if rule else len(rules['competitions']),
+        'date': row['start'],
+        'final': phase == 'final',
+        'scores': single_scores(row, kind, rules),
     }
+    if kind == 'Synchro':
+        moment['partner'] = partner_of(row, wg_id)
+    return moment
 
 
 def choose(moments, rules):
-    """The latest individual results, then the best medals of the career that are not among them."""
+    """The latest individual results, the latest medals of any kind, then the best medals of the career."""
     latest = [moment for moment in moments if moment['individual']][:rules['recent_results']]
     medals = [moment for moment in moments if moment['kind'] == 'medal' and moment not in latest]
+    recent_medals, medals = medals[:rules['recent_medals']], medals[rules['recent_medals']:]
     medals.sort(key=lambda moment: (moment['importance'], not moment['individual'], moment['place']))
-    hidden = ('place', 'individual', 'importance')
-    return [{key: value for key, value in moment.items() if key not in hidden}
-            for moment in latest + medals[:rules['best_medals']]]
+    return latest + recent_medals + medals[:rules['best_medals']]
+
+
+def choose_pairs(moments, rules):
+    """The latest synchronised results, with the partner of that day."""
+    pairs = [moment for moment in moments if moment.get('partner')][:rules['recent_pairs']]
+    return [{**moment, 'caption': moment['caption'].partition(' with ')[0]} for moment in pairs]
 
 
 def by_athlete(db, rules):
+    """Every senior result of each athlete, the latest first."""
     found = defaultdict(list)
     for row in db.execute("SELECT * FROM event_results WHERE level = 'senior' AND wg_ids IS NOT NULL ORDER BY start DESC"):
         for wg_id in {int(part) for part in str(row['wg_ids']).split('|') if part.isdigit()}:
             moment = as_moment(row, wg_id, rules)
             if moment:
                 found[wg_id].append(moment)
-    return {wg_id: choose(moments, rules) for wg_id, moments in found.items()}
+    return found

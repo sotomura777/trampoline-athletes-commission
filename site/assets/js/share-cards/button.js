@@ -8,6 +8,17 @@ function addStyles() {
   document.head.append(link);
 }
 
+// the button names the latest moment of the athlete, when there is one
+async function nameButton(button, id) {
+  const answer = await fetch(`/data/share_cards/${id}.json`);
+  if (!answer.ok) {
+    button.remove();
+    return;
+  }
+  const { highlight } = await answer.json();
+  if (highlight) button.textContent = highlight.button;
+}
+
 async function open(button, id) {
   button.disabled = true;
   try {
@@ -31,6 +42,7 @@ async function addButton() {
   button.setAttribute('aria-haspopup', 'dialog');
   button.addEventListener('click', () => open(button, id));
   profile.before(button);
+  nameButton(button, id).catch(() => {});
 }
 
 if (holder) {

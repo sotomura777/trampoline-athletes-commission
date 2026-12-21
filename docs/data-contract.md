@@ -85,6 +85,7 @@ choose a rival; the small one is loaded when the card of that athlete is opened.
 | Key | What it is |
 |---|---|
 | `season` | Year of the latest World Cup series |
+| `final_places` | Places in a final |
 | `metrics[discipline][metric]` | `name`, `caption` and `decimals` of each measure |
 | `athletes[wg_id]` | One athlete, European federations only |
 
@@ -96,7 +97,13 @@ An athlete has `first`, `last`, `country`, `country_name`, `gender` (`male`, `fe
 
 The small file has `moments`: what can go on a card, the most important first. Each has `id`, `kind` (`world_record`, `national_best`,
 `personal_best`, `medal`, `result`), `discipline`, `label`, `value` (ready to show), `caption` and `event`.
-Bests also have `metric` and `era`.
+Bests also have `metric` and `era`. `first_final` and `first_medal` are the first individual ones in our results since 2018, left out
+when the official profile shows an earlier one. The small file also has:
+
+- `pairs`: the latest synchronised results, shaped like a moment, with `partner` (`id`, `first`, `last`, `country`).
+- `season` (or `null`): the individual event in the latest year: `year`, `competitions`, `finals`, `medals`, `other_medals` (synchro and
+  teams) and, when there is one, `best_score` and `best_result` (`value`, `event`).
+- `highlight` (or `null`): the `moment` (its `id`) of the last weeks to share now, and the words of the `button`.
 
 What the bests cover: scores from every semifinal, final and (trampoline, since 2022) qualification we hold; difficulty, execution and
 time of flight only from qualifications of the World Championships and European Championships. Double mini and tumbling components

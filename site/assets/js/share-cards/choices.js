@@ -59,10 +59,16 @@ export function sharedMeasures(card, rival, data) {
 
 export function rivalsOf(id, data) {
   const card = data.athletes[id];
+  return listed(id, data, (other) => other.gender === card.gender && sharedMeasures(card, other, data).length);
+}
+
+// Anyone from trampoline can be the partner: pairs change from one competition to the next, and there is mixed synchro.
+export const partnersOf = (id, data) => listed(id, data, (other) => other.discipline === 'TRA' || other.bests.TRA);
+
+function listed(id, data, accepts) {
   const used = new Map();
   return Object.entries(data.athletes)
-    .filter(([otherId, other]) => otherId !== String(id) && other.gender === card.gender
-      && sharedMeasures(card, other, data).length)
+    .filter(([otherId, other]) => otherId !== String(id) && accepts(other))
     .map(([otherId, other]) => {
       const name = `${fullName(other)} (${other.country})`;
       const repeated = used.has(name);
@@ -70,6 +76,14 @@ export function rivalsOf(id, data) {
       return { id: otherId, card: other, label: repeated ? `${name} ${otherId}` : name };
     })
     .sort((one, other) => one.label.localeCompare(other.label));
+}
+
+// The partner of a result we hold comes with a name and a country; the drawing also needs to know woman or man.
+export function withPartnerGender(moment, card, data) {
+  const known = data.athletes[moment.partner.id]?.gender || moment.partner.gender;
+  const other = card.gender === 'male' ? 'female' : 'male';
+  const gender = known || (moment.caption.startsWith('mixed') ? other : card.gender);
+  return { ...moment, partner: { ...moment.partner, gender } };
 }
 
 // The rival suggested first: the closest one on the first measure they share.
@@ -92,6 +106,9 @@ export function ordinal(place) {
 export function ownResult({ measure, value, event }, card, data) {
   const typed = value.trim().replace(',', '.');
   const base = { kind: 'own', discipline: card.discipline, event: event.trim() };
+  if (measure === 'final') {
+    return { ...base, label: 'Into the final', value: `Top ${data.final_places}`, caption: 'in the final' };
+  }
   if (measure === 'place') {
     if (!/^[1-9]\d?$/.test(typed)) return null;
     return { ...base, label: 'New result', value: ordinal(Number(typed)), caption: 'place at the competition' };

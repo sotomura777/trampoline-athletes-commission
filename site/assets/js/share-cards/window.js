@@ -1,60 +1,22 @@
 // The share window: choose a card, choose what goes on it, share it or save it.
 import { CARDS } from './cards.js';
+import { MARKUP } from './markup.js';
 import { EXPORT_SCALE, HEIGHT, WIDTH, loadFonts } from './kit.js';
 import { printPhoto } from './person.js';
 import {
-  OWN_RESULT, closestRival, fileName, fullName, headlineStats, ownResult, rivalsOf, sharedMeasures,
+  OWN_RESULT, closestRival, fileName, fullName, headlineStats, ownResult, partnersOf, rivalsOf, sharedMeasures,
+  withPartnerGender,
 } from './choices.js';
 
 const DATA_FILE = '/data/share_cards.json';
 const PHOTO_FILE = '/data/photos.json';
 const momentsFile = (id) => `/data/share_cards/${id}.json`;
-const tabs = Object.entries(CARDS)
-  .map(([id, kind]) => `<label><input type="radio" name="card" value="${id}"><span>${kind.name}</span></label>`)
-  .join('');
-
-const MARKUP = `
-  <form class="sk-form" method="dialog">
-    <div class="sk-view"><canvas width="${WIDTH * EXPORT_SCALE}" height="${HEIGHT * EXPORT_SCALE}" role="img"></canvas></div>
-    <div class="sk-side">
-      <button class="sk-close" type="submit" aria-label="Close">×</button>
-      <h2></h2>
-      <fieldset class="sk-tabs" aria-label="Card">${tabs}</fieldset>
-      <label class="sk-field" data-for="number flight"><span>What to show</span><select name="moment"></select></label>
-      <div class="sk-own" data-for="own">
-        <label class="sk-field"><span>Measure</span><select name="measure"></select></label>
-        <label class="sk-field"><span>Value</span><input name="value" inputmode="decimal" maxlength="6" autocomplete="off"></label>
-        <label class="sk-field sk-wide"><span>Competition</span>
-          <input name="event" maxlength="40" autocomplete="off" placeholder="World Cup 2027, Baku"></label>
-        <p class="sk-note sk-wide">The card says "Entered by the athlete" until the result is in our database.</p>
-      </div>
-      <label class="sk-field" data-for="duel"><span>Against</span>
-        <input name="rival" list="sk-rivals" autocomplete="off"><datalist id="sk-rivals"></datalist></label>
-      <label class="sk-field" data-for="duel"><span>Compare</span><select name="compare"></select></label>
-      <div class="sk-photo" data-for="select flight">
-        <label class="sk-file"><input type="file" name="photo" accept="image/*"><span>Add your photo</span></label>
-        <button class="sk-plain" type="button" data-do="remove">Remove photo</button>
-        <label class="sk-field sk-zoom"><span>Zoom</span>
-          <input type="range" name="zoom" min="1" max="3" step="0.02" value="1"></label>
-        <p class="sk-note">Your photo stays on your device. Drag the card to move it.</p>
-      </div>
-      <p class="sk-error" role="alert"></p>
-      <div class="sk-actions">
-        <button class="sk-main" type="button" data-do="share">Share</button>
-        <button class="sk-main sk-second" type="button" data-do="save">Save image</button>
-      </div>
-      <p class="sk-note">Scores come from the official results we hold. Difficulty, execution and time of flight come only from
-        qualifications of the World Championships and European Championships. Bests belong to one era of the rules.
-        Something missing? Use "Fix or add data".</p>
-    </div>
-  </form>`;
-
 let dataPromise = null;
 let dialog = null;
 let data = null;
 let blob = null;
 let drawing = 0;
-const state = { id: null, photo: null, frame: { zoom: 1, x: 0, y: 0 }, rivals: [] };
+const state = { id: null, photo: null, frame: { zoom: 1, x: 0, y: 0 }, rivals: [], partners: [] };
 
 const find = (selector) => dialog.querySelector(selector);
 const field = (name) => find('form').elements[name];
@@ -78,10 +40,27 @@ function fillSelect(name, options) {
   field(name).replaceChildren(...options.map(([value, label]) => new Option(label, value)));
 }
 
+const typedResult = () => ownResult(
+  { measure: field('measure').value, value: field('value').value, event: field('event').value },
+  card(),
+  data,
+);
+
+// the result on the card: one of ours, or the one the athlete typed
 function currentMoment() {
-  if (field('moment').value !== OWN_RESULT) return card().moments.find((moment) => moment.id === field('moment').value);
-  const typed = { measure: field('measure').value, value: field('value').value, event: field('event').value };
-  return ownResult(typed, card(), data);
+  const kind = field('card').value;
+  const list = kind === 'pair' ? 'pairs' : 'moments';
+  const chosen = field(kind === 'pair' ? 'pair' : 'moment').value;
+  if (chosen !== OWN_RESULT) {
+    const moment = card()[list].find((one) => one.id === chosen);
+    return kind === 'pair' && moment ? withPartnerGender(moment, card(), data) : moment;
+  }
+  const typed = typedResult();
+  if (kind !== 'pair') return typed;
+  const partner = state.partners.find((other) => other.label === field('partner').value)?.card;
+  if (!typed || !partner) return null;
+  const label = typed.label === 'New personal best' ? 'New result' : typed.label;
+  return { ...typed, label, caption: 'synchronised trampoline', partner };
 }
 
 function currentRival() {
@@ -98,11 +77,14 @@ function updateMeasures() {
 
 function showFields() {
   const kind = field('card').value;
-  const own = ['number', 'flight'].includes(kind) && field('moment').value === OWN_RESULT;
+  const own = (['number', 'flight'].includes(kind) && field('moment').value === OWN_RESULT)
+    || (kind === 'pair' && field('pair').value === OWN_RESULT);
   dialog.querySelectorAll('[data-for]').forEach((part) => {
     const uses = part.dataset.for.split(' ');
-    part.hidden = !(uses.includes(kind) || (own && uses.includes('own')));
+    const wanted = uses.includes(kind) || (own && (uses.includes('own') || uses.includes(`own${kind}`)));
+    part.hidden = !wanted;
   });
+  find('[data-typed]').hidden = field('measure').value === 'final';
   const withPhoto = Boolean(state.photo);
   find('.sk-zoom').hidden = !withPhoto;
   find('[data-do="remove"]').hidden = !withPhoto;
@@ -112,6 +94,7 @@ function showFields() {
 
 // what is missing before this card can be drawn, or nothing
 function missing(kind, moment, rival) {
+  if (kind === 'pair' && !moment) return 'Pick your partner from the list and type your result.';
   if (['number', 'flight'].includes(kind) && !moment) return 'Type the value of your new result.';
   if (kind === 'duel' && !rival) return 'Pick an athlete from the list.';
   return '';
@@ -249,6 +232,36 @@ function create() {
   dragPhoto();
 }
 
+function fillList(selector, people) {
+  find(selector).replaceChildren(...people.map((person) => new Option('', person.label)));
+}
+
+function fillChoices(id) {
+  const own = [OWN_RESULT, 'My new result, not on the site yet'];
+  const { moments, pairs, highlight, season } = card();
+  fillSelect('moment', [
+    ...moments.map((moment) => [moment.id, `${moment.label}: ${moment.value}, ${momentDetail(moment)}`]),
+    own,
+  ]);
+  if (highlight) field('moment').value = highlight.moment;
+  fillSelect('pair', [...pairs.map((one) => [one.id, `${one.value} with ${fullName(one.partner)}, ${one.event}`]), own]);
+  const shared = pairs.find((one) => one.id === highlight?.moment);
+  if (shared) field('pair').value = shared.id;
+  const metrics = Object.entries(data.metrics[card().discipline]).map(([metric, meta]) => [metric, meta.name]);
+  fillSelect('measure', [['final', 'I am in the final'], ['place', 'Place'], ...metrics]);
+  state.rivals = rivalsOf(id, data);
+  state.partners = partnersOf(id, data);
+  fillList('#sk-rivals', state.rivals);
+  fillList('#sk-partners', state.partners);
+  field('rival').value = closestRival(id, state.rivals, data)?.label || '';
+  updateMeasures();
+  const tab = (kind) => find(`input[value="${kind}"]`).closest('label');
+  tab('duel').hidden = !state.rivals.length;
+  tab('pair').hidden = !pairs.length && card().discipline !== 'TRA';
+  tab('season').hidden = !season;
+  find('input[value="number"]').checked = true;
+}
+
 export async function openWindow(id) {
   data = await loadData();
   const [own, photos] = await Promise.all([readJson(momentsFile(id)), readJson(PHOTO_FILE).catch(() => ({}))]);
@@ -260,18 +273,7 @@ export async function openWindow(id) {
     resetFrame();
     find('form').reset();
     find('h2').textContent = fullName(card());
-    fillSelect('moment', [
-      ...card().moments.map((moment) => [moment.id, `${moment.label}: ${moment.value}, ${momentDetail(moment)}`]),
-      [OWN_RESULT, 'My new result, not on the site yet'],
-    ]);
-    const metrics = Object.entries(data.metrics[card().discipline]);
-    fillSelect('measure', [...metrics.map(([metric, meta]) => [metric, meta.name]), ['place', 'Place']]);
-    state.rivals = rivalsOf(id, data);
-    find('datalist').replaceChildren(...state.rivals.map((rival) => new Option('', rival.label)));
-    field('rival').value = closestRival(id, state.rivals, data)?.label || '';
-    updateMeasures();
-    find('input[value="duel"]').closest('label').hidden = !state.rivals.length;
-    find('input[value="number"]').checked = true;
+    fillChoices(id);
   }
   dialog.showModal();
   await redraw();

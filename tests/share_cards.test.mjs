@@ -37,3 +37,13 @@ test('rivals have the same gender, discipline and era', () => {
 test('file names have no accents or spaces', () => {
   assert.equal(choices.fileName({ first: 'Zoé', last: 'De Sá' }, 'number'), 'zoe-de-sa-number.png');
 });
+
+test('an athlete can say they are in the final before it happens', () => {
+  const moment = choices.ownResult({ measure: 'final', value: '', event: 'World Cup 2027' }, gabriel, data);
+  assert.deepEqual([moment.label, moment.value], ['Into the final', 'Top 8']);
+});
+
+test('the partner of a mixed pair is drawn as the other gender when we do not know them', () => {
+  const mixed = { caption: "mixed synchronised trampoline", partner: { id: '0', first: 'A', last: 'B' } };
+  assert.equal(choices.withPartnerGender(mixed, gabriel, data).partner.gender, 'female');
+});

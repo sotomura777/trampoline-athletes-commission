@@ -4,11 +4,14 @@ Writes site/data/share_cards.json (everybody, to compare) and site/data/share_ca
 Their shape is in docs/data-contract.md, the decisions in database/rules/share_cards.json.
 """
 from collections import Counter
+from datetime import date
 
-from stats import common, share_card_bests as bests, share_card_results as results
+from stats import common, share_card_bests as bests, share_card_results as results, share_card_story as story
 
 FILE = 'share_cards.json'
 FOLDER = 'share_cards'
+OWN_FILE = ('moments', 'pairs', 'season', 'highlight')
+ONLY_HERE = ('place', 'individual', 'importance', 'date', 'final', 'scores')
 
 
 def names(row):
@@ -32,6 +35,7 @@ def record_moments(wg_id, records, rules):
             'value': f"{float(record['value']):.{decimals}f}",
             'caption': record['caption'],
             'event': record['event'],
+            'date': record['date'],
         })
     return moments
 
@@ -46,7 +50,17 @@ def series_points(db):
     }
 
 
-def athlete_card(row, moments, own_bests, points):
+def shown(moments):
+    return [{key: value for key, value in moment.items() if key not in ONLY_HERE} for moment in moments]
+
+
+def last_day(db):
+    row = db.execute("SELECT max(start) FROM event_results WHERE level = 'senior' "
+                     "AND category IN ('Men Individual', 'Women Individual')").fetchone()
+    return date.fromisoformat(row[0])
+
+
+def athlete_card(row, moments, own_bests, points, everything, rules, latest_day):
     first, last = names(row)
     disciplines = Counter(moment['discipline'] for moment in moments)
     main = disciplines.most_common(1)[0][0]
@@ -60,8 +74,11 @@ def athlete_card(row, moments, own_bests, points):
         'country_name': row['country_name'],
         'gender': row['gender'],
         'discipline': main,
-        'moments': moments,
+        'moments': shown(moments),
         'bests': own_bests,
+        'pairs': shown(results.choose_pairs(everything, rules)),
+        'season': story.season(everything, main, rules['metrics'][main]['score']['decimals']),
+        'highlight': story.highlight(moments, latest_day, rules),
     }
     if points is not None:
         card['series_points'] = points
@@ -78,6 +95,9 @@ def collect(db):
     records = common.rule_rows('world_records.csv')
     for record in records:
         record['event'] = results.event_title(db, int(record['event_id']), rules)
+        record['date'] = db.execute('SELECT start FROM event_results WHERE event_id = ?', (record['event_id'],)).fetchone()[0]
+    profile_finals = story.profile_finals(db)
+    latest_day = last_day(db)
     season, points = series_points(db)
     event_of = {'TRA': 'Individual', 'DMT': 'Double-Mini', 'TUM': 'Tumbling'}
 
@@ -88,7 +108,9 @@ def collect(db):
             continue
         special = record_moments(wg_id, records, rules)
         taken = {(moment['discipline'], moment['metric']) for moment in special}
-        moments = special + bests.moments(wg_id, top, national, rules, taken) + own_results.get(wg_id, [])
+        everything = own_results.get(wg_id, [])
+        moments = (special + story.first_times(everything, profile_finals.get(wg_id, {}), rules)
+                   + bests.moments(wg_id, top, national, rules, taken) + results.choose(everything, rules))
         if not moments:
             continue
         gender = 'Men' if row['gender'] == 'male' else 'Women'
@@ -96,8 +118,8 @@ def collect(db):
                   for code in event_of]
         athletes[wg_id] = athlete_card(
             row, moments, bests.for_duel(wg_id, top, rules),
-            next((value for value in ranked if value is not None), None))
-    return {'season': int(season), 'metrics': rules['metrics'], 'athletes': athletes}
+            next((value for value in ranked if value is not None), None), everything, rules, latest_day)
+    return {'season': int(season), 'final_places': rules['final_places'], 'metrics': rules['metrics'], 'athletes': athletes}
 
 
 def build():
@@ -105,5 +127,5 @@ def build():
     for old in (common.SITE_DATA / FOLDER).glob('*.json'):
         old.unlink()
     for wg_id, card in data['athletes'].items():
-        common.write_site_data(f'{FOLDER}/{wg_id}.json', {'moments': card.pop('moments')})
+        common.write_site_data(f'{FOLDER}/{wg_id}.json', {key: card.pop(key) for key in OWN_FILE})
     return common.write_site_data(FILE, data)

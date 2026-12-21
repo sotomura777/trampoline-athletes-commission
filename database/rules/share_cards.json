@@ -1,6 +1,20 @@
 {
   "recent_results": 5,
+  "recent_medals": 2,
   "best_medals": 4,
+  "recent_pairs": 5,
+  "first_times_from": 2018,
+  "final_places": 8,
+  "fresh_days": 60,
+  "highlights": {
+    "world_record": "Share the world record",
+    "first_medal": "Share the first medal",
+    "medal": "Share the medal",
+    "first_final": "Share the first final",
+    "national_best": "Share the national best",
+    "result": "Share the final",
+    "personal_best": "Share the personal best"
+  },
   "single_routine_scores_from": 2022,
   "smallest_score_shown": { "TRA": 45, "DMT": 22, "TUM": 20 },
   "plausible_maximum": {

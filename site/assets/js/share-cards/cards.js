@@ -1,6 +1,7 @@
 // The four share cards. Each one draws itself on a canvas of 360 x 640 units.
 // view = { card, moment, stats, rival, duel, photo, photoFrame, checked }
-import { COLOURS, HEIGHT, WIDTH, bigText, brand, flag, flagPicture, nameText, picture, smallText } from './kit.js';
+import { COLOURS, HEIGHT, WIDTH, bigText, brand, flag, flagPicture, footer, nameText, picture, smallText } from './kit.js';
+import { pair, season } from './cards-more.js';
 import { drawBackground, drawShaft, drawStage, drawStrip } from './equipment.js';
 import {
   coverPhoto, creditOf, flyingFigure, photoOnStage, siteFlight, sitePortrait, standingFigure,
@@ -38,7 +39,7 @@ async function selectScreen(ctx, view) {
     smallText(ctx, stat.caption, x, 520, { size: 12, width: 146 });
   });
   await drawStrip(ctx, card.discipline);
-  if (!view.photo && card.photos?.portrait) smallText(ctx, creditOf(card.photos.portrait), 22, 630, { size: 8.5 });
+  footer(ctx, !view.photo && card.photos?.portrait ? creditOf(card.photos.portrait) : '');
 }
 
 // '18.01' is split after the units, so it can be as large as the card allows
@@ -78,11 +79,11 @@ async function inFlight(ctx, view) {
   smallText(ctx, moment.caption, 20, next, { size: 14, width: 104, weight: 700, colour: COLOURS.navy });
 
   await brandOnly(ctx, 20, 462);
-  nameText(ctx, card, 22, 608, { size: 54, first: 32, width: 208 });
+  nameText(ctx, card, 22, 603, { size: 54, first: 32, width: 208 });
   flag(ctx, await flagPicture(card.country), WIDTH - 47, 540);
   smallText(ctx, moment.event, WIDTH - 20, 576, { size: 12, width: 104, align: 'right' });
   const credit = !view.photo && card.photos?.flight ? creditOf(card.photos.flight) : '';
-  smallText(ctx, [view.checked ? '' : UNCHECKED, credit].filter(Boolean).join('. '), 22, 630, { size: 8.5 });
+  footer(ctx, [view.checked ? '' : UNCHECKED, credit].filter(Boolean).join('. '));
 }
 
 async function brandOnly(ctx, x, y) {
@@ -107,6 +108,7 @@ async function theNumber(ctx, view) {
   const line = view.checked ? `${moment.event}${rulesOf(moment)}` : [moment.event, UNCHECKED].filter(Boolean).join('. ');
   smallText(ctx, line, 26 + shift, 526, { size: 10.5, width: 296 });
   await drawStrip(ctx, moment.discipline);
+  footer(ctx);
 }
 
 async function duel(ctx, view) {
@@ -125,6 +127,7 @@ async function duel(ctx, view) {
   smallText(ctx, view.duel.caption, WIDTH - 24, 91, { width: 184, align: 'right' });
   versus(ctx, 283, 296);
   await drawStrip(ctx, card.discipline);
+  footer(ctx);
 }
 
 async function drawSide(ctx, card, value, top, colour) {
@@ -154,4 +157,6 @@ export const CARDS = {
   select: { name: 'Select screen', draw: selectScreen },
   flight: { name: 'In flight', draw: inFlight },
   duel: { name: 'Duel', draw: duel },
+  pair: { name: 'Synchro pair', draw: pair },
+  season: { name: 'My season', draw: season },
 };
