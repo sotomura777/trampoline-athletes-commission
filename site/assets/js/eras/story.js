@@ -1,6 +1,6 @@
 // The story of each era as beats. One beat = one jump of the athlete on screen.
 // kind: open (title of the era), feat (a moment), rule (who ruled it and the records of the era)
-// who: the athletes on screen {id: World Gymnastics id, for the photo when there is one; name, trick, top: leotard colour, hair, woman}
+// who: the athletes on screen {id: World Gymnastics id (for the photo), name, trick, top: leotard colour, hair, woman}
 const RED = '#e60046',
   BLUE = '#2348ff',
   SKY = '#58b6ff',
@@ -44,8 +44,7 @@ const ERAS = [
         kind: 'rule',
         who: [
           {
-            id: 697,
-            name: 'Irina Karavaeva',
+            id: 697, name: 'Irina Karavaeva',
             note: '3 world titles and 1 European',
             trick: 'up',
             top: '#8b93c9',
@@ -114,8 +113,7 @@ const ERAS = [
         kind: 'rule',
         who: [
           {
-            id: 697,
-            name: 'Irina Karavaeva',
+            id: 697, name: 'Irina Karavaeva',
             note: '1 Olympic, 2 world and 5 European titles',
             trick: 'up',
             top: RED,
@@ -178,8 +176,7 @@ const ERAS = [
         who: [
           { name: 'Yana Pavlova', note: 'European champion 2016', trick: 'up', top: RED, hair: 'bun', woman: 1 },
           {
-            id: 27967,
-            name: 'Uladzislau Hancharou',
+            id: 27967, name: 'Uladzislau Hancharou',
             note: '1 Olympic and 2 European titles',
             trick: 'up',
             top: GREEN,
@@ -286,8 +283,7 @@ const ERAS = [
         kind: 'rule',
         who: [
           {
-            id: 30152,
-            name: 'Bryony Page',
+            id: 30152, name: 'Bryony Page',
             note: '1 Olympic, 1 world and 2 European titles',
             trick: 'up',
             top: NAVY,
@@ -348,8 +344,7 @@ const ERAS = [
             woman: 1,
           },
           {
-            id: 67041,
-            name: 'Ivan Litvinovich',
+            id: 67041, name: 'Ivan Litvinovich',
             note: 'World and European champion 2026',
             trick: 'up',
             top: GREEN,
