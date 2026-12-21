@@ -1,6 +1,6 @@
 // The three passes a gymnast does while the page scrolls or a proposal advances: tumbling, double mini and trampoline.
 // Each function receives how far the pass is (0 to 1) and says where the hips are (pixels), the pose, the rotation and the side.
-import { POSE, STRIDE_LENGTH, between, running, standing } from './gymnast.js';
+import { POSE, STRIDE_LENGTH, between, hipsFrom, balance, running, standing } from './gymnast.js';
 import { arc, clamp, ease, mix, part } from './pen.js';
 
 const place = (x, y, pose, more = {}) => ({ x, y, pose, turn: 0, face: 1, ...more });
@@ -16,19 +16,40 @@ function run(from, to, t, size, floor, idle) {
 // landing on the feet: the knees absorb, then the athlete stands and salutes
 function stick(x, floor, size, t, face = 1) {
   const pose = t < 0.35
-    ? between(POSE.reach, POSE.absorb, ease(t / 0.35))
+    ? between(POSE.contact, POSE.absorb, ease(t / 0.35))
     : between(POSE.absorb, POSE.salute, ease((t - 0.35) / 0.5));
   return place(x, floor - standing(pose) * size, pose, { face });
 }
 
-// a flight between two contacts; turns are clockwise
+// a flight between two contacts: straight at take-off, turning fast while the body is closed, open again before the landing
+const CLOSED_FROM = 0.3;
+const OPEN_FROM = 0.68;
+
+function flightPose(shape, t) {
+  if (t < CLOSED_FROM) return between(POSE.reach, POSE[shape], ease((t - 0.08) / (CLOSED_FROM - 0.08)));
+  if (t < OPEN_FROM) return POSE[shape];
+  if (t < 0.84) return between(POSE[shape], POSE.layout, ease((t - OPEN_FROM) / 0.16));
+  return between(POSE.layout, POSE.contact, ease((t - 0.84) / 0.16));
+}
+
+const turned = (t) => (t < 0.14 ? 0.35 * t : t < 0.76 ? mix(0.049, 0.9, (t - 0.14) / 0.62) : mix(0.9, 1, ease((t - 0.76) / 0.24) ** 0.7));
+
+// the middle of the weight follows the curve; turns are clockwise, a negative number is a salto backwards
 function fly(from, to, rise, t, size, shape, turns, face = 1) {
-  const pose = t < 0.55
-    ? between(POSE.reach, POSE[shape], ease((t - 0.04) / 0.24))
-    : between(POSE[shape], POSE.reach, ease((t - 0.7) / 0.24));
+  const pose = flightPose(shape, t);
+  const height = (contact) => (standing(contact) - balance(contact)[1]) * size;
   const x = mix(from.x, to.x, t);
-  const y = mix(from.y, to.y, t) - standing(POSE.reach) * size - rise * arc(t);
-  return place(x, y, pose, { turn: 360 * turns * mix(t, ease(t), 0.55), face });
+  const y = mix(from.y - height(POSE.reach), to.y - height(POSE.contact), t) - rise * arc(t);
+  const turn = 360 * turns * turned(t);
+  const [hipX, hipY] = hipsFrom(x, y, size, pose, turn, face);
+  return place(hipX, hipY, pose, { turn, face });
+}
+
+// feet on the bed: it sinks under the athlete and gives the push back
+function push(spot, t, size, depth) {
+  const deep = Math.sin(Math.PI * t);
+  const pose = t < 0.5 ? between(POSE.contact, POSE.load, ease(t * 2)) : between(POSE.load, POSE.reach, ease(t * 2 - 1));
+  return place(spot.x, spot.y - standing(pose) * size + deep * depth, pose, { press: deep });
 }
 
 // ---------------------------------------------------------------- tumbling
@@ -99,23 +120,18 @@ export const doubleMini = {
     const mount = { x: path.mount[0], y: path.mount[1] };
     const bed = { x: path.bed[0], y: path.bed[1] };
     const landing = { x: path.landing[0], y: path.landing[1] };
-    const push = (spot, t) => {
-      const deep = Math.sin(Math.PI * t);
-      const pose = between(POSE.reach, POSE.load, deep * 0.7);
-      return place(spot.x, spot.y - standing(pose) * size + deep * size * 0.1, pose, { press: deep });
-    };
     if (progress < s.run) return run(start, takeOff, progress / s.run, size, floor, idle);
     if (progress < s.hurdle) {
       const t = part(progress, s.run, s.hurdle);
       const step = running((takeOff - start) / size / STRIDE_LENGTH, 0);
-      const pose = between(step.pose, POSE.reach, ease(t * 1.5));
+      const pose = t < 0.5 ? between(step.pose, POSE.gather, ease(t * 2)) : between(POSE.gather, POSE.contact, ease(t * 2 - 1));
       const from = floor - step.hips * size;
-      const to = mount.y - standing(POSE.reach) * size;
-      return place(mix(takeOff, mount.x, t), mix(from, to, t) - arc(t) * size * 0.2, pose);
+      const to = mount.y - standing(POSE.contact) * size;
+      return place(mix(takeOff, mount.x, t), mix(from, to, t) - arc(t) * size * 0.3, pose);
     }
-    if (progress < s.mount) return { ...push(mount, part(progress, s.hurdle, s.mount)), pressed: 'mount' };
+    if (progress < s.mount) return { ...push(mount, part(progress, s.hurdle, s.mount), size, size * 0.1), pressed: 'mount' };
     if (progress < s.flight) return fly(mount, bed, path.riseIn, part(progress, s.mount, s.flight), size, 'tuck', 1);
-    if (progress < s.bed) return { ...push(bed, part(progress, s.flight, s.bed)), pressed: 'bed' };
+    if (progress < s.bed) return { ...push(bed, part(progress, s.flight, s.bed), size, size * 0.1), pressed: 'bed' };
     if (progress < s.landing) return fly(bed, landing, path.riseOut, part(progress, s.bed, s.landing), size, 'tuck', 2);
     return stick(landing.x, landing.y, size, part(progress, s.landing, 1));
   },
@@ -127,34 +143,30 @@ export const doubleMini = {
   },
 };
 
-// ---------------------------------------------------------------- trampoline: a routine of ten skills
+// ---------------------------------------------------------------- trampoline: ten skills, always up and down on the cross
 const ROUTINE = [
-  ['layout', 0], ['pike', 1], ['tuck', -2], ['layout', 1], ['tuck', 2],
-  ['pike', -1], ['layout', -1], ['tuck', 1], ['pike', 2], ['tuck', -2],
+  ['layout', 0], ['pike', 1], ['tuck', -2], ['layout', -1], ['tuck', 2],
+  ['pike', -1], ['tuck', 1], ['pike', -2], ['layout', 0], ['tuck', -2],
 ];
-const TOUCH = 0.12;
+const TOUCH = 0.1;
 
 export const trampoline = {
   at(progress, path, idle) {
-    const { start, end, size, floor, rise } = path;
-    const step = (end - start) / ROUTINE.length;
+    const { x, floor, size, rise, give } = path;
     const moment = clamp(progress) * ROUTINE.length;
     const index = Math.min(ROUTINE.length - 1, Math.floor(moment));
     const t = moment - index;
-    const from = { x: start + index * step, y: floor };
-    const to = { x: from.x + step, y: floor };
+    const cross = { x, y: floor };
     if (t >= TOUCH && t <= 1 - TOUCH) {
       const [shape, turns] = ROUTINE[index];
-      const flight = fly(from, to, rise, part(t, TOUCH, 1 - TOUCH), size, shape, Math.abs(turns), turns < 0 ? -1 : 1);
-      return flight;
+      return fly(cross, cross, rise, part(t, TOUCH, 1 - TOUCH), size, shape, turns);
     }
-    const coming = t > 0.5;
-    const deep = coming ? part(t, 1 - TOUCH, 1) : 1 - part(t, 0, TOUCH);
+    const contact = t > 0.5 ? part(t, 1 - TOUCH, 1) / 2 : 0.5 + part(t, 0, TOUCH) / 2;
+    const jump = push(cross, contact, size, give);
     const calm = ease(idle);
-    const pose = between(between(POSE.reach, POSE.load, ease(deep) * 0.75), POSE.salute, calm);
-    const press = Math.sin((deep * Math.PI) / 2) * mix(1, 0.25, calm);
-    const x = coming ? to.x : from.x;
-    return place(x, floor - standing(pose) * size + press * path.give, pose, { press, pressed: 'bed' });
+    const pose = between(jump.pose, POSE.salute, calm);
+    const press = jump.press * mix(1, 0.3, calm);
+    return place(x, floor - standing(pose) * size + press * give, pose, { press });
   },
 
   rest: (progress) => Math.round(progress * ROUTINE.length) / ROUTINE.length,

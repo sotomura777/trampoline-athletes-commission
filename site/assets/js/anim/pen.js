@@ -1,7 +1,7 @@
 // The drawing tools shared by every animation of the site.
 // The large athlete and the trampoline bed are the ones of the eras page (assets/js/eras/draw.js and bed.js, loaded before).
-/* global athlete, bed, limb, POSES, blend */
-export const eras = { athlete, bed, limb, POSES, blend };
+/* global athlete, bed, limb, reach, POSES, blend */
+export const eras = { athlete, bed, limb, reach, POSES, blend };
 
 export const INK = '#0a0f3c';
 export const PAPER = '#fffaf4';

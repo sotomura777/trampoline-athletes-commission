@@ -10,10 +10,13 @@ An independent project by the athletes, for the athletes.
 | `site/` | The site that gets published. Plain HTML, CSS and JavaScript: no build step on the host. |
 | `site/assets/` | Styles, scripts, images, fonts (self-hosted) and logo. |
 | `site/data/athletes.js` | The athletes and results the pages read. Built from the database. |
-| `site/_headers` | Security and cache rules applied by Cloudflare Pages. |
+| `site/_headers` | Security and cache rules applied by Cloudflare. |
 | `database/` | The data: source CSV files, the corrections list, the rule changes and the script that builds the SQLite database. |
 | `assets/logo/` | The logo in SVG (main, one line, stacked and symbol; colour and white). |
-| `tools/` | `split_site.py`, which turns the single-file prototype into the organised site, and the font sources. |
+| `worker/` | The server for predictions and contributions (`/api/*`). |
+| `tests/`, `tools/check.py` | The checks, also run by GitHub on every pull request. |
+| `docs/` | How the project is built (`architecture.md`) and the shape of the data (`data-contract.md`). |
+| `tools/` | `split_site.py`, which turns the single-file prototype into the organised site, the checks and the font sources. |
 
 ## Working on it
 
@@ -22,7 +25,7 @@ An independent project by the athletes, for the athletes.
 python3 -m http.server --directory site 8000      # then open http://localhost:8000
 
 # rebuild the database after changing a CSV or adding a correction
-pip install pandas
+pip install -r requirements-dev.txt
 python3 database/build_db.py                       # writes database/trampoline.sqlite (not committed)
 
 # regenerate site/ from a new single-file prototype
@@ -47,8 +50,8 @@ To fix a wrong value, add one line to `database/corrections.csv` (date, table, c
 
 ## Not done yet
 
-- The proposal form is not connected: it tells the visitor that nothing was sent. It needs a Cloudflare Pages Function.
-- The pages are still generated from the prototype and then split; the generator is not in this repository yet.
+- The proposal form is not connected: it tells the visitor that nothing was sent. The server exists (`worker/`); the form still has to use it.
+- The pages are still generated from the prototype and then split; the generator is not in this repository yet. The steps are in `docs/architecture.md`.
 - Automatic data updates (GitHub Actions) are not set up.
 
 ## Hosting
