@@ -80,9 +80,10 @@ function scene(s) {
     }[e.id];
   const ph = b.who[0].photo;
   if (ph === 'portrait' && photos.portrait.ok) {
-    portrait(c, W, H, L, f);
+    portrait(c, W, H, L, f, photos.portrait, 'Pedro Ferreira', photos.flight);
     return;
   }
+  if (!rule && portraitScene(c, W, H, L, f, b.who)) return;
   const contact = rule ? 0 : Math.max(0, 1 - Math.min(f, 1 - f) / 0.09),
     P = bed(c, L.cx, L.bedY, L.w, { ...BED[e.id], dip: contact, leg: small ? 0.045 : 0.5 });
   if (e.id === 'bullseye') {
@@ -113,6 +114,11 @@ function scene(s) {
       const x = L.cx + (k ? 1 : -1) * L.w * 0.2,
         y = centreY - h * 0.47 - (1 - t) * H * 0.25 * (k ? 1.4 : 1),
         bob = REDUCED ? 0 : Math.sin(f * 9 + k) * h * 0.012;
+      const back = Math.min(P(0, 0)[1], P(0, 1)[1]);
+      if (standingPhoto(c, w, x, back, h, L.w * 0.42, t)) {
+        label(c, L, { name: last(w, 1) }, x, back + (small ? 6 : 10), night);
+        return;
+      }
       if (e.id === 'quad') outline(c, s, x, y + bob, h, 0, POSES.up, w);
       athlete(c, x, y + bob, h, 0, POSES.up, w);
       label(c, L, { name: last(w, 1) }, x, centreY + (small ? 14 : 24), night);
@@ -123,6 +129,7 @@ function scene(s) {
     top = small ? H * 0.17 : H * 0.27,
     h = pair ? L.fig * 0.86 : L.fig;
   b.who.forEach((w, k) => {
+    const frames = sequenceOf(w);
     const side = pair ? (k ? 1 : -1) * L.w * 0.27 : 0,
       at = g => {
         const m = Math.max(0, Math.min(1, g));
@@ -135,14 +142,21 @@ function scene(s) {
         const p = g - j * 0.052;
         if (p < 0.02) continue;
         const [x, y] = at(p);
+        if (frames) {
+          drawFrame(c, frames, x, y, h, p, sp || 2, 0.34 - j * 0.05);
+          continue;
+        }
         ghostAt(c, s, x, y, h, turnAt(w.trick, p, sp), poseAt(w.trick, p), w, ghost, 0.3 - j * 0.045);
       }
     const [x, y] = at(g),
       land = POSES.crouch,
       near = Math.min(g, 1 - g),
       ps = near < 0.05 ? blend(land, POSES.up, near / 0.05) : poseAt(w.trick, g);
-    if (e.id === 'quad') outline(c, s, x, y, h, turnAt(w.trick, g, sp), ps, w);
-    athlete(c, x, y, h, turnAt(w.trick, g, sp), ps, w);
+    if (frames) drawFrame(c, frames, x, y, h, g, sp || 2, 1);
+    else {
+      if (e.id === 'quad') outline(c, s, x, y, h, turnAt(w.trick, g, sp), ps, w);
+      athlete(c, x, y, h, turnAt(w.trick, g, sp), ps, w);
+    }
     if (w.name && f > 0.16 && f < 0.9) label(c, L, w, L.cx + side, Math.min(centreY - 14, y + h * 0.5 + (small ? 14 : 26)), night);
   });
   if (e.id === 'hangtime') {
@@ -220,48 +234,4 @@ function doubles(c, L, f, base) {
       drawPhoto(c, im, p[0], p[1], h, 0 + (r ? 8 : -8), 1);
     }
   });
-}
-function portrait(c, W, H, L, f) {
-  const im = photos.portrait,
-    t = ease(Math.min(1, f * 2.4)),
-    h = L.small ? H * 0.56 : H * 0.97,
-    w = (h * im.width) / im.height,
-    x = L.cx - w / 2 + (1 - t) * W * 0.12,
-    y = (L.small ? H * 0.575 : H) - h * (L.small ? 1 : 0.985);
-  c.save();
-  if (L.small) {
-    c.beginPath();
-    c.rect(0, 0, W, H * 0.575);
-    c.clip();
-  }
-  const g = photos.flight;
-  if (g.ok)
-    for (let k = 0; k < 5; k++) {
-      const u = (k + 0.5) / 5,
-        fx = L.cx - W * (L.small ? 0.6 : 0.34) + u * W * (L.small ? 1.2 : 0.68);
-      drawPhoto(c, g, fx, y + h * (0.62 - 0.42 * flight(u)) - f * 30, h * 0.5, 180 + u * 360, 0.2);
-    }
-  c.globalAlpha = 0.9;
-  c.fillStyle = INK;
-  c.translate(-(L.small ? 12 : 26) * t, L.small ? 8 : 14);
-  shadow(c, im, x, y, w, h);
-  c.translate((L.small ? 12 : 26) * t, -(L.small ? 8 : 14));
-  c.globalAlpha = 1;
-  c.drawImage(im, x, y, w, h);
-  c.restore();
-  label(c, L, { name: 'Pedro Ferreira' }, L.cx, L.small ? H * 0.55 : H * 0.8, true);
-}
-let shade = null;
-function shadow(c, im, x, y, w, h) {
-  if (!shade) {
-    shade = document.createElement('canvas');
-    shade.width = im.width;
-    shade.height = im.height;
-    const d = shade.getContext('2d');
-    d.drawImage(im, 0, 0);
-    d.globalCompositeOperation = 'source-in';
-    d.fillStyle = INK;
-    d.fillRect(0, 0, im.width, im.height);
-  }
-  c.drawImage(shade, x, y, w, h);
 }
