@@ -25,13 +25,17 @@ What holds growth back, most serious first:
 2. **One page and one data file for everything.** The result books being collected have about 17 MB of exercises. Through
    `athletes.js` they would make every page unusable on a phone.
 3. **Rules written inside code, some twice.** Points and importance of competitions are in `site_home.py`, `site_race.py` and
-   `site_olympic.py`. The eras are in `database/rules/eras.csv` and again in `build_db.py`, **and they disagree**: trampoline is
-   2000-2010 / 2011-2016 in the file and 2009-2012 / 2013-2016 in the code. The owner has to say which one is right.
+   `site_olympic.py`. The periods used by the records are written in `build_db.py` (trampoline 2009-2012 / 2013-2016) and those of the
+   Eras page in `database/rules/eras.csv` (2000-2010 / 2011-2016), so a visitor finds two divisions of the same years. The owner has to
+   say whether the records follow the named eras.
 4. **Two lists of competitions.** `competitions` has no `event_id` and `event_results` has one, so they are joined by name.
    A pair is stored as `"123|456"` in one cell, which cannot be joined or indexed.
 5. **Styles and scripts keep the same name after a change** and browsers hold them for 10 minutes, so a visitor can get the new page
    with the old style. Images are held for a year: a changed image needs a new name.
 6. **An address that does not exist answers with the home page** and "200 ok", so search engines may index wrong addresses.
+7. **A mistake in the data that is on the site.** The medals of the juniors at the Europeans of 2018 (Baku) and 2021 (Sochi) are stored
+   as senior medals, because the source files both under one competition. To fix in the build, with a test that a senior event never has
+   two gold medals for different athletes except in a tie.
 
 ## How many visitors it takes
 
