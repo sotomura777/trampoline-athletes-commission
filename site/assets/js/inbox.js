@@ -1,4 +1,4 @@
-// The inbox of the commission. The key stays on this device; the server only knows its hash.
+// The inbox of the commission. The key stays on this device.
 // Everything people wrote is shown as plain text (textContent), never as HTML.
 (() => {
   const STORAGE = 'tac-inbox-key';
@@ -124,11 +124,5 @@
     showDoor('');
   });
 
-  // a private link can carry the key after "#", a part that browsers never send to the server
-  const given = /^#key=([0-9a-f]{32,})$/.exec(location.hash);
-  if (given) {
-    localStorage.setItem(STORAGE, given[1]);
-    history.replaceState(null, '', location.pathname);
-  }
   enter();
 })();

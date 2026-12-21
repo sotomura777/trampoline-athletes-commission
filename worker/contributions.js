@@ -1,5 +1,5 @@
 // Corrections, new data and feedback sent by athletes and by the community.
-// Anyone can send. Reading needs the key of the commission: the server only knows its SHA-256 hash (INBOX_KEY_HASH).
+// Anyone can send. Reading needs the key of the commission: the secret INBOX_KEY in Cloudflare.
 import { LIMITS, STATUSES, checkContribution, looksAutomatic } from './contribution_rules.js';
 import { fromAnotherSite, placeOfToday, readBody, reply, sha256 } from './http.js';
 
@@ -8,6 +8,7 @@ export const SCHEMA = [
      right_value TEXT NOT NULL, source TEXT NOT NULL, name TEXT NOT NULL, email TEXT NOT NULL, page TEXT NOT NULL,
      subject TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new', created_at TEXT NOT NULL)`,
   'CREATE TABLE IF NOT EXISTS rate (place_day TEXT PRIMARY KEY, day TEXT NOT NULL, sent INTEGER NOT NULL)',
+  'CREATE TABLE IF NOT EXISTS wrong_keys (place_day TEXT PRIMARY KEY, day TEXT NOT NULL, tries INTEGER NOT NULL)',
 ];
 const FIELDS = ['kind', 'message', 'right_value', 'source', 'name', 'email', 'page', 'subject'];
 
@@ -37,9 +38,22 @@ async function send(request, db) {
   return reply({ ok: true });
 }
 
-async function hasKey(request, env) {
+// Returns null when the key is right, or the answer to give. Wrong keys are counted, so nobody can guess it by trying.
+async function refuse(request, db, env) {
+  if (!env.INBOX_KEY || env.INBOX_KEY.length < LIMITS.keyLength) {
+    return reply({ error: 'The inbox has no key yet. Add the secret INBOX_KEY (16 characters or more) in Cloudflare.' }, 503);
+  }
+  const day = new Date().toISOString().slice(0, 10);
+  const place = await placeOfToday(request, day);
   const key = (request.headers.get('authorization') || '').replace(/^Bearer /, '');
-  return key.length >= 32 && Boolean(env.INBOX_KEY_HASH) && (await sha256(key)) === env.INBOX_KEY_HASH;
+  const right = (await sha256(key)) === (await sha256(env.INBOX_KEY));
+  db.prepare('DELETE FROM wrong_keys WHERE day < ?').bind(day).run();
+  const tries = db.prepare('SELECT tries FROM wrong_keys WHERE place_day = ?').bind(place).first()?.tries || 0;
+  if (tries >= LIMITS.wrongKeysPerDay) return reply({ error: 'Too many wrong keys. Try again tomorrow.' }, 429);
+  if (right) return null;
+  db.prepare(`INSERT INTO wrong_keys (place_day, day, tries) VALUES (?, ?, 1)
+    ON CONFLICT(place_day) DO UPDATE SET tries = tries + 1`).bind(place, day).run();
+  return reply({ error: 'This key does not open the inbox.' }, 401);
 }
 
 function list(db) {
@@ -62,7 +76,8 @@ async function mark(request, db) {
 export async function handle(request, db, env) {
   const route = `${request.method} ${new URL(request.url).pathname}`;
   if (route === 'POST /api/contributions') return send(request, db);
-  if (!(await hasKey(request, env))) return reply({ error: 'This key does not open the inbox.' }, 401);
+  const refused = await refuse(request, db, env);
+  if (refused) return refused;
   if (route === 'GET /api/contributions') return list(db);
   if (route === 'POST /api/contributions/status') return mark(request, db);
   return reply({ error: 'Not found.' }, 404);

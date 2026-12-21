@@ -12,9 +12,6 @@
   },
   // Predictions and contributions are saved here (worker/store.js). The deploy creates the storage by itself.
   "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }],
-  "vars": {
-    // SHA-256 of the key that opens /inbox. The key itself (random, 48 characters) is only with the commission.
-    "INBOX_KEY_HASH": "4ef223cdc2a41f6297a1fa28d5da20a14e13b62a65cfbbd0658db5d8c866a378"
-  }
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }]
+  // The inbox (/inbox) opens with the secret INBOX_KEY, set by the owner in the Cloudflare dashboard. Never write it here.
 }
