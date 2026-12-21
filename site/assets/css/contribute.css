@@ -21,7 +21,11 @@
   transition: background 0.2s, transform 0.2s;
 }
 .cb-open:hover { background: #000f3c; transform: translateY(-3px); }
-.cb-open svg { width: 24px; height: 24px; }
+.cb-open svg { flex: none; width: 24px; height: 24px; }
+.cb-open span { max-width: 170px; overflow: hidden; white-space: nowrap; transition: max-width 0.3s, opacity 0.2s; }
+/* once the page scrolls only the pencil stays, so it does not cover the content */
+.cb-open.small:not(:hover, :focus-visible) { gap: 0; padding: 0 14px; }
+.cb-open.small:not(:hover, :focus-visible) span { max-width: 0; opacity: 0; }
 .cb-open:focus-visible,
 .cb-window :focus-visible { outline: 3px solid #1f4fd8; outline-offset: 2px; }
 
