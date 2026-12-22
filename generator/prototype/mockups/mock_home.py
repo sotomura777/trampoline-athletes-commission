@@ -22,13 +22,13 @@ HERO_PLAIN=MARK.sub('',svg0)
 HERO_A=suf(HERO_PLAIN,'_a'); HERO_C=suf(HERO_PLAIN,'_c')
 navl=''.join(f'<a href="#" class="{"on" if k=="home" else ""}">{t}</a>' for k,t,ic in NAV)
 HEADER=f'''<header class="top clear"><div class="top-in"><a class="brand" href="#"><span class="mark">{LOGO}</span><span class="bname">Athletes' Group<small>Trampoline · DMT · Tumbling</small></span></a>
-<nav class="nav">{navl}</nav><a class="btn red cta" href="#">Submit a proposal</a></div></header>'''
+<nav class="nav">{navl}</nav><a class="btn red cta" href="#">Have your say</a></div></header>'''
 HTXT='''<div class="lab">Trampoline · Double mini · Tumbling</div>
 <h1>Every jump<br>counts. <span>So does<br>every voice.</span></h1>
 <p>The independent voice of European trampoline, double mini-trampoline and tumbling athletes. We listen, look at the data and take what you tell us to the technical committee.</p>
-<div class="btns"><a class="btn red" href="#">Submit a proposal</a><a class="btn glassb" href="#">See the roadmap</a></div>'''
+<div class="btns"><a class="btn red" href="#">Have your say</a><a class="btn glassb" href="#">See the roadmap</a></div>'''
 SEARCH='''<form class="tsearch" onsubmit="event.preventDefault()"><div class="trk"><i class="cl"></i><i class="l1"></i><i class="l2"></i><i class="seams"></i><i class="runner"></i>
-<label class="glw sbox"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="#0f23a0" fill-rule="evenodd" d="M10 1.5a8.5 8.5 0 0 1 6.8 13.6l5.2 5.2-2 2-5.2-5.2A8.5 8.5 0 1 1 10 1.5Zm0 3.5a5 5 0 1 0 0 10a5 5 0 1 0 0-10Z"></path></svg><input class="sq" placeholder="Search athletes, nations, proposals" aria-label="Search"></label></div>
+<label class="glw sbox"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="#0f23a0" fill-rule="evenodd" d="M10 1.5a8.5 8.5 0 0 1 6.8 13.6l5.2 5.2-2 2-5.2-5.2A8.5 8.5 0 1 1 10 1.5Zm0 3.5a5 5 0 1 0 0 10a5 5 0 1 0 0-10Z"></path></svg><input class="sq" placeholder="Search athletes, nations" aria-label="Search"></label></div>
 <button class="mat" type="submit"><span>Search</span></button></form>'''
 def sec(kick,title,body,more=''):
     return f'<section class="block"><div class="sh"><div><div class="kick">{kick}</div><h2 style="margin-top:8px">{title}</h2></div>{more}</div>{body}</section>'

@@ -1,4 +1,4 @@
-// Corrections, new data, feedback and answers to the open questions, sent by athletes and by the community.
+// Corrections, new data, feedback, answers to the open questions and opinions about the sport, sent by athletes and by the community.
 // Anyone can send. Reading needs the key of the group: the secret INBOX_KEY in Cloudflare.
 import * as answers from './answers.js';
 import { LIMITS, STATUSES, checkContribution, looksAutomatic } from './contribution_rules.js';

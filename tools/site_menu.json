@@ -33,8 +33,7 @@
       { "route": "why", "name": "Why we built this" },
       { "route": "about", "name": "Who we are" },
       { "route": "roadmap", "name": "Roadmap" },
-      { "route": "submit", "name": "Submit a proposal" },
-      { "route": "proposals", "name": "Proposal status" }
+      { "route": "submit", "name": "Have your say" }
     ] }
   ],
   "phone_tabs": [

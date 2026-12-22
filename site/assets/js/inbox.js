@@ -2,7 +2,13 @@
 // Everything people wrote is shown as plain text (textContent), never as HTML.
 (() => {
   const STORAGE = 'tac-inbox-key';
-  const KINDS = { correction: 'Correction', new_data: 'New data', feedback: 'Feedback', answer: 'Answer to an open question' };
+  const KINDS = {
+    correction: 'Correction',
+    new_data: 'New data',
+    feedback: 'Feedback',
+    answer: 'Answer to an open question',
+    opinion: 'Opinion',
+  };
   const FILTERS = [['new', 'To check'], ['accepted', 'Accepted'], ['declined', 'Declined']];
   const byId = id => document.getElementById(id);
   let items = [];
@@ -51,7 +57,7 @@
     const node = element('li');
     const when = new Date(item.created_at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
     node.append(element('h2', KINDS[item.kind]), element('p', when, 'meta'));
-    if (item.page) node.append(labelled('Page', link(item.page, item.subject || item.page)));
+    if (item.page) node.append(labelled(item.kind === 'opinion' ? 'About' : 'Page', link(item.page, item.subject || item.page)));
     node.append(element('p', item.message));
     if (item.kind === 'answer') node.append(labelled('Thank by name on the site', item.may_thank ? 'yes' : 'no'));
     if (item.right_value) node.append(labelled(item.kind === 'answer' ? 'Answer' : 'Right value', item.right_value));

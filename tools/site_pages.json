@@ -85,7 +85,8 @@
   },
   "proposals": {
     "title": "Proposal status",
-    "description": "Follow the proposals of the athletes on their way to the technical committee."
+    "description": "Follow the proposals of the athletes on their way to the technical committee.",
+    "hidden": true
   },
   "guide": {
     "title": "Trampoline athlete guide",
@@ -109,8 +110,9 @@
     "hidden": true
   },
   "submit": {
-    "title": "Submit a proposal",
-    "description": "Send a proposal to the European Trampoline Athletes' Group. Any athlete can do it, with or without a name."
+    "title": "Have your say",
+    "description": "Tell the European Trampoline Athletes' Group what you think about trampoline, double mini and tumbling, with or without your name.",
+    "standalone": true
   },
   "predict": {
     "title": "Trampoline predictions",

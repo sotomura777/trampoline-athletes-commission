@@ -16,6 +16,7 @@
   "generated": [
     "site/index.html",
     "site/404.html",
+    "site/submit.html",
     "site/why.html",
     "site/preview.html",
     "site/feats.html",

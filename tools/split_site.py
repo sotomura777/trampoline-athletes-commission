@@ -68,11 +68,7 @@ assert not re.search(r'\son[a-z]+="', html), 'inline handler left'
 js += r'''
 /* forms (were inline handlers) */
 document.querySelectorAll('form.tsearch').forEach(f=>f.addEventListener('submit',e=>e.preventDefault()));
-{const f=document.getElementById('pform');if(f)f.addEventListener('submit',e=>{e.preventDefault();f.classList.add('sent');scrollTo({top:0,behavior:'smooth'})})}
 '''
-html = html.replace('<h3>Thank you!</h3><p style="color:#3b4570">Your proposal reached us. We review every proposal at our next meeting.</p>',
-                    '<h3>Not sent yet</h3><p style="color:#3b4570">The proposal form is not connected yet, so nothing was sent. It goes live with the next step of the site.</p>')
-assert 'Not sent yet' in html
 js = seo.rewrite_js(js)
 write('assets/js/site.js', js.strip() + '\n')
 m = re.search(r'<script>(.*?)</script>\s*</body>', html, flags=re.S)

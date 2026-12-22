@@ -13,10 +13,10 @@ navl=''.join(f'<a href="#{k}" data-r="{k}">{t}</a>' for k,t in NAV)
 MOB=[('home','Home','Home'),('roadmap','Roadmap','Proposals'),('stats','Stats','Statistics'),('tra','Apparatus','Results'),('about','Who we are','Commission'),('news','News','Calendar')]
 mob=''.join(f'<a href="#{k}" data-r="{k}"><span class="mi">{icon(ic,26)}</span><span>{t}</span></a>' for k,t,ic in MOB)
 HEADER=f'''<header class="top clear"><div class="top-in"><a class="brand" href="#home"><span class="mark">{LOGO}</span><span class="bname">Athletes' Group<small>Trampoline · DMT · Tumbling</small></span></a>
-<nav class="nav">{navl}</nav><a class="btn red cta" href="#submit">Submit a proposal</a></div></header>'''
+<nav class="nav">{navl}</nav><a class="btn red cta" href="#submit">Have your say</a></div></header>'''
 # ---- home + apparatus (fix links)
 home=H['FINAL']
-for a,b in [('href="#">Submit a proposal','href="#submit">Submit a proposal'),('href="#">See the roadmap','href="#roadmap">See the roadmap'),('href="#">How we work','href="#about">How we work'),('href="#">All news','href="#news">All news'),
+for a,b in [('href="#">Have your say','href="#submit">Have your say'),('href="#">See the roadmap','href="#roadmap">See the roadmap'),('href="#">How we work','href="#about">How we work'),('href="#">All news','href="#news">All news'),
             ('href="#trampoline"','href="#tra"'),('href="#double-mini"','href="#dmt"'),('href="#tumbling"','href="#tum"'),('class="ncard" href="#news"','class="ncard" href="#news"')]:
     home=home.replace(a,b)
 apps=''
@@ -29,7 +29,7 @@ def phero(pre,kick,title,intro,extra=''):
 themes=ns['themes']
 stations=''.join(f'<button class="st{" on" if i==0 else ""}" data-i="{i}"><span>0{i+1}</span>{t}</button>' for i,(t,d,ic) in enumerate(themes))
 th=''.join(f'''<section class="theme" id="th-{i}"><div class="th-h"><div class="thn">0{i+1}</div><div><div class="kick">Theme {i+1}</div><h3>{t}</h3><p>{d}</p></div></div>
-<div class="empty"><div class="trackstrip"></div><div><b>Proposals coming soon</b><span>We are preparing our first data-based proposals for this theme.</span></div><a class="btn ghost" href="#submit">Suggest one</a></div></section>''' for i,(t,d,ic) in enumerate(themes))
+<div class="empty"><div class="trackstrip"></div><div><b>Proposals coming soon</b><span>We are preparing our first data-based proposals for this theme.</span></div><a class="btn ghost" href="#submit">Have your say</a></div></section>''' for i,(t,d,ic) in enumerate(themes))
 ROAD=f'''<div class="var" id="v-roadmap">{phero('rd','Vision & Roadmap','Where we want<br>the sport to go','Our proposals, grouped by theme and backed by data. We take each one to the technical committee.')}
 <div class="wrap"><section class="block" style="padding-top:44px"><div class="lab" style="color:#0f23a0;margin-bottom:10px">Three themes · run down the track</div>
 <div class="tsel"><i class="cl"></i><i class="l1"></i><i class="l2"></i><i class="seams"></i><i class="runner2"></i>{stations}<span class="tend"></span></div></section>{th}</div></div>'''
@@ -59,13 +59,6 @@ TABLE=f"""<div class="room"><div class="rt"><div class="tbl"><span class="sec me
 COM=f"""<div class="var" id="v-about">{phero('cm','About us','Who we are and<br>how we work','Six athletes, two per apparatus. We are an independent group, and we take the voice of the athletes to the technical committee.')}
 <div class="wrap"><section class="block" style="padding-top:50px"><div class="sh"><div><div class="kick">Who we are</div><h2 style="margin-top:8px">One round table, six athletes</h2></div></div>{TABLE}</section>
 <section class="block"><div class="sh"><div><div class="kick">How it works</div><h2 style="margin-top:8px">From the athletes to the technical committee</h2></div></div><div class="flow">{ns['flow_html']}</div></section></div></div>"""
-# ---- submit
-a=bhtml.index('<div class="formwrap">'); b=bhtml.index('</aside></div>',a)+len('</aside></div>')
-form=bhtml[a:b]
-SUB=f'''<div class="var" id="v-submit">{phero('sb','Submit a proposal','Your idea,<br>our agenda','Tell us what should change. The more data you bring, the stronger the proposal. You can stay anonymous.')}
-<div class="wrap"><section class="block" style="padding-top:44px"><div class="lab" style="color:#0f23a0;margin-bottom:10px">Your pass · each answer takes you down the track</div>
-<div class="tsel fprog"><i class="cl"></i><i class="l1"></i><i class="l2"></i><i class="seams"></i><i class="runner2" id="frun"></i><span class="tend"></span></div>
-<div style="height:26px"></div>{form}</section></div></div>'''
 # ---- news
 a=bhtml.index('<a class="feat"'); b=bhtml.index('</main>',a); newsb=bhtml[a:b]
 newsb=newsb[:newsb.rindex('</div></div>')].replace(tag('TRA'),tag('TUM'),1)
@@ -175,15 +168,10 @@ kn.addEventListener('pointermove',e=>{if(!drag)return;const r=sp.getBoundingClie
 kn.addEventListener('pointerup',()=>{drag=false;const s=snaps();set(Math.abs(s[0]-sx)<Math.abs(s[1]-sx)?0:1)});
 kn.addEventListener('keydown',e=>{if(e.key==='ArrowRight')set(1);if(e.key==='ArrowLeft')set(0)});
 labs.forEach((l,i)=>l.onclick=()=>set(i));window._st=()=>{sx=snaps()[cur];draw(sx);labs.forEach((l,j)=>l.classList.toggle('on',j===cur))};addEventListener('resize',window._st)})();
-/* submit: progress down the track */
-(function(){const f=document.getElementById('pform'),r=document.getElementById('frun'),tr=r.parentElement;const fs=[...f.querySelectorAll('input,select,textarea')];
-function u(done){const n=fs.filter(x=>x.tagName==='SELECT'?x.selectedIndex>0:x.value.trim()).length,w=tr.clientWidth-(innerWidth<=1240?110:150)-70;r.style.left=(done?tr.clientWidth-90:40+w*n/fs.length)+'px';r.style.transform='rotate('+(n*180)+'deg)'}
-fs.forEach(x=>{x.addEventListener('input',()=>u());x.addEventListener('change',()=>u())});f.addEventListener('submit',()=>u(true));
-const an=document.getElementById('anon');an.onclick=()=>{an.classList.toggle('on');document.querySelectorAll('.opt').forEach(o=>o.textContent=an.classList.contains('on')?'(hidden)':'(optional)')}})();
 /* news filter */
 document.querySelectorAll('.chip2').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip2').forEach(x=>x.classList.toggle('on',x===c));const k=c.dataset.k;document.querySelectorAll('#v-news .nrow').forEach(r=>r.classList.toggle('hide',k!=='all'&&!r.querySelector('.tg.'+k)&&!r.querySelector('.tg.all')))});
 /* router */
-const R={home:'v-a',tra:'v-tra',dmt:'v-dmt',tum:'v-tum',roadmap:'v-roadmap',stats:'v-stats',about:'v-about',news:'v-news',submit:'v-submit'};
+const R={home:'v-a',tra:'v-tra',dmt:'v-dmt',tum:'v-tum',roadmap:'v-roadmap',stats:'v-stats',about:'v-about',news:'v-news',};
 function route(){const h=(location.hash||'#home').slice(1);if(!R[h])return;document.querySelectorAll('.var').forEach(v=>v.classList.toggle('on',v.id===R[h]));document.querySelectorAll('[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===h));scrollTo(0,0);tc();if(h==='stats')_st();if(h==='roadmap')_rd()}
 addEventListener('hashchange',route);route();
 '''
@@ -192,7 +180,7 @@ html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="
 <meta name="claude:search" content="Clickable website prototype for an athletes' commission in trampoline, double mini-trampoline and tumbling. A blue trampoline-bed landing that bounces, a competition floor that opens a page for each apparatus, a themed roadmap on a tumbling track, statistics charts switched with a steel spring, the commission members and how proposals travel, a proposal form and news.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}{FCSS}{TCSS}{ACSS}{SCSS}</style></head><body>
-{HEADER}<main>{home}{apps}{ROAD}{STATS}{COM}{SUB}{NEWS}</main>
+{HEADER}<main>{home}{apps}{ROAD}{STATS}{COM}{NEWS}</main>
 <footer><div class="fin"><div><b>European Trampoline Athletes' Group</b><br>An independent group of athletes, not an official body of any federation.<br><a class="flink" href="#why">Why we built this</a></div><div>Trampoline · Double mini-trampoline · Tumbling</div><div>Prototype · content to be confirmed</div></div></footer>
 <nav class="mnav">{mob}</nav>
 <script>{JS}</script></body></html>'''
