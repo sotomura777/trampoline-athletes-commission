@@ -2,6 +2,7 @@
 Sources: World Gymnastics athlete profiles (data/), official European Championships result PDFs (stats/), acrobaticsports.com (partial)."""
 import sqlite3, re, os, shutil, unicodedata, pandas as pd
 from pathlib import Path
+from build.average_by_period import save_average_by_period
 from build.entries import save_entries, with_new_results
 from build.history import save_history
 from build.junior_results import separate_juniors
@@ -149,8 +150,11 @@ _all['date']=[_st.get(i) if i==i and i is not None else None for i in _all.event
 _all['date']=_all['date'].fillna(_all.year.astype(int).astype(str)+'-05-01')   # Europeans qualification rows have no event id: the Europeans are always held in spring, before the Games
 _all['olympic_cycle']=_all['date'].map(_cycle)
 _all.to_sql('major_routines',db,index=False)
-_EFM="SELECT '{pt}' AS period_type,{pv} AS period,discipline,wg_id,COUNT(*) AS routines,SUM(completed) AS completed_routines,ROUND(100.0*SUM(completed)/COUNT(*),1) AS hit_rate_pct,ROUND(AVG(CASE WHEN completed=1 AND compulsory=0 THEN total END),3) AS avg_total_completed,SUM(phase='final') AS finals,SUM(phase='semifinal') AS semifinals,SUM(phase='qualification') AS qualification_routines FROM major_routines GROUP BY {pv},discipline,wg_id"
-db.executescript('CREATE VIEW v_efficiency_major AS '+' UNION ALL '.join(_EFM.format(pt=a,pv=b) for a,b in (('year','CAST(year AS TEXT)'),('cycle','olympic_cycle'),('all time',"'all time'")))+';')
+save_average_by_period(db)
+# One average only inside one year: a cycle or a career mixes scores under different rules (see average_by_period)
+_AVG='ROUND(AVG(CASE WHEN completed=1 AND compulsory=0 THEN total END),3)'
+_EFM="SELECT '{pt}' AS period_type,{pv} AS period,discipline,wg_id,COUNT(*) AS routines,SUM(completed) AS completed_routines,ROUND(100.0*SUM(completed)/COUNT(*),1) AS hit_rate_pct,{av} AS avg_total_completed,SUM(phase='final') AS finals,SUM(phase='semifinal') AS semifinals,SUM(phase='qualification') AS qualification_routines FROM major_routines GROUP BY {pv},discipline,wg_id"
+db.executescript('CREATE VIEW v_efficiency_major AS '+' UNION ALL '.join(_EFM.format(pt=a,pv=b,av=_AVG if a=='year' else 'NULL') for a,b in (('year','CAST(year AS TEXT)'),('cycle','olympic_cycle'),('all time',"'all time'")))+';')
 # Left out by the limit per country (Code of Points 1.2.6 and 1.2.9: 3 gymnasts / 2 pairs per federation in Q2, 2 gymnasts / 1 pair in the final).
 # Detected in the results: the entry ranked better than the last one who went through, did not go through itself, and its federation already filled its places.
 LIMIT=rule_json('country_limit.json')

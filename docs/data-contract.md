@@ -39,7 +39,7 @@ It sets `window.TAC_DATA`. Lists are read by position; the order is written here
 | `M` | Best marks of each Europeans, by year + discipline + gender (`2016DMTM`) | `[total, difficulty, execution, time of flight, horizontal displacement]` |
 | `EB` | Best marks at the Europeans, all athletes | `[year, discipline, gender, name, country, total, difficulty, execution, time of flight, horizontal displacement, wg_id, 0 or, for the compulsory routine, what it asked for (`2 difficulty elements`), years with the same rules for the total]` |
 | `CN` | Country names, by code | text |
-| `EF` | Completed routines (estimate), by `wg_id` | `["y", "c" or "a" (year, cycle, all time), period, routines, completed, % completed, average of the completed]` |
+| `EF` | Completed routines (estimate), by `wg_id` | `["y", "c" or "a" (year, cycle, all time), period, routines, completed, % completed, average of the completed (years only)]`, or `["p", period with the same rules, completed routines, average]` |
 | `WS` | World Cup series titles, by `wg_id` | `[season, category]` |
 | `PB` | Personal bests by period of the rules, by `wg_id` | `[discipline, period, 1 if the compulsory routine, mark, value, index in EVN, year, first letter of the phase]` |
 | `NR` | National records by period of the rules, by country | `[discipline, gender, period, 1 if the compulsory routine, mark, value, wg_id, index in EVN, year]` |
