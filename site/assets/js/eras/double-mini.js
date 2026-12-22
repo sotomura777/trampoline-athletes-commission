@@ -22,7 +22,7 @@ const DATA = {
     },
     records: [
       ['score', '5.9', 'Maria Oliveira, 1993', '6.9', 'Pencho Penchev, 1993'],
-      ['D', '2.5', 'Katarina Prokesova, 2000', '3.7', 'Pencho Penchev, 1993'],
+      ['D', '2.5', 'Antonia Ivanova, 1997', '3.7', 'Pencho Penchev, 1993'],
       ['E', '3.8', 'Bettina Lehmann, 1983', '3.73', 'Nuno Merino, 2000'],
     ],
     titles: [
@@ -54,9 +54,9 @@ const DATA = {
       effect: 'Execution went from half of his score to 90% of it. A harder pass brought almost nothing.',
     },
     records: [
-      ['score', '31.6', 'Ilse Despriet, 2002', '32.3', 'Radostin Rachev, 2004'],
+      ['score', '31.6', 'Ilse Despriet, 2002', '32.4', 'Nico Gartner, 2003'],
       ['D', '2.9', 'Ilse Despriet, 2004', '3.5', 'Bruno Nobre, 2004'],
-      ['E', '29.1', 'Ilse Despriet, 2002', '29.2', 'Radostin Rachev, 2004'],
+      ['E', '29.1', 'Ilse Despriet, 2002, and Galina Gontcharenko, 2004', '29.5', 'Nico Gartner, 2003'],
     ],
     titles: [
       T(2001, 'W', 'Marina Mourinova, RUS', 'Nuno Lico, POR'),
@@ -75,7 +75,7 @@ const DATA = {
       effect: 'He was marked lower than Rachev in 2004 for execution, but his difficulty was worth three times as much.',
     },
     records: [
-      ['score', '36.3', 'Galina Begim, 2021', '41.0', 'Mikhail Zalomin, 2015'],
+      ['score', '36.3', 'Lina Sjoeberg, 2018, and Galina Begim, 2021', '41.0', 'Mikhail Zalomin, 2015'],
       ['D', '8.4', 'Lina Sjoeberg, 2017', '13.1', 'Daniel Perez, 2015'],
       ['E', '29.1', 'Galina Begim, 2021', '29.4', 'Mikhail Zalomin, 2015'],
     ],
@@ -90,7 +90,7 @@ const DATA = {
       T(2010, 'E', 'Svetlana Balandina, RUS', 'Daniel Schmidt, GER'),
       T(2010, 'W', '', 'André Lico, POR'),
       T(2011, 'W', 'Svetlana Balandina, RUS', ''),
-      T(2012, 'E', 'Polina Troianova, RUS', null),
+      T(2012, 'E', 'Svetlana Balandina, RUS', 'André Pocinho, POR'),
       T(2013, 'W', '', 'Mikhail Zalomin, RUS'),
       T(2013, 'G', 'Svetlana Balandina, RUS', ''),
       T(2014, 'E', 'Polina Troianova, RUS', 'Mikhail Zalomin, RUS'),
@@ -111,8 +111,8 @@ const DATA = {
     score: [['D', 'Difficulty'], ['E', 'Execution, now out of 20']],
     records: [
       ['score', '27.6', 'Diana Gago and Melania Rodriguez, 2025', '30.4', 'Omo Aikeremiokha, 2025, and Ilia Penkin, 2026'],
-      ['D', '8.9', 'Melania Rodriguez, 2025', '12.4', 'Omo Aikeremiokha, 2026'],
-      ['E', '19.4', 'Melania Rodriguez, 2025', '19.4', 'Mikhail Zalomin, 2025'],
+      ['D', '8.9', 'Melania Rodriguez, 2025', '12.4', 'Omo Aikeremiokha, 2025'],
+      ['E', '19.4', 'Melania Rodriguez and Kim Beattie, 2025', '19.4', 'Mikhail Zalomin, 2025'],
     ],
     titles: [
       T(2022, 'E', 'Kirsty Way, GBR', 'David Franco, ESP'),

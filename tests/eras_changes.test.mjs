@@ -75,5 +75,18 @@ test('time of flight is explained in one easy sentence and in detail', () => {
 test('the athletes with most titles are the known ones', () => {
   const top = (page, era, side) => pages[page].tally(era, side).top.map((a) => `${a.name} ${a.sum}`);
   assert.deepEqual([...top('double mini', 'dmt-bigbang', 'men')], ['Mikhail Zalomin 8']);
-  assert.deepEqual([...top('tumbling', 'tum-thirty', 'women')], ['Anna Korobeynikova 7']);
+  assert.deepEqual([...top('tumbling', 'tum-thirty', 'women')], ['Anna Korobeynikova 8']);
+});
+
+test('the European champions of 2012 are the ones in the official result book, and none is missing', () => {
+  const titles = (page) => Object.values(pages[page].DATA).flatMap((era) => era.titles);
+  const europeans2012 = (page) => titles(page).find((title) => title.year === 2012 && title.kind === 'E');
+  const doubleMini = europeans2012('double mini');
+  assert.deepEqual([...doubleMini.women, ...doubleMini.men], ['Svetlana Balandina, RUS', 'André Pocinho, POR']);
+  const tumbling = europeans2012('tumbling');
+  assert.deepEqual([...tumbling.women, ...tumbling.men],
+    ['Rachael Letsche, GBR', 'Anna Korobeynikova, RUS', 'Andrey Krylov, RUS']);
+  for (const page of ['double mini', 'tumbling']) {
+    assert.ok(titles(page).every((title) => title.women && title.men), page);
+  }
 });
