@@ -1,0 +1,8 @@
+{
+  "entry_levels": ["World Cup", "World Championships"],
+  "european_pages": {
+    "18347": "https://backend.europeangymnastics.com/node/3262"
+  },
+  "days_ahead": 300,
+  "days_after": 14
+}
