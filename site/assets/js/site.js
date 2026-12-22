@@ -422,7 +422,6 @@ country(/[?&]cc=(\w+)/.exec(location.search)?.[1]||'POR')}
 
 /* extra pages */
 {const $$=(s)=>[...document.querySelectorAll(s)];
-$$('#v-cal .ybib').forEach(b=>b.onclick=()=>{$$('#v-cal .ybib').forEach(x=>x.classList.toggle('on',x===b));$$('#v-cal .mxse').forEach(s=>s.classList.toggle('on',s.dataset.y===b.dataset.y))});
 $$('#v-pr .mxpin').forEach(b=>b.onclick=()=>{$$('#v-pr .mxpin').forEach(x=>x.classList.toggle('on',x===b));$$('#v-pr .mxsd').forEach(s=>s.classList.toggle('on',s.dataset.s===b.dataset.s))});
 $$('#v-gd .mxeh').forEach(b=>b.onclick=()=>{const e=b.parentNode,o=e.classList.contains('on');$$('#v-gd .mxel').forEach(x=>x.classList.remove('on'));if(!o)e.classList.add('on')});}
 /* router */

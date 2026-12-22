@@ -283,3 +283,22 @@ Feats that are not scores, for `/feats`: `{"coverage", "estimated", "facts", "gr
 - `groups`: the questions of the complete list, in order.
 - `drawn`: the feats with a drawing, in order. `drawing` says which one, and the numbers it needs come with it.
 - `jumps`: discipline → `[{"id", "big"}]`, the feats shown one jump at a time, with the number written large.
+
+### `site/data/calendar.json`
+
+The competitions to come and every season since 1964, for `/calendar`. Written by `stats/calendar.py`: `{"coverage", "estimated",
+"to_come", "seasons"}`.
+
+- `to_come`, by date: `{"event_id", "start", "end", "name", "city", "country", "disciplines", "olympic_qualifier", "confirmed"}`.
+  `confirmed` is false while World Gymnastics has not approved the competition.
+- `seasons`, the newest first: `{"year", "groups"}`. A group: `name` (`Seniors`, `Juniors`, `Age groups`; a competition with several levels is
+  in the first) and `competitions`: `{"event_id", "start", "end", "name", "city", "country", "disciplines", "levels", "athletes", "smaller"}`.
+  `event_id` is the number at World Gymnastics, null when it has none; `country` is null when the source does not say it; `athletes` counts
+  the ones in our data; `smaller` is true for a competition that is not major.
+
+### `site/data/about_data.json`
+
+How much data there is, for `/data`, written into the page when the site is built. Written by `stats/about_data.py`: `athletes`,
+`athletes_with_results`, `competitions`, `competitions_by_level` (name of the group → number), `competitions_with_totals_only`, `first_year`,
+`last_year`, `routines`, `routines_that_add_up` (the marks give the printed total), `historic_places`, `historic_places_confirmed` (official or
+in two sources) and `routines_by_kind`: `{"name", "routines", "from", "to"}`, in the order of `database/rules/about_data.json`.
