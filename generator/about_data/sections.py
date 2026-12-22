@@ -31,9 +31,9 @@ SOURCES = (
      'Shown year by year on the Rule changes page.'))
 
 MISSING = (
-    ('World Cups before 2014', 'Only the finals of the series are in the database.'),
-    ('Some games and championships of the other continents', 'Most are here since 2021, few before. Among the gaps: the Pan American '
-     'Games of 2015 and 2019, the European Games of 2019 and the Asian Games of 2023.'),
+    ('World Cups before 2002', 'Only the medals or the first places of most of them are known, and some have no published result.'),
+    ('Some games and championships of the other continents', 'Asia and America are here since 2004, with gaps, and Africa '
+     'only since 2018. Of some we only have the medals.'),
     ('Some of the oldest championships', 'They have the best places, not every athlete, and few have the parts of the score.'))
 
 CHECKS = (

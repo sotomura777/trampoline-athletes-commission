@@ -4,7 +4,8 @@ from stats import calendar, common
 KINDS = common.rule_json('about_data.json')['kinds']
 ROUTINES = 'SELECT event_type, COUNT(*) AS routines, MIN(year) AS first, MAX(year) AS last FROM exercises GROUP BY event_type'
 ADDS_UP = '%add%up%'   # how the readers of the books write that the marks of a routine give its printed total
-MEDALS = """SELECT COUNT(*) AS places, SUM(status IN ('official', 'two_sources')) AS confirmed FROM history_places"""
+MEDALS = """SELECT COUNT(*) AS places, SUM(status IN ('official', 'two_sources')) AS confirmed
+    FROM (SELECT status FROM history_places UNION ALL SELECT status FROM listed_places)"""
 
 
 def one(db, query, *values):

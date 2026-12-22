@@ -28,7 +28,7 @@ def test_an_athlete_who_changed_country(db):
 
 
 def test_the_medal_leaves_the_country_of_today(countries):
-    assert countries['POR']['total'] == {'gold': 35, 'silver': 59, 'bronze': 60}   # with the Europeans before 2016 and the teams
+    assert countries['POR']['total'] == {'gold': 39, 'silver': 63, 'bronze': 68}   # with the World Cups of 2005 to 2013
     assert 'BRA' not in countries
 
 

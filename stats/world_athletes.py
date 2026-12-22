@@ -103,7 +103,8 @@ def number(value):
 def one_result(row):
     return {'competition_id': row['competition_id'], 'category': row['category'],
             'final': row['rank_final'] and int(row['rank_final']), 'final_score': number(row['score_final']),
-            'qualification': row['rank_qualif'] and int(row['rank_qualif']), 'qualification_score': number(row['score_qualif'])}
+            'qualification': row['rank_qualif'] and int(row['rank_qualif']), 'qualification_score': number(row['score_qualif'])} \
+        | ({'one_source': True} if row['status'] == 'one_source' else {})
 
 
 def listed(row, results):

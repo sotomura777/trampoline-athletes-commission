@@ -17,7 +17,8 @@ function holderLine(holder) {
     name.href = `/athlete?id=${holder.wg_id}`;
   }
   return make('span', 'rc-who', ...[name, ' ', flagIcon(holder.country), holder.country].filter(Boolean),
-    ...(holder.place ? [make('span', 'rc-at', holder.place)] : []));
+    ...(holder.place ? [make('span', 'rc-at', holder.place)] : []),
+    ...(holder.one_source ? [make('span', 'rc-at', 'One source only')] : []));
 }
 
 function cell(best, decimals, unit) {

@@ -1,5 +1,6 @@
 // Two notes under the results of an athlete: the country represented on that day, when it was another one (/data/represented.json),
-// and the places that only one source gives (/data/one_source.json).
+// and the places that only one source gives (/data/one_source.json, or the file of the athlete when it is
+// from outside Europe: world/athletes.js).
 import { flag, make } from './preview/parts.js';
 
 const card = document.getElementById('axcard');
@@ -22,7 +23,8 @@ async function mark() {
     if (row) row.cells[2].append(make('small', '', ...words));
   };
   (represented.athletes[athlete] || []).forEach((result) => note(result, 'Representing ', flag(result.country)));
-  (oneSource.athletes[athlete] || []).forEach((result) => note(result, 'One source only'));
+  const fromOne = oneSource.athletes[athlete] || window.TAC_DATA.oneSource?.[athlete] || [];
+  fromOne.forEach((result) => note(result, 'One source only'));
 }
 
 if (card) {
