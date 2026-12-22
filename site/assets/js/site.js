@@ -188,7 +188,7 @@ return ['TRA','DMT','TUM'].filter(d=>pb.some(x=>x[0]===d)).map(d=>{const r=pb.fi
 /* athlete select screen (sx): every athlete on the apparatus of their own discipline; retired athletes get the golden card */
 const SXF=document.getElementById('sxfig').innerHTML,SXS={TRA:document.getElementById('sxtra').innerHTML,DMT:document.getElementById('sxdmt').innerHTML,TUM:document.getElementById('sxtum').innerHTML},SXN={TRA:'Trampoline',DMT:'Double mini',TUM:'Tumbling'},SXC={};
 /* order of the competitions decided by the owner: database/rules/medal_order.json. E1 = European champion of the Olympic event. */
-const SXORDER={"olympic_event": ["OG", "W", "E1", "OQ", "E", "G", "WC", "C"], "other_events": ["WG", "W", "E", "G", "WC", "C"]};
+const SXORDER={"olympic_event": ["OG", "W", "WG", "E1", "OQ", "E", "G", "WC", "C"], "other_events": ["WG", "W", "E", "G", "WC", "C"]};
 function SXCODE(competition,rank,olympic){const family=D.F[competition[1]];
 if(family==='Olympic Games')return 'OG';if(family==='The World Games')return 'WG';if(family==='World Championships')return 'W';
 if(family==='Multisport Events / Games')return 'G';

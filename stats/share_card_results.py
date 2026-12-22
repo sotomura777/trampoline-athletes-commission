@@ -30,14 +30,13 @@ def importance(row, kind, place, rules):
     order = rules['medal_order']['olympic_event']
     rule = competition(row['event'], rules)
     code = rule['code'] if rule else ''
+    if not olympic and code == rules['medal_order']['other_events'][0]:
+        return 0
     if olympic and code == 'E' and place == 1:
         code = 'E1'
     if olympic and code == 'WC' and rules['olympic_qualifying_pattern'] in row['event']:
         code = 'OQ'
-    if code in order:
-        return order.index(code)
-    is_first_of_the_other_events = not olympic and code == rules['medal_order']['other_events'][0]
-    return 0 if is_first_of_the_other_events else len(order)
+    return order.index(code) if code in order else len(order)
 
 
 def competition_title(event, rules):

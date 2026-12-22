@@ -5,6 +5,7 @@ from pathlib import Path
 from build.entries import save_entries, with_new_results
 from build.history import save_history
 from build.junior_results import separate_juniors
+from build.retired import mark_retired
 from build.second_finals import use_second_finals
 from build.same_athlete import join_second_profiles
 from read_rules import rule_json, rule_rows
@@ -79,6 +80,7 @@ save_entries(db,SOURCES)
 use_second_finals(db,SOURCES)
 save_history(db,SOURCES/'history',ath,comp)
 join_second_profiles(db)
+mark_retired(db)
 db.executescript('''
 CREATE INDEX i_res_ath ON results(wg_id); CREATE INDEX i_res_comp ON results(competition_id); CREATE INDEX i_res_disc ON results(discipline,gender);
 CREATE INDEX i_eur ON europeans_qualification_routines(year,discipline,gender); CREATE UNIQUE INDEX i_ath ON athletes(wg_id);
