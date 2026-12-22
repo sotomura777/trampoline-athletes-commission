@@ -13,25 +13,35 @@
 .wy-text p { margin: 0 0 18px; font-size: 18px; line-height: 1.6; color: #3b4570; }
 .wy-text p:first-child { font-size: 23px; line-height: 1.45; font-weight: 500; color: #000f3c; }
 
-/* ---- what we are building: one line each, the whole line is the link */
-.wy-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(15, 35, 160, 0.16); }
-.wy-list li { border-bottom: 1px solid rgba(15, 35, 160, 0.16); }
-.wy-list a {
-  display: grid;
-  grid-template-columns: 1fr 1.25fr 170px;
-  gap: 8px 32px;
-  align-items: center;
-  padding: 24px 0;
-  transition: padding 0.25s, background 0.25s;
-}
-.wy-list b { font: 700 29px/1.05 'Barlow Condensed', sans-serif; }
-.wy-list span { font-size: 16px; line-height: 1.5; color: #3b4570; }
-.wy-list em { justify-self: end; font-style: normal; font-size: 14px; font-weight: 700; color: #1f4fd8; white-space: nowrap; }
-.wy-list a:focus-visible { outline: 3px solid #1f4fd8; outline-offset: 2px; border-radius: 6px; }
+/* ---- what we are building: the name of the group on the left, what is in it on the right */
+.wy-groups { border-top: 1px solid rgba(15, 35, 160, 0.16); }
+.wy-group { border-bottom: 1px solid rgba(15, 35, 160, 0.16); }
+.wy-group summary { position: relative; list-style: none; }
+.wy-group summary::-webkit-details-marker { display: none; }
+.wy-group h3 { font-size: 34px; }
+.wy-group summary p { margin: 8px 0 0; max-width: 300px; font-size: 15.5px; line-height: 1.5; color: #3b4570; }
+.wy-group ul { display: grid; gap: 22px 40px; margin: 0; padding: 0; list-style: none; }
+.wy-group b { display: block; font-size: 16.5px; font-weight: 700; color: #1f4fd8; }
+.wy-group li > div b { color: #000f3c; }
+.wy-group b i { margin-left: 6px; font-size: 13px; font-weight: 600; font-style: normal; color: #5a6490; }
+.wy-group span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.5; color: #3b4570; }
+.wy-group a { display: block; }
+.wy-group a:focus-visible,
+.wy-group summary:focus-visible { outline: 3px solid #1f4fd8; outline-offset: 4px; border-radius: 4px; }
 @media (hover: hover) {
-  .wy-list a:hover { padding-left: 18px; background: rgba(255, 255, 255, 0.6); }
-  .wy-list a:hover em { text-decoration: underline; }
+  .wy-group a:hover b { text-decoration: underline; text-underline-offset: 3px; }
 }
+@media (min-width: 901px) {
+  .wy-group { position: relative; padding: 34px 0 36px calc(31% + 32px); }
+  .wy-group summary { position: absolute; left: 0; top: 34px; width: 31%; pointer-events: none; }
+  .wy-group ul { grid-template-columns: 1fr 1fr; min-height: 96px; }
+}
+
+/* ---- what it gives you */
+.wy-for a { font-weight: 700; color: #1f4fd8; text-decoration: underline; text-underline-offset: 3px; }
+.wy-for { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 64px; }
+.wy-for h3 { font-size: 29px; }
+.wy-for p { margin: 8px 0 0; max-width: 520px; font-size: 16.5px; line-height: 1.55; color: #3b4570; }
 
 /* ---- open and unfinished: the bed is still being woven */
 .wy-open {
@@ -67,8 +77,22 @@
 @media (max-width: 900px) {
   .wy-story { grid-template-columns: minmax(0, 1fr); padding-top: 40px; }
   .wy-text { grid-column: 1; }
-  .wy-list a { grid-template-columns: minmax(0, 1fr); padding: 20px 0; }
-  .wy-list em { justify-self: start; }
+  .wy-group summary { padding: 18px 44px 18px 0; cursor: pointer; }
+  .wy-group summary::after {
+    content: '';
+    position: absolute;
+    right: 8px;
+    top: 28px;
+    width: 10px;
+    height: 10px;
+    border-right: 2.5px solid #1f4fd8;
+    border-bottom: 2.5px solid #1f4fd8;
+    transform: rotate(45deg);
+    transition: transform 0.2s;
+  }
+  .wy-group[open] summary::after { transform: translateY(5px) rotate(-135deg); }
+  .wy-group summary p { max-width: none; }
+  .wy-group ul { padding: 2px 0 24px; }
   .wy-open { grid-template-columns: minmax(0, 1fr); }
   .wy-say { padding: 34px 24px 28px; }
   .wy-bed { height: 210px; min-height: 0; }
@@ -78,7 +102,9 @@
   .wy-story h2 { font-size: 40px; }
   .wy-text p { font-size: 16.5px; }
   .wy-text p:first-child { font-size: 20px; }
-  .wy-list b { font-size: 26px; }
+  .wy-group h3 { font-size: 30px; }
+  .wy-for { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .wy-for h3 { font-size: 26px; }
   .wy-say h2 { font-size: 42px; }
 }
 
