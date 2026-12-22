@@ -11,6 +11,7 @@
 | `results` | One athlete in one event of one competition: rank and total score, final and qualification | 22,817 |
 | `europeans_qualification_routines` | One routine or pass in qualification at the senior European Championships 2016-2026, with execution, difficulty, time of flight, horizontal displacement, penalty and total | 2,064 |
 | `acrobaticsports_champions_partial` | Champions listed on acrobaticsports.com (first page of each table only, not verified) | 352 |
+| `history_competitions`, `history_places`, `history_members` | World Championships 1964-2007, World Cup Finals 1993-2008 and World Games 1981-2025: one competition, one place, one athlete of that place (a pair is two). Not used by any statistic yet | 46, 1,995, 1,859 |
 | `context_changes` | One change in the Code of Points, the apparatus, the competition format or the calendar, with the years it applies to and what it means for analysis | 16 |
 | `sources` | Where each table comes from, what it covers and its limits | 4 |
 | `corrections` | Log of every manual correction applied | 0 |

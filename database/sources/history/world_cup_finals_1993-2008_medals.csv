@@ -1,0 +1,143 @@
+year,date,city,event,event_type,event_id,discipline,gender,kind,phase,rank,name,country,score,wg_ids,note,source
+1993,,,World Cup Final,World Cup Final,,TRA,Men,individual,overall,1,Fabrice Schwertz,FRA,,,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1993,,,World Cup Final,World Cup Final,,TRA,Men,individual,overall,2,Markus Kubicka,GER,,18755,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1993,,,World Cup Final,World Cup Final,,TRA,Men,individual,overall,3,Fabrice Hennique,FRA,,,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1993,,,World Cup Final,World Cup Final,,TRA,Women,individual,overall,1,Andrea Holmes,GBR,,,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1993,,,World Cup Final,World Cup Final,,TRA,Women,individual,overall,2,Susan Challis,GBR,,,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1993,,,World Cup Final,World Cup Final,,TRA,Women,individual,overall,3,Anna Dogonadze,GEO,,18489,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1993,,,World Cup Final,World Cup Final,,SYN,Men,pair,overall,1,,BLR,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1993,,,World Cup Final,World Cup Final,,SYN,Men,pair,overall,2,,UKR,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1993,,,World Cup Final,World Cup Final,,SYN,Men,pair,overall,3,,FRA,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1993,,,World Cup Final,World Cup Final,,SYN,Women,pair,overall,1,,GEO,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1993,,,World Cup Final,World Cup Final,,SYN,Women,pair,overall,2,,GER,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1993,,,World Cup Final,World Cup Final,,SYN,Women,pair,overall,3,,BLR,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1995,,,World Cup Final,World Cup Final,,TRA,Men,individual,overall,1,Dmitri Poliarush,BLR,,64202,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1995,,,World Cup Final,World Cup Final,,TRA,Men,individual,overall,2,Mikalai Kazak,BLR,,62587,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1995,,,World Cup Final,World Cup Final,,TRA,Men,individual,overall,3,Sergei Bukhovtsev,UKR,,64200,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1995,,,World Cup Final,World Cup Final,,TRA,Women,individual,overall,1,Andrea Holmes,GBR,,,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1995,,,World Cup Final,World Cup Final,,TRA,Women,individual,overall,2,Tatiana Kovaleva,RUS,,,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1995,,,World Cup Final,World Cup Final,,TRA,Women,individual,overall,3,Galina Lebedeva,BLR,,17343,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1995,,,World Cup Final,World Cup Final,,SYN,Men,pair,overall,1,,NED,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1995,,,World Cup Final,World Cup Final,,SYN,Men,pair,overall,2,,DEN,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1995,,,World Cup Final,World Cup Final,,SYN,Men,pair,overall,3,,SUI,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1995,,,World Cup Final,World Cup Final,,SYN,Women,pair,overall,1,,RUS,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1995,,,World Cup Final,World Cup Final,,SYN,Women,pair,overall,2,,BLR,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1995,,,World Cup Final,World Cup Final,,SYN,Women,pair,overall,3,,GER,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1997,,,World Cup Final,World Cup Final,,TRA,Men,individual,overall,1,Emmanuel Durand,FRA,,,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1997,,,World Cup Final,World Cup Final,,TRA,Men,individual,overall,2,Evgeni Beliaev,BLR,,17391,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1997,,,World Cup Final,World Cup Final,,TRA,Men,individual,overall,3,German Khnychev,RUS,,18861,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1997,,,World Cup Final,World Cup Final,,TRA,Women,individual,overall,1,Irina Karavaeva,RUS,,697,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1997,,,World Cup Final,World Cup Final,,TRA,Women,individual,overall,2,Galina Lebedeva,BLR,,17343,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1997,,,World Cup Final,World Cup Final,,TRA,Women,individual,overall,3,Natalia Karpenkova,BLR,,17344,the page says RUS; she competed for BLR in 1996-1998,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1997,,,World Cup Final,World Cup Final,,SYN,Men,pair,overall,1,,FRA,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1997,,,World Cup Final,World Cup Final,,SYN,Men,pair,overall,2,,BLR,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1997,,,World Cup Final,World Cup Final,,SYN,Men,pair,overall,3,,RUS,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1997,,,World Cup Final,World Cup Final,,SYN,Women,pair,overall,1,,RUS,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1997,,,World Cup Final,World Cup Final,,SYN,Women,pair,overall,2,,BLR,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1997,,,World Cup Final,World Cup Final,,SYN,Women,pair,overall,3,,NED,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1997,,,World Cup Final,World Cup Final,,TUM,Men,individual,overall,1,Rayshine Harris,USA,,24716,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1997,,,World Cup Final,World Cup Final,,TUM,Men,individual,overall,2,Luis Nunes,POR,,,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1997,,,World Cup Final,World Cup Final,,TUM,Men,individual,overall,3,Adrian Sienkiewicz,POL,,,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1997,,,World Cup Final,World Cup Final,,TUM,Women,individual,overall,1,Karine Boucher,FRA,,,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1997,,,World Cup Final,World Cup Final,,TUM,Women,individual,overall,2,Amanda Lentz,USA,,24529,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1997,,,World Cup Final,World Cup Final,,TUM,Women,individual,overall,3,Marlene Bayet,FRA,,,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1999,,,World Cup Final,World Cup Final,,TRA,Men,individual,overall,1,German Khnychev,RUS,,18861,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1999,,,World Cup Final,World Cup Final,,TRA,Men,individual,overall,2,Emmanuel Durand,FRA,,,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1999,,,World Cup Final,World Cup Final,,TRA,Men,individual,overall,3,David Martin,FRA,,18877,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1999,,,World Cup Final,World Cup Final,,TRA,Women,individual,overall,1,Irina Karavaeva,RUS,,697,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1999,,,World Cup Final,World Cup Final,,TRA,Women,individual,overall,2,Tatiana Kovaleva,RUS,,,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1999,,,World Cup Final,World Cup Final,,TRA,Women,individual,overall,3,Tina Ludwig,GER,,19593,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1999,,,World Cup Final,World Cup Final,,SYN,Men,pair,overall,1,,FRA,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1999,,,World Cup Final,World Cup Final,,SYN,Men,pair,overall,2,,GBR,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1999,,,World Cup Final,World Cup Final,,SYN,Men,pair,overall,3,,JPN,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1999,,,World Cup Final,World Cup Final,,SYN,Women,pair,overall,1,,UKR,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1999,,,World Cup Final,World Cup Final,,SYN,Women,pair,overall,2,,GBR,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1999,,,World Cup Final,World Cup Final,,SYN,Women,pair,overall,3,,AUS,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1999,,,World Cup Final,World Cup Final,,TUM,Men,individual,overall,1,Rayshine Harris,USA,,24716,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1999,,,World Cup Final,World Cup Final,,TUM,Men,individual,overall,2,Daniel Avakian,RUS,,,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1999,,,World Cup Final,World Cup Final,,TUM,Men,individual,overall,3,Tomasz Kies,POL,,,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1999,,,World Cup Final,World Cup Final,,TUM,Women,individual,overall,1,Amanda Lentz,USA,,24529,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1999,,,World Cup Final,World Cup Final,,TUM,Women,individual,overall,2,Melanie Avisse,FRA,,18974,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+1999,,,World Cup Final,World Cup Final,,TUM,Women,individual,overall,3,Chrystel Robert,FRA,,18975,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2000,,,World Cup Final,World Cup Final,,TRA,Men,individual,overall,1,German Khnychev,RUS,,18861,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2000,,,World Cup Final,World Cup Final,,TRA,Men,individual,overall,2,Alexander Rusakov,RUS,,18860,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2000,,,World Cup Final,World Cup Final,,TRA,Men,individual,overall,3,Henrik Stehlik,GER,,18488,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2000,,,World Cup Final,World Cup Final,,TRA,Women,individual,overall,1,Irina Karavaeva,RUS,,697,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2000,,,World Cup Final,World Cup Final,,TRA,Women,individual,overall,2,Oxana Tsyhuleva,UKR,,23594,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2000,,,World Cup Final,World Cup Final,,TRA,Women,individual,overall,3,Anna Dogonadze,GER,,18489,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2000,,,World Cup Final,World Cup Final,,SYN,Men,pair,overall,1,,GER,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2000,,,World Cup Final,World Cup Final,,SYN,Men,pair,overall,2,,GBR,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2000,,,World Cup Final,World Cup Final,,SYN,Men,pair,overall,3,,CAN,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2000,,,World Cup Final,World Cup Final,,SYN,Women,pair,overall,1,,GER,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2000,,,World Cup Final,World Cup Final,,SYN,Women,pair,overall,2,,RUS,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2000,,,World Cup Final,World Cup Final,,SYN,Women,pair,overall,3,,UKR,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2000,,,World Cup Final,World Cup Final,,TUM,Men,individual,overall,1,Nicolas Fournials,FRA,,18971,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2000,,,World Cup Final,World Cup Final,,TUM,Men,individual,overall,2,Levon Petrosian,RUS,,22288,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2000,,,World Cup Final,World Cup Final,,TUM,Men,individual,overall,3,Nicolas Divry,FRA,,,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2000,,,World Cup Final,World Cup Final,,TUM,Women,individual,overall,1,Amanda Lentz,USA,,24529,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2000,,,World Cup Final,World Cup Final,,TUM,Women,individual,overall,2,Elena Bluzhina,RUS,,,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2000,,,World Cup Final,World Cup Final,,TUM,Women,individual,overall,3,Natalia Rakhmanova,RUS,,22289,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2002,,,World Cup Final,World Cup Final,,TRA,Men,individual,overall,1,German Khnychev,RUS,,18861,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2002,,,World Cup Final,World Cup Final,,TRA,Men,individual,overall,2,David Martin,FRA,,18877,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2002,,,World Cup Final,World Cup Final,,TRA,Men,individual,overall,3,Alexander Moskalenko,RUS,,22284,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2002,,,World Cup Final,World Cup Final,,TRA,Women,individual,overall,1,Irina Karavaeva,RUS,,697,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2002,,,World Cup Final,World Cup Final,,TRA,Women,individual,overall,2,Olena Movchan,UKR,,18908,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2002,,,World Cup Final,World Cup Final,,TRA,Women,individual,overall,3,Natalia Chernova,RUS,,17159,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2002,,,World Cup Final,World Cup Final,,SYN,Men,pair,overall,1,,FRA,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2002,,,World Cup Final,World Cup Final,,SYN,Men,pair,overall,2,,GBR,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2002,,,World Cup Final,World Cup Final,,SYN,Men,pair,overall,3,,DEN,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2002,,,World Cup Final,World Cup Final,,SYN,Women,pair,overall,1,,UKR,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2002,,,World Cup Final,World Cup Final,,SYN,Women,pair,overall,2,,GBR,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2002,,,World Cup Final,World Cup Final,,SYN,Women,pair,overall,3,,BLR,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2002,,,World Cup Final,World Cup Final,,TUM,Men,individual,overall,1,Nicolas Fournials,FRA,,18971,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2002,,,World Cup Final,World Cup Final,,TUM,Men,individual,overall,2,Ross Gibson,GBR,,19232,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2002,,,World Cup Final,World Cup Final,,TUM,Men,individual,overall,3,Casey Finley,USA,,24671,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2002,,,World Cup Final,World Cup Final,,TUM,Women,individual,overall,1,Anna Korobeinikova,RUS,,18475,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2002,,,World Cup Final,World Cup Final,,TUM,Women,individual,overall,2,Olena Chabanenko,UKR,,18120,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2002,,,World Cup Final,World Cup Final,,TUM,Women,individual,overall,3,Kathryn Peberdy,GBR,,19235,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2004,,,World Cup Final,World Cup Final,,TRA,Men,individual,overall,1,Yuri Nikitin,UKR,,18924,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2004,,,World Cup Final,World Cup Final,,TRA,Men,individual,overall,2,Alexander Rusakov,RUS,,18860,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2004,,,World Cup Final,World Cup Final,,TRA,Men,individual,overall,3,Henrik Stehlik,GER,,18488,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2004,,,World Cup Final,World Cup Final,,TRA,Women,individual,overall,1,Irina Karavaeva,RUS,,697,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2004,,,World Cup Final,World Cup Final,,TRA,Women,individual,overall,2,Olena Movchan,UKR,,18908,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2004,,,World Cup Final,World Cup Final,,TRA,Women,individual,overall,3,Anna Dogonadze,GER,,18489,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2004,,,World Cup Final,World Cup Final,,SYN,Men,pair,overall,1,,JPN,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2004,,,World Cup Final,World Cup Final,,SYN,Men,pair,overall,2,,GER,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2004,,,World Cup Final,World Cup Final,,SYN,Men,pair,overall,3,,UKR,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2004,,,World Cup Final,World Cup Final,,SYN,Women,pair,overall,1,,RUS,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2004,,,World Cup Final,World Cup Final,,SYN,Women,pair,overall,2,,BLR,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2004,,,World Cup Final,World Cup Final,,SYN,Women,pair,overall,3,,GER,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2004,,,World Cup Final,World Cup Final,,TUM,Men,individual,overall,1,Andrei Kabishau,BLR,,20594,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2004,,,World Cup Final,World Cup Final,,TUM,Men,individual,overall,2,Aleksey Bantienko,RUS,,22346,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2004,,,World Cup Final,World Cup Final,,TUM,Men,individual,overall,3,Huanian Pan,CHN,,18142,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2004,,,World Cup Final,World Cup Final,,TUM,Women,individual,overall,1,Anna Korobeinikova,RUS,,18475,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2004,,,World Cup Final,World Cup Final,,TUM,Women,individual,overall,2,Olena Chabanenko,UKR,,18120,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2004,,,World Cup Final,World Cup Final,,TUM,Women,individual,overall,3,Kathryn Peberdy,GBR,,19235,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2006,,,World Cup Final,World Cup Final,,TRA,Men,individual,overall,1,Yasuhiro Ueyama,JPN,,21691,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2006,,,World Cup Final,World Cup Final,,TRA,Men,individual,overall,2,Alexander Rusakov,RUS,,18860,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2006,,,World Cup Final,World Cup Final,,TRA,Men,individual,overall,3,Tetsuya Sotomura,JPN,,17165,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2006,,,World Cup Final,World Cup Final,,TRA,Women,individual,overall,1,Karen Cockburn,CAN,,18945,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2006,,,World Cup Final,World Cup Final,,TRA,Women,individual,overall,2,Anna Dogonadze,GER,,18489,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2006,,,World Cup Final,World Cup Final,,TRA,Women,individual,overall,3,Claire Wright,GBR,,19257,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2006,,,World Cup Final,World Cup Final,,SYN,Men,pair,overall,1,,GER,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2006,,,World Cup Final,World Cup Final,,SYN,Men,pair,overall,2,,JPN,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2006,,,World Cup Final,World Cup Final,,SYN,Men,pair,overall,3,,SUI,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2006,,,World Cup Final,World Cup Final,,SYN,Women,pair,overall,1,,CAN,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2006,,,World Cup Final,World Cup Final,,SYN,Women,pair,overall,2,,GER,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2006,,,World Cup Final,World Cup Final,,SYN,Women,pair,overall,3,,UKR,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2006,,,World Cup Final,World Cup Final,,TUM,Men,individual,overall,1,Jiexu Wang,CHN,,21708,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2006,,,World Cup Final,World Cup Final,,TUM,Men,individual,overall,2,Tagir Murtazaev,RUS,,21528,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2006,,,World Cup Final,World Cup Final,,TUM,Men,individual,overall,3,Jozef Wadecki,POL,,21584,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2006,,,World Cup Final,World Cup Final,,TUM,Women,individual,overall,1,Samantha Palmer,GBR,,19369,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2006,,,World Cup Final,World Cup Final,,TUM,Women,individual,overall,2,Anna Korobeinikova,RUS,,18475,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2006,,,World Cup Final,World Cup Final,,TUM,Women,individual,overall,3,Anna Terenya,BLR,,17372,printed Ganna Tsiarenia,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2008,,,World Cup Final,World Cup Final,,TRA,Men,individual,overall,1,Dong Dong,CHN,,24785,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2008,,,World Cup Final,World Cup Final,,TRA,Men,individual,overall,2,Yuri Nikitin,UKR,,18924,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2008,,,World Cup Final,World Cup Final,,TRA,Men,individual,overall,3,Yasuhiro Ueyama,JPN,,21691,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2008,,,World Cup Final,World Cup Final,,TRA,Women,individual,overall,1,Shanshan Huang,CHN,,18513,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2008,,,World Cup Final,World Cup Final,,TRA,Women,individual,overall,2,Olena Movchan,UKR,,18908,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2008,,,World Cup Final,World Cup Final,,TRA,Women,individual,overall,3,Natalia Chernova,RUS,,17159,,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2008,,,World Cup Final,World Cup Final,,SYN,Men,pair,overall,1,,JPN,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2008,,,World Cup Final,World Cup Final,,SYN,Men,pair,overall,2,,AUS,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2008,,,World Cup Final,World Cup Final,,SYN,Men,pair,overall,3,,POR,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final
+2008,,,World Cup Final,World Cup Final,,SYN,Women,pair,overall,1,,BLR,,,only the country is printed,https://en.wikipedia.org/wiki/List_of_medalists_at_the_FIG_World_Cup_Final

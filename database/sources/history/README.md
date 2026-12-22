@@ -1,0 +1,17 @@
+# Places from before the official results database
+
+Collected by hand and by script in the research of December 2026. One row per place: an athlete, a pair (`Name / Name`) or a team
+(country only). Every row has its own source address. Loaded by `database/build/history.py`.
+
+| File | Covers | Source | What is missing |
+|---|---|---|---|
+| `world_championships_1964-2007_top8.csv` | All the World Championships from 1964 to 2007, up to 8 places | USA Gymnastics archive, Wikipedia, trampolinehistory.blogspot.com | Some years have only the medals; most scores before 2001 |
+| `world_cup_finals_1993-2008_medals.csv` | Medals of the nine World Cup Finals | Wikipedia | Names of the pairs (only the country is printed), scores, cities |
+| `world_games_1981-2025_places.csv` | All the World Games. Trampoline individual until 1997 | World Gymnastics results, result book of 2022, Wikipedia until 1997 | Names of some pairs until 1997, two partners in 2005 |
+
+- `wg_id`: the number in the file when the source gives it. If not, the build looks for it by name, gender, country and age, and leaves it
+  empty when it finds none or more than one. Other spellings are settled in `database/rules/history_names.csv`, and the countries that
+  took the place of a former one in `former_countries.csv`. Before 1990 almost nobody is in the official register.
+- Scores of different years are not comparable, because the rules changed (`database/rules/record_periods.csv`).
+- `history_competitions.in_results = 1`: the competition is also in `results`. Leave it out when both are counted together.
+- The collection scripts stay with the research files and come with the routine by routine data, the next source to be loaded.
