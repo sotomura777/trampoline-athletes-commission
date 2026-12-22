@@ -1,0 +1,7 @@
+{
+  "labels": { "final": "Finalist", "semifinal": "Semifinalist", "qualif": "Qualification" },
+  "score_captions": { "final": "points in the final", "semifinal": "points in the semifinal", "qualif": "points in qualification" },
+  "place_first": ["final", "semifinal"],
+  "invitation": "All the results, records and statistics of our sport:",
+  "hashtags": ["#trampoline", "#gymnastics"]
+}

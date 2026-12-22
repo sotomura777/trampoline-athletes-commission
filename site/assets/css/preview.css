@@ -195,3 +195,24 @@
   .cp-score { font-size: 28px; }
   .cp-result .m1 h3, .cp-result .m1 .cp-score { font-size: 38px; }
 }
+
+/* ---- the post of each athlete */
+.cp-mine { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; margin-top: 18px; }
+.cp-mine .cp-pick { flex: 1 1 260px; max-width: 420px; }
+.cp-post {
+  min-height: 52px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 14px;
+  background: #e60046;
+  color: #fff;
+  font: italic 900 22px/1 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.cp-post:hover { background: #000f3c; }
+.cp-post:disabled { background: #6d7597; cursor: default; }
+.cp-post:focus-visible { outline: 3px solid #1f4fd8; outline-offset: 3px; }
+@media (max-width: 900px) {
+  .cp-mine > * { flex: 1 1 100%; max-width: none; }
+}

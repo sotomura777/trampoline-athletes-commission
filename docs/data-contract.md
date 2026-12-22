@@ -19,6 +19,7 @@ Changing a shape means changing this page, the writer, the reader and the test i
 | `site/data/bests/<wg_id>.json`, `site/data/national_records/<country>.json` | `stats/personal_bests.py` | `site/assets/js/bests/` |
 | `site/data/share_cards.json`, `site/data/share_card_bests/<gender>.json`, `site/data/share_cards/<wg_id>.json` | `stats/share_cards.py` | `site/assets/js/share-cards/window.js` |
 | `site/data/previews/<event_id>.json` | `stats/competition_preview.py` | `/preview` and the posts of the commission |
+| `site/data/posts/<event_id>.json` | `stats/competition_posts.py` | `/preview`, "Were you there?" |
 | `site/data/country_medals.json` | `stats/country_medals.py` | `site/assets/js/country-medals.js` (`/countries`) |
 | `site/data/world/country_medals.json` | `stats/country_medals.py` | `site/assets/js/country-medals.js` (`/countries`, outside Europe) |
 | `site/data/legends.json` | `stats/legends.py` | `site/assets/js/legends.js` (`/legends`) |
@@ -272,6 +273,18 @@ In each block of `events`:
   `expected_who_made_it`.
 
 `form` is the average of the World Cup points of the last five places (`database/rules/form.json`). A competition missing counts zero.
+
+### `site/data/posts/<event_id>.json`
+
+The post each athlete can share about one competition: every athlete with a result, from every country. One file for each competition
+of `previews/index.json` that has results. Written by `stats/competition_posts.py`, the words in `database/rules/competition_posts.json`.
+
+- `event_id`, and `ending`: the last lines of every caption.
+- `athletes`: `wg_id` → `first`, `last`, `country`, `gender` (`male`, `female`).
+- `events`: `TRA-Men`, `SYN-Mixed`... → one entry per athlete, by name: `wg_id`, `kind` (`medal`, `result`), `discipline` (synchronised is
+  `TRA`), `label`, `value` (the place in the last round reached), `caption`, `event`, `text` (the start of the caption) and, only in pairs,
+  `partner` (`id`, `first`, `last`, `country`, `gender`). `score`, `score_caption` and `first` (`place` or `score`, what to show first)
+  are there only in individual events, when the score is one complete routine.
 
 ### `site/data/feats.json`
 
