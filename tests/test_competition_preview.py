@@ -33,6 +33,12 @@ def test_the_real_podium(cottbus):
     assert winner['wg_ids'] == [YUSEI_MATSUMOTO] and winner['score'] == 63.32
 
 
+def test_who_is_entered_and_when(db):
+    found = competition_preview.preview(db, COTTBUS)
+    assert found['entered'] == {'athletes': 75, 'countries': 19}
+    assert (found['event']['start'], found['event']['end']) == ('2026-10-17', '2026-10-18')
+
+
 def test_who_did_not_jump_has_no_place(db):
     """Entered athletes without a rank used to get a place at the bottom of the list."""
     jumped = history.results_of(db, 'TRA', 'Men', event_id=COTTBUS)
@@ -48,3 +54,9 @@ def test_form_index():
 def test_names_are_written_as_people_write_them():
     assert history.display_name('PATISSO COLONNA Samuele') == 'Samuele Patisso Colonna'
     assert history.display_name('MCKENNA Molly') == 'Molly McKenna'
+
+
+def test_the_list_of_competitions_starts_with_the_latest(db):
+    events = [competition_preview.competition(db, event_id) for event_id in (COTTBUS, 18189)]
+    assert [(row['name'], row['city']) for row in competition_preview.index_of(events)] == [
+        ('World Championships', 'Nanjing'), ('World Cup', 'Cottbus')]

@@ -26,7 +26,15 @@ def competition(db, event_id):
     row = db.execute('SELECT start, event, city, host FROM event_results WHERE event_id = ?', (event_id,)).fetchone()
     if not row:
         row = db.execute('SELECT start, title, city, host FROM calendar WHERE event_id = ?', (event_id,)).fetchone()
-    return {'event_id': event_id, 'start': row[0], 'title': row[1], 'city': row[2], 'host': row[3]}
+    last_day = db.execute('SELECT end FROM calendar WHERE event_id = ?', (event_id,)).fetchone()
+    return {'event_id': event_id, 'start': row[0], 'end': last_day and last_day[0], 'title': row[1], 'city': row[2], 'host': row[3]}
+
+
+def entered(db, event_id):
+    """How many athletes and countries are on the list of names."""
+    row = db.execute('''SELECT COUNT(DISTINCT country || lastname || firstname), COUNT(DISTINCT country)
+        FROM entries WHERE event_id = ?''', (event_id,)).fetchone()
+    return {'athletes': row[0], 'countries': row[1]}
 
 
 def rivals_of(db, event_id, discipline, gender):
@@ -137,18 +145,37 @@ def preview(db, event_id):
         'updated': read_on, 'estimated': False,
         'coverage': 'Entries: official list. Form: official senior results of the 12 months before the first day.',
         'source': {'title': title, 'url': url}, 'event': event, 'changes': changes,
+        'entered': entered(db, event_id),
         'events': [found for found in blocks if found],
     }
 
 
+def short_name(title):
+    """The official title in the words of the site: "39th Trampoline & Tumbling World Championships" -> "World Championships"."""
+    return next((name for part, name in FORM['competition_names'].items() if part.lower() in title.lower()), title)
+
+
+def index_of(events):
+    """The competitions with a preview, the latest first."""
+    rows = [{'event_id': event['event_id'], 'name': short_name(event['title']), 'city': event['city'].title(),
+             'start': event['start'], 'end': event['end']} for event in events]
+    return sorted(rows, key=lambda row: row['start'], reverse=True)
+
+
+def write(name, content):
+    text = json.dumps(content, ensure_ascii=False, separators=(',', ':'), default=int)
+    (OUTPUT / f'{name}.json').write_text(text + '\n', encoding='utf-8')
+
+
 def build():
-    """Writes one file per competition with a list of names. Returns a line for the log."""
+    """Writes one file per competition with a list of names, and the list of them. Returns a line for the log."""
     db = sqlite3.connect(ROOT / 'database/trampoline.sqlite')
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    written = 0
+    events = []
     for (event_id,) in db.execute('SELECT DISTINCT event_id FROM entries ORDER BY event_id').fetchall():
-        path = OUTPUT / f'{event_id}.json'
-        path.write_text(json.dumps(preview(db, event_id), ensure_ascii=False, separators=(',', ':'), default=int) + '\n', encoding='utf-8')
-        written += 1
+        found = preview(db, event_id)
+        write(event_id, found)
+        events.append(found['event'])
+    write('index', index_of(events))
     db.close()
-    return f'{written} competitions'
+    return f'{len(events)} competitions'
