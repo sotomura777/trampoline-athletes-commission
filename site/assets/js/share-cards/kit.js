@@ -105,15 +105,15 @@ export function flag(ctx, image, x, y, width = 27) {
   return width + 8;
 }
 
-// The symbol with the name of the commission.
+// The symbol with the name of the group.
 export async function brand(ctx, x, y, colour = '#fff') {
   const symbol = await picture(`/assets/logo/${colour === '#fff' ? 'symbol-white' : 'symbol'}.svg`);
   if (symbol) ctx.drawImage(symbol, x, y, 26, 26);
   ctx.font = "italic 800 14px 'Barlow Condensed', sans-serif";
   ctx.fillStyle = colour;
   ctx.textAlign = 'left';
-  ctx.fillText('TRAMPOLINE', x + 34, y + 11.5);
-  ctx.fillText("ATHLETES' COMMISSION", x + 34, y + 25);
+  ctx.fillText('EUROPEAN TRAMPOLINE', x + 34, y + 11.5);
+  ctx.fillText("ATHLETES' GROUP", x + 34, y + 25);
 }
 
 // The address of the site at the bottom of every card, with the credit of the photo under it.

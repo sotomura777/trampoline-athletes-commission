@@ -7,11 +7,11 @@ with contextlib.redirect_stdout(io.StringIO()):
 S=G['S']; CSS=G['CSS']; HCSS=G['HCSS']; HINT=G['HINT']; phero=S['phero']; LOGO=S['LOGO']
 portrait=G['portrait']; data=G['data']; panel=G['panel']; banner=G['banner']; APN=G['APN']
 NAV=['Home','Vision & Roadmap','Statistics','TRA','DMT','TUM','Hall of Fame','Votes','Commission','News']
-def header(on): return f'''<header class="top clear"><div class="top-in"><a class="brand" href="#"><span class="mark">{LOGO}</span><span class="bname">Athletes' Commission<small>Trampoline · DMT · Tumbling</small></span></a>
+def header(on): return f'''<header class="top clear"><div class="top-in"><a class="brand" href="#"><span class="mark">{LOGO}</span><span class="bname">Athletes' Group<small>Trampoline · DMT · Tumbling</small></span></a>
 <nav class="nav hfnav">{''.join(f'<a href="#" class="{"on" if t==on else ""}">{t}</a>' for t in NAV)}</nav><a class="btn red cta" href="#">Submit a proposal</a></div></header>'''
 FLOOR='<div class="hfloor"><i class="b-pad pad"></i><i class="meshsoft"></i><i class="redline"></i></div>'
 HH=lambda pre:phero(pre,'Hall of Fame','The athletes who<br>raised the bar','The gymnasts who shaped trampoline, double mini-trampoline and tumbling in Europe. One new class every year, voted by the athletes.')
-VH=lambda pre:phero(pre,'Votes','Your vote,<br>our mandate','The commission asks, the athletes answer. Every result goes with our proposals to the Trampoline Committee.')
+VH=lambda pre:phero(pre,'Votes','Your vote,<br>our mandate','We ask, the athletes answer. Every result goes to the technical committee.')
 KS=['tra','dmt','tum','tra']
 def ghost(k): return f'''<span class="ban ghost {k}"><i class="rope"></i><i class="rope r"></i><span class="cloth"><span class="bhead">{'Double mini' if k=='dmt' else APN[k]}</span><span class="q">?</span><span class="bname2">To be voted</span><span class="bmeta">Nominees open</span></span></span>'''
 def cls(year,i0,on=False): return ''.join(banner(i0+i,k,'Class of '+year).replace(' on"','"') if not(on and i==0) else banner(i0+i,k,'Class of '+year) for i,k in enumerate(KS))
@@ -32,7 +32,7 @@ K2=wrapK('k2',False,'Classes · option 2','Every class has its own row of rafter
 # ---- votes
 POLLS=[('hof','Hall of Fame','Who should enter the Class of 2028?','Trampoline nominees','voted',[('Athlete A',41),('Athlete B',27),('Athlete C',19),('Athlete D',13)],0,'Closes in 12 days'),
  ('comp','Competitions','Example question about the competition format','Example poll','open',[('Option one',48),('Option two',33),('No opinion',19)],None,'Closes in 5 days'),
- ('media','Visibility & media','What should we show more of?','Example poll','closed',[('Live streams',52),('Athlete stories',31),('Routine breakdowns',17)],0,'Closed · result sent to the commission')]
+ ('media','Visibility & media','What should we show more of?','Example poll','closed',[('Live streams',52),('Athlete stories',31),('Routine breakdowns',17)],0,'Closed · result sent to us')]
 TG={'hof':'#e60046','comp':'#0f23a0','media':'#1f4fd8','ath':'#000f3c'}
 def phead(t,tl,q,sub,st,foot):
     lab={'voted':'You voted','open':'Open','closed':'Closed'}[st]
@@ -65,7 +65,7 @@ POLLS4=[('hof','Hall of Fame','Class of 2028 · Trampoline','Who should enter?',
  ('hof','Hall of Fame','Class of 2028 · Tumbling','Who should enter?','voted',[('Athlete A',44),('Athlete B',31),('Athlete C',25)],1,'Closes in 12 days','t','tum'),
  ('comp','Competitions','Example question about the competition format','Example poll · all apparatus','open',[('Option one',48),('Option two',33),('No opinion',19)],None,'Closes in 5 days','p','all'),
  ('comp','Competitions','Example question for tumbling finals','Example poll','open',[('Option one',55),('Option two',45)],None,'Closes in 5 days','t','tum'),
- ('media','Visibility & media','What should we show more of?','Example poll · all apparatus','closed',[('Live streams',52),('Athlete stories',31),('Routine breakdowns',17)],0,'Closed · result sent to the commission','p','all')]
+ ('media','Visibility & media','What should we show more of?','Example poll · all apparatus','closed',[('Live streams',52),('Athlete stories',31),('Routine breakdowns',17)],0,'Closed · result sent to us','p','all')]
 def polls4():
     out=''
     for t,tl,q,sub,st,ops,mine,foot,style,app in POLLS4:
@@ -164,6 +164,6 @@ html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="
 <style>{CSS}{HCSS}{XCSS}</style></head><body>
 {header('Hall of Fame')}<div class="vsw" role="tablist" aria-label="Options"><button class="on" data-v="k1">Classes 1</button><button data-v="k2">Classes 2</button><button data-v="v1">Votes 1</button><button data-v="v2">Votes 2</button><button data-v="v3">Votes 3</button><button data-v="v4">Votes final</button></div>
 <main>{K1}{K2}{V1}{V2}{V3}{V4}</main>
-<footer><div class="fin"><div><b>Trampoline Athletes' Commission</b><br>An independent project by the athletes, for the athletes.</div><div>Trampoline · Double mini-trampoline · Tumbling</div><div>Prototype · content to be confirmed</div></div></footer>
+<footer><div class="fin"><div><b>European Trampoline Athletes' Group</b><br>An independent project by the athletes, for the athletes.</div><div>Trampoline · Double mini-trampoline · Tumbling</div><div>Prototype · content to be confirmed</div></div></footer>
 <script>{JS}</script></body></html>'''
 os.makedirs(paths.WORK+'votes',exist_ok=True); open(paths.WORK+'votes/index.html','w').write(html); print('votes',len(html))

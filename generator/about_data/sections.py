@@ -8,7 +8,7 @@ from pathlib import Path
 DATA = json.loads((Path(__file__).resolve().parents[2] / 'site/data/about_data.json').read_text(encoding='utf-8'))
 SMALLEST_BAR = 4
 YEARS = f'{DATA["first_year"]} to {DATA["last_year"]}'
-NOTE = 'the Commission still has to review the data read from the official books. If a number looks wrong, tell us.'
+NOTE = 'we still have to review the data read from the official books. If a number looks wrong, tell us.'
 
 
 def number(value):

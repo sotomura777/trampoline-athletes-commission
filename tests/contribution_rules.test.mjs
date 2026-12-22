@@ -31,3 +31,9 @@ test('the hidden field gives bots away', () => {
   assert.equal(looksAutomatic({ ...base, website: 'x' }), true);
   assert.equal(looksAutomatic(base), false);
 });
+test('an opinion from /submit is accepted without a name, a topic or a source', () => {
+  const { error, value } = checkContribution({ kind: 'opinion', message: 'We need more World Cups.', page: '/submit' });
+  assert.equal(error, undefined);
+  assert.equal(value.kind, 'opinion');
+  assert.equal(value.name, '');
+});

@@ -8,7 +8,7 @@ with contextlib.redirect_stdout(io.StringIO()):
 CSS=S['CSS']+S['FCSS']+S['TCSS']+S['ACSS']+S['SCSS']; phero=S['phero']; LOGO=S['LOGO']; HINT=S['HINT']; DUO=S['H']['DUO']
 NAV=[('home','Home'),('roadmap','Vision & Roadmap'),('stats','Statistics'),('tra','TRA'),('dmt','DMT'),('tum','TUM'),('hof','Hall of Fame'),('commission','Commission'),('news','News')]
 navl=''.join(f'<a href="#" class="{"on" if k=="hof" else ""}">{t}</a>' for k,t in NAV)
-HEADER=f'''<header class="top clear"><div class="top-in"><a class="brand" href="#"><span class="mark">{LOGO}</span><span class="bname">Athletes' Commission<small>Trampoline · DMT · Tumbling</small></span></a>
+HEADER=f'''<header class="top clear"><div class="top-in"><a class="brand" href="#"><span class="mark">{LOGO}</span><span class="bname">Athletes' Group<small>Trampoline · DMT · Tumbling</small></span></a>
 <nav class="nav hfnav">{navl}</nav><a class="btn red cta" href="#">Submit a proposal</a></div></header>'''
 APN={'tra':'Trampoline','dmt':'Double mini-trampoline','tum':'Tumbling'}
 # placeholders only: names, countries, titles and years are decided later by the commission
@@ -27,11 +27,11 @@ def data(i,k,era): return f'data-i="{i}" data-k="{k}" data-app="{APN[k]}" data-e
 def panel(extra=''):
     return f'''<aside class="hfpanel {extra}"><div class="hfp-top">{portrait('tra')}<div><span class="tg tra pk">TRA</span><h3 class="pname">Athlete name</h3><div class="pmeta"><span class="papp">Trampoline</span> · <span class="pera">1960s</span> · Country</div></div></div>
 <dl class="hfdl"><div><dt>European titles</dt><dd>to be added</dd></div><div><dt>World titles</dt><dd>to be added</dd></div><div><dt>Signature skill</dt><dd>to be added</dd></div><div><dt>Inducted</dt><dd>Class of 2027</dd></div></dl>
-<p class="pstory">The story of this athlete, and why the commission chose them, goes here.</p></aside>'''
+<p class="pstory">The story of this athlete, and why we chose them, goes here.</p></aside>'''
 filt=lambda:''.join(f'<button class="chip2{" on" if k=="all" else ""}" data-k="{k}"><i class="c{k}"></i>{n}</button>' for k,n in [('all','All'),('tra','Trampoline'),('dmt','Double mini'),('tum','Tumbling')])
 HERO=lambda pre:phero(pre,'Hall of Fame','The athletes who<br>raised the bar','The gymnasts who shaped trampoline, double mini-trampoline and tumbling in Europe. Chosen by the athletes, for the athletes.')
-CRIT='''<section class="block"><div class="empty"><div class="trackstrip"></div><div><b>How an athlete enters the Hall of Fame</b><span>The criteria and the first class are being defined by the commission. You can already suggest a name.</span></div><a class="btn ghost" href="#">Nominate an athlete</a></div>
-<div class="disclaim"><i></i>Prototype: names, photos and titles are placeholders until the commission confirms them.</div></section>'''
+CRIT='''<section class="block"><div class="empty"><div class="trackstrip"></div><div><b>How an athlete enters the Hall of Fame</b><span>The criteria and the first class are being defined. You can already suggest a name.</span></div><a class="btn ghost" href="#">Nominate an athlete</a></div>
+<div class="disclaim"><i></i>Prototype: names, photos and titles are placeholders until we confirm them.</div></section>'''
 
 # ---- A: wall of frames hanging on springs
 cardsA=''.join(f'''<button class="hang{" on" if i==0 else ""}" {data(i,k,era)}><span class="sprs">{vspring()}{vspring()}</span><span class="frame">{portrait(k)}<span class="fplate"><b>Athlete name</b><small><span class="tg {k}">{k.upper()}</span>{era} · Country</small></span></span></button>''' for i,(k,era) in enumerate(IND))
@@ -183,6 +183,6 @@ html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="
 <style>{CSS}{HCSS}</style></head><body>
 {HEADER}<div class="vsw" role="tablist" aria-label="Options"><button class="on" data-v="a">A · Wall</button><button data-v="b">B · Track</button><button data-v="c">C · Rafters</button></div>
 <main>{A}{B}{C}</main>
-<footer><div class="fin"><div><b>Trampoline Athletes' Commission</b><br>An independent project by the athletes, for the athletes.</div><div>Trampoline · Double mini-trampoline · Tumbling</div><div>Prototype · content to be confirmed</div></div></footer>
+<footer><div class="fin"><div><b>European Trampoline Athletes' Group</b><br>An independent project by the athletes, for the athletes.</div><div>Trampoline · Double mini-trampoline · Tumbling</div><div>Prototype · content to be confirmed</div></div></footer>
 <script>{JS}</script></body></html>'''
 os.makedirs(paths.WORK+'hof',exist_ok=True); open(paths.WORK+'hof/index.html','w').write(html); print('hof',len(html))

@@ -13,9 +13,9 @@ def build(wrap,phero,NOTE,spring,flag):
      +NOTE('the coming competitions are from the official World Gymnastics calendar. The past seasons are the competitions whose results we hold, not every competition that took place: some World Cups before 2014 are missing.'))
     # ---------- proposal status
     ST=[('Received','Run-up','Your proposal arrives and gets a reference. Name and email are optional.'),
-        ('Commission review','Mount','The six athletes of the Commission read it and look at the data behind it.'),
-        ('Trampoline Committee','On the bed','If the Commission supports it, it is presented to the Trampoline Committee.'),
-        ('Executive Committee','In flight','Proposals that need a decision above the Trampoline Committee go to the Executive Committee.'),
+        ('Our review','Mount','Six athletes read it and look at the data behind it.'),
+        ('Technical committee','On the bed','We take it to the technical committee.'),
+        ('Discussion','In flight','The technical committee looks at it.'),
         ('Decision','Landing','Adopted, adapted or not adopted: the answer and the reasons are published here.')]
     pins=''.join(f'<button class="mxpin{" on" if i==0 else ""}" data-s="{i}" style="left:{x}%"><i>{i+1}</i><b>{t}</b><small>0</small></button>' for i,((t,_,_),x) in enumerate(zip(ST,(10,34,47,63,86))))
     DMT='''<svg class="mxdmt" viewBox="0 0 1200 250" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
@@ -34,20 +34,19 @@ def build(wrap,phero,NOTE,spring,flag):
     PROP=wrap('pr',False,phero('hpr','Proposal status','From your idea<br>to a decision','Every proposal follows the same pass: run-up, mount, bed, flight and landing. Here you see where each one is.'),'The pass','Five steps, one direction','Tap a step',
      f'''<div class="mxpass"><div class="mxpins">{pins}</div>{DMT}</div><div class="mxsds">{det}</div>
 <div class="sh" style="margin-top:54px"><div><div class="kick">Proposals</div><h2 style="margin-top:8px">Nothing on the pass yet</h2></div></div>
-<div class="mxempty"><div><b>Be the first</b><p>No proposal has been submitted yet. When one arrives it shows here with its step, its theme and its apparatus.</p><a class="btn red" href="#submit">Submit a proposal</a></div>
-<div class="mxex"><span class="mxexl">How a proposal will look</span><div class="rlh"><span class="tg all">ALL</span><span class="rlty">Theme</span><span class="rlst s-stated">Step 2 · Commission review</span></div><h3>Title of the proposal</h3><p>One or two lines with the idea and the data that supports it.</p><div class="mxdots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div></div>'''
-     +NOTE('the steps follow the path Athletes → Commission → Trampoline Committee → Executive Committee. The wording of each step is to be confirmed by the Commission.'))
+<div class="mxempty"><div><b>Be the first</b><p>No proposal has been submitted yet. When one arrives it shows here with its step, its theme and its apparatus.</p><a class="btn red" href="#submit">Have your say</a></div>
+<div class="mxex"><span class="mxexl">How a proposal will look</span><div class="rlh"><span class="tg all">ALL</span><span class="rlty">Theme</span><span class="rlst s-stated">Step 2 · Our review</span></div><h3>Title of the proposal</h3><p>One or two lines with the idea and the data that supports it.</p><div class="mxdots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div></div>'''
+     +NOTE('the wording of each step is still to be confirmed.'))
     # ---------- athlete guide
-    EL=[('Who speaks for you','Six athletes elected by athletes: two for trampoline, two for double mini-trampoline, two for tumbling. They bring the athletes\' view to the Trampoline Committee.','<a class="btn ghost" href="#commission">Meet the Commission</a>'),
-        ('Send an idea','Anything that would make the sport better for athletes: competitions, visibility, athlete life. Add data or a link if you have it. You can stay anonymous.','<a class="btn ghost" href="#submit">Submit a proposal</a>'),
-        ('Follow it','Each proposal moves through five steps, from received to decision, and the answer is published with its reasons.','<a class="btn ghost" href="#proposals">Proposal status</a>'),
+    EL=[('Who speaks for you','Six athletes: two for trampoline, two for double mini-trampoline, two for tumbling. They take the voice of the athletes to the technical committee.','<a class="btn ghost" href="#about">Meet the group</a>'),
+        ('Have your say','Tell us what works, what does not and what you would change. A single sentence is enough, and you can leave your name out.','<a class="btn ghost" href="#submit">Have your say</a>'),
         ('How your score is built','<span class="mxfx"><b>Trampoline</b>Execution (max 20) + Horizontal displacement (max 10) + Difficulty + Time of flight − penalties</span><span class="mxfx"><b>Synchronised</b>Execution (max 10) + Horizontal displacement (max 10) + Synchronisation (max 20) + Difficulty − penalties</span><span class="mxfx"><b>Tumbling</b>Execution (max 20) + Difficulty − penalties</span><span class="mxfx soon"><b>Double mini</b>To be added from the Code of Points</span>','<a class="btn ghost" href="#rules">Rule changes</a>'),
         ('How a competition runs (2025 to 2028)','<span class="mxfx"><b>Trampoline</b>Qualification: two voluntary exercises, the best one counts. Semifinal: 16 or 24 places, one exercise from zero. Final: top 8, one exercise from zero.</span><span class="mxfx"><b>Tumbling</b>After qualification, Final 1 with the top 8 and Final 2 with the top 4 of Final 1, which decides the medals.</span>','<a class="btn ghost" href="#rules">Rule changes</a>'),
         ('Official documents','The Code of Points, the technical regulations and the calendar live on the World Gymnastics site. This guide never replaces them.',f'<a class="btn ghost" href="{WG_RULES}" target="_blank" rel="noopener">Rules →</a><a class="btn ghost" href="{WG_CAL}" target="_blank" rel="noopener">Calendar →</a>')]
     els=''.join(f'<div class="mxel{" on" if i==0 else ""}"><button class="mxeh"><i>{i+1}</i><b>{t}</b><em></em></button><div class="mxeb"><p>{d}</p><div class="btns">{a}</div></div></div>' for i,(t,d,a) in enumerate(EL))
-    GUIDE=wrap('gd',False,phero('hgd','Athlete guide','Your routine,<br>element by element','What the Commission is, how to be heard and how the rules that score you work.'),'Competition card','Six elements','Tap an element',
+    GUIDE=wrap('gd',False,phero('hgd','Athlete guide','Your routine,<br>element by element','Who we are, how to be heard and how the rules that score you work.'),'Competition card','Five elements','Tap an element',
      f'<div class="mxcard"><div class="mxch"><span>Competition card</span><span>Athlete guide</span></div>{els}</div>'
-     +NOTE('score formulas and formats were read in the official Codes of Points (2017 and 2025 editions). Sections on licences, clean sport and safeguarding are to be written by the Commission.'))
+     +NOTE('score formulas and formats were read in the official Codes of Points (2017 and 2025 editions). Sections on licences, clean sport and safeguarding are still to be written.'))
     # ---------- about the data: generator/about_data/sections.py, from site/data/about_data.json
     DATA=wrap('ab',False,phero('hab','About the data','Where every<br>number comes from','The sources, what was checked, what is still missing and how a mistake gets fixed.'),
      'The database','What is in it today','',about_data.page(spring())+NOTE(about_data.NOTE))

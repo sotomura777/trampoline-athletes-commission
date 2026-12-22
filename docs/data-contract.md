@@ -18,7 +18,7 @@ Changing a shape means changing this page, the writer, the reader and the test i
 | `site/data/athletes.js` | `generator/build_site.py`, through `tools/split_site.py` | `site/assets/js/site.js` |
 | `site/data/bests/<wg_id>.json`, `site/data/national_records/<country>.json` | `stats/personal_bests.py` | `site/assets/js/bests/` |
 | `site/data/share_cards.json`, `site/data/share_card_bests/<gender>.json`, `site/data/share_cards/<wg_id>.json` | `stats/share_cards.py` | `site/assets/js/share-cards/window.js` |
-| `site/data/previews/<event_id>.json` | `stats/competition_preview.py` | `/preview` and the posts of the commission |
+| `site/data/previews/<event_id>.json` | `stats/competition_preview.py` | `/preview` and the posts of the group |
 | `site/data/posts/<event_id>.json` | `stats/competition_posts.py` | `/preview`, "Were you there?" |
 | `site/data/country_medals.json` | `stats/country_medals.py` | `site/assets/js/country-medals.js` (`/countries`) |
 | `site/data/world/country_medals.json` | `stats/country_medals.py` | `site/assets/js/country-medals.js` (`/countries`, outside Europe) |

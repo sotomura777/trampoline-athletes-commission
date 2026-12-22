@@ -21,14 +21,14 @@ HERO_MARKED=suf(svg0,'_b')
 HERO_PLAIN=MARK.sub('',svg0)
 HERO_A=suf(HERO_PLAIN,'_a'); HERO_C=suf(HERO_PLAIN,'_c')
 navl=''.join(f'<a href="#" class="{"on" if k=="home" else ""}">{t}</a>' for k,t,ic in NAV)
-HEADER=f'''<header class="top clear"><div class="top-in"><a class="brand" href="#"><span class="mark">{LOGO}</span><span class="bname">Athletes' Commission<small>Trampoline · DMT · Tumbling</small></span></a>
-<nav class="nav">{navl}</nav><a class="btn red cta" href="#">Submit a proposal</a></div></header>'''
+HEADER=f'''<header class="top clear"><div class="top-in"><a class="brand" href="#"><span class="mark">{LOGO}</span><span class="bname">Athletes' Group<small>Trampoline · DMT · Tumbling</small></span></a>
+<nav class="nav">{navl}</nav><a class="btn red cta" href="#">Have your say</a></div></header>'''
 HTXT='''<div class="lab">Trampoline · Double mini · Tumbling</div>
 <h1>Every jump<br>counts. <span>So does<br>every voice.</span></h1>
-<p>The independent voice of European trampoline, double mini-trampoline and tumbling athletes. We listen, look at the data and bring your ideas to the people who decide.</p>
-<div class="btns"><a class="btn red" href="#">Submit a proposal</a><a class="btn glassb" href="#">See the roadmap</a></div>'''
+<p>The independent voice of European trampoline, double mini-trampoline and tumbling athletes. We listen, look at the data and take what you tell us to the technical committee.</p>
+<div class="btns"><a class="btn red" href="#">Have your say</a><a class="btn glassb" href="#">See the roadmap</a></div>'''
 SEARCH='''<form class="tsearch" onsubmit="event.preventDefault()"><div class="trk"><i class="cl"></i><i class="l1"></i><i class="l2"></i><i class="seams"></i><i class="runner"></i>
-<label class="glw sbox"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="#0f23a0" fill-rule="evenodd" d="M10 1.5a8.5 8.5 0 0 1 6.8 13.6l5.2 5.2-2 2-5.2-5.2A8.5 8.5 0 1 1 10 1.5Zm0 3.5a5 5 0 1 0 0 10a5 5 0 1 0 0-10Z"></path></svg><input class="sq" placeholder="Search athletes, nations, proposals" aria-label="Search"></label></div>
+<label class="glw sbox"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="#0f23a0" fill-rule="evenodd" d="M10 1.5a8.5 8.5 0 0 1 6.8 13.6l5.2 5.2-2 2-5.2-5.2A8.5 8.5 0 1 1 10 1.5Zm0 3.5a5 5 0 1 0 0 10a5 5 0 1 0 0-10Z"></path></svg><input class="sq" placeholder="Search athletes, nations" aria-label="Search"></label></div>
 <button class="mat" type="submit"><span>Search</span></button></form>'''
 def sec(kick,title,body,more=''):
     return f'<section class="block"><div class="sh"><div><div class="kick">{kick}</div><h2 style="margin-top:8px">{title}</h2></div>{more}</div>{body}</section>'
@@ -37,7 +37,7 @@ NEWSSEC=sec('News','Latest news',f'<div class="ngrid">{home_news}</div>','<a cla
 HINT=lambda t:f'<div class="hint"><span class="hdot"></span>{t}</div>'
 
 # ---------- A: Bounce ----------
-dmt_svg='''<svg class="dmtsvg" viewBox="0 0 1200 300" role="img" aria-label="Double mini-trampoline seen from the side, with the path of a proposal">
+dmt_svg='''<svg class="dmtsvg" viewBox="0 0 1200 300" role="img" aria-label="Double mini-trampoline seen from the side, with the way the voice of the athletes travels">
 <defs><linearGradient id="rw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a5cf0"/><stop offset="1" stop-color="#1a36c4"/></linearGradient>
 <linearGradient id="padg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d64f2"/><stop offset=".55" stop-color="#2148d6"/><stop offset="1" stop-color="#1636b0"/></linearGradient>
 <linearGradient id="tube" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9edf5"/><stop offset=".5" stop-color="#9aa1b2"/><stop offset="1" stop-color="#5b6170"/></linearGradient>
@@ -71,7 +71,7 @@ dmt_svg='''<svg class="dmtsvg" viewBox="0 0 1200 300" role="img" aria-label="Dou
 <g class="stops"></g>
 <circle id="ath" r="11" fill="#e60046" stroke="#fff" stroke-width="4"/>
 </svg>'''
-STEPS=[("Athletes","Every athlete can raise an idea or a concern.",110),("Athletes' Commission","Six athletes collect the input and check it against data.",596),("Trampoline Committee","The technical committee discusses the proposal with us.",690),("Executive Committee","The executive committee takes the final decision.",1040)]
+STEPS=[("Athletes","Every athlete can bring us an idea or a concern.",110), ("Athletes' Group","We listen, talk it through and look at the data behind it.",690), ("Technical Committee","We take the voice of the athletes to the technical committee for trampoline.",1040)]
 steps_html=''.join(f'<button class="dstep{" on" if i==0 else ""}" data-i="{i}"><span class="dn">0{i+1}</span><b>{t}</b><span>{d}</span></button>' for i,(t,d,_) in enumerate(STEPS))
 A=f'''<div class="var" id="v-a">
 <div class="tprog" aria-hidden="true"><i class="tl"></i><i class="tm"></i><i class="tmat"></i></div>
@@ -82,7 +82,7 @@ A=f'''<div class="var" id="v-a">
 <div class="hcardA">{HINT("Press the bed, it bounces back")}</div></div></div>
 <div class="wrap">
 <section class="block" style="padding-top:44px"><div class="sh" style="margin-bottom:10px"><div class="lab" style="color:#0f23a0">Search · the tumbling track</div></div>{SEARCH}</section>
-{sec("The path of a proposal","Run-up, mount, flight, landing",f'<div class="dmtbox">{dmt_svg}<div class="dsteps">{steps_html}</div></div>')}
+{sec("How it works","From the athletes to the technical committee",f'<div class="dmtbox">{dmt_svg}<div class="dsteps">{steps_html}</div></div>')}
 {MEMSEC}{NEWSSEC}</div></div>'''
 
 # ---------- B: Scoreboard ----------
@@ -152,7 +152,7 @@ XCSS=r'''
 /* DMT path */
 .dmtbox{background:#fff;border-radius:28px;padding:26px 26px 20px;box-shadow:0 18px 40px -26px rgba(0,15,60,.5)}
 .dmtsvg{width:100%;height:auto;display:block}
-.dsteps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:10px}
+.dsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
 .dstep{text-align:left;border:0;background:#eef2fb;border-radius:16px;padding:14px 16px;cursor:pointer;font:inherit;color:#000f3c;transition:background .25s,color .25s}
 .dstep b{display:block;font-family:'Barlow Condensed';font-size:22px;margin:4px 0}.dstep span{font-size:13px;color:#3b4570}
 .dstep .dn{font-family:'Barlow Condensed';font-weight:800;color:#e60046;font-size:15px}
@@ -257,13 +257,13 @@ if(/dent/.test(location.search)){mx=1160;my=300;d=60;draw()}else draw()})();
 /* A: tumbling progress */
 (function(){const m=document.querySelector('.tprog .tm');function u(){const h=document.documentElement.scrollHeight-innerHeight;m.style.left=(Math.max(0,Math.min(1,scrollY/h))*(innerWidth-56)+10)+'px'}addEventListener('scroll',u);addEventListener('resize',u);u()})();
 /* A: DMT path */
-(function(){const svg=document.querySelector('.dmtsvg'),fp=svg.querySelector('#fp'),ath=svg.querySelector('#ath'),g=svg.querySelector('.stops'),bt=[...document.querySelectorAll('.dstep')];const XS=[110,596,690,1040];const L=fp.getTotalLength();
+(function(){const svg=document.querySelector('.dmtsvg'),fp=svg.querySelector('#fp'),ath=svg.querySelector('#ath'),g=svg.querySelector('.stops'),bt=[...document.querySelectorAll('.dstep')];const XS=[110,690,1040];const L=fp.getTotalLength();
 const LS=XS.map(x=>{let lo=0,hi=L;for(let i=0;i<30;i++){const m=(lo+hi)/2;fp.getPointAtLength(m).x<x?lo=m:hi=m}return lo});
-LS.forEach((l,i)=>{const p=fp.getPointAtLength(l);g.insertAdjacentHTML('beforeend',`<circle cx="${p.x}" cy="${p.y}" r="6" fill="#fff" stroke="#0f23a0" stroke-width="3"/><text x="${p.x}" y="${i==3?p.y-18:p.y-16}" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="16" fill="#0f23a0">0${i+1}</text>`)});
+LS.forEach((l,i)=>{const p=fp.getPointAtLength(l);g.insertAdjacentHTML('beforeend',`<circle cx="${p.x}" cy="${p.y}" r="6" fill="#fff" stroke="#0f23a0" stroke-width="3"/><text x="${p.x}" y="${i==2?p.y-18:p.y-16}" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="16" fill="#0f23a0">0${i+1}</text>`)});
 let cur=0,pos=LS[0];function place(l){const p=fp.getPointAtLength(l);ath.setAttribute('cx',p.x);ath.setAttribute('cy',p.y)}place(pos);
 function go(i){const a=pos,b=LS[i],t0=performance.now(),D=RM?1:900;cur=i;bt.forEach((x,j)=>x.classList.toggle('on',j===i));(function f(t){const k=Math.min(1,(t-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;pos=a+(b-a)*e;place(pos);if(k<1)requestAnimationFrame(f)})(t0)}
 bt.forEach((b,i)=>b.onclick=()=>go(i));
-let auto=setInterval(()=>{const box=svg.getBoundingClientRect();if(box.top<innerHeight&&box.bottom>0&&document.getElementById('v-a').classList.contains('on'))go((cur+1)%4)},2600);bt.forEach(b=>b.addEventListener('click',()=>clearInterval(auto)))})();
+let auto=setInterval(()=>{const box=svg.getBoundingClientRect();if(box.top<innerHeight&&box.bottom>0&&document.getElementById('v-a').classList.contains('on'))go((cur+1)%bt.length)},2600);bt.forEach(b=>b.addEventListener('click',()=>clearInterval(auto)))})();
 /* B: scoreboard */
 const DATA={TRA:[101,20],DMT:[52,12],TUM:[59,10]};let curK='TRA';
 const bn=document.getElementById('bnum');let shown=0;
@@ -295,12 +295,12 @@ sel('TRA');setInterval(()=>{if(user||RM)return;i=(i+1)%3;sel(['TRA','DMT','TUM']
 setBoard('TRA',true);sv();layoutSpring();
 '''
 html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Home mockups · Athletes' Commission</title>
+<title>Home mockups · European Trampoline Athletes' Group</title>
 <meta name="claude:search" content="Three interactive home page mockups for a trampoline athletes' commission website, built on a blue trampoline-bed landing. A: the bed dents and bounces under the cursor, a tumbling-track scroll bar and a double mini-trampoline proposal path. B: a score display with rolling numbers, a steel spring slider to choose the apparatus and judge score news cards. C: a top-down competition floor where each apparatus can be selected.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}{XCSS}</style></head><body>
 {HEADER}<main>{A}{Bv}{C}</main>
-<footer><div class="fin"><div><b>Athletes' Commission</b><br>An independent project by the athletes, for the athletes.</div><div>Trampoline · Double mini-trampoline · Tumbling</div><div>Mockup · content to be confirmed</div></div></footer>
+<footer><div class="fin"><div><b>Athletes' Group</b><br>An independent project by the athletes, for the athletes.</div><div>Trampoline · Double mini-trampoline · Tumbling</div><div>Mockup · content to be confirmed</div></div></footer>
 <nav class="switch" aria-label="Mockup"><span class="sl">Home</span><a href="#a" data-v="a">A · Bounce</a><a href="#b" data-v="b">B · Scoreboard</a><a href="#c" data-v="c">C · Arena</a></nav>
 <script>{JS}</script></body></html>'''
 os.makedirs(paths.WORK+'mock',exist_ok=True)
@@ -321,7 +321,7 @@ ARSEC=f"""<section class="block"><div class="sh"><div><div class="kick">Explore 
 <div class="arsec"><div class="arleft">{arena_nav}{HINT("Click an apparatus to open its page")}</div><div class="arright glw">{ainf}</div></div></section>"""
 APPC={'TRA':'tra','DMT':'dmt','TUM':'tum'}
 mini=''.join(f'<a class="mini" href="#"><span class="mav m{APPC[k]}"><span class="av2"></span></span><span><b>Member name</b><small>{k} · POR</small></span></a>' for k in ['TRA','TRA','DMT','DMT','TUM','TUM'])
-COMSEC=f"""<section class="block"><div class="comsmall"><div class="chead"><div><div class="kick">The Commission</div><h3>Six athletes, two per apparatus</h3></div><a class="more" href="#">How we work →</a></div><div class="minis">{''.join(member(k) for k in ['TRA','TRA','DMT','DMT','TUM','TUM'])}</div></div></section>"""
+COMSEC=f"""<section class="block"><div class="comsmall"><div class="chead"><div><div class="kick">Who we are</div><h3>Six athletes, two per apparatus</h3></div><a class="more" href="#">How we work →</a></div><div class="minis">{''.join(member(k) for k in ['TRA','TRA','DMT','DMT','TUM','TUM'])}</div></div></section>"""
 FINAL=A.replace(MEMSEC+NEWSSEC,ARSEC+COMSEC).replace('<div class="var" id="v-a">','<div class="var on" id="v-a">')
 FCSS=XCSS+r'''
 .arsec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:start}
@@ -358,12 +358,12 @@ js=js.replace("inf=[...document.querySelectorAll('.ainfo')]","inf=[...document.q
 js=js.replace("setBoard('TRA',true);sv();layoutSpring();","")
 js=re.sub(r"const V=\['a','b','c'\];\nfunction sv\(\)\{.*?\}\naddEventListener\('hashchange',sv\);\n","",js,flags=re.S)
 fh=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Home · Athletes' Commission</title>
+<title>Home · European Trampoline Athletes' Group</title>
 <meta name="claude:search" content="Interactive home page mockup for a trampoline athletes' commission website: a blue trampoline-bed hero that dents and bounces under the cursor, a tumbling-track scroll bar and search, a double mini-trampoline path for proposals, and a top-down competition floor to pick an apparatus and see its two members.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}{FCSS}</style></head><body>
 {HEADER}<main>{FINAL}</main>
-<footer><div class="fin"><div><b>Athletes' Commission</b><br>An independent project by the athletes, for the athletes.</div><div>Trampoline · Double mini-trampoline · Tumbling</div><div>Mockup · content to be confirmed</div></div></footer>
+<footer><div class="fin"><div><b>Athletes' Group</b><br>An independent project by the athletes, for the athletes.</div><div>Trampoline · Double mini-trampoline · Tumbling</div><div>Mockup · content to be confirmed</div></div></footer>
 <script>{js}</script></body></html>'''
 os.makedirs(paths.WORK+'homefinal',exist_ok=True)
 open(paths.WORK+'homefinal/index.html','w').write(fh)

@@ -68,11 +68,7 @@ assert not re.search(r'\son[a-z]+="', html), 'inline handler left'
 js += r'''
 /* forms (were inline handlers) */
 document.querySelectorAll('form.tsearch').forEach(f=>f.addEventListener('submit',e=>e.preventDefault()));
-{const f=document.getElementById('pform');if(f)f.addEventListener('submit',e=>{e.preventDefault();f.classList.add('sent');scrollTo({top:0,behavior:'smooth'})})}
 '''
-html = html.replace('<h3>Thank you!</h3><p style="color:#3b4570">Your proposal reached the commission. We review every proposal at our next meeting.</p>',
-                    '<h3>Not sent yet</h3><p style="color:#3b4570">The proposal form is not connected yet, so nothing was sent. It goes live with the next step of the site.</p>')
-assert 'Not sent yet' in html
 js = seo.rewrite_js(js)
 write('assets/js/site.js', js.strip() + '\n')
 m = re.search(r'<script>(.*?)</script>\s*</body>', html, flags=re.S)
@@ -89,8 +85,8 @@ html = re.sub(r'<link href="https://fonts\.googleapis\.com[^>]*>', '', html)
 html = re.sub(r'<link rel="preconnect"[^>]*>', '', html)
 html = re.sub(r'<link rel="icon"[^>]*>', '', html)
 html = re.sub(r'<meta name="claude:search"[^>]*>', '', html)
-DESC = "The Trampoline Athletes' Commission: the voice of European trampoline, double mini-trampoline and tumbling athletes. Proposals, statistics, results and news."
-html = html.replace('</head>', f'<meta name="description" content="{DESC}"><meta property="og:title" content="Trampoline Athletes\' Commission"><meta property="og:description" content="{DESC}"><meta property="og:type" content="website"><meta name="theme-color" content="#0f23a0"><link rel="icon" type="image/svg+xml" href="assets/logo/symbol.svg"><link rel="apple-touch-icon" href="assets/logo/icon-180.png"></head>', 1)
+DESC = "The European Trampoline Athletes' Group: the voice of European trampoline, double mini-trampoline and tumbling athletes. Results, records and statistics."
+html = html.replace('</head>', f'<meta name="description" content="{DESC}"><meta property="og:title" content="European Trampoline Athletes\' Group"><meta property="og:description" content="{DESC}"><meta property="og:type" content="website"><meta name="theme-color" content="#0f23a0"><link rel="icon" type="image/svg+xml" href="assets/logo/symbol.svg"><link rel="apple-touch-icon" href="assets/logo/icon-180.png"></head>', 1)
 html = seo.rewrite_html(html).replace('</head>', seo.head_tags() + '</head>')
 write('index.html', html.strip() + '\n')
 sprite = open(os.path.join(ROOT, 'generator/prototype/flags/sprite.svg.html'), encoding='utf-8').read()
@@ -98,12 +94,13 @@ write('assets/img/flags.svg', sprite.replace('<svg ', '<svg xmlns="http://www.w3
 for route in page_shell.routes():
     write(route + '.html', page_shell.build(route, html))
 write('sitemap.xml', seo.sitemap(data['A']))
-for f in ('share.png', 'icon-512.png'):
-    shutil.copy(os.path.join(ROOT, 'assets/logo', f), os.path.join(SITE, 'assets/img' if f == 'share.png' else 'assets/logo', f))
+for f in ('share-group.jpg', 'icon-512.png'):
+    shutil.copy(os.path.join(ROOT, 'assets/logo', f), os.path.join(SITE, 'assets/img' if f == 'share-group.jpg' else 'assets/logo', f))
 
 # ---- logo files used by the page
 strip = lambda s: re.sub(r'\s+xmlns:c2pa="[^"]*"', '', re.sub(r'<metadata>.*?</metadata>', '', s, flags=re.S))
-write('assets/logo/symbol.svg', strip(open(os.path.join(ROOT, 'assets/logo/svg/symbol-colour.svg'), encoding='utf-8').read()))
+for source, name in (('symbol-colour', 'symbol'), ('symbol-white', 'symbol-white')):
+    write(f'assets/logo/{name}.svg', strip(open(os.path.join(ROOT, f'assets/logo/svg/{source}.svg'), encoding='utf-8').read()))
 shutil.copy(os.path.join(ROOT, 'assets/logo/icon-180.png'), os.path.join(SITE, 'assets/logo/icon-180.png'))
 
 # ---- fonts: subset (Latin incl. the accents in athletes' names) and convert to woff2
@@ -149,8 +146,9 @@ write('_headers', """/*
 /data/*
   Cache-Control: public, max-age=0, must-revalidate
 """)
+write('_redirects', seo.redirects())
 write('robots.txt', seo.robots_txt())
-write('404.html', '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found · Trampoline Athletes\' Commission</title><link rel="stylesheet" href="/assets/css/fonts.css"><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#0f23a0;color:#fff;font-family:\'Inter Tight\',system-ui,sans-serif;text-align:center"><div><img src="/assets/logo/symbol.svg" alt="" width="96" height="96"><h1 style="font:italic 900 64px/1 \'Barlow Condensed\',sans-serif;text-transform:uppercase;margin:18px 0 8px">Out of bounds</h1><p>This page does not exist.</p><p><a href="/" style="color:#fff;font-weight:700">Back to the home page</a></p></div></body></html>\n')
+write('404.html', '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found · European Trampoline Athletes\' Group</title><link rel="stylesheet" href="/assets/css/fonts.css"><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#0f23a0;color:#fff;font-family:\'Inter Tight\',system-ui,sans-serif;text-align:center"><div><img src="/assets/logo/symbol.svg" alt="" width="96" height="96"><h1 style="font:italic 900 64px/1 \'Barlow Condensed\',sans-serif;text-transform:uppercase;margin:18px 0 8px">Out of bounds</h1><p>This page does not exist.</p><p><a href="/" style="color:#fff;font-weight:700">Back to the home page</a></p></div></body></html>\n')
 sizes = {os.path.relpath(os.path.join(dp, f), SITE): os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(SITE) for f in fs}
 for k in sorted(sizes): print(f'{sizes[k]:>9,}  {k}')
 print('inline handlers moved:', n)

@@ -1,11 +1,11 @@
 {
   "home": {
     "title": "Home",
-    "description": "The Trampoline Athletes' Commission: the voice of European trampoline, double mini-trampoline and tumbling athletes. Results, records, statistics and proposals."
+    "description": "The European Trampoline Athletes' Group: the voice of European trampoline, double mini-trampoline and tumbling athletes. Results, records and statistics."
   },
   "roadmap": {
     "title": "Vision and roadmap",
-    "description": "What the Trampoline Athletes' Commission is working on: visibility and media, competitions and athletes."
+    "description": "What the European Trampoline Athletes' Group is working on: visibility and media, competitions and athletes."
   },
   "tra": {
     "title": "Trampoline: history, records and athletes",
@@ -58,7 +58,7 @@
   },
   "data": {
     "title": "About the data",
-    "description": "Where the statistics of the Trampoline Athletes' Commission come from, how they are checked and how to report a mistake."
+    "description": "Where the statistics of the European Trampoline Athletes' Group come from, how they are checked and how to report a mistake."
   },
   "awards": {
     "title": "Season awards",
@@ -85,7 +85,8 @@
   },
   "proposals": {
     "title": "Proposal status",
-    "description": "Follow the proposals of the athletes from the commission to the Trampoline Committee and the Executive Committee."
+    "description": "Follow the proposals of the athletes on their way to the technical committee.",
+    "hidden": true
   },
   "guide": {
     "title": "Trampoline athlete guide",
@@ -99,18 +100,19 @@
     "title": "Trampoline live streams",
     "description": "Where to watch trampoline, double mini-trampoline and tumbling competitions live, and the replays."
   },
-  "commission": {
+  "about": {
     "title": "Who we are",
-    "description": "Who the Trampoline Athletes' Commission is and how the voice of the athletes reaches the Trampoline Committee and the Executive Committee."
+    "description": "Who the European Trampoline Athletes' Group is and how the voice of the athletes reaches the technical committee."
   },
   "news": {
     "title": "News",
-    "description": "News from the Trampoline Athletes' Commission and from trampoline, double mini-trampoline and tumbling.",
+    "description": "News from the European Trampoline Athletes' Group and from trampoline, double mini-trampoline and tumbling.",
     "hidden": true
   },
   "submit": {
-    "title": "Submit a proposal",
-    "description": "Send a proposal to the Trampoline Athletes' Commission. Any athlete can do it, with or without a name."
+    "title": "Have your say",
+    "description": "Tell the European Trampoline Athletes' Group what you think about trampoline, double mini and tumbling, with or without your name.",
+    "standalone": true
   },
   "predict": {
     "title": "Trampoline predictions",

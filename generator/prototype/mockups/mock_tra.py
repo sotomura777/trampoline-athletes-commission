@@ -125,12 +125,12 @@ let io;function obs(){const li=document.querySelectorAll('.vtl li');if(io)io.dis
 sv();
 '''
 html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Trampoline page mockups · Athletes' Commission</title>
+<title>Trampoline page mockups · European Trampoline Athletes' Group</title>
 <meta name="claude:search" content="Two interactive mockups of the trampoline page of an athletes' commission website: A uses a top-down trampoline bed whose marked zones open history, records, athletes, statistics and news, with a sliding history timeline; B shows a side-view trampoline where clicking makes the athlete jump higher and shows time of flight, with a vertical history timeline.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}{XCSS}{TCSS}</style></head><body>
 {HEADER}<main>{A}{B}</main>
-<footer><div class="fin"><div><b>Athletes' Commission</b><br>An independent project by the athletes, for the athletes.</div><div>Trampoline · Double mini-trampoline · Tumbling</div><div>Mockup · content to be confirmed</div></div></footer>
+<footer><div class="fin"><div><b>Athletes' Group</b><br>An independent project by the athletes, for the athletes.</div><div>Trampoline · Double mini-trampoline · Tumbling</div><div>Mockup · content to be confirmed</div></div></footer>
 <nav class="switch" aria-label="Mockup"><span class="sl">Trampoline</span><a href="#a" data-v="a">A · The bed</a><a href="#b" data-v="b">B · Flight</a></nav>
 <script>{TJS}</script></body></html>'''
 os.makedirs(paths.WORK+'tra',exist_ok=True); open(paths.WORK+'tra/index.html','w').write(html); print('tra',len(html))

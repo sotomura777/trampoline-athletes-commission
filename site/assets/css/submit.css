@@ -1,0 +1,43 @@
+/* "Have your say" (/submit). Class prefix: hs. The form, its fields and the track come from site.css. */
+.hs-first { padding-top: 56px; }
+.hs-wrap { margin-top: 30px; }
+.hs-wrap [hidden] { display: none; }
+.hs-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.hs-choice { display: flex; flex-wrap: wrap; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.hs-choice legend,
+.hs-message > span { padding: 0; font: 700 26px/1.1 'Barlow Condensed', sans-serif; color: #000f3c; }
+.hs-choice legend { margin-bottom: 12px; }
+.hs-choice legend i { font: 500 14px 'Inter Tight', sans-serif; color: #5a6490; }
+.hs-choice label { position: relative; cursor: pointer; }
+.hs-choice input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.hs-choice span {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
+  background: #eef2fb;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+.hs-choice label:hover span { background: #dfe7fa; }
+.hs-choice input:checked + span { background: #0f23a0; color: #fff; }
+.hs-choice input:focus-visible + span { outline: 3px solid #1f4fd8; outline-offset: 3px; }
+.hs-form .f { font-size: 13px; font-weight: 700; }
+.hs-form .f i { font-style: normal; font-weight: 500; color: #5a6490; }
+.hs-form .f textarea { min-height: 170px; font-size: 17px; font-weight: 400; }
+.hs-form .f input { font-size: 16px; font-weight: 400; }
+.hs-trap { position: absolute; left: -9999px; }
+.hs-send { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.hs-send p { margin: 0; font-size: 14px; color: #3b4570; }
+.hs-error { margin: 0; padding: 12px 16px; border-radius: 12px; background: #fdeaf0; color: #a80033; font-weight: 600; }
+.hs-done { padding: 70px 34px; border-radius: 28px; background: #fff; text-align: center; }
+.hs-done h2 { font-size: 48px; }
+.hs-done p { margin: 10px 0 24px; font-size: 18px; color: #3b4570; }
+.hs-wrap .side h2 { margin-bottom: 12px; font-size: 28px; }
+.hs-wrap .side p { margin: 16px 0 0; font-size: 14px; line-height: 1.6; color: #3b4570; }
+
+@media (max-width: 680px) {
+  .hs-wrap .hs-form { padding: 24px 18px; }
+  .hs-send .btn { width: 100%; justify-content: center; }
+}

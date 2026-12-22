@@ -1,4 +1,4 @@
-# The decisions of the commission, as data
+# The decisions of the group, as data
 
 Changing a rule is editing one of these files and running `python3 generator/build_site.py`. No code changes.
 
