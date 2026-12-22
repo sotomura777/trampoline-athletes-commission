@@ -128,7 +128,7 @@ An athlete has `first`, `last`, `country`, `country_name`, `gender` (`male`, `fe
 
 - `also_trampoline` (optional): the main discipline is another one, but the athlete has trampoline bests, so can be the partner of a pair.
 - `bests[discipline]`, in the file of the gender (`{wg_id: bests}`), loaded with the window: `era[metric]`, the years with the same rules for that measure, and the best `score`, `difficulty`, `execution` and `time_of_flight`, ready to show.
-  Compare a measure only when its `era` is the same.
+  Compare a measure only when its `era` is the same. `small` (optional): the measures whose best comes from a smaller competition.
 - `series_points` (optional): points in the latest World Cup series, only for the top three of an individual event.
 
 The small file has `moments`: what can go on a card, the most important first. Each has `id`, `kind` (`world_record`, `national_best`,
@@ -158,6 +158,7 @@ rules (`database/rules/record_periods.csv`):
 | `compulsory` | What the compulsory routine asked for, or `null` for the voluntary one |
 | `value`, `event`, `year` | The mark and the competition where it was first reached |
 | `phase` | `qualification`, `semifinal`, `final`, `team final`, `team all-around final`, or `null` when the competition had one list |
+| `small` | `true` when it was a smaller competition, not one of the major ones (`database/rules/small_competitions.json`): the page always says so. Otherwise absent |
 | `gender`, `wg_id`, `name` | Only in the records: who did it, for the country represented on that day. `wg_id` is `null` when the athlete has no page |
 
 Seniors since 2009. Competitions that are not major count here and in no other statistic. Not used: exercises that the book does not let us

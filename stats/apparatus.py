@@ -76,10 +76,10 @@ def best_mark(rows, mark, discipline, gender, people):
 
 
 def european_routines(db):
-    """Senior routines that are not the old compulsory one."""
+    """Senior routines of the major competitions that are not the old compulsory one."""
     europe = common.european_federations()
     return [dict(row) for row in performances(db)
-            if row['country'] in europe and not row['compulsory']]
+            if row['country'] in europe and not row['compulsory'] and not row['small']]
 
 
 def reference_athletes(discipline, how_many):

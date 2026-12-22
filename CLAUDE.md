@@ -128,6 +128,8 @@ These were decided by the owner. Do not change them without asking him.
 
 - Always split statistics, awards and rankings by discipline (Trampoline, Synchronised, Double mini, Tumbling) and then women and men. Never mix.
 - Seniors apart from juniors and age groups.
+- Statistics use the major competitions only. The small ones (Loulé, Cascais, Scalabis...) count for personal bests, national records and
+  facts, and a mark made there says so wherever it is shown (`database/rules/small_competitions.json`).
 - Individual trampoline is the Olympic event and is shown apart. Trampoline team medals rank above the other non-Olympic medals. In synchronised, a pair is one entry.
 - "Best result" at a competition is the individual event, never teams or synchro.
 - A cycle is the Olympic cycle and ends on the closing day of the Games.

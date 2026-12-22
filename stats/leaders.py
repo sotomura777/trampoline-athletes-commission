@@ -22,15 +22,8 @@ PAIRS = """SELECT wg_id AS wg_ids, athlete, country, event, year, city, discipli
     ORDER BY date, rowid"""
 
 
-def small_competitions(db):
-    """(event, city) of the competitions that do not count here."""
-    marks = ','.join('?' * len(RULES['left_out']))
-    rows = db.execute(f'SELECT DISTINCT event, city FROM exercises WHERE event_type IN ({marks})', RULES['left_out'])
-    return {tuple(row) for row in rows}
-
-
 def in_season(db, rows):
-    left_out = small_competitions(db)
+    left_out = common.competitions_of(db, RULES['left_out'])
     return [row for row in rows if row['year'] == SEASON and (row['event'], row['city']) not in left_out
             and not common.is_regional(row['event'])]
 

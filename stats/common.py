@@ -25,6 +25,20 @@ def write_site_data(name, content):
 FULL_ROUTINE = rule_json('full_routine.json')
 
 
+SMALL = rule_json('small_competitions.json')
+
+
+def competitions_of(db, event_types):
+    """{(event, city)} of the competitions of these types."""
+    marks = ','.join('?' * len(event_types))
+    return {tuple(row) for row in db.execute(f'SELECT DISTINCT event, city FROM exercises WHERE event_type IN ({marks})', event_types)}
+
+
+def small_competitions(db):
+    """{(event, city)} of the competitions that are not major: no statistic uses them, and a best mark made there says so."""
+    return competitions_of(db, SMALL['event_types'])
+
+
 def can_be_a_record(row, mark):
     """False for the execution, flight and displacement of a voluntary routine much easier than a full one."""
     if row[mark] is None:

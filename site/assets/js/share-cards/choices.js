@@ -46,11 +46,12 @@ export function sharedMeasures(card, rival, data) {
   for (const [metric, meta] of Object.entries(data.metrics[discipline])) {
     const [one, other] = [ownBests?.[metric], rivalBests?.[metric]];
     const era = ownBests?.era[metric];
+    const isSmall = [ownBests, rivalBests].some((bests) => bests?.small?.includes(metric));
     if (one && other && era === rivalBests.era[metric]) {
       measures.push({
         id: metric,
         name: meta.name,
-        caption: `${meta.name}, rules ${era}`,
+        caption: `${meta.name}, rules ${era}${isSmall ? ', smaller competition included' : ''}`,
         values: [one, other],
       });
     }

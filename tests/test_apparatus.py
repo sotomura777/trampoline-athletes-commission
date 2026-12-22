@@ -75,3 +75,9 @@ def test_the_same_number_of_champions_as_the_eras_page(rows_by_name, discipline)
 def test_no_example_content_is_left():
     page = (ROOT / 'site/index.html').read_text(encoding='utf-8')
     assert 'Placeholder' not in page and 'Main titles' not in page
+
+
+def test_only_major_competitions_have_records():
+    events = [holder.get('event') or '' for page in ('TRA', 'DMT', 'TUM') for one in CONTENT[page]['records']
+              for gender in ('Women', 'Men') for holder in one[gender]['holders']]
+    assert not [event for event in events if any(word in event for word in ('Cascais', 'Loulé', 'Scalabis', 'Friendship', 'Dutch'))]

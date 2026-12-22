@@ -98,3 +98,11 @@ def test_a_much_easier_routine_is_a_personal_best_but_not_a_national_record(rows
     record = next(one for one in records if one['mark'] == 'time_of_flight' and one['gender'] == 'Men' and not one['compulsory'])
     assert (record['name'], record['value']) == ('Stanislau Yaskevich', 18.64)
     assert any(best['value'] == 18.785 for bests in athletes.values() for best in bests if best['mark'] == 'time_of_flight')
+
+
+def test_a_mark_of_a_small_competition_says_so(athletes, countries):
+    everything = [best for lists in (athletes.values(), countries.values()) for bests in lists for best in bests]
+    small = [best for best in everything if any(word in best['event'] for word in ('Cascais', 'Loulé', 'Scalabis'))]
+    assert small and all(best['small'] for best in small)
+    major = [best for best in everything if best['event'].startswith(('World Championships', 'World Cup', 'European Championships'))]
+    assert major and not any('small' in best for best in major)

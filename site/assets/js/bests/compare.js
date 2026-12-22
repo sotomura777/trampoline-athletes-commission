@@ -4,6 +4,12 @@ import { DISCIPLINES, MARKS, inNumbers, inWords, newestFirst, read } from './mar
 
 const ready = {};
 
+function smallNote(best, rival) {
+  if (!best.small && !rival.small) return '';
+  if (best.small && rival.small) return ' · both in smaller competitions';
+  return ` · ${best.small ? 'left' : 'right'} in a smaller competition`;
+}
+
 function pairs(first, second) {
   const same = (one, other) => ['discipline', 'mark', 'period', 'compulsory'].every((key) => one[key] === other[key]);
   return Object.entries(DISCIPLINES).flatMap(([discipline, name]) => Object.entries(MARKS).flatMap(([mark, title]) => {
@@ -12,7 +18,8 @@ function pairs(first, second) {
     if (!best) return [];
     const rival = second.find((other) => same(best, other));
     const shown = (value) => Number(inNumbers(mark, value));
-    return [{ label: `${title} · ${name.toLowerCase()} · ${inWords(best.period)}`, first: shown(best.value), second: shown(rival.value) }];
+    const label = `${title} · ${name.toLowerCase()} · ${inWords(best.period)}${smallNote(best, rival)}`;
+    return [{ label, first: shown(best.value), second: shown(rival.value) }];
   }));
 }
 
