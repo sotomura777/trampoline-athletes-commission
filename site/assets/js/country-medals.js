@@ -1,6 +1,6 @@
 // The medals and the athletes of one country, on /countries. Reads /data/country_medals.json.
 // The page (generator/prototype/site_data.py) writes the empty places, #comedals and #coathletes, each time a country is chosen.
-import { make } from './preview/parts.js';
+import { hasFlag, make } from './preview/parts.js';
 
 const DISCIPLINES = { TRA: 'Trampoline individual', SYN: 'Synchronised', DMT: 'Double mini', TUM: 'Tumbling', TEAM: 'Team events' };
 const MEDALS = [['gold', 'Gold', 'g', 'p1'], ['silver', 'Silver', 's', 'p2'], ['bronze', 'Bronze', 'b', 'p3']];
@@ -39,7 +39,8 @@ function badge(country, name, found) {
   const words = make('div', 'a-id', make('h3', '', name),
     make('small', '', `${found.athletes} athletes with results · ${found.finals} senior finals`));
   const medals = MEDALS.map(([key, label, look]) => make('span', `bdg ${look}`, make('b', '', `${found.total[key]}×`), label));
-  return make('div', 'a-left', make('div', 'axbib', make('i'), make('i'), flagOnly(country), make('b', '', country)), words,
+  const symbol = hasFlag(country) ? flagOnly(country) : null;
+  return make('div', 'a-left', make('div', 'axbib', make('i'), make('i'), symbol, make('b', '', country)), words,
     make('div', 'bdgs', ...medals));
 }
 
@@ -82,15 +83,25 @@ function athletes(found) {
   return box;
 }
 
+// the page lists the countries of the athletes of today: a former country, with medals of its own, is added here
+function listEveryCountry(countries) {
+  const list = document.getElementById('cosel');
+  Object.entries(countries).forEach(([code, { name }]) => {
+    if ([...list.options].some((option) => option.value === code)) return;
+    const option = new Option(`${code} · ${name}`, code);
+    list.insertBefore(option, [...list.options].find((other) => other.value > code) || null);
+  });
+}
+
 async function draw() {
   const place = document.getElementById('comedals');
   if (!place || place.childElementCount) return;
   const { country } = place.dataset;
   const { countries } = await load();
   if (!place.isConnected || place.childElementCount || !countries[country]) return;
-  const chosen = document.getElementById('cosel').selectedOptions[0];
-  const name = chosen ? chosen.textContent.split(' · ').pop() : country;
-  place.append(make('div', 'cogrid', badge(country, name, countries[country]), byDiscipline(countries[country].medals)));
+  listEveryCountry(countries);
+  document.getElementById('cosel').value = country;
+  place.append(make('div', 'cogrid', badge(country, countries[country].name, countries[country]), byDiscipline(countries[country].medals)));
   document.getElementById('coathletes').append(athletes(countries[country]));
 }
 

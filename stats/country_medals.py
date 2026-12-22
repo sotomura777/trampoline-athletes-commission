@@ -63,10 +63,23 @@ class Country:
 
 def collect(db, rules, europe):
     countries = defaultdict(Country)
+    shown = {*europe, *former_countries()}
     for row in db.execute(RESULTS):
-        if row['country'] in europe:
+        if row['country'] in shown:
             countries[row['country']].add(row, row['today'] in europe, rules['families'])
-    return {code: countries[code].summary(rules['athletes_shown']) for code in sorted(countries)}
+    names = country_names(db)
+    return {code: {'name': names.get(code, code), **countries[code].summary(rules['athletes_shown'])} for code in sorted(countries)}
+
+
+def country_names(db):
+    """The official names, and the names of the former countries that have a page of their own."""
+    rows = db.execute('''SELECT country_code, country_name FROM athletes WHERE country_name IS NOT NULL
+        GROUP BY country_code, country_name ORDER BY COUNT(*)''')
+    return {**dict(tuple(row) for row in rows), **former_countries()}
+
+
+def former_countries():
+    return {row['counts_for']: row['name'] for row in common.rule_rows('represented_country.csv') if row['name']}
 
 
 def other_countries(db, europe):
