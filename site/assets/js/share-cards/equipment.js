@@ -56,16 +56,20 @@ const FLIGHT = {
     <path d="M128 0V${HEIGHT}" stroke="#1f3fd8" stroke-width="5"/>${track(150, 210)}`,
 };
 
-// behind the number
+// behind the number: the marks of the equipment, from `top` to `bottom`
 const NUMBER = {
-  TRA: `<defs>${darkMesh('mesh', 1.35)}${BLUE_VEIL}</defs>${all('url(#mesh)')}${all('url(#veil)')}<g stroke="#e60046" fill="none">
-    <rect x="26" y="96" width="420" height="330" stroke-width="7"/>
-    <path d="M0 261H26M236 0V96" stroke-width="2.5" opacity=".7"/></g>`,
-  DMT: `<defs>${darkMesh('mesh', 1.35)}${BLUE_VEIL}</defs>${all('url(#mesh)')}${all('url(#veil)')}<g stroke="#e60046" fill="none">
-    <path d="M360 100H26V426H360" stroke-width="7"/></g>`,
-  TUM: `<defs>${TRACK}${CARPET}</defs>${all('#1430b8')}${all('url(#carpet)')}
-    <g transform="translate(0 100)"><rect width="360" height="326" fill="#d81e3a"/><rect width="360" height="326" fill="url(#carpet)"/>
-    <path d="M0 3H360M0 323H360" stroke="#8f0f24" stroke-width="6"/><path d="M0 312H360" stroke="#fff" stroke-width="7"/></g>`,
+  TRA: (top, bottom) => `<defs>${darkMesh('mesh', 1.35)}${BLUE_VEIL}</defs>
+    ${all('url(#mesh)')}${all('url(#veil)')}<g stroke="#e60046" fill="none">
+    <rect x="26" y="${top}" width="420" height="${bottom - top}" stroke-width="7"/>
+    <path d="M0 ${(top + bottom) / 2}H26M236 0V${top}" stroke-width="2.5" opacity=".7"/></g>`,
+  DMT: (top, bottom) => `<defs>${darkMesh('mesh', 1.35)}${BLUE_VEIL}</defs>
+    ${all('url(#mesh)')}${all('url(#veil)')}<g stroke="#e60046" fill="none">
+    <path d="M360 ${top + 4}H26V${bottom}H360" stroke-width="7"/></g>`,
+  TUM: (top, bottom) => `<defs>${TRACK}${CARPET}</defs>${all('#1430b8')}${all('url(#carpet)')}
+    <rect y="${top + 4}" width="360" height="${bottom - top - 4}" fill="#d81e3a"/>
+    <rect y="${top + 4}" width="360" height="${bottom - top - 4}" fill="url(#carpet)"/>
+    <path d="M0 ${top + 7}H360M0 ${bottom - 3}H360" stroke="#8f0f24" stroke-width="6"/>
+    <path d="M0 ${bottom - 14}H360" stroke="#fff" stroke-width="7"/>`,
 };
 
 function spring(x) {
@@ -92,15 +96,15 @@ const TRACK_STRIP = `<defs>${PAD}${CARPET}</defs><rect width="360" height="96" f
 
 export const STRIP_HEIGHT = 96;
 
-export async function drawBackground(ctx, kind, discipline) {
-  const drawing = (kind === 'flight' ? FLIGHT : NUMBER)[discipline];
+export async function drawBackground(ctx, kind, discipline, [top, bottom] = [96, 426]) {
+  const drawing = kind === 'flight' ? FLIGHT[discipline] : NUMBER[discipline](top, bottom);
   ctx.drawImage(await svgPicture(page(HEIGHT, drawing)), 0, 0, WIDTH, HEIGHT);
 }
 
 // the edge of the equipment along the bottom of a card
-export async function drawStrip(ctx, discipline) {
+export async function drawStrip(ctx, discipline, height = HEIGHT) {
   const image = await svgPicture(page(STRIP_HEIGHT, discipline === 'TUM' ? TRACK_STRIP : SPRINGS));
-  ctx.drawImage(image, 0, HEIGHT - STRIP_HEIGHT, WIDTH, STRIP_HEIGHT);
+  ctx.drawImage(image, 0, height - STRIP_HEIGHT, WIDTH, STRIP_HEIGHT);
 }
 
 // the blue stage of the select screen

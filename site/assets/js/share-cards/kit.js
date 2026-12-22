@@ -20,8 +20,19 @@ export function picture(source) {
 
 export const svgPicture = (markup) => picture(`data:image/svg+xml,${encodeURIComponent(markup)}`);
 
-export function flagPicture(country) {
-  const symbol = document.getElementById(`fl-${country}`);
+let flagsFile = null;
+
+// some pages carry the drawings of the flags inside them, the others only have the file
+function readFlags() {
+  flagsFile ||= fetch('/assets/img/flags.svg')
+    .then((answer) => answer.text())
+    .then((text) => new DOMParser().parseFromString(text, 'image/svg+xml'))
+    .catch(() => null);
+  return flagsFile;
+}
+
+export async function flagPicture(country) {
+  const symbol = document.getElementById(`fl-${country}`) || (await readFlags())?.getElementById(`fl-${country}`);
   if (!symbol) return null;
   const size = 'width="1026" height="684" viewBox="0 0 513 342"';
   const names = 'xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"';
@@ -106,8 +117,8 @@ export async function brand(ctx, x, y, colour = '#fff') {
 }
 
 // The address of the site at the bottom of every card, with the credit of the photo under it.
-export function footer(ctx, note = '') {
+export function footer(ctx, note = '', height = HEIGHT) {
   const official = document.querySelector('link[rel="canonical"]')?.href || window.location.href;
-  smallText(ctx, new URL(official).host, 22, 621, { size: 10.5, weight: 700 });
-  if (note) smallText(ctx, note, 22, 633, { size: 8 });
+  smallText(ctx, new URL(official).host, 22, height - 19, { size: 10.5, weight: 700 });
+  if (note) smallText(ctx, note, 22, height - 7, { size: 8 });
 }

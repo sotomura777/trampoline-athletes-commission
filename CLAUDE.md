@@ -26,13 +26,13 @@ adding a page, a statistic or a data source.
 | Path | What belongs there | What does not |
 |---|---|---|
 | `database/sources/` | Raw data exactly as collected (CSV), one file per source, plus the script that collected it | Anything computed or edited by hand |
-| `database/sources/entries/` | Official entry lists, starting orders and new results, collected once a day by `.github/workflows/collect.yml`. Each competition arrives in a pull request of its own that the owner approves: never merge one without his yes | Edits by hand |
+| `database/sources/entries/` | Official entry lists, starting orders and new results, collected once a day, and every hour during a competition, by `.github/workflows/collect.yml`. Each competition arrives in a pull request of its own that the owner approves: never merge one without his yes | Edits by hand |
 | `database/corrections.csv` | One line per fix to a wrong source value, with date and reason | Rule changes |
 | `database/rules/` | The commission's decisions as data: points per competition and place, competition levels, Olympic cycle dates, European federations, completion thresholds | Code |
 | `database/build/` | One module per table. `build_db.py` only calls them in order | Statistics, HTML |
 | `stats/` | One module per statistic (`power_ranking.py`, `efficiency.py`, `personal_bests.py`, `country_limit.py`, `champions.py`, `calendar.py`, ...). Each reads the database and the rules, and writes one JSON file | SQL schema changes, page markup |
 | `site/data/` | Generated JSON, one file per statistic. Never edited by hand | Logic |
-| `site/assets/js/share-cards/` | The "Make a share card" button of the athlete page and its six cards (number, select screen, in flight, duel, synchro pair, season), drawn in the browser from `site/data/share_cards.json` and one small file per athlete. World records only from `database/rules/world_records.csv`, each with its source. Photos added by athletes never leave their device | |
+| `site/assets/js/share-cards/` | The "Make a share card" button of the athlete page and its six cards (number, select screen, in flight, duel, synchro pair, season), drawn in the browser from `site/data/share_cards.json` and one small file per athlete. World records only from `database/rules/world_records.csv`, each with its source. Photos added by athletes never leave their device. The post of one competition (`post-*.js`), opened from `/preview`, reads `site/data/posts/` | |
 | `site/assets/js/world/`, `generator/prototype/scope.py` | The athletes from outside Europe, and the buttons of the kind of competition (all major, Olympic Games, Worlds, Europeans, World Cups) shared by the pages with marks | Lists or orders worked out in the browser |
 | `site/pages/`, `site/assets/js/` | One JS module per page, shared helpers in `lib/` | Numbers, thresholds, rankings computed in the browser |
 | `site/assets/css/` | One file per component or page, plus `base.css` for tokens | Inline styles for anything reused |

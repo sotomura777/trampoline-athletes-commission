@@ -1,7 +1,9 @@
-// One competition: /preview?id=<event_id>&event=<TRA-Men>&view=<before|after>. Reads /data/previews/index.json and <event_id>.json.
+// One competition: /preview?id=<event_id>&event=<TRA-Men>&view=<before|after>&post=<wg_id>. 
+// Reads /data/previews/index.json, /data/previews/<event_id>.json and /data/posts/<event_id>.json.
 import { result } from './preview/after.js';
 import { duels, favourites, groups, stories } from './preview/before.js';
 import { flag, keyOf, make } from './preview/parts.js';
+import { postMaker, readPosts } from './preview/posts.js';
 
 const DISCIPLINES = { TRA: 'Trampoline', SYN: 'Synchronised', DMT: 'Double mini', TUM: 'Tumbling' };
 const VIEWS = { before: 'Before the event', after: 'What happened' };
@@ -10,6 +12,8 @@ const page = byId('cp');
 const asked = new URLSearchParams(location.search);
 const chosen = { discipline: '', gender: '', view: asked.get('view') === 'after' ? 'after' : 'before' };
 let preview = null;
+let posts = null;
+let me = asked.get('post') || '';
 let competitions = [];
 
 function dates(start, end) {
@@ -68,14 +72,25 @@ function draw() {
   const expected = new Map(block.expected_final.map((ids) => [keyOf(ids), 'expected final']));
   const finalists = after ? block.result.finalists : [];
   const reached = new Map(finalists.map(({ wg_ids: ids, place }) => [keyOf(ids), `final, ${place}`]));
+  const choose = (id) => {
+    me = id;
+    keepAddress(block, after);
+  };
   const parts = after
-    ? [result(block), groups(block, rivals, reached, { text: 'In bold, who reached the final and the place there.' })]
+    ? [result(block), postMaker(posts, block, me, choose),
+      groups(block, rivals, reached, { text: 'In bold, who reached the final and the place there.' })]
     : [favourites(block, rivals), groups(block, rivals, expected, { before: true, text: 'In bold, the expected finalists.' }),
       duels(block, rivals), stories(block)];
   byId('cp-body').replaceChildren(...parts.filter(Boolean));
   page.classList.toggle('tumbling', block.discipline === 'TUM');
-  const event = `${chosen.discipline}-${chosen.gender}`;
+  keepAddress(block, after);
+}
+
+// the address always opens what is on the page, with the athlete who was chosen
+function keepAddress(block, after) {
+  const event = `${block.discipline}-${block.gender}`;
   const address = new URLSearchParams({ id: preview.event.event_id, event, view: after ? 'after' : 'before' });
+  if (after && me) address.set('post', me);
   history.replaceState(null, '', `${location.pathname}?${address}`);
 }
 
@@ -93,7 +108,7 @@ async function read(name) {
 }
 
 async function open(eventId) {
-  preview = await read(eventId);
+  [preview, posts] = await Promise.all([read(eventId), readPosts(eventId)]);
   const wanted = (asked.get('event') || '').split('-');
   const [discipline, gender] = chosen.discipline ? [chosen.discipline, chosen.gender] : wanted;
   const first = preview.events.find((block) => block.discipline === discipline && block.gender === gender) || preview.events[0];
