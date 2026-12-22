@@ -12,6 +12,7 @@ from collections import defaultdict
 import pandas as pd
 
 from build.book_lists import final_places, places_of, team_places
+from build.history import EUROPEANS, places_with_athlete, save_result
 from read_rules import rule_json
 
 FAMILIES = {   # kind of competition in the research -> family of the official profiles
@@ -105,6 +106,7 @@ def add_missing(db, exercises, competitions_file):
         rank_final INTEGER, score_final REAL, rank_qualif INTEGER, score_qualif REAL, PRIMARY KEY(event_id, wg_id, category))''')
     db.execute('CREATE INDEX i_result ON results(wg_id, competition_id, category)')
     competitions = Competitions(db)
+    add_europeans(db, known, competitions)
     seniors = exercises[(exercises.level == 'senior') & exercises.gender.isin(['Men', 'Women', 'Mixed'])]
     events = defaultdict(lambda: defaultdict(list))
     for row in seniors.itertuples():
@@ -121,6 +123,17 @@ def add_missing(db, exercises, competitions_file):
             competition_id = competitions.find(book._replace(event_id=event_id))
             for place in places:
                 save_place(db, event_id, competition_id, *place)
+
+
+def add_europeans(db, known, competitions):
+    """The teams, and the tumbling medals that no result book has: database/sources/history/. They come first, so they are the ones kept."""
+    for history_id, year, city in db.execute('SELECT history_id, year, city FROM history_competitions WHERE family = ?',
+                                             (EUROPEANS,)).fetchall():
+        places = places_with_athlete(db, history_id)
+        if places:
+            competition_id = competitions.find(known[EUROPEANS, year, capitals(city)])
+            for wg_id, discipline, gender, is_team, *place in places:
+                save_result(db, wg_id, competition_id, discipline, gender, is_team, place)
 
 
 def save_place(db, event_id, competition_id, category, is_team, wg_id, country, *places):

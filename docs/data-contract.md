@@ -149,7 +149,7 @@ rules (`database/rules/record_periods.csv`):
 | `period` | Years with the same rules for that mark: `2017-2024`, or `2025-` while they are in use. Different periods are never compared |
 | `compulsory` | What the compulsory routine asked for, or `null` for the voluntary one |
 | `value`, `event`, `year` | The mark and the competition where it was first reached |
-| `phase` | `qualification`, `semifinal`, `final`, `team final`, or `null` when the competition had one list |
+| `phase` | `qualification`, `semifinal`, `final`, `team final`, `team all-around final`, or `null` when the competition had one list |
 | `gender`, `wg_id`, `name` | Only in the records: who did it, for the country represented on that day |
 
 Seniors since 2009. Competitions that are not major count here and in no other statistic. Not used: exercises that the book does not let us

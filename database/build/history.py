@@ -1,5 +1,7 @@
 """Places from before the official results database: World Championships 1964-2007, World Cup Finals 1993-2008, World Games 1981-2025.
 
+The Europeans of 1981 to 2014 and of 2022 are here only with their teams and the tumbling medals that no book has.
+
 Three tables: history_competitions, history_places (one row per athlete, pair or team that got a place) and history_members (one row per
 athlete of that place). history_competitions.in_results = 1 marks the competitions that the official profiles already have.
 
@@ -18,7 +20,8 @@ import pandas as pd
 
 from read_rules import rule_rows
 
-FAMILIES = {'World Championships': 'World Championships', 'World Cup Final': 'World Cup Final', 'The World Games': 'The World Games'}
+EUROPEANS = 'European Championships'   # the places that the result books do not give one by one: book_places.py adds them to `results`
+FAMILIES = {name: name for name in ('World Championships', 'World Cup Final', 'The World Games', EUROPEANS)}
 SETTLED = {row['printed_name']: int(row['wg_id']) for row in rule_rows('history_names.csv')}   # other spellings, read one by one
 COUNTS_AS = {'World Championships': 'World Championships', 'The World Games': 'The World Games', 'World Cup Final': 'World Cup'}
 TEAMS = {'TRA': 'Team Trampoline', 'DMT': 'Team Double-Mini', 'TUM': 'Team Tumbling'}
@@ -110,14 +113,19 @@ def save_history(db, folder, athletes, competitions):
 def add_to_results(db):
     """Every place of an athlete with a profile that the profile does not have, in the same tables as the official ones."""
     db.execute('ALTER TABLE results ADD COLUMN status TEXT')
-    found = db.execute('SELECT history_id, family, year, city, in_results FROM history_competitions ORDER BY year, family').fetchall()
+    found = db.execute('''SELECT history_id, family, year, city, in_results FROM history_competitions
+        WHERE family <> ? ORDER BY year, family''', (EUROPEANS,)).fetchall()
     for history_id, family, year, city, in_results in found:
         competition_id = competition_of(db, COUNTS_AS[family], year) if in_results else create_competition(db, family, year, city)
-        places = db.execute("""SELECT m.wg_id, p.discipline, p.gender, p.kind = 'team', p.rank, p.score, p.status FROM history_places p
-            JOIN history_members m USING(place_id) WHERE p.history_id = ? AND m.wg_id IS NOT NULL AND p.status <> 'disputed'
-            AND NOT (p.rank = 1 AND ? = 'World Cup Final')""", (history_id, family)).fetchall()
-        for wg_id, discipline, gender, is_team, *place in places:
-            save_result(db, wg_id, competition_id, discipline, gender, is_team, place)
+        for wg_id, discipline, gender, is_team, *place in places_with_athlete(db, history_id):
+            if family != 'World Cup Final' or place[0] != 1:
+                save_result(db, wg_id, competition_id, discipline, gender, is_team, place)
+
+
+def places_with_athlete(db, history_id):
+    return db.execute("""SELECT m.wg_id, p.discipline, p.gender, p.kind = 'team', p.rank, p.score, p.status FROM history_places p
+        JOIN history_members m USING(place_id) WHERE p.history_id = ? AND m.wg_id IS NOT NULL AND p.status <> 'disputed'""",
+                      (history_id,)).fetchall()
 
 
 def competition_of(db, family, year):

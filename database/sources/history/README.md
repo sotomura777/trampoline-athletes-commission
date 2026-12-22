@@ -8,6 +8,7 @@ Collected by hand and by script in the research of December 2026. One row per pl
 | `world_championships_1964-2007_top8.csv` | All the World Championships from 1964 to 2007, up to 8 places | Official sheets since 2003, USA Gymnastics archive, Wikipedia, the-sports.org, InterSportStats | Members of most teams without a medal and of ten medal teams of 1986 to 1990; some scores before 2001 |
 | `world_cup_finals_1993-2008_medals.csv` | The nine World Cup Finals: medals until 2000, first 8 places from 2002 | Official timing sheets from 2002, Wikipedia until 2000 | Names of the pairs and scores until 2000 |
 | `world_games_1981-2025_places.csv` | All the World Games. Trampoline individual until 1997 | World Gymnastics results, result book of 2022, Wikipedia until 1997 | Two partners in 2005 |
+| `european_championships_1981-2022_teams.csv` | Teams of the Europeans from 1981 to 2014 and of 2022, and the tumbling medals of 1987, 1995 and 1997 | Result books of European Gymnastics; tumbling from published lists | Before 1981 there were no teams. In 2022 `score` holds ranking points |
 
 - `wg_id`: the number in the file when the source gives it. If not, the build looks for it by name, gender, country and age, and leaves it
   empty when it finds none or more than one. Other spellings are settled in `database/rules/history_names.csv`, and the countries that

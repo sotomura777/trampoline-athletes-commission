@@ -15,7 +15,7 @@ def world_titles(db, wg_id):
 
 
 def test_every_source_line_is_in_the_database(db):
-    assert value(db, 'SELECT COUNT(*) FROM history_places') == 1660 + 264 + 366
+    assert value(db, 'SELECT COUNT(*) FROM history_places') == 1660 + 264 + 366 + 504
 
 
 def test_a_pair_is_one_row_per_athlete(db):
@@ -96,5 +96,6 @@ def test_second_and_third_of_a_world_cup_final_have_world_cup_medals(db):
 
 def test_a_disputed_place_is_not_in_the_results(db):
     disputed = "SELECT m.name FROM history_members m JOIN history_places USING(place_id) WHERE status = 'disputed'"
-    assert [name for name, in db.execute(disputed)] == ['Daisuke Nakata', 'Yosuke Kataoka', 'Nuno Lico', 'Joao Marques', 'Markus Kubicka']
+    assert [name for name, in db.execute(disputed)] == ['Malgorzata Poplawska', 'Muriel Boudsocq',
+                                                        'Daisuke Nakata', 'Yosuke Kataoka', 'Nuno Lico', 'Joao Marques', 'Markus Kubicka']
     assert value(db, "SELECT COUNT(*) FROM results WHERE status = 'disputed'") == 0
