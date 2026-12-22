@@ -1,4 +1,5 @@
-"""Points of who earned a phase and was left out by the limit per country, decided by the owner on 22 December 2026."""
+"""Decided by the owner on 22 December 2026: the points of who earned a phase and was left out by the limit per country,
+and the value of the Pan American Games."""
 import sqlite3
 
 from database.read_rules import rule_json
@@ -25,3 +26,12 @@ def test_he_gets_the_points_of_the_last_place_of_the_final(db):
     ranking = power_ranking.season(connection, 2026)['Men Individual']
     points = next(points for members, _, _, points in ranking if members == PEDRO_FERREIRA)
     assert points == other_competitions + last_of_the_final == 786
+
+
+def test_pan_american_games_are_worth_the_same_as_the_european_games(db):
+    for name in ('XIX Pan American Games Santiago 2023', '3rd European Games'):
+        assert power_ranking.competition_code(name) == 'G'
+    connection = sqlite3.connect(db.execute('PRAGMA database_list').fetchone()[2])
+    connection.row_factory = sqlite3.Row
+    ranking = power_ranking.season(connection, 2023)['Women Individual']
+    assert [(names, points) for _, names, _, points in ranking[2:4]] == [('GOMES Camilla', 1740), ('PAGE Bryony', 1612)]

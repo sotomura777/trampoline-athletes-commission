@@ -37,4 +37,4 @@ Changing a rule is editing one of these files and running `python3 generator/bui
 | `share_cards.json`, `world_records.csv` | Choices of the share cards and confirmed world records |
 
 Codes of the competitions: `OG` Olympic Games, `WG` World Games, `W` World Championships, `OQ` Olympic-qualifying World Cup,
-`E` European Championships, `G` European Games and Asian Games, `WC` other World Cups, `C` other continental championships.
+`E` European Championships, `G` European, Asian and Pan American Games, `WC` other World Cups, `C` other continental championships.

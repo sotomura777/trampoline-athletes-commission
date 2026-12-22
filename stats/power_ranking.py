@@ -16,7 +16,7 @@ EVENTS = (*OLYMPIC_EVENTS, 'Men Synchro', 'Women Synchro', 'Mixed Synchro', 'Men
 NEUTRAL = 'AIN'
 SHOWN = 10
 CODES = (('World Championships', 'W'), ('European Championships', 'E'), ('World Cup', 'WC'), ('World Games', 'WG'),
-         ('European Games', 'G'), ('Asian Games', 'G'), ('Olympiad', 'OG'), ('Championships', 'C'))
+         ('European Games', 'G'), ('Asian Games', 'G'), ('Pan American Games', 'G'), ('Olympiad', 'OG'), ('Championships', 'C'))
 
 
 def competition_code(event):
