@@ -51,7 +51,7 @@ def places_of(results):
     for result in results:
         events[result.start, result.event_id].append(result)
     places = defaultdict(list)
-    for key in sorted(events):
+    for key in sorted(events, key=lambda one: (one[0], str(one[1]))):   # some competitions have no official number
         ranked = sorted(events[key], key=lambda r: (r.final or 999, r.semifinal or 999, r.qualification or 999))
         for position, r in enumerate(ranked, 1):
             place = int(r.final) if r.final else position

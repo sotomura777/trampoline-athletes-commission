@@ -93,7 +93,7 @@ def season(year, competitions):
 
 def every_competition(db):
     rows, counted = catalogue(), counted_in_exercises(db)
-    known = {number for row in rows for number in official_ids(row)}
+    known = {number for row in rows for number in [row['event_id'], *official_ids(row)]}
     return [past(row, counted) for row in rows] + [
         only_in_results(row) for row in db.execute(ONLY_IN_RESULTS) if row['event_id'] not in known]
 

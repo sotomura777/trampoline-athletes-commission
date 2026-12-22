@@ -10,16 +10,11 @@ from statistics import mean
 from stats import common
 
 RULES = common.rule_json('sport_numbers.json')
-EUROPEANS = 'European Championships'
 GENDERS = ('Women', 'Men')
 BOOKS = """SELECT year, discipline, gender, COALESCE(NULLIF(wg_id, ''), athlete) AS who, country, CAST(rank AS INTEGER) AS place,
         score, difficulty, execution, time_of_flight, synchronisation
     FROM exercises WHERE level = 'senior' AND phase = 'qualification' AND event_type IN ({types}) AND year >= ?
     AND gender IN ('Women', 'Men')"""
-# The books of the Europeans in our database miss 2018: its qualification comes from the lists of the European federation.
-LISTS = """SELECT year, discipline, gender, COALESCE(wg_id, athlete_name) AS who, country_code AS country, q_rank AS place,
-        total AS score, difficulty, execution, time_of_flight, NULL AS synchronisation
-    FROM europeans_qualification_routines WHERE year >= ?"""
 
 
 def entries(db, competition):
@@ -27,9 +22,6 @@ def entries(db, competition):
     types = competition['event_types']
     books = BOOKS.format(types=','.join('?' * len(types)))
     rows = [dict(row) for row in db.execute(books, (*types, competition['from']))]
-    if types == [EUROPEANS]:
-        in_books = {(row['year'], row['discipline']) for row in rows}
-        rows += [dict(row) for row in db.execute(LISTS, (competition['from'],)) if (row['year'], row['discipline']) not in in_books]
     found = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
     for row in rows:
         found[row['discipline'], row['gender']][row['year']][in_order(row['who'])].append(row)

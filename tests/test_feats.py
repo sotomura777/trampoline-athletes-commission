@@ -26,14 +26,14 @@ def years_in(db, query, *values):
 def test_only_confirmed_facts_are_shown():
     shown = {fact['id'] for fact in SITE['facts']}
     rows = {row['id']: row for row in feats.read_facts()}
-    assert len(shown) == len(SITE['facts']) == 139
+    assert len(shown) == len(SITE['facts']) == 140
     assert all(rows[fact_id]['status'] != 'one_source' for fact_id in shown)
 
 
 def test_the_scope_changes_in_one_place():
     europe = feats.collect(RULES | {'scope': 'europe'})
     rows = {row['id']: row for row in feats.read_facts()}
-    assert len(europe['facts']) == 96   # the facts about countries stay
+    assert len(europe['facts']) == 97   # the facts about countries stay
     assert all(rows[fact['id']]['european'] != 'no' for fact in europe['facts'])
     assert 'closest-final' not in {feat['id'] for feat in europe['drawn']}
 

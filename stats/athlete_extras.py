@@ -67,7 +67,7 @@ def series_titles(db):
 def left_out_by_country_limit(db):
     found = defaultdict(list)
     for year, event, category, phase, members, rank in db.execute("""SELECT year, event, category, phase_missed, wg_ids, rank_before
-            FROM left_out_by_country_limit ORDER BY date"""):
+            FROM left_out_by_country_limit WHERE wg_ids IS NOT NULL ORDER BY date"""):
         for member in str(members).split('|'):
             found[int(member)].append([year, short_name(event), category, phase, rank])
     return dict(found)

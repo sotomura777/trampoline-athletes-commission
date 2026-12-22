@@ -4,11 +4,13 @@ import sqlite3, re, os, shutil, unicodedata, pandas as pd
 from pathlib import Path
 from build.average_by_period import save_average_by_period
 from build.book_places import add_missing
+from build.complete_events import complete_events
 from build.entries import save_entries, with_new_results
 from build.exercises import save_exercises
 from build.major_routines import save_major_routines
 from build.history import save_history, save_world_cup_titles
 from build.junior_results import separate_juniors
+from build.place_lists import read_place_lists
 from build.performances import save_performances
 from build.represented import save_represented
 from build.retired import mark_retired
@@ -90,7 +92,8 @@ event_results.to_sql('event_results',db,index=False)
 save_entries(db,SOURCES)
 use_second_finals(db,SOURCES)
 save_history(db,SOURCES/'history',ath,comp)
-add_missing(db,save_exercises(db,SOURCES/'exercises'),SOURCES)
+exercises=save_exercises(db,SOURCES/'exercises'); add_missing(db,exercises,SOURCES)
+complete_events(db,exercises,SOURCES/'competitions.csv',read_place_lists(SOURCES/'places'))
 join_second_profiles(db)
 save_world_cup_titles(db)
 save_represented(db)
@@ -103,17 +106,17 @@ CREATE VIEW v_results AS SELECT a.lastname,a.firstname,a.country_code,a.year_of_
   FROM results r JOIN athletes a USING(wg_id) JOIN competitions c USING(competition_id);
 CREATE VIEW v_medals AS SELECT * FROM v_results WHERE rank_final BETWEEN 1 AND 3;
 CREATE VIEW v_medals_senior AS SELECT * FROM v_medals WHERE level='senior';
-CREATE VIEW v_europeans_best AS SELECT year,discipline,gender,athlete_name,country_code,wg_id,MAX(total) AS best_total,MAX(difficulty) AS best_difficulty,
-  MAX(execution) AS best_execution,MAX(time_of_flight) AS best_time_of_flight,MAX(horizontal_displacement) AS best_horizontal_displacement,COUNT(*) AS routines
-  FROM europeans_qualification_routines WHERE compulsory=0 GROUP BY year,discipline,gender,athlete_name,country_code;
-CREATE VIEW v_europeans_best_special AS SELECT year,discipline,gender,athlete_name,country_code,wg_id,MAX(total) AS best_total,MAX(difficulty) AS best_difficulty,
-  MAX(execution) AS best_execution,MAX(time_of_flight) AS best_time_of_flight,MAX(horizontal_displacement) AS best_horizontal_displacement,COUNT(*) AS routines
-  FROM europeans_qualification_routines WHERE compulsory=1 GROUP BY year,discipline,gender,athlete_name,country_code;
+CREATE VIEW v_europeans_best AS SELECT year,discipline,gender,athlete AS athlete_name,country AS country_code,CAST(wg_id AS INTEGER) AS wg_id,
+  MAX(score) AS best_total,MAX(ROUND(difficulty+COALESCE(bonus,0),3)) AS best_difficulty,MAX(execution) AS best_execution,
+  MAX(time_of_flight) AS best_time_of_flight,MAX(horizontal_displacement) AS best_horizontal_displacement,COUNT(*) AS routines
+  FROM exercises WHERE event_type='European Championships' AND level='senior' AND phase='qualification' AND discipline IN ('TRA','DMT','TUM') AND wg_id!=''
+  AND year>=2012 AND score>0 AND exercise_type NOT LIKE 'first exercise%' AND "check" NOT LIKE 'not verified%' AND "check" NOT LIKE 'printed total differs%'
+  GROUP BY year,discipline,gender,exercises.wg_id;   -- 2012: the first Europeans with all the marks of every athlete
 CREATE TABLE sources(table_name TEXT,source TEXT,coverage TEXT,notes TEXT);
 INSERT INTO sources VALUES
  ('athletes','World Gymnastics athlete search and profiles (gymnastics.sport)','All 9,420 trampoline gymnastics athletes; year of birth where the profile has it (European federations and all retired)','Personal biography text not stored; see profile_url'),
- ('results, competitions','World Gymnastics athlete profiles, Results tab','2000-2026, athletes with profile_downloaded=1 only','Rank and total score only. European Championships 2016 and 2022 are almost absent; World Championships 2024 nearly empty'),
- ('europeans_qualification_routines','Official result PDFs, European Gymnastics','Seniors, qualification, 2016-2026, individual TRA/DMT/TUM','2021 has counts only. No synchro, no finals. Execution scale of DMT/TUM changed after 2018'),
+ ('results, competitions','World Gymnastics athlete profiles, Results tab','2000-2026, athletes with profile_downloaded=1 only','Rank and total score only. What the profiles miss comes from the result books and the published lists of places (book_places, listed_places)'),
+ ('europeans_qualification_routines','Official result PDFs, European Gymnastics','Seniors, qualification, 2016-2026, individual TRA/DMT/TUM','The older extraction. The complete one is in the table exercises'),
  ('acrobaticsports_champions_partial','acrobaticsports.com','First 12 rows of each table only','Not verified');
 ''')
 # Efficiency and average score (trampoline, Europeans qualification): hit rate = completed routines / routines performed;
@@ -140,7 +143,7 @@ for (_e,_c),_g in _er2.groupby(['event_id','category']):
         if len(_in)<4: continue
         _cut=_in[_from].max(); _n=_in.groupby('country').size()
         for _r in _g[_g[_to].isna()&(_g[_from]<_cut)].itertuples():
-            if _n.get(_r.country,0)>=_lim: _lo.append((_r.event_id,_r.year,_r.start,_r.event,_r.category,_name,_r.wg_ids,_r.gymnasts,_r.country,int(getattr(_r,_from))))
+            if _n.get(_r.country,0)>=_lim and _r.wg_ids: _lo.append((_r.event_id,_r.year,_r.start,_r.event,_r.category,_name,_r.wg_ids,_r.gymnasts,_r.country,int(getattr(_r,_from))))
 pd.DataFrame(_lo,columns=['event_id','year','date','event','category','phase_missed','wg_ids','gymnasts','country','rank_before']).to_sql('left_out_by_country_limit',db,index=False)
 db.executescript('''CREATE VIEW v_season_calendar AS SELECT year,family,COUNT(*) AS competitions,GROUP_CONCAT(name,' | ') AS names FROM competitions GROUP BY year,family;
 CREATE VIEW v_season_size AS SELECT c.year,r.discipline,r.gender,COUNT(DISTINCT c.competition_id) AS competitions,COUNT(DISTINCT r.wg_id) AS athletes

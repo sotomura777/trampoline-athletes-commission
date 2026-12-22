@@ -40,7 +40,8 @@ def finals_in_official_results(db, first_year):
     for phase in ('semifinal', 'final'):
         found.append(pd.read_sql(f"""SELECT event_id, year, start AS date, event, category, wg_ids AS wg_id, gymnasts AS athlete_name,
             country AS country_code, score_{phase} AS total FROM event_results WHERE level = 'senior' AND score_{phase} > 0
-            AND category IN ('Men Individual', 'Women Individual') AND year >= ?""", db, params=(first_year,)).assign(phase=phase))
+            AND category IN ('Men Individual', 'Women Individual')
+            AND source = 'official results' AND year >= ?""", db, params=(first_year,)).assign(phase=phase))
     rows = pd.concat(found, ignore_index=True)
     rows['event_id'], rows['gender'] = rows.event_id.astype(str), rows.category.str.split().str[0]
     major = ~rows.event.str.contains('|'.join(rule_json('major_competitions.json')['never'])) & ~rows.event.map(is_regional)

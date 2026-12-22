@@ -5,6 +5,7 @@
 """
 import pandas as pd
 
+from build.missing_numbers import fill_missing_numbers
 from read_rules import rule_rows
 
 NUMBERS = ['execution', 'difficulty', 'time_of_flight', 'horizontal_displacement', 'synchronisation', 'penalty', 'bonus', 'score',
@@ -36,7 +37,7 @@ def compulsory_without_a_name(rows):
 
 
 def save_exercises(db, folder):
-    exercises = read_exercises(folder)
+    exercises = fill_missing_numbers(read_exercises(folder), pd.read_sql('SELECT * FROM athletes', db))
     exercises.to_sql('exercises', db, index=False)
     db.execute('CREATE INDEX i_exercises ON exercises(event_id, discipline, gender)')
     return exercises

@@ -17,7 +17,7 @@ DECIMALS = {'total': 3, 'time_of_flight': 3}
 HOLDERS_SHOWN = 2
 FIRST_YEAR = {kind['id']: kind['record_book_from'] for kind in (common.MAJOR['all'], *common.MAJOR['kinds'])}
 COVERAGE = ('Seniors, individual events and team finals, every phase. Olympic Games since 2012, World Championships since 2009, '
-            'European Championships since 2012, World Cups since 2021.')
+            'European Championships since 2012, World Cups since 2014.')
 WITH_PLACE = (common.ALL_MAJOR, 'world_cups')    # lists with several competitions in one year: each mark says where
 ONE_OF = {kind['id']: kind['one'] for kind in common.MAJOR['kinds']}
 CITIES = {row['printed']: row['name'] for row in common.rule_rows('city_names.csv')}

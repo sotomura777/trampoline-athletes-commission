@@ -4,7 +4,7 @@
   {"id": "olympics", "one": "Olympic Games", "name": "Olympic Games", "words": ["Olympiad", "Olympic Games"], "record_book_from": 2012},
   {"id": "worlds", "one": "World Championships", "name": "Worlds", "words": ["World Championships"], "record_book_from": 2009},
   {"id": "europeans", "one": "European Championships", "name": "Europeans", "words": ["European Championships"], "record_book_from": 2012},
-  {"id": "world_cups", "one": "World Cup", "name": "World Cups", "words": ["World Cup"], "record_book_from": 2021}
+  {"id": "world_cups", "one": "World Cup", "name": "World Cups", "words": ["World Cup"], "record_book_from": 2014}
  ],
  "never": ["Test Event", "test event", "Junior", "Age Group"],
  "decided": "Owner, 22 December 2026: the statistics use every major competition of the whole world, and the visitor can choose one kind. World Games, continental championships and games of the other continents count in 'All major' and have no button of their own."
