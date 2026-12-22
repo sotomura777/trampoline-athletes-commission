@@ -1,7 +1,8 @@
 """Medals of each country, and the athletes who won them.
 
 A result counts for the country the athlete represented on that day (table `represented`), also when the athlete has another country today.
-A pair or a team is one medal for its country. Writes site/data/country_medals.json and site/data/represented.json.
+A pair or a team is one medal for its country. Writes site/data/country_medals.json (Europe),
+site/data/world/country_medals.json (the other federations, downloaded when one of them is chosen) and site/data/represented.json.
 """
 from collections import defaultdict
 
@@ -26,16 +27,16 @@ class Country:
         self.one_source = 0   # medals that only one source gives
         self.counted = set()   # medals of a pair or a team already counted
 
-    def athlete(self, row, has_page):
+    def athlete(self, row):
         if row['wg_id'] not in self.athletes:
             self.athletes[row['wg_id']] = {
                 'wg_id': row['wg_id'], 'name': common.display_name(row), 'gender': 'Women' if row['sex'] == 'female' else 'Men',
-                'born': int(row['year_of_birth']) if row['year_of_birth'] else None, 'has_page': has_page,
+                'born': int(row['year_of_birth']) if row['year_of_birth'] else None,
                 'disciplines': [], 'finals': 0, **no_medals()}
         return self.athletes[row['wg_id']]
 
-    def add(self, row, has_page, families):
-        athlete = self.athlete(row, has_page)
+    def add(self, row, families):
+        athlete = self.athlete(row)
         if row['discipline'] not in athlete['disciplines']:
             athlete['disciplines'].append(row['discipline'])
         if row['family'] not in families or row['level'] != 'senior' or not row['rank_final']:
@@ -59,12 +60,11 @@ class Country:
                 'medals': self.medals, 'best': best[:athletes_shown]}
 
 
-def collect(db, rules, europe):
+def collect(db, rules, shown):
     countries = defaultdict(Country)
-    shown = {*europe, *former_countries()}
     for row in db.execute(RESULTS):
         if row['country'] in shown:
-            countries[row['country']].add(row, row['today'] in europe, rules['families'])
+            countries[row['country']].add(row, rules['families'])
     names = country_names(db)
     return {code: {'name': names.get(code, code), **countries[code].summary(rules['athletes_shown'])} for code in sorted(countries)}
 
@@ -80,22 +80,27 @@ def former_countries():
     return {row['counts_for']: row['name'] for row in common.rule_rows('represented_country.csv') if row['name']}
 
 
-def other_countries(db, europe):
+def other_countries(db):
     """The results of athletes who had another country than today, for the page of the athlete."""
     found = defaultdict(list)
     for row in db.execute(RESULTS):
-        if row['today'] in europe and row['country'] != row['today']:
+        if row['country'] != row['today']:
             found[row['wg_id']].append({'competition_id': row['competition_id'], 'category': row['category'], 'country': row['country']})
     return found
 
 
 def build():
     db = common.database()
-    europe = common.european_federations()
+    rules = common.rule_json('country_medals.json')
+    here = {*common.european_federations(), *former_countries()}
+    elsewhere = {row['country'] for row in db.execute('SELECT DISTINCT country FROM represented')} - here
     coverage = 'Senior medals of the official athlete profiles and, before them, of the World Championships, World Games and Europeans.'
-    countries = collect(db, common.rule_json('country_medals.json'), europe)
-    lines = [common.write_site_data('country_medals.json', {'coverage': coverage, 'estimated': False, 'countries': countries}),
+    about = {'coverage': coverage, 'estimated': False}
+    europe, world = collect(db, rules, here), collect(db, rules, elsewhere)
+    names = {code: country['name'] for code, country in world.items()}
+    lines = [common.write_site_data('country_medals.json', {**about, 'countries': europe, 'elsewhere': names}),
+             common.write_site_data('world/country_medals.json', {**about, 'countries': world}),
              common.write_site_data('represented.json', {'coverage': 'Results of athletes who represented another country than today.',
-                                                         'estimated': False, 'athletes': other_countries(db, europe)})]
+                                                         'estimated': False, 'athletes': other_countries(db)})]
     db.close()
     return ', '.join(lines)

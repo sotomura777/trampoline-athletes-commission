@@ -1,17 +1,15 @@
-// The medals and the athletes of one country, on /countries. Reads /data/country_medals.json.
+// The medals and the athletes of one country, on /countries. Reads /data/country_medals.json and, for a federation outside Europe,
+// /data/world/country_medals.json.
 // The page (generator/prototype/site_data.py) writes the empty places, #comedals and #coathletes, each time a country is chosen.
 import { hasFlag, make } from './preview/parts.js';
+import { once } from './world/scope.js';
 
 const DISCIPLINES = { TRA: 'Trampoline individual', SYN: 'Synchronised', DMT: 'Double mini', TUM: 'Tumbling', TEAM: 'Team events' };
 const MEDALS = [['gold', 'Gold', 'g', 'p1'], ['silver', 'Silver', 's', 'p2'], ['bronze', 'Bronze', 'b', 'p3']];
 const NONE = { gold: 0, silver: 0, bronze: 0 };
 const body = document.getElementById('cobody');
-let loading = null;
-
-const load = () => {
-  loading ||= fetch('/data/country_medals.json').then((answer) => answer.json());
-  return loading;
-};
+const load = once('/data/country_medals.json');
+const loadWorld = once('/data/world/country_medals.json');
 
 function tag(discipline) {
   return make('span', `tg ${discipline === 'TEAM' ? 'all' : discipline.toLowerCase()}`, discipline);
@@ -63,12 +61,8 @@ function byDiscipline(medals, oneSource) {
 }
 
 function athleteRow(athlete) {
-  let name = make('b', '', athlete.name);
-  if (athlete.has_page) {
-    const link = make('a', '', name);
-    link.href = `/athlete?id=${athlete.wg_id}`;
-    name = link;
-  }
+  const name = make('a', '', make('b', '', athlete.name));
+  name.href = `/athlete?id=${athlete.wg_id}`;
   const facts = make('small', '', `${athlete.gender}${athlete.born ? ` · born ${athlete.born}` : ''}`);
   const disciplines = make('td');
   athlete.disciplines.forEach((code) => disciplines.append(tag(code), ' '));
@@ -84,25 +78,33 @@ function athletes(found) {
   return box;
 }
 
-// the page lists the countries of the athletes of today: a former country, with medals of its own, is added here
-function listEveryCountry(countries) {
+function listTheWorld(list, names) {
+  if (list.querySelector('optgroup')) return;
+  const group = make('optgroup', '', ...Object.entries(names).map(([code, name]) => new Option(`${code} · ${name}`, code)));
+  group.label = 'Outside Europe';
+  list.append(group);
+}
+
+// the page lists the European countries of the athletes of today: a former country, with medals of its own, is added here
+function listEveryCountry(countries, elsewhere) {
   const list = document.getElementById('cosel');
   Object.entries(countries).forEach(([code, { name }]) => {
     if ([...list.options].some((option) => option.value === code)) return;
     const option = new Option(`${code} · ${name}`, code);
     list.insertBefore(option, [...list.options].find((other) => other.value > code) || null);
   });
+  listTheWorld(list, elsewhere);
 }
 
 async function draw() {
   const place = document.getElementById('comedals');
   if (!place || place.childElementCount) return;
   const { country } = place.dataset;
-  const { countries } = await load();
-  if (!place.isConnected || place.childElementCount || !countries[country]) return;
-  listEveryCountry(countries);
+  const { countries, elsewhere } = await load();
+  const found = countries[country] || (elsewhere[country] && (await loadWorld()).countries[country]);
+  if (!place.isConnected || place.childElementCount || !found) return;
+  listEveryCountry(countries, elsewhere);
   document.getElementById('cosel').value = country;
-  const found = countries[country];
   place.append(make('div', 'cogrid', badge(country, found.name, found), byDiscipline(found.medals, found.one_source)));
   document.getElementById('coathletes').append(athletes(found));
 }

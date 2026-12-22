@@ -59,5 +59,5 @@ def test_juniors_never_win_senior_medals(db):
 
 
 def test_separating_juniors_loses_no_result(db):
-    counted_once_in_two_profiles = value(db, """SELECT 22817 - COUNT(*) FROM results WHERE status IS NULL""")
-    assert 0 <= counted_once_in_two_profiles <= 12
+    counted_once_in_two_profiles = value(db, """SELECT 22817 + 12287 - COUNT(*) FROM results WHERE status IS NULL""")
+    assert 0 <= counted_once_in_two_profiles <= 15

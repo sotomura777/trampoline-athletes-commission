@@ -13,13 +13,14 @@ import pandas as pd
 
 from build.book_lists import final_places, places_of, team_places
 from build.history import EUROPEANS, places_with_athlete, save_result
-from read_rules import rule_json
+from read_rules import is_regional, rule_json
 
+REGIONAL_FAMILIES = ('Other Regional Championships / Games', 'Pacific Rim Championships')
 FAMILIES = {   # kind of competition in the research -> family of the official profiles
     'World Championships': ('World Championships',), 'World Games': ('The World Games',), 'Olympic Games': ('Olympic Games',),
     'European Championships': ('Continental Championships',), 'Other continental championships': ('Continental Championships',),
     'World Cup': ('World Cup', 'World / Challenge Cup', 'World Cup qualifying for OG'),
-    'Multi-sport games': ('Multisport Events / Games',), 'Olympic test event': ('Test Events Olympic Games',),
+    'Multi-sport games': ('Multisport Events / Games', 'Continental Games'), 'Olympic test event': ('Test Events Olympic Games',),
 }
 EVENTS = {'TRA': 'Individual', 'SYN': 'Synchro', 'DMT': 'Double-Mini', 'TUM': 'Tumbling'}
 TEAMS = {'TRA': 'Team Trampoline', 'DMT': 'Team Double-Mini', 'TUM': 'Team Tumbling'}
@@ -78,21 +79,24 @@ class Competitions:
 
     def find(self, book):
         families = FAMILIES[book.event_type]
-        rows = self.db.execute(f"""SELECT competition_id, name FROM competitions c WHERE level = 'senior' AND year = ?
+        level = 'regional' if is_regional(book.event) else 'senior'
+        if level == 'regional':
+            families = [*families, *REGIONAL_FAMILIES]
+        rows = self.db.execute(f"""SELECT competition_id, name FROM competitions c WHERE level = ? AND year = ?
             AND family IN ({','.join('?' * len(families))}) AND EXISTS
             (SELECT 1 FROM results r WHERE r.competition_id = c.competition_id AND r.discipline IS NOT NULL)""",
-                               (int(book.year), *families)).fetchall()
+                               (level, int(book.year), *families)).fetchall()
         here = [number for number, name in rows if capitals(book.city)[:8] in capitals(name)]
         assert len(here) <= 1, f'two competitions of the profiles for {book.event_id}: {here}'
-        return here[0] if here else self.create(book, families[0])
+        return here[0] if here else self.create(book, families[0], level)
 
-    def create(self, book, family):
+    def create(self, book, family, level):
         number = self.db.execute('SELECT MAX(competition_id) + 1 FROM competitions').fetchone()[0]
         year = '' if str(book.year) in book.event else f' {book.year}'
         country = f' ({book.country})' if book.country else ''
         self.db.execute("""INSERT INTO competitions(competition_id, family, year, name, host_country_code, level)
-            VALUES (?, ?, ?, ?, ?, 'senior')""", (number, family, int(book.year),
-                                                      f'{book.event}{year} {book.city.upper()}{country}', book.country or None))
+            VALUES (?, ?, ?, ?, ?, ?)""", (number, family, int(book.year),
+                                                      f'{book.event}{year} {book.city.upper()}{country}', book.country or None, level))
         return number
 
 

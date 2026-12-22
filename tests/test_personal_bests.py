@@ -24,13 +24,13 @@ def rows(database):
 
 
 @pytest.fixture(scope='module')
-def athletes(rows, database):
-    return personal_bests.athletes(rows, common.european_federations(), database)
+def athletes(rows):
+    return personal_bests.athletes(rows)
 
 
 @pytest.fixture(scope='module')
 def countries(rows, database):
-    return personal_bests.countries(rows, common.european_federations(), database)
+    return personal_bests.countries(rows, database)
 
 
 def only(entries, **wanted):

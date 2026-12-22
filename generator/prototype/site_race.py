@@ -183,7 +183,7 @@ CSS=r'''
 
 JS=r"""
 /* world cup race: standings and duels drawn from D.WR (all numbers arrive computed) */
-{const W=D.WR||{cats:{}},box=document.getElementById('wrbox'),TABS="""+json.dumps([[k,g] for k,_,g in WR_TABS])+r""",ix=new Map(A.map((a,i)=>[String(a[0]),i]));
+{const W=D.WR||{cats:{}},box=document.getElementById('wrbox'),TABS="""+json.dumps([[k,g] for k,_,g in WR_TABS])+r""",ix={has:id=>/^\d+$/.test(id)};
 let T='tra',G=0,R=-1;
 const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
 const nm=r=>{const ids=r[0].split('|'),ns=r[1].split(' & ');return ns.map((n,k)=>ix.has(ids[k])?`<button type="button" class="hm-n" data-wg="${ids[k]}">${esc(n)}</button>`:esc(n)).join(' <i class="amp">&amp;</i> ')};
