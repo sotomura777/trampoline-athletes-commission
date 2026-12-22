@@ -28,6 +28,7 @@ def test_pages_have_no_inline_code_and_no_outside_files():
 def test_every_data_file_needs_a_contract():
     assert list(check.check_contract(['site/data/a.json'], '| `site/data/a.json` |')) == []
     assert len(list(check.check_contract(['site/data/a.json'], ''))) == 1
+    assert list(check.check_contract(['site/data/previews/18306.json'], '`site/data/previews/<event_id>.json`')) == []
 
 
 def test_keys_are_found():

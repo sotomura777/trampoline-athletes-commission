@@ -1,6 +1,8 @@
 """Builds trampoline.sqlite from the collected CSV files. Run again whenever a CSV changes: the database is rebuilt from scratch.
 Sources: World Gymnastics athlete profiles (data/), official European Championships result PDFs (stats/), acrobaticsports.com (partial)."""
 import sqlite3, re, os, shutil, unicodedata, pandas as pd
+from pathlib import Path
+from build.entries import save_entries, with_new_results
 from build.junior_results import separate_juniors
 from read_rules import rule_json, rule_rows
 B=os.path.dirname(os.path.abspath(__file__))+'/'; OUT=B+'trampoline.sqlite'; TMP=OUT+'.tmp'
@@ -31,7 +33,8 @@ r=r.merge(comp.rename(columns={'family':'competition_family','name':'event'})[['
 dg=r.category.map(disc); r['discipline']=[d for d,_ in dg]; r['is_team']=[int(t) for _,t in dg]; r['gender']=r.category.map(gen)
 for c in ('rank_final','score_final','rank_qualif','score_qualif'): r[c]=na(r[c])
 # results by event tell seniors from juniors where the profiles put both under one competition
-event_results=pd.read_csv(B+'data/worldgymnastics_event_results.csv')
+SOURCES=Path(B)/'sources'
+event_results=with_new_results(pd.read_csv(B+'data/worldgymnastics_event_results.csv'),SOURCES)
 event_results['level']=event_results.age_category.map(lambda a:'senior' if 'Senior' in a else 'junior' if 'Junior' in a else 'age_group')
 event_results['year']=event_results.start.str[:4].astype(int)
 r,comp=separate_juniors(r,comp,event_results); comp.to_sql('competitions',db,index=False)
@@ -69,6 +72,7 @@ pd.read_csv(B+'data/acrobaticsports_champions_PARTIAL.csv').to_sql('acrobaticspo
 pd.read_csv(B+'data/world_cup_series_top3.csv').to_sql('world_cup_series_top3',db,index=False)
 # results by event from the official World Gymnastics results pages (api/sportevents/<id>/results): qualification, SEMIFINAL and final rank and total score; one row per entry (a synchro pair or a team is one row, wg_ids joined by |)
 event_results.to_sql('event_results',db,index=False)
+save_entries(db,SOURCES)
 db.executescript('''
 CREATE INDEX i_res_ath ON results(wg_id); CREATE INDEX i_res_comp ON results(competition_id); CREATE INDEX i_res_disc ON results(discipline,gender);
 CREATE INDEX i_eur ON europeans_qualification_routines(year,discipline,gender); CREATE UNIQUE INDEX i_ath ON athletes(wg_id);
