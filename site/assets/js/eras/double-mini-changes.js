@@ -33,10 +33,10 @@ const CHANGES = {
         source: 'equipment',
       },
       detail: {
-        before: 'A narrower bed. We did not find its width.',
-        after: 'A bed 92 cm wide, made by Eurotramp. It became the international standard in the next years.',
+        before: 'A bed 72 cm wide and 2.85 m long, still in use at the World Championships of 1994, in Porto.',
+        after: 'A bed 92 cm wide, 20 cm more, made by Eurotramp. It became the international standard in the next years.',
         notes: ['The source says “mid-1990s”, so the year is approximate.'],
-        sources: ['equipment'],
+        sources: ['equipment', 'fit1994'],
       },
     },
   ],

@@ -25,6 +25,7 @@ const SOURCE = {
   final2022: ['World Gymnastics, the first Worlds with two finals, 2022', NEWS + '3640'],
   news2025: ['World Gymnastics, what changes in the code of 2025', NEWS + '4402168'],
   dmt2005: ['Double mini rules 2005-2006, British technical committee', 'https://www.bounce.tc/DMT%20Difficulty%2005-06.pdf'],
+  fit1994: ['Press information of the World Championships 1994, copied by a British club', 'https://brentwoodtc.org/trampoline_faqs.htm'],
   norms: ['FIG Apparatus Norms', 'https://www.gymnastics.sport/site/rules/'],
   worldGames: ['Results of the World Games'],
   europeans: ['Results of the European Championships'],
