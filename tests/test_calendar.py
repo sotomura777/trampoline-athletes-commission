@@ -4,6 +4,7 @@ import sqlite3
 
 import pytest
 
+from database.data.wg_events import next_competitions
 from stats import about_data, calendar, common
 
 
@@ -40,9 +41,42 @@ def test_smaller_competitions_say_so(competitions):
     assert all(one['smaller'] for one in competitions if 'Loul' in one['name'] and 'World Cup' not in one['name'])
 
 
-def test_the_olympic_qualifiers_of_2027():
-    qualifiers = [one['city'] for one in calendar.to_come() if one['olympic_qualifier'] and one['start'].startswith('2027')]
-    assert qualifiers == ['Baku', 'Metz', 'Riccione']
+def official_event(number, start='2027-05-28', title='World Cup (Qualifying OG LA28)', status='approved'):
+    return {'id': number, 'startevent': start, 'endevent': start, 'title': title, 'status': status, 'hasresults': False,
+            'city': {'name': 'BAKU', 'country': {'code': 'AZE'}}, 'disciplines': [{'code': 'TUM'}, {'code': 'TRA'}]}
+
+
+def test_an_olympic_qualifier_says_so(monkeypatch, tmp_path):
+    folder = tmp_path / 'database/data/wg_events'
+    folder.mkdir(parents=True)
+    (folder / 'calendar.json').write_text(json.dumps({'data': [official_event(1), official_event(2, title='World Cup')]}), encoding='utf-8')
+    monkeypatch.setattr(common, 'ROOT', tmp_path)
+    first, second = calendar.to_come()
+    assert (first['name'], first['city'], first['olympic_qualifier'], first['disciplines']) == ('World Cup', 'Baku', True, ['TRA', 'TUM'])
+    assert not second['olympic_qualifier']
+
+
+def test_the_daily_calendar_keeps_only_what_will_take_place():
+    found = [official_event(3, start='2027-10-01'), official_event(1), official_event(2, status='canceled')]
+    kept = next_competitions.chosen(found)
+    assert [event['id'] for event in kept] == [1, 3]
+    assert 'hasresults' not in kept[0]
+
+
+def test_the_daily_calendar_says_what_changed():
+    before = next_competitions.chosen([official_event(1), official_event(2)])
+    after = next_competitions.chosen([official_event(1, start='2027-05-29'), official_event(3)])
+    lines = next_competitions.changes(before, after)
+    assert [line.split(':')[0] for line in lines] == ['New', 'Changed', 'Gone']
+    assert next_competitions.changes(before, before) == []
+
+
+def test_an_answer_without_most_competitions_is_refused():
+    before = next_competitions.chosen([official_event(number) for number in range(9)])
+    next_competitions.check(before, before[1:])
+    for broken in (before[4:], []):
+        with pytest.raises(SystemExit):
+            next_competitions.check(before, broken)
 
 
 def test_predictions_are_only_for_their_season():

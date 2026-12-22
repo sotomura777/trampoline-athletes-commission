@@ -280,7 +280,7 @@ if(b=e.target.closest('.wr-vw .chip2')){pg.querySelectorAll('.wr-vw .chip2').for
 if(b=e.target.closest('.wr-dt .chip2')){T=b.dataset.t;G=0;R=-1;pg.querySelectorAll('.wr-dt .chip2').forEach(x=>x.classList.toggle('on',x===b));draw();return}
 if(b=e.target.closest('.wr-gt .chip2')){G=+b.dataset.g;R=-1;draw();return}
 if(b=e.target.closest('.wr-rd button')){R=+b.dataset.r;draw()}});
-const cd=document.getElementById('wrcd');if(cd){const n=Math.ceil((new Date('2027-05-28T00:00:00')-new Date())/864e5);cd.textContent=n>1?n+' days':n===1?'1 day':'Under way'}
+const cd=document.getElementById('wrcd');if(cd){const n=Math.ceil((new Date(cd.dataset.day+'T00:00:00')-new Date())/864e5);cd.textContent=n>1?n+' days':n===1?'1 day':'Under way'}
 draw()}
 
 /* road to Paris 2024: replay drawn from D.OQ (all numbers arrive computed) */
