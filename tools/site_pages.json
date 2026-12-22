@@ -138,6 +138,11 @@
     "description": "The first triple, five world titles in a row, a final decided by one hundredth: the feats of trampoline, double mini and tumbling that are not scores.",
     "standalone": true
   },
+  "questions": {
+    "title": "Open questions",
+    "description": "Trampoline results that nobody could find and names that two sources give differently. If you were there, help us solve them.",
+    "standalone": true
+  },
   "why": {
     "title": "Why we built this",
     "description": "Why athletes are building one place for the records, the history and the heroes of trampoline, and how you can help complete it.",

@@ -1,0 +1,89 @@
+circuit,year,first_day,last_day,city,host,event_id,known,trampoline_women,trampoline_men,synchro_women,synchro_men,tumbling_women,tumbling_men,places,exercises,official,two_sources,one_source,disputed,note
+1991-1993,1991,1991-10-03,1991-10-06,Birmingham,GBR,wc_19911003_birmingham,nothing,,,,,,,0,,,,,,date from the French history of the circuits
+1991-1993,1992,1992-10-10,1992-10-10,Frankfurt,GER,wc_19921010_frankfurt,nothing,,,,,,,0,,,,,,date from the French history of the circuits
+1991-1993,1993,1993-04-17,1993-04-17,Sens,FRA,wc_19930417_sens,part,winner,winner,,,,,2,,,,2,,
+1991-1993,1993,1993-06-19,1993-06-21,Sofia,BUL,wc_19930619_sofia,nothing,,,,,,,0,,,,,,date from the French history of the circuits
+1991-1993,1993,1993-09-16,1993-09-18,Port Elizabeth,RSA,wc_19930916_portelizabeth,nothing,,,,,,,0,,,,,,date from the French history of the circuits
+1994-1995,1994,1994-03-05,1994-03-05,Frankfurt,GER,wc_19940305_frankfurt,part,final of 8,places 1 2 7 9,medals,medals,,,21,,21,,,,
+1994-1995,1994,1994-08-19,1994-08-20,St. Moritz,SUI,wc_19940819_stmoritz,part,final of 6,places 1 2 4 5 7,medals,medals,,,21,,21,,,,
+1994-1995,1994,1994-09-17,1994-09-17,Mladá Boleslav,CZE,wc_19940917_mladaboleslav,medals,medals,final of 7,medals,medals,,,21,,21,,,,
+1994-1995,1994,1994-12-10,1994-12-10,Haslev,DEN,wc_19941210_haslev,medals,final of 10,final of 10,medals,medals,,,30,,30,,,,
+1994-1995,1995,1995-05-05,1995-05-07,Sens,FRA,wc_19950505_sens,part,winner,winner,,,,,2,,,,2,,
+1994-1995,1995,1995-08-26,1995-08-27,Vancouver,CAN,wc_19950826_vancouver,medals,final of 9,final of 10,medals,medals,,,26,,26,,,,
+1996-1997,1996,1996-04-25,1996-04-25,Krasnodar,RUS,wc_19960425_krasnodar,nothing,,,,,,,0,,,,,,date from the French history of the circuits
+1996-1997,1996,1996-09-28,1996-09-29,Ostrava,CZE,wc_19960928_ostrava,nothing,,,,,,,0,,,,,,date from the French history of the circuits
+1996-1997,1996,1996-10-05,1996-10-05,Frankfurt,GER,wc_19961005_frankfurt,part,places 2,,,,,,1,,,,1,,
+1996-1997,1997,1997-04-05,1997-04-05,Sydney,AUS,wc_19970405_sydney,nothing,,,,,,,0,,,,,,date from the French history of the circuits
+1996-1997,1997,1997-04-12,1997-04-12,Auckland,NZL,wc_19970412_auckland,nothing,,,,,,,0,,,,,,date from the French history of the circuits
+1996-1997,1997,1997-05-24,1997-05-24,Almada,POR,wc_19970524_almada,nothing,,,,,,,0,,,,,,date from the French history of the circuits
+1998-1999,1998,1998-03-07,1998-03-08,Poznan,POL,wc_19980307_poznan,nothing,,,,,,,0,,,,,,date from the French history of the circuits
+1998-1999,1998,1998-08-22,1998-08-22,Vevey,SUI,wc_19980822_vevey,nothing,,,,,,,0,,,,,,date from the French history of the circuits
+1998-1999,1998,1998-12-12,1998-12-12,Haslev,DEN,wc_19981212_haslev,nothing,,,,,,,0,,,,,,date from the French history of the circuits
+1998-1999,1998,1998-12-19,1998-12-19,Antibes,FRA,wc_19981219_antibes,part,winner,winner,,,,,2,,,,2,,
+1999-2000,1999,1999-05-13,1999-05-13,Aachen,GER,wc_19990513_aachen,part,,,,,,winner,1,,,,1,,
+1999-2000,1999,1999-05-15,1999-05-15,St. Petersburg,RUS,wc_19990515_stpetersburg,nothing,,,,,,,0,,,,,,date from the French history of the circuits
+1999-2000,1999,1999-11-05,1999-11-06,Prague,CZE,wc_19991105_prague,nothing,,,,,,,0,,,,,,"date from the French history of the circuits; not read, the site refuses automatic tools: https://www.gymmedia.de/news/11_nov99.htm"
+1999-2000,2000,2000-02-20,2000-02-20,Gosford,AUS,wc_20000220_gosford,nothing,,,,,,,0,,,,,,"date from the French history of the circuits; not read, the site refuses automatic tools: https://www.gymmedia.com/TR/events2000/gosford.htm"
+1999-2000,2000,2000-06-24,2000-06-24,Guildford,GBR,wc_20000624_guildford,nothing,,,,,,,0,,,,,,"date from the French history of the circuits; not read, the site refuses automatic tools: https://www.gymmedia.com/news/07_jul00.htm"
+1999-2000,2000,2000-07-01,2000-07-01,Vienna,AUT,wc_20000701_vienna,nothing,,,,,,,0,,,,,,"date from the French history of the circuits; not read, the site refuses automatic tools: https://www.gymmedia.com/news/07_jul00.htm"
+1999-2000,2000,2000-07-29,2000-07-29,St. Charles,USA,wc_20000729_stcharles,part,,,,,final of 6,final of 10,16,,,,16,,
+2001-2002,2001,2001-06-08,2001-06-10,Hannover,GER,wc_20010608_hannover,part,medals,medals,,places 2 3 4,,,19,,,,19,,
+2001-2002,2001,2001-10-19,2001-10-20,Espinho,POR,wc_20011019_espinho,part,medals,,medals,,places 7,,9,,,,9,,
+2001-2002,2001,2001-10-26,2001-10-27,St. Petersburg,RUS,wc_20011026_stpetersburg,nothing,,,,,,,0,,,,,,date from the French history of the circuits
+2001-2002,2002,2002-02-22,2002-02-23,Mykolaiv,UKR,wc_20020222_mykolaiv,part,final of 8,final of 8,medals,,,,19,,,,19,,
+2001-2002,2002,2002-08-16,2002-08-17,Edmonton,CAN,wc_20020816_edmonton,part,places 2 6,places 3,places 2 3,places 2,,,6,,,,6,,
+2001-2002,2002,2002-08-23,2002-08-24,Greensboro,USA,wc_20020823_greensboro,medals,final of 9,final of 9,final of 8,final of 8,final of 7,final of 8,65,96,65,,,,
+2003-2004,2003,2003-06-12,2003-06-15,Levallois-Perret,FRA,wc_20030612_levallois,medals,medals,medals,medals,medals,,,15,,,6,8,1,
+2003-2004,2003,2003-08-28,2003-08-31,Ostend,BEL,wc_20030828_ostend,part,places 5,places 3,,places 1 2,,,5,1,,,5,,
+2003-2004,2003,2003-09-05,2003-09-07,Prague,CZE,wc_20030905_prague,part,medals,places 1 7 8,,,,,7,,,1,6,,
+2003-2004,2004,2004-03-12,2004-03-13,Aachen,GER,wc_20040312_aachen,part,medals,medals,,places 1 2,,,23,,,1,21,1,
+2003-2004,2004,2004-04-16,2004-04-17,Upplands Väsby,SWE,wc_20040416_upplandsvasby,part,winner,medals,places 1 2,,,,8,,,3,5,,
+2003-2004,2004,2004-04-24,2004-04-25,Moscow,RUS,wc_20040424_moscow,part,,places 1 2 6,,places 5,,,5,,,,5,,
+2003-2004,2004,2004-07-16,2004-07-17,Savognin,SUI,wc_20040716_savognin,part,places 4,places 1 2 5 6 8,,places 4 8,,,12,1,,,12,,
+2005-2006,2005,2005-06-03,2005-06-04,Sofia,BUL,wc_20050603_sofia,part,places 5,places 4 6 8,places 4,places 4,places 2 6,places 4,9,,,,9,,
+2005-2006,2005,2005-06-09,2005-06-12,Levallois-Perret,FRA,wc_20050609_levallois,medals,final of 8,final of 8,final of 8,final of 8,places 3,places 2,42,,,8,34,,
+2005-2006,2005,2005-07-26,2005-07-30,Krasnodar,RUS,wc_20050726_krasnodar,medals,medals,medals,medals,medals,,,19,3,,10,9,,
+2005-2006,2005,2005-08-06,2005-08-07,Ostend,BEL,wc_20050806_ostend,part,places 1 2,winner,winner,places 3,,,11,,,,11,,
+2005-2006,2006,2006-04-28,2006-04-30,Ghent,BEL,wc_20060428_ghent,part,places 1 2,medals,places 3,total only,winner,places 3,14,,,,14,,
+2005-2006,2006,2006-05-05,2006-05-06,Krasnodar,RUS,wc_20060506_krasnodar,part,,,places 2,,winner,,2,,,,2,,
+2005-2006,2006,2006-08-25,2006-08-26,Savognin,SUI,wc_20060825_savognin,medals,final of 8,final of 9,final of 8,final of 9,,,34,,34,,,,
+2005-2006,2006,2006-09-01,2006-09-02,Salzgitter,GER,wc_20060901_salzgitter,medals,medals,medals,medals,medals,places 1 5,winner,23,,,5,18,,
+2007-2008,2007,2007-04-01,2007-04-02,Lake Placid,USA,wc_20070401_lakeplacid,medals,medals,medals,medals,medals,medals,medals,89,,84,,5,,
+2007-2008,2007,2007-04-06,2007-04-07,Quebec,CAN,wc_20070406_quebec,medals,final of 8,final of 8,medals,final of 8,final of 8,final of 8,57,107,50,,7,,
+2007-2008,2007,2007-04-27,2007-04-28,Kunshan,CHN,wc_20070427_kunshan,medals,final of 8,final of 8,final of 8,final of 8,final of 8,final of 8,48,64,,12,36,,
+2007-2008,2007,2007-06-22,2007-06-23,Sofia,BUL,wc_20070623_sofia,part,winner,winner,winner,places 1 4,winner,winner,7,,,2,5,,
+2007-2008,2007,2007-06-29,2007-06-30,Ostend,BEL,wc_20070630_ostend,medals,medals,medals,medals,medals,medals,medals,18,12,,4,14,,
+2007-2008,2007,2007-08-27,2007-08-28,St. Petersburg,RUS,wc_20070828_stpetersburg,medals,medals,medals,medals,medals,medals,medals,40,,,10,30,,
+2007-2008,2007,2007-08-31,2007-09-01,Zielona Gora,POL,wc_20070901_zielonagora,medals,medals,medals,medals,medals,winner,medals,50,,,14,36,,
+2007-2008,2008,2008-03-07,2008-03-08,Wroclaw,POL,wg1944,medals,final of 8,final of 9,final of 7,final of 8,final of 8,final of 8,149,266,149,,,,
+2007-2008,2008,2008-05-17,2008-05-18,Osaka,JPN,wg1946,part,medals,medals,winner,winner,,,8,3,,6,2,,
+2007-2008,2008,2008-05-23,2008-05-24,Publier,FRA,wg1883,part,medals,medals,winner,medals,winner,winner,17,,,4,13,,
+2007-2008,2008,2008-06-20,2008-06-21,Arosa,SUI,wg1947,medals,final of 8,final of 9,final of 7,final of 8,,,40,,37,,3,,
+2007-2008,2008,2008-06-27,2008-06-28,Albacete,ESP,wg1948,medals,medals,medals,medals,medals,,,24,,,6,18,,
+2007-2008,2008,2008-09-26,2008-09-27,Loule,POR,wg1949,part,winner,winner,,places 8,,,6,,,,6,,
+2009,2009,2009-04-24,2009-04-25,Sofia,BUL,wg2214,medals,medals,medals,medals,medals,,,21,,,,21,,
+2009,2009,2009-08-28,2009-08-29,Ostend,BEL,wg2296,medals,final of 9,final of 8,final of 8,final of 8,final of 8,final of 8,49,64,49,,,,
+2009,2009,2009-09-04,2009-09-05,Zielona Gora,POL,wg2215,medals,final of 8,final of 9,final of 8,final of 9,final of 8,final of 8,55,66,50,,5,,
+2009,2009,2009-09-11,2009-09-12,Salzgitter,GER,wg2271,medals,final of 8,final of 8,final of 8,final of 8,final of 8,final of 8,189,345,189,,,,
+2010,2010,2010-04-08,2010-04-10,Ghent,BEL,wg4756,medals,final of 9,final of 8,final of 7,final of 8,final of 6,final of 6,49,,,7,42,,
+2010,2010,2010-06-11,2010-06-12,Davos,SUI,wg4757,medals,final of 8,final of 9,final of 8,final of 8,,,33,,,10,23,,
+2010,2010,2010-07-02,2010-07-03,Wroclaw,POL,wg4759,medals,final of 8,final of 8,medals,final of 8,,,27,,,,27,,
+2010,2010,2010-09-03,2010-09-04,Albacete,ESP,wg4760,part,,medals,,medals,,,14,,,,14,,
+2010,2010,2010-09-17,2010-09-18,Astrakhan,RUS,wg4761,medals,final of 8,final of 8,final of 6,final of 7,,,29,,,,29,,
+2010,2010,2010-09-24,2010-09-25,Loule,POR,wg4762,medals,final of 8,final of 8,final of 8,final of 9,final of 8,final of 8,167,301,167,,,,
+2010,2010,2010-10-08,2010-10-09,Salzgitter,GER,wg4763,medals,final of 8,final of 8,final of 8,final of 8,final of 7,final of 8,50,,,,50,,
+2011,2011,2011-04-16,2011-04-17,Varna,BUL,wg5066,medals,final of 8,final of 8,final of 6,final of 8,,final of 9,42,,,16,26,,
+2011,2011,2011-05-27,2011-05-28,St. Petersburg,RUS,wg5099,medals,final of 8,final of 8,final of 8,final of 8,final of 7,final of 8,52,,,8,44,,
+2011,2011,2011-07-02,2011-07-03,Wuxi,CHN,wg5067,medals,final of 8,final of 8,medals,final of 8,final of 8,final of 7,54,,,16,38,,
+2011,2011,2011-07-08,2011-07-09,Kawasaki,JPN,wg5114,medals,final of 8,final of 8,final of 6,final of 8,,,30,,,,30,,
+2011,2011,2011-09-02,2011-09-03,Salzgitter,GER,wg5098,medals,final of 9,final of 8,final of 9,final of 8,final of 7,final of 8,216,398,216,,,,
+2011,2011,2011-09-30,2011-10-01,Jablonec nad Nisou,CZE,wg5096,medals,final of 9,final of 8,final of 8,final of 8,,,33,,,,33,,
+2011,2011,2011-10-07,2011-10-08,Odense,DEN,wg5097,medals,total only,total only,final of 8,final of 8,final of 8,final of 8,210,48,32,19,159,,
+2012,2012,2012-06-02,2012-06-03,Taiyuan,CHN,wg5477,medals,medals,medals,medals,medals,,medals,19,,15,,4,,
+2012,2012,2012-06-16,2012-06-17,Albacete,ESP,wg5478,medals,final of 8,final of 9,final of 7,final of 8,,,35,,15,1,19,,
+2012,2012,2012-06-22,2012-06-23,Arosa,SUI,wg5479,medals,final of 8,final of 9,final of 8,final of 8,,,44,,,6,38,,
+2012,2012,2012-09-07,2012-09-08,Loule,POR,wg5480,medals,final of 8,final of 9,final of 8,final of 8,final of 8,final of 7,190,347,190,,,,
+2012,2012,2012-10-05,2012-10-06,Sofia,BUL,wg5549,medals,final of 8,final of 9,final of 8,final of 8,places 1 3 4,places 1 2 4 5 6 7 8,53,16,8,2,43,,
+2013,2013,2013-09-06,2013-09-07,Loule,POR,wg5821,medals,final of 8,final of 8,final of 8,final of 8,final of 7,final of 8,47,,18,,29,,
+2013,2013,2013-09-13,2013-09-14,Valladolid,ESP,wg6197,medals,medals,final of 8,medals,final of 7,,,68,92,61,,7,,
+2013,2013,2013-10-04,2013-10-05,Odense,DEN,wg5820,medals,final of 8,final of 8,final of 8,final of 8,final of 8,final of 8,123,156,87,6,30,,

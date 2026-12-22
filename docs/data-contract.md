@@ -31,6 +31,7 @@ Changing a shape means changing this page, the writer, the reader and the test i
 | `site/data/represented.json` | `stats/country_medals.py` | `site/assets/js/result-notes.js` (`/athlete`) |
 | `site/data/one_source.json` | `stats/one_source.py` | `site/assets/js/result-notes.js` (`/athlete`) |
 | `site/data/feats.json` | `stats/feats.py` | `site/assets/js/feats.js` (`/feats`) |
+| `site/data/open_questions.json` | `stats/open_questions.py` | `site/assets/js/questions.js` (`/questions`) and `worker/answers.js` |
 | `site/data/photos.json` | `tools/photos/build.py` | `site/assets/js/photos.js`, `site/assets/js/eras/people.js` |
 
 ### `site/data/athletes.js` (to be retired)
@@ -318,3 +319,14 @@ How much data there is, for `/data`, written into the page when the site is buil
 `athletes_with_results`, `competitions`, `competitions_by_level` (name of the group → number), `competitions_with_totals_only`, `first_year`,
 `last_year`, `routines`, `routines_that_add_up` (the marks give the printed total), `historic_places`, `historic_places_confirmed` (official or
 in two sources) and `routines_by_kind`: `{"name", "routines", "from", "to"}`, in the order of `database/rules/about_data.json`.
+
+### `site/data/open_questions.json`
+
+What we ask the community, for `/questions`. Written by `stats/open_questions.py`: `{"coverage", "estimated", "two_names", "without_results",
+"totals_only", "gaps", "solved"}`. Every open question has an `id`, unique in the file: the server only accepts answers to these.
+
+- `two_names`: `{"id", "competition", "event", "question", "sides"}`. Two `sides`: `answer`, `small` and `big` (the name as it is drawn, `big`
+  is a list of lines), `says` (who gives this version) and `source` (address).
+- `without_results` and `totals_only`, by date: `{"id", "name", "city", "country", "year"}`. `id` is the `event_id`.
+- `gaps`: `{"id", "question", "text"}`.
+- `solved`: `{"id", "question", "answer", "thanks"}`. `thanks` is empty when the person did not ask to be named.

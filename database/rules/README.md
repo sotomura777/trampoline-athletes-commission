@@ -14,6 +14,7 @@ Changing a rule is editing one of these files and running `python3 generator/bui
 | `eras.csv` | Names, years and changes of the eras |
 | `apparatus_pages.json` | The history shown on `/tra`, `/dmt` and `/tum` (each moment tied to a line of `sources/facts/history_timeline.csv`), the records and how many athletes |
 | `rule_changes.json` | What `/rules` shows of the researched timeline, in which easy words, the periods and the kinds of change |
+| `open_questions.json` | What `/questions` asks the community, both versions of each doubt with their source, and what was solved, with whom to thank |
 | `sport_numbers.json` | Competitions, years and marks of the charts of `/stats`, the years of the codes and where a scale changed |
 | `small_competitions.json` | Which competitions are not major: only for personal bests, national records and facts, and always marked |
 | `leaders.json` | Marks and number of athletes on `/leaders`, and the kinds of competition left out |

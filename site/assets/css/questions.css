@@ -1,0 +1,191 @@
+/* "Open questions" (/questions). Class prefix: oq. */
+.oq-first { padding-top: 56px; }
+.oq-under { margin: 10px 0 0; max-width: 620px; font-size: 18px; line-height: 1.5; color: #3b4570; }
+.oq-stage :focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.oq-tabs :focus-visible,
+.oq-sheets :focus-visible,
+.oq-gaps :focus-visible { outline: 3px solid #1f4fd8; outline-offset: 3px; }
+.oq-tally { margin: 0; font-size: 14px; font-weight: 600; color: #1f4fd8; }
+.oq-tally:empty { display: none; }
+
+/* ---- two names: the blue stage of the duels */
+.oq-stage {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 520px;
+  padding: 40px 48px 28px;
+  border-radius: 28px;
+  background: radial-gradient(90% 80% at 50% 30%, #2f56e6 0, #0f23a0 48%, #000f3c 100%);
+  color: #fff;
+}
+.oq-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0 27%;
+  transform: skewX(-14deg);
+  background: linear-gradient(rgba(255, 255, 255, 0.1), transparent 70%);
+}
+.oq-stage > * { position: relative; }
+.oq-question { display: grid; grid-template-rows: auto 1fr auto; height: 100%; }
+.oq-question header { text-align: center; }
+.oq-question header p { margin: 0; font-size: 15.5px; color: #d7defc; }
+.oq-question h3 { margin-top: 10px; font-size: 38px; line-height: 1; text-wrap: balance; }
+.oq-question .oq-tally { text-align: center; color: #d7defc; }
+.oq-sides { display: grid; grid-template-columns: minmax(0, 1fr) 116px minmax(0, 1fr); gap: 28px; align-items: center; padding: 30px 0; }
+.oq-side { display: grid; justify-items: start; gap: 18px; animation: oq-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; --from: -60px; }
+.oq-side:last-child { justify-items: end; text-align: right; --from: 60px; }
+@keyframes oq-in { from { opacity: 0; transform: translateX(var(--from)); } }
+.oq-name {
+  display: grid;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  text-align: inherit;
+  font: italic 900 clamp(48px, 6.4vw, 88px) / 0.86 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.oq-side:last-child .oq-name { justify-items: end; color: #ff4d82; }
+.oq-name small { margin-bottom: 6px; font-size: 32px; line-height: 1; color: #d7defc; }
+.oq-name b { font-weight: 900; }
+.oq-name span {
+  order: 1;
+  justify-self: start;
+  margin-top: 22px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  background: #fff;
+  color: #000f3c;
+  font-size: 21px;
+  line-height: 1;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.oq-side:last-child .oq-name span { justify-self: end; }
+.oq-name:hover span { background: #e60046; color: #fff; transform: translateY(-3px); }
+.oq-side a { font-size: 15px; line-height: 1.4; color: #d7defc; text-decoration: underline; text-underline-offset: 4px; }
+.oq-or {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  margin: 16px;
+  border: 3px solid #fff;
+  background: #e60046;
+  transform: rotate(45deg);
+}
+.oq-or span { transform: rotate(-45deg); font: italic 900 36px/1 'Barlow Condensed', sans-serif; text-transform: uppercase; }
+.oq-turns { display: flex; align-items: center; justify-content: center; gap: 18px; font-weight: 600; }
+.oq-turns button {
+  width: 52px;
+  height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font: 600 22px/1 'Inter Tight', sans-serif;
+  cursor: pointer;
+}
+.oq-turns button:hover { background: #fff; color: #000f3c; }
+
+/* ---- the missing sheets */
+.oq-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.oq-tabs button {
+  min-height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  color: #000f3c;
+  font: 800 20px/1 'Barlow Condensed', sans-serif;
+  cursor: pointer;
+}
+.oq-tabs [aria-pressed='true'] { background: #0f23a0; color: #fff; }
+.oq-about { margin: 16px 0 24px; font-size: 16px; line-height: 1.5; color: #3b4570; }
+.oq-sheets { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px 18px; margin: 0; padding: 0; list-style: none; }
+.oq-sheets li { display: grid; align-content: start; gap: 8px; }
+.oq-sheets button {
+  display: grid;
+  align-content: start;
+  width: 100%;
+  min-height: 236px;
+  padding: 18px 16px 16px;
+  border: 0;
+  border-radius: 3px;
+  background: linear-gradient(225deg, #d5dcf3 14px, #fff 14.5px);
+  box-shadow: 0 14px 26px -18px rgba(0, 15, 60, 0.55);
+  color: #000f3c;
+  text-align: left;
+  font: 500 14px/1.3 'Inter Tight', sans-serif;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s;
+}
+.oq-sheets button:hover { transform: translateY(-6px) rotate(-1deg); box-shadow: 0 26px 34px -20px rgba(0, 15, 60, 0.6); }
+.oq-sheets small { padding-right: 12px; font-size: 14px; color: #3b4570; }
+.oq-sheets b {
+  margin: 4px 0 6px;
+  font: italic 900 30px/0.92 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.oq-paper { display: grid; grid-template-columns: 1fr; gap: 13px; align-self: end; margin-top: 18px; }
+.oq-paper u { height: 1px; background: #b9c1dc; }
+.oq-totals_only { grid-template-columns: repeat(3, 1fr) 1.6fr; gap: 9px 4px; }
+.oq-totals_only i { font: 700 13px/1 'Inter Tight', sans-serif; color: #3b4570; }
+.oq-totals_only i:last-of-type { text-align: right; }
+/* the marks are blank, the total is there */
+.oq-totals_only u {
+  grid-column: 1 / -1;
+  height: 9px;
+  border-bottom: 1px solid #b9c1dc;
+  background: linear-gradient(#0f23a0, #0f23a0) 100% 0 / 30px 5px no-repeat;
+}
+
+/* ---- small gaps */
+.oq-gaps { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(15, 35, 160, 0.16); }
+.oq-gaps li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
+  padding: 28px 0;
+  border-bottom: 1px solid rgba(15, 35, 160, 0.16);
+}
+.oq-gaps h3 { font-size: 30px; line-height: 1.02; text-wrap: balance; }
+.oq-gaps p { margin: 8px 0 0; max-width: 720px; font-size: 16.5px; line-height: 1.55; color: #3b4570; }
+.oq-gaps .btn { flex: none; min-height: 48px; }
+.oq-gaps .oq-thanks { font-weight: 700; color: #000f3c; }
+.oq-next { padding-bottom: 90px; }
+.oq-next h2 { font-size: 42px; }
+.oq-next p { margin: 14px 0 0; max-width: 720px; font-size: 18px; line-height: 1.6; color: #3b4570; }
+
+@media (max-width: 1100px) { .oq-sheets { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 680px) {
+  .oq-first { padding-top: 40px; }
+  .oq-stage { min-height: 0; padding: 28px 18px 20px; border-radius: 22px; }
+  .oq-question h3 { font-size: 31px; }
+  .oq-sides { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 26px 0; }
+  .oq-side { gap: 12px; }
+  .oq-name { font-size: clamp(46px, 14.5vw, 60px); }
+  .oq-name small { font-size: 25px; }
+  .oq-name span { margin-top: 14px; }
+  .oq-or { justify-self: center; width: 50px; height: 50px; margin: 6px; border-width: 2px; }
+  .oq-or span { font-size: 23px; }
+  .oq-sheets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+  .oq-sheets button { min-height: 150px; padding: 14px 13px; }
+  .oq-paper { margin-top: 14px; }
+  .oq-paper u:nth-last-child(-n + 2) { display: none; }
+  .oq-sheets b { font-size: 27px; }
+  .oq-gaps li { display: grid; padding: 24px 0; }
+  .oq-gaps .btn { justify-self: start; }
+  .oq-gaps h3 { font-size: 27px; }
+  .oq-next h2 { font-size: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oq-side { animation: none; }
+  .oq-sheets button,
+  .oq-name span { transition: none; }
+}

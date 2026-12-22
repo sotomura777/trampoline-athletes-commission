@@ -1,5 +1,6 @@
-// Corrections, new data and feedback sent by athletes and by the community.
+// Corrections, new data, feedback and answers to the open questions, sent by athletes and by the community.
 // Anyone can send. Reading needs the key of the commission: the secret INBOX_KEY in Cloudflare.
+import * as answers from './answers.js';
 import { LIMITS, STATUSES, checkContribution, looksAutomatic } from './contribution_rules.js';
 import { fromAnotherSite, placeOfToday, readBody, reply, sha256 } from './http.js';
 
@@ -9,6 +10,7 @@ export const SCHEMA = [
      subject TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new', created_at TEXT NOT NULL)`,
   'CREATE TABLE IF NOT EXISTS rate (place_day TEXT PRIMARY KEY, day TEXT NOT NULL, sent INTEGER NOT NULL)',
   'CREATE TABLE IF NOT EXISTS wrong_keys (place_day TEXT PRIMARY KEY, day TEXT NOT NULL, tries INTEGER NOT NULL)',
+  ...answers.SCHEMA,
 ];
 const FIELDS = ['kind', 'message', 'right_value', 'source', 'name', 'email', 'page', 'subject'];
 
@@ -26,15 +28,16 @@ async function send(request, db) {
   if (fromAnotherSite(request)) return reply({ error: 'Not allowed.' }, 403);
   const body = await readBody(request, LIMITS.bodyBytes);
   if (looksAutomatic(body)) return reply({ ok: true });
-  const { error, value } = checkContribution(body);
+  const { error, value } = checkContribution(body, answers.QUESTIONS);
   if (error) return reply({ error }, 400);
   const now = new Date().toISOString();
   const day = now.slice(0, 10);
   if (!withinLimits(db, await placeOfToday(request, day), day)) {
     return reply({ error: 'We received a lot from here today. Please try again tomorrow.' }, 429);
   }
-  db.prepare(`INSERT INTO contributions (${FIELDS.join(', ')}, created_at) VALUES (${FIELDS.map(() => '?').join(', ')}, ?)`)
-    .bind(...FIELDS.map(field => value[field]), now).run();
+  const saved = db.prepare(`INSERT INTO contributions (${FIELDS.join(', ')}, created_at)
+    VALUES (${FIELDS.map(() => '?').join(', ')}, ?) RETURNING id`).bind(...FIELDS.map(field => value[field]), now).first();
+  if (value.kind === 'answer') answers.saveAnswer(db, saved.id, value);
   return reply({ ok: true });
 }
 
@@ -57,18 +60,20 @@ async function refuse(request, db, env) {
 }
 
 function list(db) {
-  return reply({ items: db.prepare('SELECT * FROM contributions ORDER BY id DESC LIMIT 1000').all() });
+  return reply({ items: db.prepare(`SELECT contributions.*, may_thank FROM contributions
+    LEFT JOIN answers ON contribution_id = id ORDER BY id DESC LIMIT 1000`).all() });
 }
 
 // Marks one contribution, or erases it for good (status "erase"), for example when someone asks for their data to be removed.
 async function mark(request, db) {
   const body = await readBody(request, LIMITS.bodyBytes);
   if (!Number.isInteger(body?.id)) return reply({ error: 'Unknown contribution.' }, 400);
+  if (body.status !== 'erase' && !STATUSES.includes(body.status)) return reply({ error: 'Unknown status.' }, 400);
+  answers.answerChanges(db, body.id, body.status);
   if (body.status === 'erase') {
     db.prepare('DELETE FROM contributions WHERE id = ?').bind(body.id).run();
     return reply({ ok: true });
   }
-  if (!STATUSES.includes(body.status)) return reply({ error: 'Unknown status.' }, 400);
   db.prepare('UPDATE contributions SET status = ? WHERE id = ?').bind(body.status, body.id).run();
   return reply({ ok: true });
 }
@@ -76,6 +81,7 @@ async function mark(request, db) {
 export async function handle(request, db, env) {
   const route = `${request.method} ${new URL(request.url).pathname}`;
   if (route === 'POST /api/contributions') return send(request, db);
+  if (route === 'GET /api/contributions/answers') return answers.answerCounts(db);
   const refused = await refuse(request, db, env);
   if (refused) return refused;
   if (route === 'GET /api/contributions') return list(db);
