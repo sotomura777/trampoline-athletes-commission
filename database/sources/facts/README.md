@@ -18,3 +18,6 @@ Rules printed in a code or norm are `printed rule`, the rest is `reported` or `s
 
 `european_champions_without_book.csv`: the four European tumbling titles (1987 women and men, 1995 and 1997 men) that no result list in the
 database has, so that the count of titles is complete. One source each. Read by `stats/apparatus.py`.
+
+`world_cup_stages_1991-2013_coverage.csv`: the 88 stages of the World Cup calendar of those years and how much is known of each one (`known`:
+`medals`, `part` or `nothing`), from the same research. The stages with nothing are what `/questions` asks for. Read by `stats/open_questions.py`.
