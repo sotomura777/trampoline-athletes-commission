@@ -41,7 +41,7 @@ export const MARKUP = `
         <button class="sk-main sk-second" type="button" data-do="save">Save image</button>
       </div>
       <p class="sk-note">Scores come from the official results we hold. Difficulty, execution and time of flight come only from
-        qualifications of the World Championships and European Championships. Bests belong to one era of the rules.
+        qualifications of the World Championships and European Championships. Each best belongs to one period of the rules.
         Something missing? Use "Fix or add data".
         A first final or medal is the first one in our results.</p>
     </div>
