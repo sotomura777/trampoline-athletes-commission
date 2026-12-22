@@ -5,7 +5,7 @@ H={}
 with contextlib.redirect_stdout(io.StringIO()):
     exec(open(paths.PROTO+'mockups/mock_home.py').read(),H)
 CSS=H['CSS']; XCSS=H['XCSS']; HEADER=H['HEADER'].replace(' class="on"',' class=""'); suf=H['suf']; HERO_PLAIN=H['HERO_PLAIN']
-HINT=H['HINT']; sec=H['sec']; ns=H['ns']; SIL=ns['SIL']; tag=ns['tag']; EV=ns['EV']; SC=ns['SC']; TRA_SVG=H['TRA_SVG']; DUO=H['DUO']
+HINT=H['HINT']; sec=H['sec']; ns=H['ns']; SIL=ns['SIL']; tag=ns['tag']; TRA_SVG=H['TRA_SVG']; DUO=H['DUO']
 HEADER=HEADER.replace('>History<','>History<')
 MS=[('1936','The first modern trampoline','George Nissen and Larry Griswold build the first modern trampoline in Iowa, USA.'),
     ('1964','First World Championships','London hosts the first Trampoline World Championships.'),
@@ -19,7 +19,7 @@ news=''.join(f'<a class="nrow" href="#"><span class="nd">Date</span>{tag("TRA")}
 board=''.join(f'<div class="rec"><span class="rl">{a}</span><b>{v}</b><span class="rs">{c}</span></div>' for a,v,c in REC)
 facts='<div class="facts"><div><b>101</b><span>seniors at the 2026 Europeans</span></div><div><b>20</b><span>nations</span></div><div><b>2000</b><span>Olympic since</span></div></div>'
 NOTE='<div class="disclaim"><i></i>Mockup: history, records and athletes are placeholders to be confirmed by the commission.</div>'
-STATS=sec('Statistics','Trampoline in numbers',f'<div class="chart on">{EV[0]}{SC[0]}</div>','<a class="more" href="#">All statistics →</a>')
+STATS=sec('Statistics','Trampoline in numbers',f'<div class="chart on"></div>','<a class="more" href="#">All statistics →</a>')
 REFS=sec('Reference athletes','The athletes who shaped trampoline',f'<div class="refs">{refs}</div>')
 NEWS=sec('News','Trampoline news',f'<div class="nlist">{news}</div>','<a class="more" href="#">All news →</a>')
 RECS=sec('Records','On the scoreboard',f'<div class="recs">{board}</div>')

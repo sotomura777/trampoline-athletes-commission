@@ -1,18 +1,19 @@
 """The legends: retired athletes with a senior medal, by discipline and then women and men. In synchronised, the legend is the pair.
 
 They are in the order of the most important medals (database/rules/medal_order.json), then of the number of finals.
-Europe and the whole world are two lists with the same rules. Writes site/data/legends.json.
+The athletes of before 1995 without an official profile count too (stats/old_champions.py). Writes site/data/legends.json.
 """
 from collections import defaultdict
 
-from stats import common
+from stats import common, old_champions
 from stats.world_athletes import medal_key, results_by_athlete
 
+RULES = common.rule_json('legends.json')
 MEDALS = ('gold', 'silver', 'bronze')
 DISCIPLINES = ('TRA', 'SYN', 'DMT', 'TUM')
 GENDERS = {'female': 'Women', 'male': 'Men'}
-COVERAGE = ('Senior medals in the results we hold: Olympic Games since 2000, World Championships since 1988, World Games since 1989, '
-            'European Championships since 1987, World Cups since 2014 and World Cup Finals from 1993 to 2008.')
+COVERAGE = ('Senior medals in the results we hold: Olympic Games since 2000, World Championships since 1964, World Games since 1981, '
+            'European Championships since 1969, World Cups since 2014 and World Cup Finals from 1993 to 2008.')
 
 
 def count_medals(rows):
@@ -72,25 +73,39 @@ def pairs(athletes, finals):
             yield 'SYN', gender, (medal_key(rows), one, other), card
 
 
-def best_of(athletes, finals, shown):
+def member(wg_id, name, athletes):
+    """An athlete of an old list. The page of the athlete only exists with a profile."""
+    if wg_id in athletes:
+        return person(athletes[wg_id])
+    first, _, last = name.partition(' ')
+    return {'wg_id': None, 'first': first, 'last': last}
+
+
+def without_profile(db, athletes):
+    """The country is the one of the last final: the Soviet Union for most of the Soviet champions."""
+    for (discipline, gender, members), rows in old_champions.finals(db).items():
+        if has_medal(rows):
+            card = {'athletes': [member(wg_id, name, athletes) for wg_id, name in members], 'country': rows[-1]['country'], **career(rows)}
+            yield discipline, gender, (medal_key(rows), *(name for _, name in members)), card
+
+
+def best_of(cards, listed):
     groups = {discipline: defaultdict(list) for discipline in DISCIPLINES}
-    for discipline, gender, order, card in (*single_athletes(athletes, finals), *pairs(athletes, finals)):
-        groups[discipline][gender].append((order, card))
-    return {discipline: {gender: [card for _, card in sorted(cards[gender], key=lambda one: one[0])[:shown]] for gender in sorted(cards)}
-            for discipline, cards in groups.items()}
+    for discipline, gender, (medals, *names), card in cards:
+        groups[discipline][gender].append((medals, [str(name) for name in names], card))
+    return {discipline: {gender: [card for *_, card in sorted(found[gender], key=lambda one: one[:2])[:listed]] for gender in sorted(found)}
+            for discipline, found in groups.items()}
 
 
 def collect(db):
-    shown = common.rule_json('legends.json')['shown']
-    europe = common.european_federations()
     retired = {row['wg_id']: row for row in db.execute("SELECT * FROM athletes WHERE status = 'retired'")}
     finals = {wg_id: rows for wg_id, rows in senior_finals(results_by_athlete(db)).items() if wg_id in retired}
-    of_europe = {wg_id: rows for wg_id, rows in finals.items() if retired[wg_id]['country_code'] in europe}
-    return {'europe': best_of(retired, of_europe, shown), 'world': best_of(retired, finals, shown)}
+    cards = (*single_athletes(retired, finals), *pairs(retired, finals), *without_profile(db, retired))
+    return best_of(cards, RULES['listed'])
 
 
 def build():
     db = common.database()
-    content = {'coverage': COVERAGE, 'estimated': False, **collect(db)}
+    content = {'coverage': COVERAGE, 'estimated': False, 'shown_first': RULES['shown_first'], 'disciplines': collect(db)}
     db.close()
     return common.write_site_data('legends.json', content)

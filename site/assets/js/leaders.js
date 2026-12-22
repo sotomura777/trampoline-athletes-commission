@@ -1,6 +1,6 @@
 // The boards of /leaders: the five best marks of the season in each part of the score. Reads /data/leaders.json, already in order.
 import { flagIcon, make } from './preview/parts.js';
-import { choose, once, withScope } from './world/scope.js';
+import { choose, once, showScopes, withScope } from './world/scope.js';
 
 const MARKS = {
   total: ['Total score', 'Best single routine', ''],
@@ -76,7 +76,8 @@ if (page) {
   let state = null;
   const draw = async () => {
     const data = await load();
-    const own = data[state.scope][chosen.discipline];
+    showScopes(page, Object.keys(data.competitions));
+    const own = data.competitions[state.scope][chosen.discipline];
     if (!own[chosen.gender]) chosen.gender = 'Women';
     genders.forEach((button) => { button.hidden = !own[button.dataset.ldg]; });
     choose(genders, genders.find((button) => button.dataset.ldg === chosen.gender));

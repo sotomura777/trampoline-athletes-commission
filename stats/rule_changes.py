@@ -8,7 +8,6 @@ import re
 from urllib.parse import urlparse
 
 from stats import common
-from stats.apparatus import read_facts
 
 DISCIPLINES = ('TRA', 'SYN', 'DMT', 'TUM')
 NOT_FOUND = 'not found'
@@ -82,7 +81,7 @@ def disciplines_of(row):
 
 def collect():
     rules = common.rule_json('rule_changes.json')
-    timeline = read_facts('history_timeline.csv')
+    timeline = common.read_facts('history_timeline.csv')
     chosen = [(change, line_of(change, timeline)) for change in rules['changes']]
     chosen.sort(key=lambda pair: pair[1]['date'], reverse=True)
     content = {'kinds': {key: one['name'] for key, one in rules['kinds'].items()}, 'changes': [], 'disciplines': {}}

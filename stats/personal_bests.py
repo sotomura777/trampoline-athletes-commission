@@ -3,7 +3,7 @@
 Writes site/data/bests/<wg_id>.json and site/data/national_records/<country>.json. Each mark is divided only by the changes of the code that
 affect it, and the compulsory routine of trampoline has bests of its own (decided by the owner on 22 December 2026).
 National records of execution, flight and displacement leave out much easier routines (`full_routine.json`), personal bests do not.
-Competitions that are not major count here, and so do team finals, always with the name of the competition.
+Competitions that are not major count here, marked as `small` (`small_competitions.json`), and so do team finals.
 """
 import re
 from collections import defaultdict
@@ -28,7 +28,9 @@ def short_name(event, year):
 
 def performances(db):
     """The oldest first, so the first time that a mark was reached is the one that is kept."""
-    return db.execute('SELECT * FROM performances ORDER BY date, rowid').fetchall()
+    small = common.small_competitions(db)
+    return [dict(row) | {'small': (row['event'], row['city']) in small}
+            for row in db.execute('SELECT * FROM performances ORDER BY date, rowid')]
 
 
 def reached(row, mark):
@@ -55,7 +57,7 @@ def entry(key, row):
     return {'discipline': discipline, 'mark': mark, 'period': period, 
             'compulsory': COMPULSORY[period] if compulsory else None, 'value': round(row[mark], 3),
             'event': short_name(row['event'], row['year']), 'year': row['year'],
-            'phase': None if row['phase'] == ONE_LIST else row['phase']}
+            'phase': None if row['phase'] == ONE_LIST else row['phase']} | ({'small': True} if row['small'] else {})
 
 
 def order(best):

@@ -1,46 +1,39 @@
 """The history, the records and the reference athletes of the pages of each apparatus (/tra, /dmt, /tum).
 
 The milestones shown are chosen in database/rules/apparatus_pages.json, each one tied to a line of the researched timeline. The records
-are of European athletes, any phase of a senior competition, under the rules in use for that mark. Runs after stats/legends.py and writes
-site/data/apparatus.json, which the build puts into the pages: nothing more to download.
+are of the whole world, any phase of a major senior competition, under the rules in use for that mark. Runs after stats/legends.py and
+writes site/data/apparatus.json, which the build puts into the pages: nothing more to download.
 """
-import csv
 import json
 from collections import defaultdict
 
 from database.record_periods import in_words, period_of
-from stats import common
+from stats import common, old_champions
 from stats.personal_bests import performances, short_name
+from stats.world_athletes import results_by_athlete
 
 DISCIPLINES = ('TRA', 'DMT', 'TUM')
 GENDERS = ('Women', 'Men')
-FACTS = common.ROOT / 'database/sources/facts'
+WORLDS = 'World Championships'
 DECIMALS = {'total': 2, 'difficulty': 1, 'execution': 1}
-# The profiles have the champions since 1989, almost all; the result lists have the others, by name.
-CHAMPIONS = """SELECT year, discipline, gender, wg_id, NULL AS name, country_code AS country
-    FROM v_results WHERE level = 'senior' AND is_team = 0
-    AND family = 'Continental Championships' AND competition LIKE '%urope%' AND rank_final = 1"""
-OLDER_CHAMPIONS = """SELECT DISTINCT year, discipline, gender, CAST(NULLIF(wg_id, '') AS INTEGER) AS wg_id, athlete AS name, country
-    FROM exercises WHERE event_type = 'European Championships' AND level = 'senior' AND phase IN ('final', 'all exercises')
-    AND CAST(rank AS INTEGER) = 1"""
 
 
-def read_facts(name):
-    with (FACTS / name).open(encoding='utf-8', newline='') as file:
-        return list(csv.DictReader(file))
-
-
-def european_champions(db):
-    """{(discipline, gender, year): {champion: row}}. Shared titles count for each. Every year has one source: the first that has it."""
-    sources = [db.execute(CHAMPIONS).fetchall(), db.execute(OLDER_CHAMPIONS).fetchall(),
-               [row | {'wg_id': None, 'year': int(row['year'])} for row in read_facts('european_champions_without_book.csv')]]
-    champions = {}
-    for rows in sources:
-        found = defaultdict(dict)
+def world_champions(db):
+    """{(discipline, gender): {champion: [their titles]}}. Shared titles count for each.
+    A champion is a wg_id or, without a profile, a name."""
+    today = dict(db.execute('SELECT wg_id, country_code FROM athletes').fetchall())
+    champions = defaultdict(lambda: defaultdict(list))
+    for wg_id, rows in results_by_athlete(db).items():
         for row in rows:
-            if row['discipline'] in DISCIPLINES:
-                found[row['discipline'], row['gender'], row['year']][row['wg_id'] or row['name']] = row
-        champions = dict(found) | champions
+            if row['level'] == 'senior' and row['family'] == WORLDS and not row['is_team'] and row['rank_final'] == 1:
+                champions[row['discipline'], row['gender']][wg_id].append(
+                    {'wg_id': wg_id, 'name': None, 'country': today[wg_id], 'year': row['year']})
+    for (discipline, gender, members), rows in old_champions.finals(db).items():
+        titles = [row for row in rows if row['family'] == WORLDS and row['rank_final'] == 1]
+        if titles and discipline in DISCIPLINES:
+            name = members[0][1]
+            champions[discipline, gender][name] += [{'wg_id': None, 'name': name, 'country': row['country'], 'year': row['year']}
+                                                    for row in titles]
     return champions
 
 
@@ -49,14 +42,9 @@ def person(row, people):
     return {'wg_id': row['wg_id'] if known else None, 'name': known or row['name'], 'country': row['country']}
 
 
-def most_titles(champions, discipline, gender, people):
-    titles = defaultdict(list)
-    for (event, who, _), winners in sorted(champions.items()):
-        if (event, who) == (discipline, gender):
-            for champion, row in winners.items():
-                titles[champion].append(row)
-    most = max(map(len, titles.values()))
-    holders = [person(rows[-1], people) for rows in titles.values() if len(rows) == most]
+def most_titles(champions, people):
+    most = max(map(len, champions.values()))
+    holders = [person(max(titles, key=lambda title: title['year']), people) for titles in champions.values() if len(titles) == most]
     return {'value': most, 'holders': holders}
 
 
@@ -75,19 +63,17 @@ def best_mark(rows, mark, discipline, gender, people):
     return {'value': f'{value:.{DECIMALS[mark]}f}', 'rules': in_words(rules), 'holders': list(holders.values())}
 
 
-def european_routines(db):
-    """Senior routines that are not the old compulsory one."""
-    europe = common.european_federations()
-    return [dict(row) for row in performances(db)
-            if row['country'] in europe and not row['compulsory']]
+def major_routines(db):
+    """Senior routines of the major competitions that are not the old compulsory one."""
+    return [row for row in performances(db) if not row['compulsory'] and not row['small'] and not common.is_regional(row['event'])]
 
 
 def reference_athletes(discipline, how_many):
-    """The first legends of Europe, women and men."""
-    legends = json.loads((common.SITE_DATA / 'legends.json').read_text(encoding='utf-8'))['europe'][discipline]
+    """The first legends with a page of their own, women and men."""
+    legends = json.loads((common.SITE_DATA / 'legends.json').read_text(encoding='utf-8'))['disciplines'][discipline]
     found = []
     for gender in GENDERS:
-        for card in legends[gender][:how_many]:
+        for card in [card for card in legends[gender] if card['athletes'][0]['wg_id']][:how_many]:
             athlete = card['athletes'][0]
             found.append({'wg_id': athlete['wg_id'], 'name': f"{athlete['first']} {athlete['last']}",
                           'country': card['country'], 'from': card['from'], 'to': card['to']})
@@ -99,15 +85,15 @@ def build():
     db = common.database()
     pages = common.athletes_with_page(db)
     people = {row['wg_id']: common.display_name(row) for row in db.execute('SELECT * FROM athletes') if row['wg_id'] in pages}
-    rows = european_routines(db)
-    champions = european_champions(db)
+    rows = major_routines(db)
+    champions = world_champions(db)
     content = {}
     for discipline in DISCIPLINES:
         records = [{'name': name} | {gender: best_mark(rows, mark, discipline, gender, people) for gender in GENDERS}
                    for mark, name in rules['marks'].items()]
-        first = min(year for event, _, year in champions if event == discipline)
-        records.append({'name': 'Most European titles', 'first': first}
-                       | {gender: most_titles(champions, discipline, gender, people) for gender in GENDERS})
+        first = min(title['year'] for gender in GENDERS for titles in champions[discipline, gender].values() for title in titles)
+        records.append({'name': 'Most world titles', 'first': first}
+                       | {gender: most_titles(champions[discipline, gender], people) for gender in GENDERS})
         content[discipline] = {
             'milestones': [{key: milestone[key] for key in ('year', 'title', 'text')} for milestone in rules['milestones'][discipline]],
             'records': records,

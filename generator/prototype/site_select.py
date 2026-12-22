@@ -3,7 +3,6 @@
 # apply(SD) patches the JS/CSS strings of site_data.py. site_full.py runs it right after site_data.py.
 import paths
 import read_rules
-import scope
 from record_periods import in_words
 FIG='''<svg class="sx-fig" viewBox="0 0 200 520" aria-hidden="true"><g fill="currentColor"><circle cx="100" cy="62" r="27"/><path d="M78 100Q100 90 122 100L132 214Q134 262 122 286L78 286Q66 262 68 214Z"/>
 <path d="M80 104Q60 86 54 40Q52 18 60 10Q70 14 70 40Q74 76 94 96Z"/><path d="M120 104Q140 86 146 40Q148 18 140 10Q130 14 130 40Q126 76 106 96Z"/>
@@ -122,8 +121,8 @@ LCSS="""
 """
 def page(wrap,phero,NOTE):
     return wrap('lg',False,phero('hlg','Legends','The legends<br>of the sport','Retired athletes who left their mark, on golden cards. Pick a discipline and open a card.'),'Legends','The golden cards','',
-     scope.CHOICE+'<div class="sx-lch" id="sxlch">'+''.join(f'<button type="button" data-d="{k}">{n}</button>' for k,n in (('TRA','Trampoline'),('SYN','Synchronised pairs'),('DMT','Double mini'),('TUM','Tumbling')))+'</div><div id="sxlbody"></div>'
-     +NOTE('a legend here is an athlete marked as retired in the official World Gymnastics profiles, or with no senior competition in the last 4 years, and with at least one senior medal in that discipline (individual and team events) in the results we hold: Olympic Games since 2000, World Championships since 1988 and World Games since 1989 (up to the first eight places until 2007), European Championships since 1987, World Cups since 2014 and World Cup Finals from 1993 to 2008 (second and third places). In synchronised, the legend is the pair: two retired athletes matched in the same final. The six highest are shown, of the European federations or of the whole world, ordered by the importance of the competition first (Olympic Games, World Championships, European title, and so on) and only then by the number of medals. The trampoline tab counts the individual event, which is Olympic; trampoline team medals are shown on the card. Other World Cups before 2014 are still missing, so some careers are incomplete, and the commission still has to decide its own criteria.'))
+     '<div class="sx-lch" id="sxlch">'+''.join(f'<button type="button" data-d="{k}">{n}</button>' for k,n in (('TRA','Trampoline'),('SYN','Synchronised pairs'),('DMT','Double mini'),('TUM','Tumbling')))+'</div><div id="sxlbody"></div>'
+     +NOTE('a legend here is an athlete marked as retired in the official World Gymnastics profiles, or with no senior competition in the last 4 years, and with at least one senior medal in that discipline (individual and team events) in the results we hold: Olympic Games since 2000, World Championships since 1964 and World Games since 1981 (up to the first eight places until 2007), European Championships since 1969, World Cups since 2014 and World Cup Finals from 1993 to 2008 (second and third places). In synchronised, the legend is the pair: two retired athletes matched in the same final. Athletes from before the official profiles have a card but no page of their own. Athletes of the whole world, up to 48 in each list, ordered by the importance of the competition first (Olympic Games, World Championships, European title, and so on) and only then by the number of medals. The trampoline tab counts the individual event, which is Olympic; trampoline team medals are shown on the card. Other World Cups before 2014 are still missing, so some careers are incomplete, and the commission still has to decide its own criteria.'))
 def extra():
     """Only the athletes of European federations: the others have a file of their own (stats/world_athletes.py)."""
     import sqlite3

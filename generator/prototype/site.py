@@ -1,12 +1,13 @@
 # Full clickable site v2: Blend landing + Bounce home + Arena + apparatus pages + remaining pages
 import paths
+import scope
 import io, contextlib, re, os
 M={}
 with contextlib.redirect_stdout(io.StringIO()):
     exec(open(paths.PROTO+'mockups/mock_app.py').read(),M)
 T=M['T']; H=T['H']; ns=H['ns']
 CSS=H['CSS']; FCSS=H['FCSS']; TCSS=T['TCSS']; ACSS=M['ACSS']; suf=H['suf']; HERO_PLAIN=H['HERO_PLAIN']; LOGO=H['LOGO']; HINT=H['HINT']; sec=H['sec']
-icon=ns['icon']; MEMBERS=ns['MEMBERS']; EV=ns['EV']; SC=ns['SC']; bhtml=ns['html']; tag=ns['tag']
+icon=ns['icon']; MEMBERS=ns['MEMBERS']; bhtml=ns['html']; tag=ns['tag']
 NAV=[('home','Home'),('roadmap','Vision & Roadmap'),('stats','Statistics'),('tra','TRA'),('dmt','DMT'),('tum','TUM'),('commission','Commission'),('news','News')]
 navl=''.join(f'<a href="#{k}" data-r="{k}">{t}</a>' for k,t in NAV)
 MOB=[('home','Home','Home'),('roadmap','Roadmap','Proposals'),('stats','Stats','Statistics'),('tra','Apparatus','Results'),('commission','Commission','Commission'),('news','News','Calendar')]
@@ -32,14 +33,20 @@ th=''.join(f'''<section class="theme" id="th-{i}"><div class="th-h"><div class="
 ROAD=f'''<div class="var" id="v-roadmap">{phero('rd','Vision & Roadmap','Where we want<br>the sport to go','Our proposals, grouped by theme and backed by data. Each one travels from the Commission to the Trampoline Committee and to the Executive Committee.')}
 <div class="wrap"><section class="block" style="padding-top:44px"><div class="lab" style="color:#0f23a0;margin-bottom:10px">Three themes · run down the track</div>
 <div class="tsel"><i class="cl"></i><i class="l1"></i><i class="l2"></i><i class="seams"></i><i class="runner2"></i>{stations}<span class="tend"></span></div></section>{th}</div></div>'''
-# ---- stats
-STATS=f'''<div class="var" id="v-stats">{phero('st','Statistics','The sport<br>in numbers','How trampoline, double mini-trampoline and tumbling are evolving, from the official results of the European Championships.')}
+# ---- stats: the charts are drawn by site/assets/js/numbers/page.js from site/data/sport_numbers.json
+SPORT_KINDS=[{'id':k,'name':n} for k,n in (('worlds','Worlds'),('europeans','Europeans'),('olympics','Olympic Games'),
+                                              ('world_cups','World Cups'),('all','All major'))]
+def sport_choice():
+    disciplines=(('TRA','Trampoline'),('SYN','Synchronised'),('DMT','Double mini'),('TUM','Tumbling'))
+    chips=''.join(f'<button class="chip2{" on" if k=="TRA" else ""}" data-discipline="{k}"><i class="c{k.lower()}"></i>{n}</button>' for k,n in disciplines)
+    return f'<div class="sn-choice"><div class="filt">{scope.buttons(SPORT_KINDS)}</div><div class="filt">{chips}</div></div>'
+STATS=f'''<div class="var" id="v-stats">{phero('st','Statistics','The sport<br>in numbers','How trampoline, double mini-trampoline and tumbling are evolving, from the official results of the major competitions of the whole world.')}
 <div class="wrap"><section class="block" style="padding-top:44px"><div class="lab" style="color:#0f23a0;margin-bottom:10px">Stretch the spring to change the view</div>
 <div class="spring s2"><svg class="spsvg" viewBox="0 0 1000 80" preserveAspectRatio="none" style="overflow:visible" aria-hidden="true"><defs><linearGradient id="stl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6170"/><stop offset=".35" stop-color="#ffffff"/><stop offset=".6" stop-color="#b9bfcc"/><stop offset="1" stop-color="#4a4f5c"/></linearGradient></defs><rect x="0" y="16" width="22" height="48" rx="4" fill="#1f4fd8"/><path id="coilB" fill="none" stroke="#5b6170" stroke-width="3.2" vector-effect="non-scaling-stroke"/><path id="hk" fill="none" stroke="#7d87a3" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path id="coilE" fill="none" stroke="#39415a" stroke-width="7" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path id="coil" fill="none" stroke="url(#stl)" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
 <div class="sph"><span data-t="ev">Evolution</span><span data-t="sc">Scores</span></div><button class="sknob" aria-label="Drag to change the view"><i></i></button></div>
-<div class="legend" style="margin:6px 0 4px"><span><i style="background:#1f4fd8"></i>Trampoline</span><span><i style="background:#000f3c"></i>Double mini</span><span><i style="background:#d81e3a"></i>Tumbling</span></div>
-<div class="chart on" id="t-ev">{''.join(EV)}</div><div class="chart" id="t-sc">{''.join(SC)}</div>
-<div class="disclaim"><i></i>Prototype: figures to be confirmed by the commission before publication. Red dotted lines mark a new FIG Code of Points.</div></section></div></div>'''
+{sport_choice()}
+<div class="chart sn-grid on" id="t-ev"></div><div class="chart sn-grid" id="t-sc"></div>
+<div class="disclaim"><i></i>Seniors, from the official result books. World Championships since 2003, Europeans since 2012, Olympic Games since 2000, World Cups and all the major competitions together since 2021. With several competitions in a year, each athlete counts once, with the best of the year, and the number of competitions changes from year to year. Red dotted lines mark a new Code of Points. When the mark of one of the best 8 is not known, that year is left out. The synchronised results of the 2018 Europeans are missing.</div></section></div></div>'''
 # ---- commission
 import math
 SEATS=[('TRA',-120),('TRA',-60),('DMT',0),('DMT',60),('TUM',120),('TUM',180)]
@@ -159,7 +166,7 @@ st.forEach((s,i)=>s.onclick=()=>go(i,true));window._rd=()=>go(0,false)})();
 /* stats: spring between two views */
 (function(){const sp=document.querySelector('.s2'),kn=sp.querySelector('.sknob'),coil=sp.querySelector('#coil'),coilB=sp.querySelector('#coilB'),hk=sp.querySelector('#hk'),labs=[...sp.querySelectorAll('.sph span')];let sx=0,cur=0;
 function snaps(){const w=sp.clientWidth-60;return [.38,.86].map(f=>30+w*f)}
-function draw(x){const w=sp.clientWidth-60,X=(x-30)/w*1000,n=Math.max(11,Math.round(w/28)),a0=52,a1=X-34,st=(a1-a0)/n;let back='',front='';for(let i=0;i<n;i++){const c=a0+st*(i+.2),e=c+st*.6;front+=`M${c} 60L${e} 20`;if(i<n-1)back+=`M${e} 20L${c+st} 60`}
+function draw(x){const w=sp.clientWidth-60;if(!(w>0))return;const X=(x-30)/w*1000,n=Math.max(11,Math.round(w/28)),a0=52,a1=X-34,st=(a1-a0)/n;let back='',front='';for(let i=0;i<n;i++){const c=a0+st*(i+.2),e=c+st*.6;front+=`M${c} 60L${e} 20`;if(i<n-1)back+=`M${e} 20L${c+st} 60`}
 coil.setAttribute('d',front);sp.querySelector('#coilE').setAttribute('d',front);coilB.setAttribute('d',back);hk.setAttribute('d',`M22 40H${a0} M${a1} 40H${X}`);kn.style.left=x+'px';const s=snaps();labs.forEach((l,i)=>l.style.left=s[i]+'px')}
 function set(i){cur=i;const tx=snaps()[i],x0=sx,t0=performance.now();labs.forEach((l,j)=>l.classList.toggle('on',j===i));const k=labs[i].dataset.t;document.querySelectorAll('#v-stats .chart').forEach(c=>c.classList.toggle('on',c.id==='t-'+k));
 (function f(t){const q=Math.min(1,(t-t0)/600),e=RM?1:1-Math.pow(1-q,3)*Math.cos(q*9);sx=x0+(tx-x0)*e;draw(sx);if(q<1)requestAnimationFrame(f);else{sx=tx;draw(sx)}})(t0)}

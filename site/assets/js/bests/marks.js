@@ -1,4 +1,6 @@
 // The words, the numbers and the order of the marks, for the personal bests and the national records.
+import { make } from '../preview/parts.js';
+
 export const DISCIPLINES = { TRA: 'Trampoline', DMT: 'Double mini', TUM: 'Tumbling' };
 export const MARKS = {
   total: 'Score',
@@ -27,6 +29,12 @@ export function rules(discipline, bests) {
       title: `Compulsory · ${name}`, compulsory: true, bests: own.filter((best) => best.compulsory === name),
     })),
   ].filter((group) => group.bests.length);
+}
+
+// a mark made in a competition that is not one of the major ones always says so
+export function placeOf(best) {
+  const words = [best.event, best.year, best.phase].filter(Boolean).join(' · ');
+  return best.small ? [`${words} `, make('span', 'pb-small', 'smaller competition')] : [words];
 }
 
 const files = {};

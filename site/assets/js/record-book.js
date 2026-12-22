@@ -1,10 +1,10 @@
-// The table of /records: the best marks at each championships. Reads /data/record_book.json, where the best arrive already chosen.
+// The table of /records: the best marks of each year, in every major competition or in one kind.
+// Reads /data/record_book.json, where the best arrive already chosen.
 import { flagIcon, make } from './preview/parts.js';
 import { choose, once, withScope } from './world/scope.js';
 
 const MARKS = [['total', 'Total score', 2, ''], ['difficulty', 'Difficulty', 1, ''], ['execution', 'Execution', 1, ''],
   ['time_of_flight', 'Time of flight', 2, ' s'], ['horizontal_displacement', 'Horizontal displacement', 1, '']];
-const COMPETITION = { europe: 'Europeans', world: 'Worlds' };
 const GENDERS = { W: 'Women', M: 'Men' };
 const page = document.getElementById('v-rc');
 const place = document.getElementById('rcbody');
@@ -16,7 +16,8 @@ function holderLine(holder) {
     name = make('a', '', holder.name);
     name.href = `/athlete?id=${holder.wg_id}`;
   }
-  return make('span', 'rc-who', ...[name, ' ', flagIcon(holder.country), holder.country].filter(Boolean));
+  return make('span', 'rc-who', ...[name, ' ', flagIcon(holder.country), holder.country].filter(Boolean),
+    ...(holder.place ? [make('span', 'rc-at', holder.place)] : []));
 }
 
 function cell(best, decimals, unit) {
@@ -47,9 +48,9 @@ function withRules(championships, marks) {
   });
 }
 
-function table(championships, scope) {
+function table(championships) {
   const marks = MARKS.filter(([mark]) => championships.some((championship) => championship.marks[mark]));
-  const head = make('tr', '', make('th', '', COMPETITION[scope]), ...marks.map(([, name]) => make('th', '', name)));
+  const head = make('tr', '', make('th', '', 'Year'), ...marks.map(([, name]) => make('th', '', name)));
   return make('div', 'axtb', make('div', 'axscroll',
     make('table', 'rct', make('thead', '', head), make('tbody', '', ...withRules(championships, marks)))));
 }
@@ -59,8 +60,8 @@ if (page) {
   let state = null;
   const draw = async () => {
     const book = await load();
-    const own = book[state.scope].filter((one) => one.discipline === chosen.discipline && one.gender === chosen.gender);
-    place.replaceChildren(table(own, state.scope));
+    const own = book.competitions[state.scope].filter((one) => one.discipline === chosen.discipline && one.gender === chosen.gender);
+    place.replaceChildren(own.length ? table(own) : make('p', 'rc-none', 'This discipline is not in these competitions.'));
   };
   const group = (selector, pick) => {
     const buttons = [...page.querySelectorAll(selector)];

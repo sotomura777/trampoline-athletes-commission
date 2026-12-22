@@ -1,10 +1,10 @@
 // Personal bests on the page of an athlete. Reads /data/bests/<wg_id>.json.
 // The page (generator/prototype/site_select.py) leaves an empty place, [data-bests], each time an athlete is opened.
 import { make } from '../preview/parts.js';
-import { DISCIPLINES, MARKS, inNumbers, inWords, newestFirst, read, rules } from './marks.js';
+import { DISCIPLINES, MARKS, inNumbers, inWords, newestFirst, placeOf, read, rules } from './marks.js';
 
 const COVERAGE = 'Seniors, from the result books we hold since 2009: World and European Championships, World Cups, Olympic Games,'
-  + ' World Games and other international competitions approved by the federation, team finals included.';
+  + ' World Games and, marked as smaller, other international competitions approved by the federation. Team finals included.';
 const NOTES = {
   TRA: 'Each mark is divided only by the changes of the code that affect it, and different periods are never compared. Until 2021 the'
     + ' first qualification routine was compulsory: only 2 elements counted for difficulty until 2016, then 4. Fewer hard elements change'
@@ -23,9 +23,8 @@ function learnMore(text) {
 }
 
 function oneBest(best) {
-  const place = [best.event, best.year, best.phase].filter(Boolean).join(' · ');
   return make('div', '', make('b', '', inNumbers(best.mark, best.value)),
-    make('small', '', `${MARKS[best.mark]} · ${inWords(best.period)}`), make('em', '', place));
+    make('small', '', `${MARKS[best.mark]} · ${inWords(best.period)}`), make('em', '', ...placeOf(best)));
 }
 
 function oneGroup(group) {

@@ -7,5 +7,5 @@
     "DMT": ["total", "difficulty", "execution"],
     "TUM": ["total", "difficulty", "execution"]
   },
-  "decided": "Major competitions only: the owner has not chosen yet what the smaller ones are used for (21 December 2026). The season is the one of power_ranking.json."
+  "decided": "Major competitions only (owner, 22 December 2026). The season is the one of power_ranking.json."
 }

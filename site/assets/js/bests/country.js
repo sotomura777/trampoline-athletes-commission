@@ -1,16 +1,17 @@
 // National records on /countries. Reads /data/national_records/<country>.json.
 // The page (generator/prototype/site_data.py) leaves an empty place, #corecords, each time a country is chosen.
 import { make } from '../preview/parts.js';
-import { DISCIPLINES, MARKS, inNumbers, inWords, newestFirst, read, rules } from './marks.js';
+import { DISCIPLINES, MARKS, inNumbers, inWords, newestFirst, placeOf, read, rules } from './marks.js';
 
 const NOTE = 'Best completed routine or pass of an athlete who represented this federation on that day. Each mark is divided only by the'
   + ' changes of the code that affect it, and different periods are never compared. Trampoline: time of flight entered the score in 2011,'
   + ' horizontal displacement and execution out of 20 in 2017, new difficulty bonuses in 2025. Double mini: execution out of 20 since'
   + ' 2022. Tumbling: difficulty values changed in 2017, execution is out of 20 since 2022, and men have a new difficulty bonus since'
   + ' 2025. Until 2021 the first trampoline qualification routine was compulsory (2 elements counted for difficulty until 2016, then 4),'
-  + ' so each version has its own records. In trampoline, execution, time of flight and horizontal displacement come from full'
-  + ' routines, with a difficulty of 10 or more. Seniors, from the result books we hold since 2009: major competitions and'
-  + ' other international competitions approved by the federation, team finals included.';
+  + ' so each version has its own records. Execution, time of flight and horizontal displacement leave out much easier'
+  + ' routines: difficulty of 10 or more in trampoline; in double mini and tumbling, 4 or more'
+  + ' for women and 6 or more for men. Seniors, from the result books we hold since 2009: major competitions and'
+  + ' other international competitions approved by the federation, marked as smaller. Team finals included.';
 
 const body = document.getElementById('cobody');
 
@@ -23,9 +24,8 @@ function athleteName(record) {
 
 function cell(record) {
   if (!record) return make('td', 'n', '—');
-  const place = [record.event, record.year, record.phase].filter(Boolean).join(' · ');
   return make('td', 'n', make('b', '', inNumbers(record.mark, record.value)),
-    make('small', '', athleteName(record), make('br'), place, make('br'), make('i', '', inWords(record.period))));
+    make('small', '', athleteName(record), make('br'), ...placeOf(record), make('br'), make('i', '', inWords(record.period))));
 }
 
 function rowsOf(group, marks) {
