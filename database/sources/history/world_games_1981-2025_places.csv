@@ -1,0 +1,367 @@
+year,date,city,event,event_type,event_id,discipline,gender,kind,phase,rank,name,country,score,wg_ids,note,source
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,TRA,Men,individual,overall,1,Yves Milord,CAN,,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,TRA,Men,individual,overall,2,Steve Elliott,USA,,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,TRA,Men,individual,overall,3,Rand Wilson,USA,,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,TRA,Women,individual,overall,1,Bethany Fairchild,USA,,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,TRA,Women,individual,overall,2,Christine Tough,CAN,,,tied for second place,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,TRA,Women,individual,overall,2,Barbara Letho,USA,,,tied for second place,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,SYN,Men,pair,overall,1,Carl Heger / Steve Elliott,USA,,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,SYN,Men,pair,overall,2,Paul Rugheimer / Carlos Villarreal,USA,,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,SYN,Men,pair,overall,3,Brett Brown / Alain Gauthier,CAN,,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,SYN,Women,pair,overall,1,Norma Letho / Barbara Letho,USA,,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,SYN,Women,pair,overall,2,Bethany Fairchild / Mary Borkowski,USA,,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,DMT,Men,individual,overall,1,Brett Brown,CAN,24.2,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,DMT,Men,individual,overall,2,Carl Heger,USA,24.0,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,DMT,Men,individual,overall,3,Tim Cleave,CAN,23.2,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,DMT,Men,individual,overall,4,Mark Biech,CAN,22.1,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,DMT,Men,individual,overall,5,Carlos Villarreal,USA,21.7,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,DMT,Men,individual,overall,6,Alain Gauthier,CAN,21.1,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,DMT,Men,individual,overall,7,Steve Elliott,USA,20.7,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,DMT,Men,individual,overall,8,Paul Rugheimer,USA,19.5,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,DMT,Women,individual,overall,1,Christine Tough,CAN,22.5,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,DMT,Women,individual,overall,2,Bethany Fairchild,USA,22.4,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,DMT,Women,individual,overall,3,Norma Letho,USA,22.3,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,DMT,Women,individual,overall,4,Mary Borkowski,USA,21.9,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,DMT,Women,individual,overall,5,Chris Sullivan,USA,21.4,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,DMT,Women,individual,overall,6,Barbara Letho,USA,21.1,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,DMT,Women,individual,overall,7,Kay Davis,USA,20.4,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,TUM,Men,individual,overall,1,Steve Elliott,USA,,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,TUM,Men,individual,overall,2,Randy Wickstrom,USA,,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,TUM,Men,individual,overall,3,Steve Cooper,USA,,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,TUM,Women,individual,overall,1,Angie Whiting,USA,,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,TUM,Women,individual,overall,2,Kristi Laman,USA,,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1981,1981-07-29,Santa Clara (San Jose Civic Auditorium),The World Games,World Games,,TUM,Women,individual,overall,3,Stacey Hansen,USA,,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_1981_World_Games
+1985,,London,The World Games,World Games,,TRA,Men,individual,overall,1,Lionel Pioline,FRA,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1985,,London,The World Games,World Games,,TRA,Men,individual,overall,2,Nigel Rendell,GBR,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1985,,London,The World Games,World Games,,TRA,Men,individual,overall,3,Jose Vives,ESP,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1985,,London,The World Games,World Games,,TRA,Women,individual,overall,1,Andrea Holmes,GBR,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1985,,London,The World Games,World Games,,TRA,Women,individual,overall,2,Susan Shotton,GBR,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1985,,London,The World Games,World Games,,TRA,Women,individual,overall,3,Elisabeth Jansen,AUS,,,country as printed,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1985,,London,The World Games,World Games,,SYN,Men,pair,overall,1,,GER,,,only the country is printed,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1985,,London,The World Games,World Games,,SYN,Men,pair,overall,2,,ESP,,,only the country is printed,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1985,,London,The World Games,World Games,,SYN,Men,pair,overall,3,,GBR,,,only the country is printed,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1985,,London,The World Games,World Games,,SYN,Women,pair,overall,1,,GBR,,,only the country is printed,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1985,,London,The World Games,World Games,,SYN,Women,pair,overall,2,,GER,,,only the country is printed,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1985,,London,The World Games,World Games,,SYN,Women,pair,overall,3,,NED,,,only the country is printed,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1985,,London,The World Games,World Games,,TUM,Men,individual,overall,1,Steve Elliott,USA,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1985,,London,The World Games,World Games,,TUM,Men,individual,overall,2,Chad Fox,USA,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1985,,London,The World Games,World Games,,TUM,Men,individual,overall,3,Didier Semmola,FRA,,,printed SAMMOLA,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1985,,London,The World Games,World Games,,TUM,Women,individual,overall,1,Isabelle Jagueux,FRA,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1985,,London,The World Games,World Games,,TUM,Women,individual,overall,2,Megan Cunningham,USA,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1985,,London,The World Games,World Games,,TUM,Women,individual,overall,3,Maria Constantinidis,CAN,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1989,,Karlsruhe,The World Games,World Games,,TRA,Men,individual,overall,1,Richard Cobbing,GBR,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1989,,Karlsruhe,The World Games,World Games,,TRA,Men,individual,overall,2,Fabrice Schwertz,FRA,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1989,,Karlsruhe,The World Games,World Games,,TRA,Men,individual,overall,3,Amadeus Regenbrecht,GER,,,then West Germany,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1989,,Karlsruhe,The World Games,World Games,,TRA,Women,individual,overall,1,Andrea Holmes,GBR,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1989,,Karlsruhe,The World Games,World Games,,TRA,Women,individual,overall,2,Hiltrud Roewe,GER,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1989,,Karlsruhe,The World Games,World Games,,TRA,Women,individual,overall,3,Sandra Siwinna,GER,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1989,,Karlsruhe,The World Games,World Games,,SYN,Men,pair,overall,1,,GER,,,only the country is printed,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1989,,Karlsruhe,The World Games,World Games,,SYN,Men,pair,overall,2,,DEN,,,only the country is printed,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1989,,Karlsruhe,The World Games,World Games,,SYN,Men,pair,overall,3,,AUS,,,only the country is printed,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1989,,Karlsruhe,The World Games,World Games,,SYN,Women,pair,overall,1,,GBR,,,only the country is printed,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1989,,Karlsruhe,The World Games,World Games,,SYN,Women,pair,overall,2,,AUS,,,only the country is printed,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1989,,Karlsruhe,The World Games,World Games,,SYN,Women,pair,overall,3,,GER,,,only the country is printed,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1989,,Karlsruhe,The World Games,World Games,,TUM,Men,individual,overall,1,Jon Beck,USA,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1989,,Karlsruhe,The World Games,World Games,,TUM,Men,individual,overall,2,Pascal Eouzan,FRA,,,printed EZOUAN,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1989,,Karlsruhe,The World Games,World Games,,TUM,Men,individual,overall,3,Christophe Lambert,FRA,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1989,,Karlsruhe,The World Games,World Games,,TUM,Women,individual,overall,1,Chrystel Robert,FRA,,18975,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1989,,Karlsruhe,The World Games,World Games,,TUM,Women,individual,overall,2,Michelle Mara,USA,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1989,,Karlsruhe,The World Games,World Games,,TUM,Women,individual,overall,3,Melanie Bugg,USA,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1993,,The Hague,The World Games,World Games,,TRA,Men,individual,overall,1,Fabrice Schwertz,FRA,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1993,,The Hague,The World Games,World Games,,TRA,Men,individual,overall,2,Sergei Bukhovtsev,UKR,,64200,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1993,,The Hague,The World Games,World Games,,TRA,Men,individual,overall,3,Martin von Stedingk,SWE,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1993,,The Hague,The World Games,World Games,,TRA,Women,individual,overall,1,Susan Challis,GBR,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1993,,The Hague,The World Games,World Games,,TRA,Women,individual,overall,2,Andrea Holmes,GBR,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1993,,The Hague,The World Games,World Games,,TRA,Women,individual,overall,3,Nathalie Treil,FRA,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1993,,The Hague,The World Games,World Games,,SYN,Men,pair,overall,1,,FRA,,,only the country is printed,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1993,,The Hague,The World Games,World Games,,SYN,Men,pair,overall,2,,DEN,,,only the country is printed,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1993,,The Hague,The World Games,World Games,,SYN,Men,pair,overall,3,,SWE,,,only the country is printed,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1993,,The Hague,The World Games,World Games,,SYN,Women,pair,overall,1,,GBR,,,only the country is printed,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1993,,The Hague,The World Games,World Games,,SYN,Women,pair,overall,2,,GER,,,only the country is printed,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1993,,The Hague,The World Games,World Games,,SYN,Women,pair,overall,3,,AUS,,,only the country is printed,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1993,,The Hague,The World Games,World Games,,TUM,Men,individual,overall,1,Jon Beck,USA,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1993,,The Hague,The World Games,World Games,,TUM,Men,individual,overall,2,Rayshine Harris,USA,,24716,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1993,,The Hague,The World Games,World Games,,TUM,Men,individual,overall,3,Alexei Kryzhanovski,RUS,,64208,printed KRYGHANOVSKI,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1993,,The Hague,The World Games,World Games,,TUM,Women,individual,overall,1,Chrystel Robert,FRA,,18975,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1993,,The Hague,The World Games,World Games,,TUM,Women,individual,overall,2,Tatyana Morozova,BLR,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1993,,The Hague,The World Games,World Games,,TUM,Women,individual,overall,3,Michelle Mara,USA,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1997,,Lahti,The World Games,World Games,,TRA,Men,individual,overall,1,Mikalai Kazak,BLR,,62587,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1997,,Lahti,The World Games,World Games,,TRA,Men,individual,overall,2,Emmanuel Durand,FRA,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1997,,Lahti,The World Games,World Games,,TRA,Men,individual,overall,3,Alexander Danilchenko,RUS,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1997,,Lahti,The World Games,World Games,,TRA,Women,individual,overall,1,Elena Savaleva,UZB,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1997,,Lahti,The World Games,World Games,,TRA,Women,individual,overall,2,Olena Movchan,UKR,,18908,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1997,,Lahti,The World Games,World Games,,TRA,Women,individual,overall,3,Anna Dogonadze,GER,,18489,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1997,,Lahti,The World Games,World Games,,SYN,Men,pair,overall,1,,BLR,,,only the country is printed,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1997,,Lahti,The World Games,World Games,,SYN,Men,pair,overall,2,,GER,,,only the country is printed,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1997,,Lahti,The World Games,World Games,,SYN,Men,pair,overall,3,,AUS,,,only the country is printed,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1997,,Lahti,The World Games,World Games,,SYN,Women,pair,overall,1,,UKR,,,only the country is printed,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1997,,Lahti,The World Games,World Games,,SYN,Women,pair,overall,2,,UZB,,,only the country is printed,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1997,,Lahti,The World Games,World Games,,SYN,Women,pair,overall,3,,BLR,,,only the country is printed,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1997,,Lahti,The World Games,World Games,,TUM,Men,individual,overall,1,Vladimir Ignatenkov,RUS,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1997,,Lahti,The World Games,World Games,,TUM,Men,individual,overall,2,Rayshine Harris,USA,,24716,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1997,,Lahti,The World Games,World Games,,TUM,Men,individual,overall,3,Tseko Mogotsi,RSA,,18241,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1997,,Lahti,The World Games,World Games,,TUM,Women,individual,overall,1,Olena Chabanenko,UKR,,18120,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1997,,Lahti,The World Games,World Games,,TUM,Women,individual,overall,2,Chrystel Robert,FRA,,18975,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+1997,,Lahti,The World Games,World Games,,TUM,Women,individual,overall,3,Natalia Borisenko,RUS,,,,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+2001,2001-08-19,Akita,The World Games,World Games,,SYN,Men,pair,overall,1,Alexander Moskalenko / German Khnychev,RUS,,22284|18861,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_2001_World_Games
+2001,2001-08-19,Akita,The World Games,World Games,,SYN,Men,pair,overall,2,Mikalai Kazak / Vladimir Kakorko,BLR,,62587|17338,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_2001_World_Games
+2001,2001-08-19,Akita,The World Games,World Games,,SYN,Men,pair,overall,3,Takayuki Kawanishi / Daisuke Nakata,JPN,,20629|20622,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_2001_World_Games
+2001,2001-08-19,Akita,The World Games,World Games,,SYN,Women,pair,overall,1,Oxana Tsyhuleva / Olena Movchan,UKR,,23594|18908,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_2001_World_Games
+2001,2001-08-19,Akita,The World Games,World Games,,SYN,Women,pair,overall,2,Kirsten Lawton / Claire Wright,GBR,,19229|19257,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_2001_World_Games
+2001,2001-08-19,Akita,The World Games,World Games,,SYN,Women,pair,overall,3,Irina Karavaeva / Natalia Chernova,RUS,,697|17159,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_2001_World_Games
+2001,2001-08-19,Akita,The World Games,World Games,,DMT,Men,individual,overall,1,Radostin Rachev,BUL,,17637,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_2001_World_Games
+2001,2001-08-19,Akita,The World Games,World Games,,DMT,Men,individual,overall,2,Diogo Faria,POR,,21737,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_2001_World_Games
+2001,2001-08-19,Akita,The World Games,World Games,,DMT,Men,individual,overall,3,Uwe Marquardt,GER,,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_2001_World_Games
+2001,2001-08-19,Akita,The World Games,World Games,,DMT,Women,individual,overall,1,Teodora Sinilkova,BUL,,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_2001_World_Games
+2001,2001-08-19,Akita,The World Games,World Games,,DMT,Women,individual,overall,2,Jacinta Harford,AUS,,64187,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_2001_World_Games
+2001,2001-08-19,Akita,The World Games,World Games,,DMT,Women,individual,overall,3,Ilse Despriet,BEL,,17189,the World Games site prints Lise,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_2001_World_Games
+2001,2001-08-19,Akita,The World Games,World Games,,TUM,Men,individual,overall,1,Levon Petrosian,RUS,,22288,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_2001_World_Games
+2001,2001-08-19,Akita,The World Games,World Games,,TUM,Men,individual,overall,2,Tseko Mogotsi,RSA,,18241,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_2001_World_Games
+2001,2001-08-19,Akita,The World Games,World Games,,TUM,Men,individual,overall,3,Robert Small,GBR,,19234,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_2001_World_Games
+2001,2001-08-19,Akita,The World Games,World Games,,TUM,Women,individual,overall,1,Elena Bluzhina,RUS,,,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_2001_World_Games
+2001,2001-08-19,Akita,The World Games,World Games,,TUM,Women,individual,overall,2,Kathryn Peberdy,GBR,,19235,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_2001_World_Games
+2001,2001-08-19,Akita,The World Games,World Games,,TUM,Women,individual,overall,3,Anna Terenya,BLR,,17372,,https://en.wikipedia.org/wiki/Trampoline_gymnastics_at_the_2001_World_Games
+2005,,Duisburg,The World Games,World Games,,SYN,Men,pair,overall,1,Michael Serth / Henrik Stehlik,GER,49.5,18221|18488,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=18221
+2005,,Duisburg,The World Games,World Games,,SYN,Men,pair,overall,2,Alexander Rusakov / Alexander Leven,RUS,48.3,18860|19932,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=18860
+2005,,Duisburg,The World Games,World Games,,SYN,Men,pair,overall,3,Vladimir Kakorko / Nikolai Kazak,BLR,48.2,17338|64201,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=17338
+2005,,Duisburg,The World Games,World Games,,SYN,Men,pair,overall,4,Simon Milnes / Mark Alexander,GBR,47.9,19237|19373,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=19237
+2005,,Duisburg,The World Games,World Games,,SYN,Men,pair,overall,5,Mickael Jala / Sébastien Laifa,FRA,47.7,18748|18966,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=18748
+2005,,Duisburg,The World Games,World Games,,SYN,Men,pair,overall,6,Masaki Hitomi,JPN,47.5,18732,the partner is not in the athlete pages read,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=18732
+2005,,Duisburg,The World Games,World Games,,SYN,Men,pair,overall,7,Fernando Gotschin / Orlando Gotschin,NED,46.5,18112|21257,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=18112
+2005,,Duisburg,The World Games,World Games,,SYN,Men,pair,overall,8,Ryan Weston,USA,46.4,24669,the partner is not in the athlete pages read,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=24669
+2005,,Duisburg,The World Games,World Games,,SYN,Women,pair,overall,1,Jessica Simon / Anna Dogonadze,GER,47.3,18176|18489,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=18176
+2005,,Duisburg,The World Games,World Games,,SYN,Women,pair,overall,2,Natalya Kolesnikova / Irina Karavaeva,RUS,46,18209|697,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=18209
+2005,,Duisburg,The World Games,World Games,,SYN,Women,pair,overall,3,Hiromi Hammoto / Yoko Seto,JPN,45.1,18509|21524,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=18509
+2005,,Duisburg,The World Games,World Games,,SYN,Women,pair,overall,4,Aurélie Gratay / Elodie Dufau,FRA,44.6,19030|19125,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=19030
+2005,,Duisburg,The World Games,World Games,,SYN,Women,pair,overall,5,Alena Tarasevich / Tatsiana Piatrenia,BLR,44.3,17445|18462,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=17445
+2005,,Duisburg,The World Games,World Games,,SYN,Women,pair,overall,6,Kirsten Boersma / Patricia Meijer,NED,43.7,18735|19665,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=18735
+2005,,Duisburg,The World Games,World Games,,SYN,Women,pair,overall,7,Libuse Pilzova / Zuzana Havelkova,CZE,41.5,18440|21614,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=18440
+2005,,Duisburg,The World Games,World Games,,SYN,Women,pair,overall,8,Olena Movchan / Iuliia Domchevska,UKR,41.1,18908|21692,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=18908
+2005,,Duisburg,The World Games,World Games,,DMT,Men,individual,overall,1,Radostin Rachev,BUL,74.5,17637,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=17637
+2005,,Duisburg,The World Games,World Games,,DMT,Men,individual,overall,2,Denis Vachon,CAN,,20072,score not found,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+2005,,Duisburg,The World Games,World Games,,DMT,Men,individual,overall,3,Nico Gartner,GER,73.4,64215,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=64215
+2005,,Duisburg,The World Games,World Games,,DMT,Men,individual,overall,4,Bryan Milonja,CAN,72.9,17817,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=17817
+2005,,Duisburg,The World Games,World Games,,DMT,Men,individual,overall,5,Stanislav Pokroev,RUS,72,22347,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=22347
+2005,,Duisburg,The World Games,World Games,,DMT,Men,individual,overall,6,Bruno Nobre,POR,62.1,20120,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=20120
+2005,,Duisburg,The World Games,World Games,,DMT,Men,individual,overall,7,Keith Douglas,USA,61.9,24565,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=24565
+2005,,Duisburg,The World Games,World Games,,DMT,Men,individual,overall,8,Vladimir Cojoc,MDA,61.4,21157,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=21157
+2005,,Duisburg,The World Games,World Games,,DMT,Women,individual,overall,1,Sarah Charles,CAN,,18182,score not found,https://swog2022.theworldgames.org/hide/en/News/SportBackground?rsc=GTR
+2005,,Duisburg,The World Games,World Games,,DMT,Women,individual,overall,2,Nicole Pacheco,POR,67.8,18128,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=18128
+2005,,Duisburg,The World Games,World Games,,DMT,Women,individual,overall,3,Shelley Klochan,USA,65.8,24768,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=24768
+2005,,Duisburg,The World Games,World Games,,DMT,Women,individual,overall,4,Ilse Despriet,BEL,65.6,17189,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=17189
+2005,,Duisburg,The World Games,World Games,,DMT,Women,individual,overall,5,Anastasia Velichko,RUS,65.5,21514,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=21514
+2005,,Duisburg,The World Games,World Games,,DMT,Women,individual,overall,6,Nicola Pugh,GBR,64.5,21611,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=21611
+2005,,Duisburg,The World Games,World Games,,DMT,Women,individual,overall,7,Galina Goncharenko,FRA,56.9,20122,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=20122
+2005,,Duisburg,The World Games,World Games,,DMT,Women,individual,overall,8,Antonia Ivanova,BUL,56.8,17738,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=17738
+2005,,Duisburg,The World Games,World Games,,TUM,Men,individual,overall,1,Jozef Wadecki,POL,75.2,21584,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=21584
+2005,,Duisburg,The World Games,World Games,,TUM,Men,individual,overall,2,Andrei Kabishau,BLR,74.9,20594,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=20594
+2005,,Duisburg,The World Games,World Games,,TUM,Men,individual,overall,3,Alexandre Skorodumov,RUS,74.2,22395,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=22395
+2005,,Duisburg,The World Games,World Games,,TUM,Men,individual,overall,4,Huanian Pan,CHN,73.5,18142,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=18142
+2005,,Duisburg,The World Games,World Games,,TUM,Men,individual,overall,5,Damien Walters,GBR,71.4,19248,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=19248
+2005,,Duisburg,The World Games,World Games,,TUM,Men,individual,overall,6,Sergei Berestovski,KAZ,69.4,20803,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=20803
+2005,,Duisburg,The World Games,World Games,,TUM,Men,individual,overall,7,Casey Finley,USA,64.6,24671,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=24671
+2005,,Duisburg,The World Games,World Games,,TUM,Men,individual,overall,8,Nicolas Fournials,FRA,59.4,18971,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=18971
+2005,,Duisburg,The World Games,World Games,,TUM,Women,individual,overall,1,Olena Chabanenko,UKR,71.4,18120,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=18120
+2005,,Duisburg,The World Games,World Games,,TUM,Women,individual,overall,2,Anna Korobeinikova,RUS,68.4,18475,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=18475
+2005,,Duisburg,The World Games,World Games,,TUM,Women,individual,overall,3,Yuliya Hall,USA,66.1,64209,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=64209
+2005,,Duisburg,The World Games,World Games,,TUM,Women,individual,overall,4,Zoe Mclean,GBR,66,19347,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=19347
+2005,,Duisburg,The World Games,World Games,,TUM,Women,individual,overall,5,Anna Terrenia,BLR,62.3,17372,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=17372
+2005,,Duisburg,The World Games,World Games,,TUM,Women,individual,overall,6,Olga Murtazina,KAZ,61.2,11277,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=11277
+2005,,Duisburg,The World Games,World Games,,TUM,Women,individual,overall,8,Kathryn Peberdy,GBR,60.4,19235,,https://www.gymnastics.sport/site/athletes/bio_detail.php?id=19235
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,SYN,Men,pair,final,1,Masaki Ito / Shunsuke Nagasaki,JPN,51.1,24786|17156,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,SYN,Men,pair,final,2,Sebastien Martiny / Gregoire Pennes,FRA,50,18175|18190,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,SYN,Men,pair,final,3,Martin Gromowski / Dennis Luxon-Pitkamin,GER,49.5,18173|18736,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,SYN,Men,pair,final,4,Diogo Ganchinho / Nuno Merino,POR,49.4,18104|22585,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,SYN,Men,pair,final,5,Oleksandr Chernonos / Yuriy Nikitin,UKR,49.1,23213|18924,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,SYN,Men,pair,final,6,Logan Dooley / Steven Gluckstein,USA,48.7,22594|66418,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,SYN,Men,pair,final,7,Peter Jensen / Daniel Praest,DEN,48.2,18922|23452,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,SYN,Men,pair,final,8,Mikalai Kazak / Viatchaslau Modzel,BLR,33.6,62587|18116,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,SYN,Women,pair,final,1,Iuliia Domchevska / Olena Movchan,UKR,46.8,21692|18908,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,SYN,Women,pair,final,2,Qingwen Gu / Yiqi Jiang,CHN,46.8,24064|24063,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,SYN,Women,pair,final,3,Carina Baumgaertner / Jessica Simon,GER,45.4,22951|18176,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,SYN,Women,pair,final,4,Katsiaryna Mironava / Tatsiana Piatrenia,BLR,45,18048|18462,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,SYN,Women,pair,final,5,Mika Futagi / Ayano Sakano,JPN,43.8,28122|23227,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,SYN,Women,pair,final,6,Ekaterina Khilko / Anna Savkina,UZB,41.2,18876|24062,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,SYN,Women,pair,final,7,Anastasia Velichko / Victoria Voronina,RUS,18,21514|18046,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,SYN,Women,pair,final,8,Karen Cockburn / Rosannagh Maclennan,CAN,14.4,18945|16914,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,DMT,Men,individual,final,1,Kirill Ivanov,RUS,76.4,22599,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,DMT,Men,individual,final,2,André Lico,POR,75.7,29190,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,DMT,Men,individual,final,3,Nico Gaertner,GER,70,20146,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,DMT,Men,individual,final,4,Ty Swadling,AUS,68.8,23299,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,DMT,Men,individual,final,5,Philip Dodson,GBR,65.3,20154,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,DMT,Men,individual,final,6,Alexander Seifert,CAN,63.7,22838,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,DMT,Men,individual,final,7,Lucky Radebe,RSA,63.4,24052,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,DMT,Men,individual,final,8,Bruno Martini,BRA,60.4,21653,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,DMT,Women,individual,final,1,Victoria Voronina,RUS,69.8,18046,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,DMT,Women,individual,final,2,Sarah Prosen,USA,65.7,23339,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,DMT,Women,individual,final,3,Aubree Balkan,USA,65.5,22597,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,DMT,Women,individual,final,4,Chelsea Nerpio,CAN,64.2,29109,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,DMT,Women,individual,final,5,Silvia Saiote,POR,64.1,21672,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,DMT,Women,individual,final,6,Galina Goncharenko,RUS,63.9,20122,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,DMT,Women,individual,final,7,Corissa Boychuk,CAN,55.7,23031,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,DMT,Women,individual,final,8,Andreia Robalo,POR,31.7,23281,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,TUM,Men,individual,final,1,Andrey Krylov,RUS,75.7,22676,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,TUM,Men,individual,final,2,Michael Barnes,GBR,72.2,21531,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,TUM,Men,individual,final,3,Viktor Kyforenko,UKR,67,23341,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,TUM,Men,individual,final,4,Andrei Kabishau,BLR,66.1,20594,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,TUM,Men,individual,final,5,Adrian Brylka,POL,64.5,24072,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,TUM,Men,individual,final,6,Mickael Gosset,FRA,64,24051,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,TUM,Men,individual,final,7,Alexander Seifert,CAN,61.5,22838,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,TUM,Men,individual,final,8,Lebogang Ramokopelwa,RSA,61.2,52792,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,TUM,Women,individual,final,1,Anna Korobeinikova,RUS,68.9,18475,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,TUM,Women,individual,final,2,Anzhelika Soldatkina,RUS,65,64226,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,TUM,Women,individual,final,3,Emily Smith,CAN,63.8,20069,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,TUM,Women,individual,final,4,Jennifer Dawes,GBR,63.1,23561,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,TUM,Women,individual,final,5,Jessica Courreges-Clercq,FRA,60.1,23431,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,TUM,Women,individual,final,6,Rachael Letsche,GBR,59.8,23558,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,TUM,Women,individual,final,7,Ana Oliveira,POR,58.9,23285,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2009,2009-07-16,Kaohsiung,The World Games,World Games,wg886,TUM,Women,individual,final,8,Natalya Beneschott,USA,55.9,29197,,https://www.gymnastics.sport/site/events/results.php?idEvent=886
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,SYN,Men,pair,final,1,Dong Dong / Xiao Tu,CHN,52.5,24785|24067,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,SYN,Men,pair,final,2,Nikita Fedorenko / Dmitrii Ushakov,RUS,50.8,23585|16903,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,SYN,Men,pair,final,3,Christian Andersen / Peter Jensen,DEN,48.6,23454|18922,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,SYN,Men,pair,final,4,Diogo Abreu / Tiago Lopes,POR,48,23725|23719,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,SYN,Men,pair,final,5,Takashi Sakamoto / Yasuhiro Ueyama,JPN,47.9,32861|21691,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,SYN,Men,pair,final,6,Martin Pelc / Adam Suelt,CZE,44.2,22882|25614,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,SYN,Men,pair,final,7,Bartlomiej Hes / Artur Zakrzewski,POL,43.3,23445|27693,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,SYN,Men,pair,final,8,Carlos Arturo Paez / Juan Valcarcel,COL,12.7,35772|33746,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,SYN,Women,pair,final,1,Katherine Driscoll / Amanda Parker,GBR,47.3,18154|16836,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,SYN,Women,pair,final,1,Dan Li / Xingping Zhong,CHN,47.3,22666|16916,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,SYN,Women,pair,final,3,Maryna Kyiko / Nataliia Moskvina,UKR,47.1,18139|24056,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,SYN,Women,pair,final,4,Rosannagh Maclennan / Samantha Sendel,CAN,46.2,16914|23033,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,SYN,Women,pair,final,5,Zita Frydrychova / Sandra Opalecka,CZE,42.7,22879|25624,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,SYN,Women,pair,final,6,Laura Garcia Martinez / Cristina Sainz,ESP,30.2,23368|23367,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,SYN,Women,pair,final,7,Irina Kundius / Victoria Voronina,RUS,23.2,25773|18046,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,DMT,Men,individual,final,1,Bruno Martini,BRA,75.4,21653,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,DMT,Men,individual,final,2,Mikhail Zalomin,RUS,75.2,23617,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,DMT,Men,individual,final,3,André Lico,POR,73.9,29190,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,DMT,Men,individual,final,4,Matthew Weal,AUS,66.9,29211,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,DMT,Men,individual,final,5,Denis Vachon,CAN,66.7,20072,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,DMT,Men,individual,final,6,Daniel Perez,ESP,66,27599,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,DMT,Men,individual,final,7,Peter Cracknell,GBR,37.2,29988,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,DMT,Women,individual,final,1,Svetlana Balandina,RUS,69.4,18764,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,DMT,Women,individual,final,2,Corissa Boychuk,CAN,68.6,23031,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,DMT,Women,individual,final,3,Silvia Saiote,POR,68.2,21672,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,DMT,Women,individual,final,4,Mariana Aquino,BRA,68.1,23495,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,DMT,Women,individual,final,5,Jasmin Short,GBR,67.6,30178,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,DMT,Women,individual,final,6,Emily O Connor,AUS,56.1,23758,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,DMT,Women,individual,final,7,Bianca Zoonekynd,RSA,56,23390,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,DMT,Women,individual,final,8,Laura Garcia Martinez,ESP,54.3,23368,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,TUM,Men,individual,final,1,Luo Zhang,CHN,77.3,34992,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,TUM,Men,individual,final,1,Viktor Kyforenko,UKR,77.3,23341,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,TUM,Men,individual,final,3,Kristof Willerton,GBR,73.6,23948,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,TUM,Men,individual,final,4,Grigorii Noskov,RUS,73.3,35542,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,TUM,Men,individual,final,5,Anders Wesch,DEN,71.1,35713,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,TUM,Men,individual,final,6,Jonathon Schwaiger,CAN,64.7,31723,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,TUM,Men,individual,final,6,Paulo Marques Maia Da Cruz,POR,64.7,30419,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,TUM,Women,individual,final,1,Fangfang Jia,CHN,71,35000,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,TUM,Women,individual,final,2,Rachael Letsche,GBR,64.8,23558,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,TUM,Women,individual,final,3,Emily Smith,CAN,62.3,20069,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,TUM,Women,individual,final,4,Denise Pieters,POR,61.3,23729,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,TUM,Women,individual,final,5,Lauriane Lamperim,FRA,61.1,23433,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,TUM,Women,individual,final,6,Bianca Zoonekynd,RSA,60,23390,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,TUM,Women,individual,final,7,Kateryna Bayeva,UKR,58.2,21682,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2013,2013-07-25,Cali,The World Games,World Games,wg5503,TUM,Women,individual,final,8,Anzhelika Soldatkina,RUS,54.6,64226,,https://www.gymnastics.sport/site/events/results.php?idEvent=5503
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,SYN,Men,pair,final,1,Dong Dong / Xiao Tu,CHN,51.25,24785|24067,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,SYN,Men,pair,final,2,Dmytro Byedyevkin / Mykola Prostorov,UKR,51.2,27629|26703,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,SYN,Men,pair,final,3,Yamato Ishikawa / Takato Nakazono,JPN,50.55,47448|33523,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,SYN,Men,pair,final,4,Alan Bouattou / Josuah Faroux,FRA,50.25,42139|30025,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,SYN,Men,pair,final,5,Jeffrey Gluckstein / Aliaksei Shostak,USA,49.15,23915|38826,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,SYN,Men,pair,final,6,Lucas Cheung / Benjamin Kjaer,DEN,47.65,40372|37240,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,SYN,Men,pair,final,7,Dmitrii Ushakov / Andrey Yudin,RUS,16.35,16903|23982,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,SYN,Men,pair,final,8,Diogo Abreu / Diogo Ganchinho,POR,4.95,23725|18104,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,SYN,Women,pair,final,1,Svitlana Malkova / Nataliia Moskvina,UKR,48.1,54763|24056,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,SYN,Women,pair,final,2,Sviatlana Makshtarova / Veronika Zemlianaia,AZE,46.25,23833|26229,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,SYN,Women,pair,final,3,Carlijn Blekkink / Tara Fokke,NED,46.2,31759|23348,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,SYN,Women,pair,final,4,Susana Kochesok / Anna Kornetskaia,RUS,45.15,23990|23992,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,SYN,Women,pair,final,5,Chisato Doihata / Reina Satake,JPN,39.4,23676|35580,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,SYN,Women,pair,final,6,Nicole Ahsinger / Clare Bretscher,USA,13.9,29685|29714,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,SYN,Women,pair,final,7,Mariana Carvalho / Nicole Pacheco,POR,13.6,40383|18128,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,SYN,Women,pair,final,8,Dan Li / Xingping Zhong,CHN,5.6,22666|16916,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,DMT,Men,individual,final,1,Mikhail Zalomin,RUS,76.6,23617,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,DMT,Men,individual,final,2,Alexander Renkert,USA,73.7,29727,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,DMT,Men,individual,final,3,Diogo Carvalho Costa,POR,73.1,34122,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,DMT,Men,individual,final,4,Jonathon Schwaiger,CAN,72.6,31723,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,DMT,Men,individual,final,5,Andrew Houston,GBR,71.5,33787,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,DMT,Men,individual,final,6,Daniel Perez,ESP,64.2,27599,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,DMT,Men,individual,final,7,Curtis Booth,AUS,60.8,30213,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,DMT,Men,individual,final,8,Sebolai Offering Tlaka,RSA,57.9,24088,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,DMT,Women,individual,final,1,Paige Howard,USA,71.4,39513,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,DMT,Women,individual,final,2,Tamara O Brien,CAN,71,23649,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,DMT,Women,individual,final,3,Lina Sjoeberg,SWE,70,25212,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,DMT,Women,individual,final,4,Bronwyn Dibb,NZL,69.7,39288,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,DMT,Women,individual,final,5,Bianca Zoonekynd,RSA,69,23390,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,DMT,Women,individual,final,6,Kirsty Way,GBR,68.7,41908,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,DMT,Women,individual,final,7,Mariana Aquino,BRA,68.3,23495,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,DMT,Women,individual,final,8,Ines Martins,POR,67.7,34121,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,TUM,Men,individual,final,1,Luo Zhang,CHN,75.1,34992,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,TUM,Men,individual,final,2,Austin Nacey,USA,73.3,30009,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,TUM,Men,individual,final,3,Maxim Shlyakin,RUS,72.7,24012,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,TUM,Men,individual,final,4,Jonathon Schwaiger,CAN,72.2,31723,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,TUM,Men,individual,final,5,Mikhail Malkin,AZE,67.2,24650,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,TUM,Men,individual,final,6,Anders Wesch,DEN,67,35713,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,TUM,Men,individual,final,7,Elliott Browne,GBR,61,40223,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,TUM,Men,individual,final,8,Stanislav Podostroiets,UKR,54.6,65567,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,TUM,Women,individual,final,1,Fangfang Jia,CHN,72.4,35000,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,TUM,Women,individual,final,2,Anna Korobeinikova,RUS,71.2,18475,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,TUM,Women,individual,final,3,Lucie Colebeck,GBR,71,29994,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,TUM,Women,individual,final,4,Tachina Peeters,BEL,69.2,35526,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,TUM,Women,individual,final,5,Jordan Sugrim,CAN,65.3,23206,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,TUM,Women,individual,final,6,Marie Deloge,FRA,64.7,37713,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,TUM,Women,individual,final,7,Bianca Zoonekynd,RSA,58.2,23390,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2017,2017-07-20,Wroclaw,The World Games,World Games,wg13334,TUM,Women,individual,final,8,Rachel Thevenot,USA,56.8,39998,,https://www.gymnastics.sport/site/events/results.php?idEvent=13334
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,DMT,Men,individual,final 2,1,FRANCO David,ESP,28.2,39690,read on page 27,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,DMT,Men,individual,final 2,2,SCHMIDT Daniel,GER,27.8,22975,read on page 27,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,DMT,Men,individual,final 2,3,TANIGUCHI Ryohei,JPN,26.9,39411,read on page 27,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,DMT,Men,individual,final 2,4,PADILLA Ruben,USA,24.0,45917,read on page 27,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,DMT,Men,individual,final 1,5,LUPISH Kieran,CAN,25.8,66523,read on page 30,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,DMT,Men,individual,final 1,6,AIKEREMIOKHA Omo,GBR,23.2,66444,read on page 30,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,DMT,Men,individual,final 1,7,SAMPAIO ROMAO Tiago,POR,22.5,34117,read on page 30,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,DMT,Men,individual,final 1,8,NORDFORS Jonas,SWE,22.5,23328,read on page 30,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,DMT,Women,individual,final 2,1,RODRIGUEZ Melania,ESP,26.6,39689,read on page 50,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,DMT,Women,individual,final 2,2,DIBB Bronwyn,NZL,25.8,39288,read on page 50,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,DMT,Women,individual,final 2,3,SJOEBERG Lina,SWE,25.6,25212,read on page 50,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,DMT,Women,individual,final 2,4,GAGO Diana,POR,20.5,68601,read on page 50,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,DMT,Women,individual,final 1,5,van NATTA Tristan,USA,26.4,23933,read on page 53,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,DMT,Women,individual,final 1,6,WAY Kirsty,GBR,26.3,41908,read on page 53,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,DMT,Women,individual,final 1,7,FLYNN Gabriella,CAN,24.3,78014,read on page 53,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,DMT,Women,individual,final 1,8,ROBINSON Cheyanna,AUS,20.6,72504,read on page 53,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,TUM,Men,individual,final 2,1,BROWN Kaden,USA,29.3,45697,read on page 16,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,TUM,Men,individual,final 2,2,DURIEZ Axel,FRA,27.8,67144,read on page 16,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,TUM,Men,individual,final 2,3,STEFFENSEN Rasmus,DEN,23.9,55662,read on page 16,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,TUM,Men,individual,final 2,4,MATAYOSHI Kento,JPN,23.0,37338,read on page 16,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,TUM,Men,individual,final 1,5,PADDOCK Jaydon,GBR,25.6,39935,read on page 19,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,TUM,Men,individual,final 1,6,PALMA Andre,POR,24.9,68599,read on page 19,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,TUM,Men,individual,final 1,7,McGUINNESS Ethan,AUS,21.5,72502,read on page 19,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,TUM,Men,individual,final 1,8,DHOOP Sam,BEL,21.3,67292,read on page 19,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,TUM,Women,individual,final 2,1,BRIERE-VETILLARD Candy,FRA,26.3,56550,read on page 39,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,TUM,Women,individual,final 2,2,BRUNS Miah,USA,25.7,46051,read on page 39,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,TUM,Women,individual,final 2,3,CAUCHI Breanah,AUS,24.4,69136,read on page 39,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,TUM,Women,individual,final 2,4,OERSKOV Sara,DEN,19.8,35712,read on page 39,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,TUM,Women,individual,final 1,5,KITAORI Eri,JPN,23.8,39415,read on page 42,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,TUM,Women,individual,final 1,6,KOZIARSKA Daryna,UKR,22.0,39304,read on page 42,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,TUM,Women,individual,final 1,7,GIRAO Matilde,POR,21.0,68589,read on page 42,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2022,2022-07-07,Birmingham (USA),The World Games,World Games,wg16282,TUM,Women,individual,final 1,8,ZUREK Sandra,POL,18.8,68444,read on page 42,https://www.gymnastics.sport/asset.php?id=fidb_12521
+2025,2025-08-07,Chengdu,The World Games,World Games,wg16882,SYN,Men,pair,final,1,Gabriel Albuquerque / Lucas Santos,POR,31.79,68540|47717,"medals decided in duels after the semifinal, so a lower place can have a higher score",https://www.gymnastics.sport/site/events/results.php?idEvent=16882
+2025,2025-08-07,Chengdu,The World Games,World Games,wg16882,SYN,Men,pair,final,2,Jordy Mol / Rikkert Veldhuizen,NED,15.81,61043|70788,"medals decided in duels after the semifinal, so a lower place can have a higher score",https://www.gymnastics.sport/site/events/results.php?idEvent=16882
+2025,2025-08-07,Chengdu,The World Games,World Games,wg16882,SYN,Men,pair,final,3,Caio Lauxtermann / Fabian Vogel,GER,52.45,67963|29945,"medals decided in duels after the semifinal, so a lower place can have a higher score",https://www.gymnastics.sport/site/events/results.php?idEvent=16882
+2025,2025-08-07,Chengdu,The World Games,World Games,wg16882,SYN,Men,pair,final,4,Julian Chartier / Florestan Riou,FRA,5.66,48070|40422,"medals decided in duels after the semifinal, so a lower place can have a higher score",https://www.gymnastics.sport/site/events/results.php?idEvent=16882
+2025,2025-08-07,Chengdu,The World Games,World Games,wg16882,SYN,Women,pair,final,1,Yicheng Hu / Xinxin Zhang,CHN,51.34,40485|79099,"medals decided in duels after the semifinal, so a lower place can have a higher score",https://www.gymnastics.sport/site/events/results.php?idEvent=16882
+2025,2025-08-07,Chengdu,The World Games,World Games,wg16882,SYN,Women,pair,final,2,Hikaru Mori / Saki Tanaka,JPN,50.5,35576|56293,"medals decided in duels after the semifinal, so a lower place can have a higher score",https://www.gymnastics.sport/site/events/results.php?idEvent=16882
+2025,2025-08-07,Chengdu,The World Games,World Games,wg16882,SYN,Women,pair,final,3,Sophiane Methot / Sarah Milette,CAN,47.74,39489|41843,"medals decided in duels after the semifinal, so a lower place can have a higher score",https://www.gymnastics.sport/site/events/results.php?idEvent=16882
+2025,2025-08-07,Chengdu,The World Games,World Games,wg16882,SYN,Women,pair,final,4,Bryony Page / Isabelle Songhurst,GBR,47.73,30152|34051,"medals decided in duels after the semifinal, so a lower place can have a higher score",https://www.gymnastics.sport/site/events/results.php?idEvent=16882
+2025,2025-08-07,Chengdu,The World Games,World Games,wg16882,DMT,Men,individual,final,1,Brent Deklerck,BEL,26.8,67111,"medals decided in duels after the semifinal, so a lower place can have a higher score",https://www.gymnastics.sport/site/events/results.php?idEvent=16882
+2025,2025-08-07,Chengdu,The World Games,World Games,wg16882,DMT,Men,individual,final,2,Omo Aikeremiokha,GBR,25.9,66444,"medals decided in duels after the semifinal, so a lower place can have a higher score",https://www.gymnastics.sport/site/events/results.php?idEvent=16882
+2025,2025-08-07,Chengdu,The World Games,World Games,wg16882,DMT,Men,individual,final,3,Gavin Dodd,CAN,29,41610,"medals decided in duels after the semifinal, so a lower place can have a higher score",https://www.gymnastics.sport/site/events/results.php?idEvent=16882
+2025,2025-08-07,Chengdu,The World Games,World Games,wg16882,DMT,Men,individual,final,4,Troy Sitkowski,AUS,26.5,79022,"medals decided in duels after the semifinal, so a lower place can have a higher score",https://www.gymnastics.sport/site/events/results.php?idEvent=16882
+2025,2025-08-07,Chengdu,The World Games,World Games,wg16882,DMT,Women,individual,final,1,Diana Gago,POR,26.2,68601,"medals decided in duels after the semifinal, so a lower place can have a higher score",https://www.gymnastics.sport/site/events/results.php?idEvent=16882
+2025,2025-08-07,Chengdu,The World Games,World Games,wg16882,DMT,Women,individual,final,2,Grace Harder,USA,0,85770,"medals decided in duels after the semifinal, so a lower place can have a higher score",https://www.gymnastics.sport/site/events/results.php?idEvent=16882
+2025,2025-08-07,Chengdu,The World Games,World Games,wg16882,DMT,Women,individual,final,3,Melania Rodriguez,ESP,26.9,39689,"medals decided in duels after the semifinal, so a lower place can have a higher score",https://www.gymnastics.sport/site/events/results.php?idEvent=16882
+2025,2025-08-07,Chengdu,The World Games,World Games,wg16882,DMT,Women,individual,final,4,Gabriella Flynn,CAN,25.7,78014,"medals decided in duels after the semifinal, so a lower place can have a higher score",https://www.gymnastics.sport/site/events/results.php?idEvent=16882
+2025,2025-08-07,Chengdu,The World Games,World Games,wg16882,TUM,Men,individual,final,1,Kaden Brown,USA,32,45697,"medals decided in duels after the semifinal, so a lower place can have a higher score",https://www.gymnastics.sport/site/events/results.php?idEvent=16882
+2025,2025-08-07,Chengdu,The World Games,World Games,wg16882,TUM,Men,individual,final,2,Tofig Aliyev,AZE,30.5,54523,"medals decided in duels after the semifinal, so a lower place can have a higher score",https://www.gymnastics.sport/site/events/results.php?idEvent=16882
+2025,2025-08-07,Chengdu,The World Games,World Games,wg16882,TUM,Men,individual,final,3,Fred Teague,GBR,28.5,75969,"medals decided in duels after the semifinal, so a lower place can have a higher score",https://www.gymnastics.sport/site/events/results.php?idEvent=16882
+2025,2025-08-07,Chengdu,The World Games,World Games,wg16882,TUM,Men,individual,final,4,Ethan Mcguinness,AUS,24.9,72502,"medals decided in duels after the semifinal, so a lower place can have a higher score",https://www.gymnastics.sport/site/events/results.php?idEvent=16882
+2025,2025-08-07,Chengdu,The World Games,World Games,wg16882,TUM,Women,individual,final,1,Megan Kealy,GBR,25.3,40111,"medals decided in duels after the semifinal, so a lower place can have a higher score",https://www.gymnastics.sport/site/events/results.php?idEvent=16882
+2025,2025-08-07,Chengdu,The World Games,World Games,wg16882,TUM,Women,individual,final,2,Candy Briere-Vetillard,FRA,22.7,56550,"medals decided in duels after the semifinal, so a lower place can have a higher score",https://www.gymnastics.sport/site/events/results.php?idEvent=16882
+2025,2025-08-07,Chengdu,The World Games,World Games,wg16882,TUM,Women,individual,final,3,Alexandra Efraimoglou,GRE,25.7,56917,"medals decided in duels after the semifinal, so a lower place can have a higher score",https://www.gymnastics.sport/site/events/results.php?idEvent=16882
+2025,2025-08-07,Chengdu,The World Games,World Games,wg16882,TUM,Women,individual,final,4,Lani Spiessens,BEL,24.9,77557,"medals decided in duels after the semifinal, so a lower place can have a higher score",https://www.gymnastics.sport/site/events/results.php?idEvent=16882
