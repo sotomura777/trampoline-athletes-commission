@@ -4,5 +4,6 @@
   "places_from_world_cups": 10,
   "places_from_world_championships": 8,
   "ranking_places_that_allow_a_second_athlete": 3,
-  "neutral_athletes_at_most": 2
+  "neutral_athletes_at_most": 2,
+  "last_place_went_to": { "Women Individual": { "country": "GBR", "name": "Great Britain" } }
 }
