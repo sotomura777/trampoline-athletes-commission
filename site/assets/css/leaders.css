@@ -30,7 +30,7 @@
     white-space: nowrap;
   }
   .ld-lane .lane .lb {
-    max-width: calc(100% - 100px);
+    max-width: calc(100% - 94px);
     padding: 7px 8px;
     font-size: 13px;
   }
