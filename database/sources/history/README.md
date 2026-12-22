@@ -13,5 +13,6 @@ Collected by hand and by script in the research of December 2026. One row per pl
   empty when it finds none or more than one. Other spellings are settled in `database/rules/history_names.csv`, and the countries that
   took the place of a former one in `former_countries.csv`. Before 1990 almost nobody is in the official register.
 - Scores of different years are not comparable, because the rules changed (`database/rules/record_periods.csv`).
-- `history_competitions.in_results = 1`: the competition is also in `results`. Leave it out when both are counted together.
+- `history_competitions.in_results = 1`: `results` already had the competition. The other World Championships and World Games are added to it by
+  the build; World Cup Finals stay only here until the owner decides how they count.
 - The collection scripts stay with the research files and come with the routine by routine data, the next source to be loaded.

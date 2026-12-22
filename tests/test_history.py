@@ -48,3 +48,32 @@ def test_places_agree_with_the_official_results(db):
         JOIN results r ON r.competition_id = k.competition_id AND r.wg_id = m.wg_id AND r.discipline = p.discipline AND r.is_team = 0
         WHERE p.kind <> 'team' AND r.rank_final IS NOT p.rank AND NOT (c.year = 2022 AND p.discipline = 'TUM')''').fetchall()
     assert different == []
+
+
+def test_old_world_titles_count_in_the_results(db):
+    gold = """SELECT COUNT(*) FROM v_medals_senior
+        WHERE wg_id = ? AND rank_final = 1 AND discipline = 'TRA' AND family = 'World Championships'"""
+    assert value(db, gold, MOSKALENKO) == 5
+    assert value(db, gold, KARAVAEVA) == 5   # 2007 was already in the official profile and counts once
+
+
+def test_no_competition_is_added_twice(db):
+    assert value(db, """SELECT COUNT(*) FROM (SELECT 1 FROM competitions WHERE family IN ('World Championships', 'The World Games')
+        AND level = 'senior' GROUP BY family, year HAVING COUNT(*) > 1 AND family = 'The World Games')""") == 0
+    years = [year for year, in db.execute("SELECT year FROM competitions WHERE family = 'World Championships' AND year < 2008")]
+    assert len(years) == len(set(years))
+
+
+def test_double_mini_and_tumbling_of_1976_are_not_swapped(db):
+    """USA Gymnastics: Leigh Hennessy, double mini world champion in 1976 and 1978."""
+    titles = db.execute("""SELECT history_id, discipline FROM history_members JOIN history_places USING(place_id)
+        WHERE name = 'Leigh Hennessy' AND rank = 1 ORDER BY history_id""").fetchall()
+    assert titles == [('world_championships_1976', 'DMT'), ('world_championships_1978', 'DMT')]
+
+
+def test_two_profiles_of_one_athlete_are_one(db):
+    """Nikolai and Mikalai Kazak are the same athlete, written in Russian and in Belarusian."""
+    assert value(db, 'SELECT COUNT(*) FROM results WHERE wg_id = 64201') == 0
+    medals = db.execute("""SELECT year FROM v_medals_senior WHERE wg_id = 62587 AND category = 'Men Individual' AND year < 2005
+        ORDER BY year""").fetchall()
+    assert medals == [(1994,), (1997,), (1998,), (1999,)]

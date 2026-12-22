@@ -1,8 +1,10 @@
 """Places from before the official results database: World Championships 1964-2007, World Cup Finals 1993-2008, World Games 1981-2025.
 
 Three tables: history_competitions, history_places (one row per athlete, pair or team that got a place) and history_members (one row per
-athlete of that place). Nothing here feeds a statistic yet. history_competitions.in_results = 1 marks the competitions that `results`
-already has, so nobody counts them twice.
+athlete of that place). history_competitions.in_results = 1 marks the competitions that the official profiles already have.
+
+The other World Championships and World Games are then added to `competitions` and `results` for the athletes with a profile, so every
+statistic counts them without knowing where they came from. World Cup Finals and teams (printed by country only) stay in the history tables.
 """
 import re
 import unicodedata
@@ -13,6 +15,8 @@ from read_rules import rule_rows
 
 FAMILIES = {'World Championships': 'World Championships', 'World Cup Final': 'World Cup Final', 'The World Games': 'The World Games'}
 SETTLED = {row['printed_name']: int(row['wg_id']) for row in rule_rows('history_names.csv')}   # other spellings, read one by one
+ADDED_TO_RESULTS = ('World Championships', 'The World Games')
+EVENTS = {'TRA': 'Individual', 'SYN': 'Synchro', 'DMT': 'Double-Mini', 'TUM': 'Tumbling'}   # names of the official categories
 YOUNGEST, OLDEST = 10, 55   # a namesake outside these ages in the year of the competition is another person
 
 
@@ -92,3 +96,20 @@ def save_history(db, folder, athletes, competitions):
     places[columns].to_sql('history_places', db, index=False, if_exists='append')
     members = [member for place in places.itertuples() for member in members_of(place, known, later_countries)]
     db.executemany('INSERT INTO history_members VALUES (?,?,?,?)', members)
+    add_to_results(db)
+
+
+def add_to_results(db):
+    """The places of the competitions that the official profiles do not have, in the same tables as the official ones."""
+    missing = db.execute(f"""SELECT history_id, family, year, city FROM history_competitions
+        WHERE in_results = 0 AND family IN ({','.join('?' * len(ADDED_TO_RESULTS))}) ORDER BY year, family""", ADDED_TO_RESULTS).fetchall()
+    next_id = db.execute('SELECT MAX(competition_id) + 1 FROM competitions').fetchone()[0]
+    for competition_id, (history_id, family, year, city) in enumerate(missing, next_id):
+        db.execute("INSERT INTO competitions(competition_id, family, year, name, level) VALUES (?, ?, ?, ?, 'senior')",
+                   (competition_id, family, year, f'{family} {year} {city.upper()}'))
+        places = db.execute("""SELECT m.wg_id, p.discipline, p.gender, p.rank, p.score FROM history_places p
+            JOIN history_members m USING(place_id) WHERE p.history_id = ? AND m.wg_id IS NOT NULL""", (history_id,)).fetchall()
+        db.executemany("""INSERT INTO results(wg_id, competition_id, category, discipline, gender, is_team, is_olympic_event,
+            rank_final, score_final) VALUES (?, ?, ?, ?, ?, 0, ?, ?, ?)""",
+                       [(wg_id, competition_id, f'{gender} {EVENTS[discipline]}', discipline, gender, int(discipline == 'TRA'), rank, score)
+                        for wg_id, discipline, gender, rank, score in places])

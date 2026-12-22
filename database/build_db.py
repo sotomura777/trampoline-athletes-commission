@@ -6,6 +6,7 @@ from build.entries import save_entries, with_new_results
 from build.history import save_history
 from build.junior_results import separate_juniors
 from build.second_finals import use_second_finals
+from build.same_athlete import join_second_profiles
 from read_rules import rule_json, rule_rows
 B=os.path.dirname(os.path.abspath(__file__))+'/'; OUT=B+'trampoline.sqlite'; TMP=OUT+'.tmp'
 if os.path.exists(TMP): os.remove(TMP)
@@ -77,6 +78,7 @@ event_results.to_sql('event_results',db,index=False)
 save_entries(db,SOURCES)
 use_second_finals(db,SOURCES)
 save_history(db,SOURCES/'history',ath,comp)
+join_second_profiles(db)
 db.executescript('''
 CREATE INDEX i_res_ath ON results(wg_id); CREATE INDEX i_res_comp ON results(competition_id); CREATE INDEX i_res_disc ON results(discipline,gender);
 CREATE INDEX i_eur ON europeans_qualification_routines(year,discipline,gender); CREATE UNIQUE INDEX i_ath ON athletes(wg_id);

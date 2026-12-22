@@ -1,2 +1,6 @@
 date,table_name,where_sql,column_name,new_value,reason
 2026-12-20,competitions,name='53rd Nissen Cup 2026 Junior Competition AROSA (SUI)',level,junior,Junior competition filed by the source under International Tournaments (was counted as senior)
+2026-12-22,history_places,"history_id IN ('world_championships_1976','world_championships_1978') AND discipline='TUM' AND kind='individual' AND score<30",discipline,DMT,The source has tumbling and double mini swapped: USA Gymnastics lists Leigh Hennessy as double mini world champion in 1976 and 1978
+2026-12-22,history_places,"history_id IN ('world_championships_1976','world_championships_1978') AND discipline='DMT' AND kind='individual' AND score>40",discipline,TUM,The source has tumbling and double mini swapped: USA Gymnastics lists Leigh Hennessy as double mini world champion in 1976 and 1978
+2026-12-22,history_places,"history_id='world_championships_1976' AND discipline='TRA' AND gender='Men' AND kind='individual' AND score=74.90 AND rank=2",rank,1,Richard Tison and Yevgeny Janes tied at 74.90 and shared the gold medal
+2026-12-22,athletes,wg_id BETWEEN 64187 AND 64230 AND year_of_birth=1970,year_of_birth,,Placeholder of the source: all the profiles created in that block say 1970
