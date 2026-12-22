@@ -26,14 +26,14 @@ def years_in(db, query, *values):
 def test_only_confirmed_facts_are_shown():
     shown = {fact['id'] for fact in SITE['facts']}
     rows = {row['id']: row for row in feats.read_facts()}
-    assert len(shown) == len(SITE['facts']) == 135
+    assert len(shown) == len(SITE['facts']) == 139
     assert all(rows[fact_id]['status'] != 'one_source' for fact_id in shown)
 
 
 def test_the_scope_changes_in_one_place():
     europe = feats.collect(RULES | {'scope': 'europe'})
     rows = {row['id']: row for row in feats.read_facts()}
-    assert len(europe['facts']) == 93   # the facts about countries stay
+    assert len(europe['facts']) == 96   # the facts about countries stay
     assert all(rows[fact['id']]['european'] != 'no' for fact in europe['facts'])
     assert 'closest-final' not in {feat['id'] for feat in europe['drawn']}
 
@@ -88,3 +88,21 @@ def test_the_world_final_decided_by_one_hundredth(db):
         WHERE year = 2023 AND discipline = 'TRA' AND gender = 'Men' AND event LIKE '%World Championships%' AND level = 'senior'
         AND phase = 'final' AND CAST(rank AS INTEGER) <= 3 ORDER BY 1''').fetchall()
     assert [score for _, score in podium] == [place['score'] for place in DRAWN['closest-final']['places']]
+
+
+@pytest.mark.parametrize('category, medals', [
+    ('Men Double-Mini', {(21625, 2001, 1), (29190, 2009, 1), (29190, 2010, 1)}),   # Nuno and André Lico
+    ('Mixed Synchro', {(62718, 2025, 3), (62718, 2026, 2), (70047, 2025, 3), (70047, 2026, 2)}),   # the Mahsudovs
+    ('Women Team Double-Mini', {(23280, 2011, 2), (23281, 2011, 2)}),   # the Robalo twins
+    ('Women Team Tumbling', {(77585, 2025, 3), (77585, 2026, 2), (86176, 2025, 3), (86176, 2026, 2)}),   # the Renders twins
+])
+def test_the_medals_of_brothers_and_sisters(db, category, medals):
+    ids = sorted({wg_id for wg_id, _, _ in medals})
+    found = db.execute(f'''SELECT wg_id, year, rank_final FROM v_medals_senior WHERE family = 'World Championships' AND category = ?
+        AND wg_id IN ({','.join('?' * len(ids))})''', (category, *ids))
+    assert {tuple(int(value) for value in row) for row in found} == medals
+
+
+def test_of_the_families_only_brothers_and_sisters_are_shown():
+    families = {row['id'] for row in feats.read_facts() if row['topic'] == 'families'}
+    assert families == {'fam-harder', 'fam-mahsudov', 'fam-twins', 'fam-lico'}
