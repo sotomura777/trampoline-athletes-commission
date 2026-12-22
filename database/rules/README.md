@@ -19,7 +19,9 @@ Changing a rule is editing one of these files and running `python3 generator/bui
 | `history_names.csv` | Which athlete is behind another spelling of a name in the old lists, read one by one |
 | `retired.json` | Years without a senior competition after which an athlete counts as retired |
 | `same_athlete.csv` | Athletes with two official profiles: the results of the second one go to the main one |
-| `former_countries.csv` | Countries that took the place of a former one (URS, GDR, YUG...), only to find an athlete in the register |
+| `former_countries.csv` | Countries that took the place of a former one (URS, GDR, YUG...), to find an athlete in the register. With one country after it (FRG), a result counts for that one |
+| `represented_country.csv` | For which country a result counts when the official results print other initials (neutral athletes, RGF) |
+| `country_medals.json` | Competitions whose medals count on the page of each country, and how many athletes it lists |
 | `predictions.json` | Season and candidates of the predictions |
 | `share_cards.json`, `world_records.csv` | Choices of the share cards and confirmed world records |
 

@@ -1,0 +1,107 @@
+// The medals and the athletes of one country, on /countries. Reads /data/country_medals.json.
+// The page (generator/prototype/site_data.py) writes the empty places, #comedals and #coathletes, each time a country is chosen.
+import { make } from './preview/parts.js';
+
+const DISCIPLINES = { TRA: 'Trampoline individual', SYN: 'Synchronised', DMT: 'Double mini', TUM: 'Tumbling', TEAM: 'Team events' };
+const MEDALS = [['gold', 'Gold', 'g', 'p1'], ['silver', 'Silver', 's', 'p2'], ['bronze', 'Bronze', 'b', 'p3']];
+const NONE = { gold: 0, silver: 0, bronze: 0 };
+const body = document.getElementById('cobody');
+let loading = null;
+
+const load = () => {
+  loading ||= fetch('/data/country_medals.json').then((answer) => answer.json());
+  return loading;
+};
+
+function tag(discipline) {
+  return make('span', `tg ${discipline === 'TEAM' ? 'all' : discipline.toLowerCase()}`, discipline);
+}
+
+function flagOnly(country) {
+  const holder = make('span', 'bf');
+  holder.innerHTML = '<svg class="flg" aria-hidden="true"><use></use></svg>';
+  holder.querySelector('use').setAttribute('href', `/assets/img/flags.svg#fl-${country}`);
+  return holder;
+}
+
+function medalCell(count) {
+  const cell = make('td', 'n');
+  MEDALS.forEach(([key, , , place]) => cell.append(make('span', `pod ${place}`, String(count[key])), ' '));
+  return cell;
+}
+
+function table(headings, rows) {
+  const head = make('tr', '', ...headings.map(([text, number]) => make('th', number ? 'n' : '', text)));
+  return make('table', '', make('thead', '', head), make('tbody', '', ...rows));
+}
+
+function badge(country, name, found) {
+  const words = make('div', 'a-id', make('h3', '', name),
+    make('small', '', `${found.athletes} athletes with results · ${found.finals} senior finals`));
+  const medals = MEDALS.map(([key, label, look]) => make('span', `bdg ${look}`, make('b', '', `${found.total[key]}×`), label));
+  return make('div', 'a-left', make('div', 'axbib', make('i'), make('i'), flagOnly(country), make('b', '', country)), words,
+    make('div', 'bdgs', ...medals));
+}
+
+function byDiscipline(medals) {
+  const rows = Object.entries(DISCIPLINES).map(([code, name]) => {
+    const label = make('td', '', tag(code), ` ${name}`);
+    if (code === 'TRA') label.append(' ', make('em', '', 'Olympic event'));
+    const count = medals[code] || {};
+    return make('tr', code === 'TRA' ? 'olyrow' : '', label, medalCell(count.Women || NONE), medalCell(count.Men || NONE));
+  });
+  const box = make('div', 'axtb', make('h3', '', 'Medals by discipline'), table([['Discipline'], ['Women', true], ['Men', true]], rows));
+  box.style.margin = 0;
+  const mixed = medals.SYN && medals.SYN.Mixed;
+  if (mixed) {
+    const text = `Mixed synchronised: ${mixed.gold} / ${mixed.silver} / ${mixed.bronze} (gold / silver / bronze).`;
+    box.append(make('p', 'axnone', text));
+  }
+  return box;
+}
+
+function athleteRow(athlete) {
+  let name = make('b', '', athlete.name);
+  if (athlete.has_page) {
+    const link = make('a', '', name);
+    link.href = `/athlete?id=${athlete.wg_id}`;
+    name = link;
+  }
+  const facts = make('small', '', `${athlete.gender}${athlete.born ? ` · born ${athlete.born}` : ''}`);
+  const disciplines = make('td');
+  athlete.disciplines.forEach((code) => disciplines.append(tag(code), ' '));
+  return make('tr', '', make('td', '', name, facts), disciplines, make('td', 'n', String(athlete.finals)), medalCell(athlete));
+}
+
+function athletes(found) {
+  const headings = [['Athlete'], ['Disciplines'], ['Senior finals', true], ['Medals', true]];
+  const box = make('div', 'axtb', make('h3', '', 'Athletes'), make('div', 'axscroll', table(headings, found.best.map(athleteRow))));
+  if (found.athletes > found.best.length) {
+    box.append(make('p', 'axnone', `Showing the ${found.best.length} athletes with most medals, of ${found.athletes}.`));
+  }
+  return box;
+}
+
+async function draw() {
+  const place = document.getElementById('comedals');
+  if (!place || place.childElementCount) return;
+  const { country } = place.dataset;
+  const { countries } = await load();
+  if (!place.isConnected || place.childElementCount || !countries[country]) return;
+  const chosen = document.getElementById('cosel').selectedOptions[0];
+  const name = chosen ? chosen.textContent.split(' · ').pop() : country;
+  place.append(make('div', 'cogrid', badge(country, name, countries[country]), byDiscipline(countries[country].medals)));
+  document.getElementById('coathletes').append(athletes(countries[country]));
+}
+
+if (body) {
+  // the file is only downloaded when the page is on the screen
+  let seen = false;
+  new IntersectionObserver((entries, observer) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    seen = true;
+    draw();
+  }, { rootMargin: '600px' }).observe(body);
+  new MutationObserver(() => seen && draw()).observe(body, { childList: true });
+}

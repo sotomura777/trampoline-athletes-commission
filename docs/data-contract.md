@@ -18,6 +18,8 @@ Changing a shape means changing this page, the writer, the reader and the test i
 | `site/data/athletes.js` | `generator/build_site.py`, through `tools/split_site.py` | `site/assets/js/site.js` |
 | `site/data/share_cards.json`, `site/data/share_cards/<wg_id>.json` | `stats/share_cards.py` | `site/assets/js/share-cards/window.js` |
 | `site/data/previews/<event_id>.json` | `stats/competition_preview.py` | `/preview` and the posts of the commission |
+| `site/data/country_medals.json` | `stats/country_medals.py` | `site/assets/js/country-medals.js` (`/countries`) |
+| `site/data/represented.json` | `stats/country_medals.py` | `site/assets/js/represented.js` (`/athlete`) |
 | `site/data/photos.json` | `tools/photos/build.py` | `site/assets/js/photos.js`, `site/assets/js/eras/people.js` |
 
 ### `site/data/athletes.js` (to be retired)
@@ -53,6 +55,23 @@ It sets `window.TAC_DATA`. Lists are read by position; the order is written here
 
 `mark` in `PB` and `NR`: 0 total, 1 execution, 2 difficulty, 3 time of flight, 4 horizontal displacement.
 `period` is `2017-2024`, or `2025-` while the rule is in use. Each mark has its own: `database/rules/record_periods.csv`.
+
+### `site/data/country_medals.json`
+
+Senior medals of each European federation. A result counts for the country the athlete represented on that day; a pair or a team is one medal.
+
+`countries` → country code → `{"athletes", "finals", "total": {"gold", "silver", "bronze"}, "medals", "best"}`
+
+- `medals`: discipline (`TRA`, `SYN`, `DMT`, `TUM`, or `TEAM` for every team event) → `Women`, `Men` or `Mixed` → `{"gold", "silver", "bronze"}`.
+  A discipline or a gender without medals is left out.
+- `best`: the athletes with most medals for this country (`athletes_shown` of `database/rules/country_medals.json`):
+  `{"wg_id", "name", "gender", "born", "has_page", "disciplines", "finals", "gold", "silver", "bronze"}`. `has_page` is false when the athlete
+  represents a country outside Europe today and is not on the site.
+
+### `site/data/represented.json`
+
+`athletes` → `wg_id` → `[{"competition_id", "category", "country"}]`: only the results in which the athlete represented another country than today.
+`competition_id` is only valid for the site built with it: it is the same as `data-competition` in the results of the athlete page.
 
 ### `site/data/photos.json`
 
