@@ -80,6 +80,11 @@ def test_season_in_numbers(athletes):
     assert season['best_score'] == '65.90'
 
 
+def test_season_confirmed_by_the_owner(athletes):
+    season = athletes[PEDRO_FERREIRA]['season']
+    assert (season['year'], season['competitions'], season['finals'], season['best_score']) == (2026, 6, 2, '61.67')
+
+
 def test_pair_has_the_partner_of_that_day(athletes):
     partners = {item['event']: item['partner']['last'] for item in athletes[PEDRO_FERREIRA]['pairs'] if item['value'] == '3rd'}
     assert partners['World Cup 2026, Cottbus'] == 'Abreu'
