@@ -186,7 +186,7 @@ html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}{FCSS}{TCSS}{ACSS}{SCSS}</style></head><body>
 {HEADER}<main>{home}{apps}{ROAD}{STATS}{COM}{SUB}{NEWS}</main>
-<footer><div class="fin"><div><b>Trampoline Athletes' Commission</b><br>An independent project by the athletes, for the athletes.</div><div>Trampoline · Double mini-trampoline · Tumbling</div><div>Prototype · content to be confirmed</div></div></footer>
+<footer><div class="fin"><div><b>Trampoline Athletes' Commission</b><br>An independent project by the athletes, for the athletes.<br><a class="flink" href="#why">Why we built this</a></div><div>Trampoline · Double mini-trampoline · Tumbling</div><div>Prototype · content to be confirmed</div></div></footer>
 <nav class="mnav">{mob}</nav>
 <script>{JS}</script></body></html>'''
 os.makedirs(paths.WORK+'site2',exist_ok=True); open(paths.WORK+'site2/index.html','w').write(html); print('site',len(html))

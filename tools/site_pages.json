@@ -115,5 +115,10 @@
     "title": "Eras of trampoline",
     "description": "The story of trampoline from 1964 to today, era by era: the feats, the rules, the records and every European champion.",
     "standalone": true
+  },
+  "why": {
+    "title": "Why we built this",
+    "description": "Why athletes are building one place for the records, the history and the heroes of trampoline, and how you can help complete it.",
+    "standalone": true
   }
 }

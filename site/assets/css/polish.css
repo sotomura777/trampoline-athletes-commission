@@ -82,6 +82,9 @@
   .hub0 small { display: none; }
 }
 
+/* ---- footer: the way to "Why we built this" */
+.flink { display: inline-block; padding: 8px 0; color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
 /* ---- movement */
 .btn { transition: transform 0.35s cubic-bezier(0.3, 1.9, 0.5, 1), background 0.2s, box-shadow 0.2s; }
 .btn:active { transform: translateY(3px) scale(0.97); transition-duration: 0.08s; }
