@@ -1,4 +1,5 @@
 {
   "lowest_difficulty": {"TRA": 10},
+  "marks": ["execution", "time_of_flight", "horizontal_displacement"],
   "decided": "A much easier routine is not a record of execution, flight or displacement (owner, 22 December 2026, for the eras, the national records and the record book). Personal bests count every routine."
 }

@@ -66,3 +66,12 @@ def test_every_holder_of_the_world_has_a_page(book, database):
     pages = {row[0] for row in database.execute('SELECT DISTINCT wg_id FROM results')}
     holders = {holder['wg_id'] for one in book['world'] for best in one['marks'].values() for holder in best['holders']}
     assert holders - {None} <= pages
+
+
+def test_the_europeans_count_every_phase(book):
+    """Vasco Peso, champion in Portimão, did his 13.1 in the final.
+    The 17.9 of Luba Golovina in 2022 came from a much easier routine."""
+    best = line(book['europe'], discipline='TUM', gender='Men', year=2026)['difficulty']
+    assert (best['value'], best['holders'][0]['name']) == (13.1, 'Vasco Peso')
+    assert line(book['europe'], discipline='TRA', gender='Women', year=2022, compulsory=None)['execution']['value'] == 16.6
+    assert {one['year'] for one in book['europe'] if one['discipline'] == 'TRA'} == {2012, 2014, 2016, 2018, 2021, 2022, 2024, 2026}

@@ -2,6 +2,7 @@
 
 Writes site/data/bests/<wg_id>.json and site/data/national_records/<country>.json. Each mark is divided only by the changes of the code that
 affect it, and the compulsory routine of trampoline has bests of its own (decided by the owner on 22 December 2026).
+National records of execution, flight and displacement leave out much easier routines (`full_routine.json`), personal bests do not.
 Competitions that are not major count here, and so do team finals, always with the name of the competition.
 """
 import re
@@ -30,12 +31,17 @@ def performances(db):
     return db.execute('SELECT * FROM performances ORDER BY date, rowid').fetchall()
 
 
-def best_marks(rows, owner):
-    """{(owner, discipline, gender, mark, compulsory, period): row with the highest value}. owner: the column of whom the best is."""
+def reached(row, mark):
+    return row[mark] is not None
+
+
+def best_marks(rows, owner, counts=reached):
+    """{(owner, discipline, gender, mark, compulsory, period): row with the highest value}. owner: the column of whom the best is.
+    counts(row, mark): whether that mark of that routine can be the best."""
     best = {}
     for row in rows:
         for mark in MARKS:
-            if row[mark] is None:
+            if not counts(row, mark):
                 continue
             period = period_of(row['discipline'], row['gender'], mark, row['year'], bool(row['compulsory']))
             key = row[owner], row['discipline'], row['gender'], mark, row['compulsory'], period
@@ -68,7 +74,7 @@ def countries(rows, db):
     names = {row['wg_id']: common.display_name(row) for row in db.execute('SELECT * FROM athletes')}
     pages = common.athletes_with_page(db)
     found = defaultdict(list)
-    for key, row in best_marks(rows, 'country').items():
+    for key, row in best_marks(rows, 'country', common.can_be_a_record).items():
         athlete = {'gender': key[2], 'wg_id': row['wg_id'] if row['wg_id'] in pages else None, 'name': names[row['wg_id']]}
         found[key[0]].append(entry(key, row) | athlete)
     return {country: sorted(records, key=lambda record: (*order(record), record['gender'])) for country, records in sorted(found.items())}

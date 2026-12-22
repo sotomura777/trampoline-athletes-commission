@@ -64,7 +64,7 @@ def best_mark(rows, mark, discipline, gender, people):
     """The highest mark under the rules in use, and who has it: the first to reach it comes first."""
     latest = max(row['year'] for row in rows)
     rules = period_of(discipline, gender, mark, latest)
-    measured = [row for row in rows if row[mark] is not None and (row['discipline'], row['gender']) == (discipline, gender)
+    measured = [row for row in rows if common.can_be_a_record(row, mark) and (row['discipline'], row['gender']) == (discipline, gender)
                 and period_of(discipline, gender, mark, row['year']) == rules]
     value = max(row[mark] for row in measured)
     holders = {}
@@ -76,11 +76,10 @@ def best_mark(rows, mark, discipline, gender, people):
 
 
 def european_routines(db):
-    """Senior routines that are not the old compulsory one nor a much easier one."""
-    lowest = common.rule_json('full_routine.json')['lowest_difficulty']
+    """Senior routines that are not the old compulsory one."""
     europe = common.european_federations()
     return [dict(row) for row in performances(db)
-            if row['country'] in europe and not row['compulsory'] and (row['difficulty'] or 0) >= lowest.get(row['discipline'], 0)]
+            if row['country'] in europe and not row['compulsory']]
 
 
 def reference_athletes(discipline, how_many):
@@ -115,5 +114,5 @@ def build():
             'athletes': reference_athletes(discipline, rules['athletes_shown_per_gender']),
         }
     db.close()
-    content['lowest_difficulty'] = common.rule_json('full_routine.json')['lowest_difficulty']
+    content['lowest_difficulty'] = common.FULL_ROUTINE['lowest_difficulty']
     return common.write_site_data('apparatus.json', content)
