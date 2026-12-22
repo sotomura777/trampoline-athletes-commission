@@ -189,6 +189,8 @@ The small file has:
 ### `site/data/world_ranking.json`
 
 The power ranking of every federation. Written by `stats/power_ranking.py`, read by the ranking page.
+The points are the ones that count: `best_results_that_count` of `database/rules/power_ranking.json` says how many World Cups and continental
+results enter the total of a season.
 
 `seasons` → year → event (`Men Individual`...) → `athletes`: the first ten, `{"wg_ids", "name", "country", "points"}` (a pair has two
 `wg_ids`), and `countries`: the first ten, `{"country", "points"}`, with the points of all their athletes.

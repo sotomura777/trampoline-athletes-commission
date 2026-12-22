@@ -99,9 +99,9 @@ _PR=read_rules.rule_json('power_ranking.json')
 PR_YEAR=_PR['season']
 PR_YEARS=_PR['seasons_shown']   # results by event with semifinals are reliable from 2022
 # base value of each competition. Olympic discipline (individual trampoline) and the others have their own ladder.
-PR_BASE_OLY=_PR['value_of_competition']['olympic_event']
-PR_BASE_NON=_PR['value_of_competition']['other_events']
-PR_EURO_CHAMPION=_PR['european_champion_olympic_event']      # above gold at an Olympic-qualifying World Cup
+def _worth(ladder,code):
+    value,winner=_PR['value_of_competition'][ladder].get(code),_PR['value_for_the_winner'][ladder].get(code)
+    return '—' if value is None else f'{value} · winner {winner}' if winner else str(value)
 PR_LEVELS=[(r['name'],r['code']) for r in read_rules.rule_rows('competition_names.csv')]
 def _pct(place): return power_ranking.percent(place)
 def power_rows(year=None):
@@ -111,6 +111,9 @@ PR_TABS=[('tra','Trampoline','Individual · Olympic event',[('Women','Women Indi
          ('syn','Synchronised','Pairs',[('Women','Women Synchro'),('Men','Men Synchro'),('Mixed','Mixed Synchro')]),
          ('dmt','Double mini','',[('Women','Women Double-Mini'),('Men','Men Double-Mini')]),
          ('tum','Tumbling','',[('Women','Women Tumbling'),('Men','Men Tumbling')])]
+COUNTED=('What counts in a season: the World Championships, the Olympic Games and the World Games, always; the best %d World Cups; '
+         'and the best continental result (continental championships or European, Asian and Pan American Games). Competing more often is not an advantage by itself.'
+         %next(r['best'] for r in _PR['best_results_that_count'] if 'WC' in r['competitions']))
 def power(wrap,phero,NOTE,flag,lead_spring,lead_track,known):
     R=power_rows()
     def nm(ids,names):
@@ -128,12 +131,12 @@ def power(wrap,phero,NOTE,flag,lead_spring,lead_track,known):
     panels='<div id="hmpk"></div>'
     pl=[1,2,3,4,5,6,7,8,9,16,24,25,30]
     pt=('<table class="hm-tb"><thead><tr><th>Competition</th><th>Individual trampoline</th><th>Synchronised, double mini, tumbling</th></tr></thead><tbody>'
-        +''.join(f'<tr><td>{n}</td><td>{("%d"%PR_BASE_OLY[k]+(" · champion %d"%PR_EURO_CHAMPION if k=="E" else "")) if k in PR_BASE_OLY else "—"}</td><td>{PR_BASE_NON.get(k,"—")}</td></tr>' for n,k in PR_LEVELS)+'</tbody></table>'
+        +''.join(f'<tr><td>{n}</td><td>{_worth("olympic_event",k)}</td><td>{_worth("other_events",k)}</td></tr>' for n,k in PR_LEVELS)+'</tbody></table>'
         '<table class="hm-tb"><thead><tr><th>Place</th>'+''.join(f'<th>{p}</th>' for p in pl)+'</tr></thead><tbody><tr><td>% of the value</td>'+''.join(f'<td>{_pct(p):g}</td>' for p in pl)+'</tr></tbody></table>')
     how=('<section class="block"><div class="sh"><div><div class="kick">How it is counted</div><h2 style="margin-top:8px">Points for every place</h2></div></div>'
          '<p class="hm-src">Each competition has a value and each place takes a share of it: finalists first to eighth, then a step down for semifinalists (9th to 24th) and another for places 25 to 30. '
-         'Everything an athlete did in the season is added up. Individual events only; in synchronised a pair is ranked as a pair. The country ranking adds up the points of all the athletes of each federation in that event. An athlete who earned the next phase but was left out by the limit per country takes the points of the last place of that phase.</p>'+pt+'</section>')
-    PAGE=wrap('pk',False,phero('hpk','Power ranking','Who had the best season','Every final, semifinal and place of the season, weighed by how much each competition matters.'),
+         +COUNTED+' Winning is worth more: the champion takes the value of the winner, in the table below. Individual events only; in synchronised a pair is ranked as a pair. The country ranking adds up the points of all the athletes of each federation in that event. An athlete who earned the next phase but was left out by the limit per country takes the points of the last place of that phase.</p>'+pt+'</section>')
+    PAGE=wrap('pk',False,phero('hpk','Power ranking','Who had the best season','The best results of the season, weighed by how much each competition matters.'),
               'Season by season','Power ranking','',tabs+panels+how+NOTE('Every federation of the world. Results from the official World Gymnastics event pages and, where they have none, from the result books; points and values set by the commission and open to tuning. The African Championships of 2022 are still missing. The South American, Central American and Pacific Rim competitions give no points.'))
     def top1(cat):
         r=R.get(cat,[]); 

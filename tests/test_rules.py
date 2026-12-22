@@ -14,8 +14,16 @@ def test_importance_of_competitions_in_the_power_ranking():
 
 def test_european_champion_is_above_an_olympic_qualifying_world_cup():
     rules = rule_json('power_ranking.json')
-    olympic_event = rules['value_of_competition']['olympic_event']
-    assert olympic_event['OQ'] < rules['european_champion_olympic_event'] < olympic_event['W']
+    winner = rules['value_for_the_winner']['olympic_event']
+    assert winner['OQ'] < winner['E'] < winner['W'] < winner['OG']
+
+
+def test_winning_is_worth_more_and_keeps_the_order_of_the_competitions():
+    rules = rule_json('power_ranking.json')
+    for ladder, values in rules['value_of_competition'].items():
+        winner = rules['value_for_the_winner'][ladder]
+        assert all(winner[code] > values[code] for code in winner)
+        assert winner['WC'] < values['G'] and winner['E'] < values['W'] * rules['percent_by_final_place'][1] / 100
 
 
 def test_every_competition_of_the_power_ranking_has_a_name():
