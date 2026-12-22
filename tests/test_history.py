@@ -16,7 +16,7 @@ def world_titles(db, wg_id):
 
 
 def test_every_source_line_is_in_the_database(db):
-    assert value(db, 'SELECT COUNT(*) FROM history_places') == 1660 + 264 + 366 + 504 + 33 + 35   # the junior teams of 2024 are left out
+    assert value(db, 'SELECT COUNT(*) FROM history_places') == 1745 + 264 + 366 + 504 + 33 + 35   # the junior teams of 2024 are left out
 
 
 def test_a_pair_is_one_row_per_athlete(db):
@@ -47,7 +47,7 @@ def test_places_agree_with_the_official_results(db):
         FROM history_members m JOIN history_places p USING(place_id) JOIN history_competitions c USING(history_id)
         JOIN competitions k ON k.family = c.family AND k.year = c.year AND k.level = 'senior'
         JOIN results r ON r.competition_id = k.competition_id AND r.wg_id = m.wg_id AND r.discipline = p.discipline AND r.is_team = 0
-        WHERE p.kind <> 'team' AND r.rank_final IS NOT p.rank''').fetchall()
+        WHERE p.kind <> 'team' AND p.status <> 'disputed' AND r.rank_final IS NOT p.rank''').fetchall()
     assert different == []
 
 
@@ -97,9 +97,28 @@ def test_second_and_third_of_a_world_cup_final_have_world_cup_medals(db):
 
 def test_a_disputed_place_is_not_in_the_results(db):
     disputed = "SELECT m.name FROM history_members m JOIN history_places USING(place_id) WHERE status = 'disputed'"
-    assert [name for name, in db.execute(disputed)] == ['Malgorzata Poplawska', 'Muriel Boudsocq',
-                                                        'Daisuke Nakata', 'Yosuke Kataoka', 'Nuno Lico', 'Joao Marques', 'Markus Kubicka']
+    assert sorted(name for name, in db.execute(disputed)) == [
+        'Charlene van der Merwe', 'Daisuke Nakata', 'Joao Marques', 'Linda Dinkelmann', 'Malgorzata Poplawska', 'Markus Kubicka',
+        'Muriel Boudsocq', 'Nuno Lico', 'Yosuke Kataoka']
     assert value(db, "SELECT COUNT(*) FROM results WHERE status = 'disputed'") == 0
+    joao_marques, nuno_merino = 13367, 22585   # Odense 2001: the sheet and the published list name different pairs in 5th
+    for wg_id in (joao_marques, nuno_merino):
+        assert value(db, """SELECT COUNT(*) FROM results JOIN competitions USING(competition_id) WHERE wg_id = ? AND year = 2001
+            AND family = 'World Championships' AND category = 'Men Synchro' AND rank_final IS NOT NULL""", wg_id) == 0
+
+
+def test_the_bronze_of_women_tumbling_in_1966_is_canadian(db):
+    """Sheet of Lafayette 1966, read in the second round of the research."""
+    found = db.execute("""SELECT m.name, p.country FROM history_members m JOIN history_places p USING(place_id)
+        JOIN history_competitions c USING(history_id)
+        WHERE c.year = 1966 AND p.discipline = 'TUM' AND p.gender = 'Women' AND p.rank = 3""").fetchall()
+    assert found == [('Susan McDonnell', 'CAN')]
+
+
+def test_a_part_of_a_list_gives_no_place_of_its_own(db):
+    """Only ten of the 49 men of the tumbling of 1999 are in the sheet: no place of the qualification is worked out from them."""
+    assert value(db, """SELECT COUNT(rank_qualif) FROM results JOIN competitions USING(competition_id)
+        WHERE year = 1999 AND family = 'World Championships' AND category = 'Men Tumbling'""") == 0
 
 
 def team_places(db, wg_id, competition, category):
