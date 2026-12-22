@@ -127,8 +127,8 @@ st.forEach((s,i)=>s.onclick=()=>go(i,true));window._rd=()=>go(0,false)})();
 /* stats: spring between two views */
 (function(){const sp=document.querySelector('.s2'),kn=sp.querySelector('.sknob'),coil=sp.querySelector('#coil'),coilB=sp.querySelector('#coilB'),hk=sp.querySelector('#hk'),labs=[...sp.querySelectorAll('.sph span')];let sx=0,cur=0;
 function snaps(){const w=sp.clientWidth-60;return [.38,.86].map(f=>30+w*f)}
-function draw(x){const w=sp.clientWidth-60,X=(x-30)/w*1000,n=13,a0=60,a1=X-40,st=(a1-a0)/n;let back='',front='';const rx=Math.max(3,st*.5);for(let i=0;i<=n;i++){const c=a0+st*i;back+=`M${c-rx} 40 A${rx} 24 0 0 1 ${c+rx} 40 `;front+=`M${c+rx} 40 A${rx} 24 0 0 1 ${c-rx} 40 `}
-coil.setAttribute('d',front);coilB.setAttribute('d',back);hk.setAttribute('d',`M22 40 H${a0-rx} M${a1+rx} 40 H${X}`);kn.style.left=x+'px';const s=snaps();labs.forEach((l,i)=>l.style.left=s[i]+'px')}
+function draw(x){const w=sp.clientWidth-60,X=(x-30)/w*1000,n=Math.max(11,Math.round(w/28)),a0=52,a1=X-34,st=(a1-a0)/n;let back='',front='';for(let i=0;i<n;i++){const c=a0+st*(i+.2),e=c+st*.6;front+=`M${c} 60L${e} 20`;if(i<n-1)back+=`M${e} 20L${c+st} 60`}
+coil.setAttribute('d',front);sp.querySelector('#coilE').setAttribute('d',front);coilB.setAttribute('d',back);hk.setAttribute('d',`M22 40H${a0} M${a1} 40H${X}`);kn.style.left=x+'px';const s=snaps();labs.forEach((l,i)=>l.style.left=s[i]+'px')}
 function set(i){cur=i;const tx=snaps()[i],x0=sx,t0=performance.now();labs.forEach((l,j)=>l.classList.toggle('on',j===i));const k=labs[i].dataset.t;document.querySelectorAll('#v-stats .chart').forEach(c=>c.classList.toggle('on',c.id==='t-'+k));
 (function f(t){const q=Math.min(1,(t-t0)/600),e=RM?1:1-Math.pow(1-q,3)*Math.cos(q*9);sx=x0+(tx-x0)*e;draw(sx);if(q<1)requestAnimationFrame(f);else{sx=tx;draw(sx)}})(t0)}
 let drag=false;kn.addEventListener('pointerdown',e=>{drag=true;kn.setPointerCapture(e.pointerId)});

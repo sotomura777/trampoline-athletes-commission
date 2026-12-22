@@ -8,23 +8,10 @@ FIG='''<svg class="sx-fig" viewBox="0 0 200 520" aria-hidden="true"><g fill="cur
 <path d="M80 104Q60 86 54 40Q52 18 60 10Q70 14 70 40Q74 76 94 96Z"/><path d="M120 104Q140 86 146 40Q148 18 140 10Q130 14 130 40Q126 76 106 96Z"/>
 <path d="M78 280L100 280L98 390Q97 450 94 500L74 500Q72 446 74 390Z"/><path d="M100 280L122 280L126 390Q128 446 126 500L106 500Q103 450 102 390Z"/>
 <path d="M70 498L96 498L98 512L62 512Z"/><path d="M104 498L130 498L138 512L102 512Z"/></g></svg>'''
-_SV='<svg class="sx-stage" viewBox="0 0 800 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><ellipse cx="400" cy="140" rx="380" ry="9" fill="rgba(0,10,50,.35)"/>'
-_spr=lambda x:f'<path d="M{x} 34h6l2 -5 4 10 4 -10 4 10 4 -10 2 5h6"/>'
-# trampoline from the front: frame, springs, bed with red markings, blue pads
-TRA=_SV+'''<g stroke="url(#sxst)" stroke-width="8" stroke-linecap="round" fill="none"><path d="M70 40V132M730 40V132M40 134H130M670 134H760M70 96H730"/></g>
-<path d="M150 34H650" stroke="url(#sxmesh)" stroke-width="14"/><path d="M330 27V41M470 27V41" stroke="#e60046" stroke-width="3"/>
-<g stroke="#c9cfdf" stroke-width="2.4" fill="none">'''+''.join(_spr(x) for x in (92,112,650,670))+'''</g>
-<rect x="56" y="22" width="96" height="16" rx="5" fill="#1f4fd8"/><rect x="648" y="22" width="96" height="16" rx="5" fill="#1f4fd8"/></svg>'''
-# double mini from the side: mount ramp + flat bed, side pad, legs, OPEN end, landing mat with white zone
-DMT=_SV+'''<g stroke="url(#sxst)" stroke-width="7" stroke-linecap="round" fill="none"><path d="M196 84L318 44H520M214 82V132M330 46V132M508 46V132M190 134H240M306 134H356M484 134H534M214 108H508"/></g>
-<path d="M204 76L320 37H514" stroke="url(#sxmesh)" stroke-width="11" fill="none" stroke-linejoin="round"/><path d="M392 31V43M440 31V43" stroke="#e60046" stroke-width="3"/>
-<path d="M200 90L320 51H516" stroke="#1f4fd8" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="540" y="104" width="240" height="32" rx="5" fill="#1f4fd8"/><rect x="590" y="104" width="120" height="7" fill="#fff"/><rect x="540" y="118" width="240" height="2" fill="rgba(0,15,60,.35)"/></svg>'''
-# tumbling track from the side: red track with white line, blue landing mat at the end
-TUM=_SV+'''<rect x="30" y="34" width="560" height="16" rx="3" fill="#d81e3a"/><rect x="30" y="34" width="560" height="3" fill="#fff"/><rect x="30" y="50" width="560" height="6" fill="#8f0f24"/>
-<g stroke="url(#sxst)" stroke-width="5" stroke-linecap="round">'''+''.join(f'<path d="M{x} 58V132"/>' for x in range(50,600,90))+'''</g><path d="M30 132H590" stroke="url(#sxst)" stroke-width="5"/>
-<rect x="596" y="20" width="184" height="36" rx="6" fill="#1f4fd8"/><rect x="596" y="36" width="184" height="2" fill="rgba(0,15,60,.35)"/><rect x="596" y="56" width="184" height="78" rx="4" fill="#173fb4"/></svg>'''
-DEFS='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="sxmesh" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#f3f5fc"/><path d="M0 0H8M0 0V8" stroke="#aab4d6" stroke-width="1.2"/></pattern><linearGradient id="sxst" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2e6f2"/><stop offset="1" stop-color="#7f88a6"/></linearGradient></defs></svg>'
+# the three apparatus are drawn by generator/art/apparatus.py
+from spring_art import SYMBOL as COIL_SYMBOL
+def stage(name,height): return f'<img class="sx-stage" src="/assets/img/apparatus/{name}.svg" width="800" height="{height}" alt="">'
+TRA=stage('trampoline',240); DMT=stage('double-mini',190); TUM=stage('tumbling',134)
 CSS='''
 .sx-pbe{flex-direction:column;gap:22px}.sx-pbe .grp.xsp{padding-top:14px;border-top:1px dashed rgba(255,255,255,.25)}
 .nrh{margin:20px 0 8px;font:800 13px 'Inter Tight';color:#000f3c}.nrh .tg{margin-right:4px}
@@ -257,4 +244,4 @@ return `<div class="axtb"><h3>National records <small>by rules</small></h3>${bod
     k='function find(q){'; assert js.count(k)==1
     medal_order=json.dumps(read_rules.rule_json('medal_order.json'))
     SD['JS']=js.replace(k,JS.replace('__MEDAL_ORDER__',medal_order).replace('__COMPULSORY__',json.dumps(compulsory_names()))+LJS+k); SD['CSS']+=CSS+LCSS
-    SD['DATA']+='</script>'+DEFS+f'<template id="sxfig">{FIG}</template><template id="sxtra">{TRA}</template><template id="sxdmt">{DMT}</template><template id="sxtum">{TUM}</template><script type="application/json" id="sxnone">{{}}'
+    SD['DATA']+='</script>'+COIL_SYMBOL+f'<template id="sxfig">{FIG}</template><template id="sxtra">{TRA}</template><template id="sxdmt">{DMT}</template><template id="sxtum">{TUM}</template><script type="application/json" id="sxnone">{{}}'
