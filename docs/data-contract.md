@@ -50,7 +50,7 @@ It sets `window.TAC_DATA`. Lists are read by position; the order is written here
 | `E` | Best marks at each Europeans, by `wg_id` | `[year, discipline, total, difficulty, execution, time of flight, horizontal displacement]` |
 | `M` | Best marks of each Europeans, by year + discipline + gender (`2016DMTM`) | `[total, difficulty, execution, time of flight, horizontal displacement]` |
 | `CN` | Country names, by code | text |
-| `EF` | Completed routines (estimate), by `wg_id` | `["y", "c" or "a" (year, cycle, all time), period, routines, completed, % completed, average of the completed (years only)]`, or `["p", period with the same rules, completed routines, average]` |
+| `EF` | Completed routines (estimate), by `wg_id`: every exercise of the qualification, semifinal and final of the major competitions since 2009 | `["y", "c" or "a" (year, cycle, all time), period, routines, completed, % completed, average of the completed (years only)]`, or `["p", period with the same rules, completed routines, average]` |
 | `WS` | World Cup series titles, by `wg_id` | `[season, category]`, and `1` at the end when only one source gives it |
 | `QT` | Times left out by the limit per country, by `wg_id` | `[year, competition, category, phase missed, place]` |
 | `RF` | Last five individual competitions, by `wg_id` | `[date, competition, city, place, phase, score]` |

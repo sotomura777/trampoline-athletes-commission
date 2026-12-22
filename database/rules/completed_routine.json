@@ -1,7 +1,10 @@
 {
+  "first_year": 2009,
+  "elements_of_a_full_routine": 10,
   "time_of_flight_of_a_full_routine_above": 10,
   "share_of_median_time_of_flight": 0.85,
   "horizontal_displacement_above": 8.0,
   "share_of_median_score": 0.88,
+  "share_of_median_score_in_qualification": 0.80,
   "special_first_routine_until": 2021
 }
