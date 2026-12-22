@@ -67,9 +67,10 @@ def check_page(name, text, allowed_hosts):
 
 
 def check_contract(names, contract):
-    """A folder with one file per athlete has one entry, with <wg_id> in place of the number."""
+    """A folder with one file per athlete or competition has one entry, with <wg_id> or <event_id> in place of the number."""
     for name in sorted({re.sub(r'/\d+\.json$', '/<wg_id>.json', name) for name in names}):
-        if name.startswith('site/data/') and f'`{name}`' not in contract:
+        accepted = {f'`{name}`', f"`{name.replace('<wg_id>', '<event_id>')}`"}
+        if name.startswith('site/data/') and not any(entry in contract for entry in accepted):
             yield f'{name}: has no entry in {CONTRACT}.'
 
 

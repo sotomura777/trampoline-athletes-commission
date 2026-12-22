@@ -1,0 +1,12 @@
+{
+  "about": "Form index of the competition preview, approved by the owner on 20/12/2026: average World Cup points of the last five places.",
+  "competitions": 5,
+  "window_months": 12,
+  "points": {"1": 60, "2": 55, "3": 50, "4": 44, "5": 38, "6": 32, "7": 28, "8": 25},
+  "points_from_9th": "31 minus the place, until the 30th",
+  "favourites": 5,
+  "finalists": 8,
+  "finalists_per_country": {"individual": 2, "pair": 1},
+  "duels": 2,
+  "duel_meetings": 2
+}

@@ -17,6 +17,7 @@ Changing a shape means changing this page, the writer, the reader and the test i
 |---|---|---|
 | `site/data/athletes.js` | `generator/build_site.py`, through `tools/split_site.py` | `site/assets/js/site.js` |
 | `site/data/share_cards.json`, `site/data/share_cards/<wg_id>.json` | `stats/share_cards.py` | `site/assets/js/share-cards/window.js` |
+| `site/data/previews/<event_id>.json` | `stats/competition_preview.py` | no page yet: the preview page and the posts of the commission |
 | `site/data/photos.json` | `tools/photos/build.py` | `site/assets/js/photos.js`, `site/assets/js/eras/people.js` |
 
 ### `site/data/athletes.js` (to be retired)
@@ -109,3 +110,28 @@ What the bests cover: scores from every semifinal, final and (trampoline, since 
 time of flight only from qualifications of the World Championships and European Championships. Double mini and tumbling components
 come only from the European Championships. The simple first routine used until 2021 is left out.
 "National best" is the highest value of that federation in these results, in one era of the rules.
+
+### `site/data/previews/<event_id>.json`
+
+One file per competition with an official list of names. All federations are in it, not only the European ones.
+Form and duels use only the 12 months before the first day; `result` is the only part that comes from the competition.
+
+| Key | What it is |
+| --- | --- |
+| `updated`, `coverage`, `estimated`, `source` | day the list was read, what the file covers, `false`, and `title` and `url` of the official list |
+| `event` | `event_id`, `title`, `city`, `host` (country code), `start` (first day) |
+| `changes` | who came in or went out between two versions: `seen_on`, `change` (`in`, `out`), `wg_id`, `country`, `name`, `discipline`, `gender` |
+| `events` | one block per `discipline` (TRA, SYN, TUM, DMT) and `gender` (Women, Men, Mixed) |
+
+In each block of `events`:
+
+- `entries`: best form first. `wg_ids` (two in synchronised), `name`, `country`, `group` and `start` (qualification group and place in it,
+  `null` when not known), `form`, `best_score` (individual trampoline only), `last_places` (`event_id`, `city`, `start`, `place`).
+- `favourites`: up to 5. `expected_final`: `wg_ids` of the best 8 forms with the limit per country of a final.
+- `duels`: `sides` and `names` (two), `compared` (up to 3: `label` and the two `values`), `text`, `source_event_ids`.
+- `storylines`: `kind` (`group`, `streak`, `last_winner`, `return`, `home`). Favourites and storylines have `text`, `wg_ids`, `source_event_ids`.
+- `groups`: `group` and `order`, the `wg_ids` in starting order. Empty when the starting order was not read.
+- `result`: `null` before the competition. Then `finalists` (`place`, `wg_ids`, `name`, `country`, `score`), `expected_finalists` and
+  `expected_who_made_it`.
+
+`form` is the average of the World Cup points of the last five places (`database/rules/form.json`). A competition missing counts zero.
