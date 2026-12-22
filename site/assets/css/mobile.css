@@ -185,3 +185,8 @@
   .poll { padding: 18px 14px; min-width: 0; }
   .lead .opts { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* the years under the number of senior seasons, instead of cut in two lines beside it */
+@media (max-width: 600px) {
+  .sx-car [data-seasons] i { display: block; margin: 3px 0 0; white-space: nowrap; }
+}

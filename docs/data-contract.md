@@ -30,6 +30,7 @@ Changing a shape means changing this page, the writer, the reader and the test i
 | `site/data/record_book.json` | `stats/record_book.py` | `site/assets/js/record-book.js` (`/records`) |
 | `site/data/represented.json` | `stats/country_medals.py` | `site/assets/js/result-notes.js` (`/athlete`) |
 | `site/data/one_source.json` | `stats/one_source.py` | `site/assets/js/result-notes.js` (`/athlete`) |
+| `site/data/senior_seasons.json` | `stats/senior_seasons.py` | `site/assets/js/seasons.js` (`/athlete`) |
 | `site/data/feats.json` | `stats/feats.py` | `site/assets/js/feats.js` (`/feats`) |
 | `site/data/vision.json` | `stats/vision.py` | `tools/vision_pages.py`, when the site is built (`/vision/in-writing`) |
 | `site/data/open_questions.json` | `stats/open_questions.py` | `site/assets/js/questions.js` (`/questions`) and `worker/answers.js` |
@@ -90,6 +91,12 @@ A former country with a name in `database/rules/represented_country.csv` (`URS`)
 `athletes` → `wg_id` → `[{"competition_id", "category"}]`: results from before the official service that only one source gives, shown with a warning.
 Only European federations; the files of `world_athletes/` say it in each result.
 `competition_id` as in `represented.json`.
+
+### `site/data/senior_seasons.json`
+
+`coverage`, `estimated` and `athletes` → `wg_id` → `{"seasons", "first", "last"}`: how many years have at least one major senior competition,
+and the first and the last of them. The years between without one are not in `seasons`. Athletes of the whole world; who is not in the file has none.
+What does not count: `database/rules/senior_seasons.json`.
 
 ### `site/data/photos.json`
 

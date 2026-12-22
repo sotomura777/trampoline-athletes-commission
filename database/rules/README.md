@@ -29,6 +29,7 @@ Changing a rule is editing one of these files and running `python3 generator/bui
 | `european_federations.csv` | Federations whose athletes are shown |
 | `history_names.csv` | Which athlete is behind another spelling of a name in the old lists, read one by one |
 | `retired.json` | Years without a senior competition after which an athlete counts as retired |
+| `senior_seasons.json` | What does not make a senior season: only the years with a major senior competition count |
 | `same_athlete.csv` | Athletes with two official profiles: the results of the second one go to the main one |
 | `former_countries.csv` | Countries that took the place of a former one (URS, GDR, YUG...), to find an athlete in the register. With one country after it (FRG), a result counts for that one |
 | `represented_country.csv` | For which country a result counts when the official results print other initials (neutral athletes, RGF), and the former countries with a line of their own (URS) |
