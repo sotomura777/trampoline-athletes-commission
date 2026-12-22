@@ -242,7 +242,7 @@ const ERAS = [
         records: [
           ['Best score', '57.635', 'Yana Pavlova, 2017', '62.945', 'Ivan Litvinovich, 2021'],
           ['Highest difficulty', '15.4', 'Yana Pavlova, 2018', '18.2', 'Andrey Yudin, 2018, and Ivan Litvinovich, 2021'],
-          ['Closest to the cross', '9.9', 'Anna Kornetskaya, 2021, and Luba Golovina, 2021', '9.9', 'Allan Morante, 2018'],
+          ['Closest to the cross', '9.9', 'Anna Kornetskaia, 2021, and Luba Golovina, 2021', '9.9', 'Allan Morante, 2018'],
         ],
       },
     ],
