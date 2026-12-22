@@ -126,6 +126,9 @@ These were decided by the owner. Do not change them without asking him.
 - Reaching a final also counts as a semifinal when the format had one.
 - For now only athletes of European federations are shown.
 - World Gymnastics is the official source. Say "the extraction needs checking", never "to be confirmed with official sources".
+- Records and personal bests are divided only by the code changes that affect that mark (`database/rules/record_periods.csv`): time of flight
+  runs since 2011, difficulty restarts in 2025. In trampoline the compulsory routine (until 2021) has records of its own, apart from the
+  voluntary ones and divided by its difficulty elements (2 until 2016, then 4), because that changes every mark. Eras follow the same idea: an era begins only when a change of the rules affects its discipline.
 - An estimate is labelled as an estimate on the page, with the rule in one sentence. Never publish a statistic built on partial data without saying which competitions are in it.
 - Ask the owner before adding a new statistic to the site, and show him the numbers of athletes he knows first.
 

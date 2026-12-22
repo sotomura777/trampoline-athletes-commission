@@ -10,7 +10,7 @@ import {
 const DISCIPLINES = { TRA: 'trampoline', DMT: 'double mini', TUM: 'tumbling' };
 const UNCHECKED = 'Entered by the athlete';
 
-const rulesOf = (moment) => (moment.era ? `, ${moment.era} rules` : '');
+const rulesOf = (moment) => (moment.era ? `, rules ${moment.era}` : '');
 
 async function selectScreen(ctx, view) {
   const { card } = view;

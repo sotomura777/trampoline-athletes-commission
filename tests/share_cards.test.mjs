@@ -24,13 +24,13 @@ test('a place typed by the athlete is written in words of the sport', () => {
   assert.equal(choices.ownResult({ measure: 'place', value: '2', event: '' }, gabriel, data).value, '2nd');
 });
 
-test('rivals have the same gender, discipline and era', () => {
+test('rivals have the same gender, discipline and rules', () => {
   const rivals = choices.rivalsOf('68540', data);
   assert.ok(rivals.length > 10);
   assert.ok(rivals.every((rival) => rival.card.gender === 'male' && rival.id !== '68540'));
   assert.equal(new Set(rivals.map((rival) => rival.label)).size, rivals.length);
   const old = structuredClone(gabriel);
-  old.bests.TRA.era = '2017-2021';
+  old.bests.TRA.era = { score: '2017–2024', difficulty: '2013–2024', execution: '2013–2016', time_of_flight: 'before' };
   assert.deepEqual(choices.sharedMeasures(gabriel, old, data), []);
 });
 
