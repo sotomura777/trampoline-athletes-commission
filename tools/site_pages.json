@@ -1,7 +1,7 @@
 {
   "home": {
     "title": "Home",
-    "description": "The Trampoline Athletes' Commission: the voice of European trampoline, double mini-trampoline and tumbling athletes. Results, records, statistics and proposals."
+    "description": "The European Trampoline Athletes' Group: the voice of European trampoline, double mini-trampoline and tumbling athletes. Results, records and statistics."
   },
   "tra": {
     "title": "Trampoline: history, records and athletes",
@@ -54,7 +54,7 @@
   },
   "data": {
     "title": "About the data",
-    "description": "Where the statistics of the Trampoline Athletes' Commission come from, how they are checked and how to report a mistake."
+    "description": "Where the statistics of the European Trampoline Athletes' Group come from, how they are checked and how to report a mistake."
   },
   "awards": {
     "title": "Season awards",
@@ -91,14 +91,19 @@
     "title": "Trampoline live streams",
     "description": "Where to watch trampoline, double mini-trampoline and tumbling competitions live, and the replays."
   },
-  "commission": {
+  "about": {
     "title": "Who we are",
-    "description": "Who the Trampoline Athletes' Commission is and how the voice of the athletes reaches the Trampoline Committee and the Executive Committee."
+    "description": "Who the European Trampoline Athletes' Group is and how the voice of the athletes reaches the technical committee."
   },
   "news": {
     "title": "News",
-    "description": "News from the Trampoline Athletes' Commission and from trampoline, double mini-trampoline and tumbling.",
+    "description": "News from the European Trampoline Athletes' Group and from trampoline, double mini-trampoline and tumbling.",
     "hidden": true
+  },
+  "submit": {
+    "title": "Have your say",
+    "description": "Tell the European Trampoline Athletes' Group what you think about trampoline, double mini and tumbling, with or without your name.",
+    "standalone": true
   },
   "predict": {
     "title": "Trampoline predictions",

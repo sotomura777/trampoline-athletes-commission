@@ -1,0 +1,6 @@
+{
+ "first_worlds": {
+  "year": 1964, "city": "London", "athletes": 41, "countries": 12,
+  "timeline_date": "1964-03-21", "source": "database/sources/facts/history_timeline.csv"
+ }
+}

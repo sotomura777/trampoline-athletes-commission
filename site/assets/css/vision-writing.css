@@ -1,0 +1,74 @@
+/* The vision in writing (/vision/in-writing): sober, to be read, shown in a meeting or printed. Class prefix: vs. */
+body .fl-line,
+body .fl-end { display: none; }
+.vs-paper { --ink: #0a0f3c; --rule: #c9d3ee; --blue: #1f4fd8; padding: 46px 0 90px; background: #fff; color: var(--ink); }
+.vs-sheet { width: min(1120px, 100% - 44px); margin: 0 auto; }
+.vs-sheet h2 { font: 700 clamp(32px, 3.2vw, 44px)/1.02 'Barlow Condensed', sans-serif; }
+.vs-sheet h3 { font: 700 16px/1.4 'Inter Tight', sans-serif; letter-spacing: 0; color: var(--blue); }
+.vs-sheet p { max-width: 36em; margin: 6px 0 0; font-size: 17px; line-height: 1.58; text-wrap: pretty; }
+.vs-sheet p a,
+.vs-brief a,
+.vs-link { text-decoration: underline; text-decoration-color: #9db2ea; text-underline-offset: 4px; }
+.vs-link { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.vs-paper :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+.vs-brief { width: 100%; margin: 48px 0 0; border-collapse: collapse; font-size: 17px; line-height: 1.45; }
+.vs-brief th,
+.vs-brief td { padding: 16px 24px 16px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.vs-brief thead th { padding-top: 0; border-bottom: 2px solid var(--ink); color: var(--blue); font-weight: 700; }
+.vs-brief tbody th { width: 21%; font-weight: 700; }
+.vs-brief td { width: 39.5%; }
+
+.vs-position {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 34px 72px;
+  margin-top: 84px;
+  padding-top: 30px;
+  border-top: 2px solid var(--ink);
+  scroll-margin-top: 96px;
+}
+.vs-position h2 { grid-column: 1 / -1; }
+.vs-say > div + div { margin-top: 26px; }
+.vs-stand { padding: 20px 22px; background: #edf2ff; }
+.vs-stand p { font-weight: 600; }
+.vs-proof { align-self: start; }
+.vs-proof p { font-size: 16px; }
+.vs-proof p + h3 { margin-top: 22px; }
+.vs-proof .vs-from { margin-top: 14px; color: #4a5578; font-size: 14px; }
+.vs-big { display: block; margin-top: 10px; font: 700 clamp(44px, 5vw, 64px)/1 'Barlow Condensed', sans-serif; }
+
+/* two years side by side; --share is the part of the larger one */
+.vs-proof p:has(+ .vs-pair) { margin-top: 18px; font-weight: 600; }
+.vs-pair { display: grid; grid-template-columns: 3.2em minmax(0, 1fr); gap: 8px 12px; align-items: center; }
+.vs-pair { margin-top: 12px; font-size: 16px; }
+.vs-pair i { display: flex; align-items: center; gap: 10px; font-style: normal; font-weight: 600; white-space: nowrap; }
+.vs-pair i::before { content: ''; width: calc(var(--share) * 0.72); height: 22px; background: var(--blue); }
+.vs-pair .vs-old::before { background: #9db2ea; }
+
+.vs-names { margin: 14px 0 0; padding: 0; list-style: none; }
+.vs-names li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; font-size: 17px; }
+.vs-names li { border-bottom: 1px solid var(--rule); }
+#vs-difficulty { display: block; width: 100%; height: 290px; margin-top: 10px; font: 600 14px 'Inter Tight', sans-serif; }
+.vs-about { margin-top: 84px; padding-top: 30px; border-top: 2px solid var(--ink); }
+.vs-about p { margin-top: 14px; }
+
+@media (max-width: 760px) {
+  .vs-paper { padding-top: 30px; }
+  .vs-brief { margin-top: 34px; }
+  .vs-brief thead { display: none; }
+  .vs-brief tr { display: block; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+  .vs-brief tbody th,
+  .vs-brief td { display: block; width: auto; padding: 0; border: 0; }
+  .vs-brief td { margin-top: 8px; }
+  .vs-brief td::before { content: attr(data-l); display: block; color: var(--blue); font-size: 14px; font-weight: 700; }
+  .vs-position { grid-template-columns: minmax(0, 1fr); margin-top: 60px; }
+}
+@media print {
+  .top,
+  .mnav,
+  .msheet,
+  .hsvg,
+  footer { display: none !important; }
+  .vs-position { break-inside: avoid; }
+}

@@ -1,6 +1,6 @@
 """Power ranking: the points of each season, by event. Europe is shown first; the world is a second list, asked for with a button.
 
-The values are decisions of the commission: database/rules/power_ranking.json and competition_names.csv. Every place takes a share of the
+The values are decisions of the group: database/rules/power_ranking.json and competition_names.csv. Every place takes a share of the
 value of its competition, individual events only; in synchronised a pair is ranked as a pair. Only the best World Cups and the
 best continental result of the season count (`best_results_that_count`), so travelling more is not an advantage by itself. Writes
 site/data/world_ranking.json; the European lists still go inside site/data/athletes.js, through generator/prototype/site_home.py.

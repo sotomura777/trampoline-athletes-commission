@@ -1,9 +1,9 @@
-// Checks for one contribution (a correction, new data, feedback or an answer to an open question).
+// Checks for one contribution (a correction, new data, feedback, an answer to an open question or an opinion).
 // Pure functions: no database, no network.
 
 export const LIMITS = { bodyBytes: 16384, perPlacePerDay: 15, perDay: 400, keyLength: 16, wrongKeysPerDay: 20 };
 export const STATUSES = ['new', 'accepted', 'declined'];
-const KINDS = ['correction', 'new_data', 'feedback', 'answer'];
+const KINDS = ['correction', 'new_data', 'feedback', 'answer', 'opinion'];
 const LENGTHS = { message: 3000, right_value: 1000, source: 500, name: 80, email: 120, page: 200, subject: 200 };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

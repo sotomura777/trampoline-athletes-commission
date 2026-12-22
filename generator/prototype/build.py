@@ -9,6 +9,7 @@ for m in re.finditer(r'<svg role="img" aria-label="([^"]+)".*?</svg>',src,re.S):
     icons.setdefault(m.group(1),m.group(0))
 def icon(name,size=34):
     s=icons[name]
+    s=s.replace('aria-label="Commission"','aria-label="Athletes"')
     s=re.sub(r'width="\d+" height="\d+"',f'width="{size}" height="{size}"',s,1)
     return s
 def b64(p,mime): return f'data:{mime};base64,'+base64.b64encode(open(p,'rb').read()).decode()
@@ -66,7 +67,7 @@ themes=[('Visibility & media','How trampoline, double mini and tumbling reach mo
         ('Competitions','Formats, calendar and rules that make competitions fairer and better for athletes.','Results'),
         ('Athletes','Wellbeing, safety, careers and the athlete voice inside the federation.','Commission')]
 theme_html=''.join(f'''<section class="theme"><div class="th-h">{tile(ic,34,'big')}<div><div class="kick">Theme {i+1}</div><h3>{t}</h3><p>{d}</p></div></div>
-<div class="empty"><div class="trackstrip"></div><div><b>Proposals coming soon</b><span>The commission is preparing its first data-based proposals for this theme.</span></div><a class="btn ghost" href="#submit">Suggest one</a></div></section>''' for i,(t,d,ic) in enumerate(themes))
+<div class="empty"><div class="trackstrip"></div><div><b>Proposals coming soon</b><span>We are preparing our first data-based proposals for this theme.</span></div><a class="btn ghost" href="#submit">Suggest one</a></div></section>''' for i,(t,d,ic) in enumerate(themes))
 def hist(app,title,intro):
     ms=''.join(f'<li><span class="yr">Year</span><span class="dot"></span><div><b>Milestone title</b><span>Short description of the milestone, record or historic moment.</span></div></li>' for _ in range(4))
     refs=''.join(f'<div class="ref"><div class="rph">{SIL}</div><b>Reference athlete</b><span>Country · main titles</span></div>' for _ in range(4))
@@ -74,10 +75,9 @@ def hist(app,title,intro):
 <div class="hgrid"><div><div class="kick">Milestones & records</div><ul class="tl">{ms}</ul></div><div><div class="kick">Reference athletes</div><div class="refs">{refs}</div></div></div></section>'''
 HIST=hist('TRA','Trampoline','From the first frames to the Olympic Games.')+hist('DMT','Double mini-trampoline','Run-up, mount, spotting bed and landing.')+hist('TUM','Tumbling','Speed and power down the red track.')
 flow=[('Athletes','Every European trampoline, DMT and tumbling athlete can raise an idea or a concern.','Ideas'),
-      ("Athletes' Commission",'Six athletes, two per apparatus, collect the input, check it against data and turn it into proposals.','Commission'),
-      ('Trampoline Committee','The technical committee receives the proposals and discusses them with the commission.','Proposals'),
-      ('Executive Committee','The federation\'s executive committee takes the final decision.','Results')]
-flow_html=''.join(f'<div class="fstep">{tile(ic,30,"big")}<div class="fn">Step {i+1}</div><h4>{t}</h4><p>{d}</p></div>'+('<div class="farr"><svg width="54" height="20" viewBox="0 0 54 20"><path d="M2 10 H46" stroke="#e60046" stroke-width="2.5" stroke-dasharray="2 5" stroke-linecap="round"/><path d="M42 4 L50 10 L42 16" fill="none" stroke="#e60046" stroke-width="2.5" stroke-linecap="round"/></svg></div>' if i<3 else '') for i,(t,d,ic) in enumerate(flow))
+      ("Athletes' Group",'Six athletes, two per apparatus, listen, talk it through and look at the data behind it.','Commission'),
+      ('Technical Committee','We take the voice of the athletes to the technical committee for trampoline.','Proposals')]
+flow_html=''.join(f'<div class="fstep">{tile(ic,30,"big")}<div class="fn">Step {i+1}</div><h4>{t}</h4><p>{d}</p></div>'+('<div class="farr"><svg width="54" height="20" viewBox="0 0 54 20"><path d="M2 10 H46" stroke="#e60046" stroke-width="2.5" stroke-dasharray="2 5" stroke-linecap="round"/><path d="M42 4 L50 10 L42 16" fill="none" stroke="#e60046" stroke-width="2.5" stroke-linecap="round"/></svg></div>' if i<2 else '') for i,(t,d,ic) in enumerate(flow))
 CSS=css_kit+chart_css+r'''
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:'Inter Tight',system-ui,sans-serif;color:#000f3c;background:#eef2fb;-webkit-font-smoothing:antialiased}
@@ -269,11 +269,11 @@ footer b{color:#fff}
 TUMSTRIP=f'background:url({TUM}) center/cover'
 CSS=CSS.replace('DUOURL',DUO)
 html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Trampoline Athletes' Commission</title>
+<title>European Trampoline Athletes' Group</title>
 <meta name="claude:search" content="Clickable website prototype for an athletes' commission in trampoline, double mini-trampoline and tumbling. Visitors browse a home page with member cards, a themed roadmap, statistics charts, history by apparatus, how the commission works, a proposal form and news. Light, blue and red sporty design built from trampoline bed, springs and tumbling track textures.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
-<header class="top"><div class="top-in"><a class="brand" href="#home"><span class="mark">{LOGO}</span><span class="bname">Athletes' Commission<small>Trampoline · DMT · Tumbling</small></span></a>
+<header class="top"><div class="top-in"><a class="brand" href="#home"><span class="mark">{LOGO}</span><span class="bname">Athletes' Group<small>Trampoline · DMT · Tumbling</small></span></a>
 <nav class="nav">{navlinks}</nav><a class="btn red cta" href="#submit">Submit a proposal</a></div></header>
 <main>
 <div class="page" id="p-home">
@@ -313,13 +313,13 @@ html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="
 <div class="f full"><label>Your proposal</label><textarea placeholder="What should change, and why?"></textarea></div>
 <div class="f full"><label>Supporting data <i>(link or file)</i></label><input placeholder="Paste a link"><div class="drop">Drop a file here or <b style="color:#1f4fd8">browse</b></div></div></div>
 <div style="margin-top:24px;display:flex;justify-content:flex-end"><button class="btn red" type="submit">Send proposal</button></div></div>
-<div class="done">{tile('Proposals',34,'big')}<h3>Thank you!</h3><p style="color:#3b4570">Your proposal reached the commission. We review every proposal at our next meeting.</p><a class="btn navy" href="#roadmap" style="margin-top:18px">See the roadmap</a></div></form>
-<aside class="glass side"><div class="kick">What happens next</div><h4>The path of your proposal</h4><ol><li>The commission reads every proposal.</li><li>We check it against data.</li><li>Strong proposals go to the Trampoline Committee.</li><li>The Executive Committee decides.</li></ol></aside></div></div></div>
+<div class="done">{tile('Proposals',34,'big')}<h3>Thank you!</h3><p style="color:#3b4570">Your proposal reached us. We review every proposal at our next meeting.</p><a class="btn navy" href="#roadmap" style="margin-top:18px">See the roadmap</a></div></form>
+<aside class="glass side"><div class="kick">What happens next</div><h4>The path of your proposal</h4><ol><li>We read every proposal.</li><li>We check it against data.</li><li>We take it to the technical committee.</li></ol></aside></div></div></div>
 <div class="page" id="p-news"><div class="wrap"><div class="ph"><div class="kick">News</div><h1>News</h1></div>
 <a class="feat" href="#news"><div class="fimg" style="{TUMSTRIP}"></div><div class="fb">{tag('TRA')}<h2>{news[0][1]}</h2><p>{news[0][2]}</p><div class="nd2">Date · placeholder</div><span class="btn navy" style="margin-top:22px">Read more</span></div></a>
 <div class="nlist">{''.join(newsrow(n,'Date') for n in news[1:])}</div></div></div>
 </main>
-<footer><div class="fin"><div><b>Trampoline Athletes' Commission</b><br>An independent project by the athletes, for the athletes.</div><div>Trampoline · Double mini-trampoline · Tumbling</div><div>Prototype · content to be confirmed</div></div></footer>
+<footer><div class="fin"><div><b>European Trampoline Athletes' Group</b><br>An independent project by the athletes, for the athletes.</div><div>Trampoline · Double mini-trampoline · Tumbling</div><div>Prototype · content to be confirmed</div></div></footer>
 <nav class="mnav">{mobnav}</nav>
 <script>
 const R=['home','roadmap','stats','history','commission','news','submit'];

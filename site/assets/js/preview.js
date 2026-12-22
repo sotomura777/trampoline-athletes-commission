@@ -35,7 +35,7 @@ function heading() {
   link.href = source.url;
   link.rel = 'noopener';
   byId('cp-source').replaceChildren(link, `, World Gymnastics, read on ${dates(updated)}.`);
-  document.title = `${name} ${city} · Trampoline Athletes' Commission`;
+  document.title = `${name} ${city} · European Trampoline Athletes' Group`;
 }
 
 function buttons(holder, options, current, className, choose) {

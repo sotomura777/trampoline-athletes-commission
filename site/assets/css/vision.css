@@ -1,63 +1,121 @@
-/* The blog of the group (/vision and /vision/<text>). Class prefix: vs. */
-
-.vs-theme { font: 800 17px 'Barlow Condensed', sans-serif; letter-spacing: 0.04em; color: #1f4fd8; }
-
-/* ---- the newest text */
-.vs-first {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  overflow: hidden;
-  border-radius: 28px;
-  background: #0f23a0;
-  color: #fff;
+/* Our vision: the story (/vision) and one page for each theme (/vision/<theme>). Class prefix: vs.
+   The written page has a file of its own: vision-writing.css. The floating gymnast stays out: these pages have athletes of their own. */
+body .fl-line,
+body .fl-end { display: none; }
+.vs {
+  --ink: #0a0f3c;
+  --paper: #fffaf4;
+  --red: #e60046;
+  --side: clamp(22px, 6vw, 110px);
+  margin-top: -76px;
+  color: var(--ink);
+  font-size: 18px;
 }
-.vs-first svg { display: block; width: 100%; height: 100%; min-height: 440px; }
-.vs-first > div { align-self: center; padding: 56px 52px; }
-.vs-first .vs-theme { color: #9fb2ff; }
-.vs-first h2 {
-  margin: 12px 0 18px;
-  font: italic 900 60px/0.92 'Barlow Condensed', sans-serif;
+.vs h1,
+.vs h2 {
+  margin: 0;
+  font: italic 900 clamp(46px, 6.4vw, 104px)/0.88 'Barlow Condensed', sans-serif;
   text-transform: uppercase;
   text-wrap: balance;
-  color: #fff;
 }
-.vs-first p { margin: 0 0 26px; font-size: 18px; line-height: 1.55; color: #d7defc; }
+.vs h2 { font-size: clamp(42px, 5.4vw, 86px); }
+.vs p { max-width: 25em; margin: 18px 0 0; line-height: 1.5; text-wrap: pretty; }
+.vs canvas { display: block; }
+.vs :focus-visible { outline: 4px solid var(--red); outline-offset: -4px; }
+body:has(.vs-wall) .top.clear { background: rgba(15, 35, 160, 0.92); }
 
-/* ---- the others */
-.vs-list { margin: 34px 0 0; padding: 0; list-style: none; border-top: 1px solid rgba(15, 35, 160, 0.16); }
-.vs-list li { border-bottom: 1px solid rgba(15, 35, 160, 0.16); }
-.vs-list a { display: grid; grid-template-columns: 190px 1.1fr 1fr; gap: 32px; align-items: baseline; padding: 30px 0; }
-.vs-list h3 { font-size: 33px; line-height: 1.02; text-wrap: balance; }
-.vs-list p { margin: 0; font-size: 16.5px; line-height: 1.55; color: #3b4570; }
-
-/* ---- one text */
-.vs-hero a.lab { color: #9fb2ff; text-decoration: underline; text-underline-offset: 5px; }
-.vs-hero h1 { max-width: 13em; text-wrap: balance; }
-.vs-text { max-width: 720px; margin: 0 auto; padding-top: 64px; }
-.vs-text p { margin: 0 0 22px; font-size: 19px; line-height: 1.68; color: #2c3560; }
-.vs-text p:first-child { font-size: 25px; line-height: 1.45; font-weight: 500; color: #000f3c; }
-.vs-text h2 { margin: 44px 0 14px; font-size: 38px; }
-.vs-text a { font-weight: 700; color: #1f4fd8; text-decoration: underline; text-underline-offset: 3px; }
-.vs-next { display: block; max-width: 720px; margin: 56px auto 0; padding: 28px 0; border-top: 1px solid rgba(15, 35, 160, 0.16); }
-.vs-next b { display: block; margin-top: 6px; font: 800 33px/1.05 'Barlow Condensed', sans-serif; color: #000f3c; }
-
-.vs-first:focus-visible,
-.vs-list a:focus-visible,
-.vs-next:focus-visible { outline: 3px solid #1f4fd8; outline-offset: 4px; }
-@media (hover: hover) {
-  .vs-list a:hover h3,
-  .vs-next:hover b { color: #1f4fd8; }
+/* ---- a drawing that stays while its texts pass */
+.vs-tall { height: calc(var(--beats) * 100vh + 40vh); }
+.vs-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.vs-pin canvas,
+.vs-door canvas,
+.vs-wall canvas,
+.vs-air canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vs-words { transition: color 0.3s; }
+.vs-words.light { color: var(--paper); }
+.vs-beat {
+  position: absolute;
+  top: 50%;
+  left: var(--side);
+  width: min(44vw, 660px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(-50% + 46px));
+  transition: opacity 0.3s, visibility 0.3s, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+.vs-beat.past { transform: translateY(calc(-50% - 46px)); }
+.vs-beat.on { opacity: 1; visibility: visible; transform: translateY(-50%); }
+.vs-beat em { display: block; margin-bottom: 14px; font: italic 800 25px/1 'Barlow Condensed', sans-serif; }
+.vs-beat p { font-size: clamp(17px, 1.5vw, 22px); line-height: 1.42; }
+.vs-hint { font-weight: 700; }
+.vs-hint a { display: inline-block; padding: 8px 0; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
 
-@media (max-width: 900px) {
-  .vs-first { grid-template-columns: minmax(0, 1fr); }
-  .vs-first svg { height: 220px; min-height: 0; }
-  .vs-first > div { padding: 30px 24px; }
-  .vs-first h2 { font-size: 42px; }
-  .vs-list a { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 24px 0; }
-  .vs-list h3 { font-size: 29px; }
-  .vs-text { padding-top: 36px; }
-  .vs-text p { font-size: 17.5px; }
-  .vs-text p:first-child { font-size: 21px; }
-  .vs-text h2 { font-size: 32px; }
+/* ---- the doors at the end of the story */
+.vs-door { position: relative; display: block; min-height: 92vh; overflow: hidden; background: #ffc1cf; }
+.vs-door > div { position: absolute; top: 50%; left: var(--side); transform: translateY(-50%); }
+.vs-go,
+.vs-air button {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 15px 24px;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: italic 800 24px/1 'Barlow Condensed', sans-serif;
+  cursor: pointer;
 }
+.vs-door:hover .vs-go,
+.vs-writing:hover .vs-go,
+.vs-air button:hover { background: var(--red); }
+.vs .vs-more {
+  max-width: none;
+  margin: 0;
+  padding: 64px var(--side) 70px;
+  background: var(--paper);
+  font: italic 800 32px/1.1 'Barlow Condensed', sans-serif;
+}
+.vs-writing { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding: 56px var(--side); background: #fff; }
+.vs .vs-writing h2 { font-size: clamp(34px, 3.6vw, 56px); }
+.vs-writing .vs-go { flex: none; margin: 0; }
+
+/* ---- the theme "visibility" */
+.vs-wall,
+.vs-air { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; }
+.vs-wall { background: #ffc1cf; }
+.vs-wall canvas { cursor: pointer; }
+.vs-wall-say,
+.vs-air > div { position: absolute; top: 50%; left: var(--side); width: min(42vw, 660px); transform: translateY(-50%); }
+.vs-wall-say { pointer-events: none; }
+.vs-wall-say p { font-size: 22px; font-weight: 600; }
+.vs-air { background: #bfe3ff; }
+.vs-air button { min-width: 150px; background: var(--red); }
+.vs-back { display: block; padding: 60px var(--side); background: var(--ink); color: var(--paper); }
+.vs-back { font: italic 800 44px/1 'Barlow Condensed', sans-serif; }
+
+@media (max-width: 760px) {
+  .vs h1 { font-size: 52px; }
+  .vs h2 { font-size: 46px; }
+  .vs p { margin-top: 12px; }
+  .vs-beat,
+  .vs-door > div,
+  .vs-wall-say,
+  .vs-air > div { top: 92px; right: 22px; width: auto; }
+  .vs-beat { transform: translateY(30px); }
+  .vs-beat.past { transform: translateY(-30px); }
+  .vs-beat.on,
+  .vs-door > div,
+  .vs-wall-say,
+  .vs-air > div { transform: none; }
+  .vs-beat em { margin-bottom: 8px; font-size: 21px; }
+  .vs-wall-say p { font-size: 18px; }
+  .vs-writing { display: block; padding-block: 44px; }
+  .vs-writing .vs-go { margin-top: 22px; }
+  .vs-back { padding-block: 44px; font-size: 34px; }
+}
+@media (max-width: 340px) {
+  .vs h1 { font-size: 42px; }
+  .vs h2 { font-size: 40px; }
+  .vs-beat p,
+  .vs-air p { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .vs-beat { transition: none; } }

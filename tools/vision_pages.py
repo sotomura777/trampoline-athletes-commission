@@ -1,8 +1,8 @@
-"""The blog of the group: /vision, with the newest text in front, and one page per text (/vision/<slug>).
+"""Our vision: the story in front (/vision), one page for each theme (/vision/<theme>) and the same ideas in writing (/vision/in-writing).
 
-A new text is a line at the top of generator/vision/texts.json and its body in generator/vision/<slug>.html.
-Nothing goes there before the owner approves it: the opinions are the athletes', never ours.
-Called by split_site.py.
+A new theme is an entry of generator/vision/themes.json, its page in generator/vision/<slug>.html, its drawings in
+site/assets/js/vision/<slug>.js and the drawing of its door in site/assets/js/vision.js.
+Nothing goes there before the owner approves it: the opinions are the athletes', never ours. Called by split_site.py.
 """
 import html
 import json
@@ -11,57 +11,79 @@ from pathlib import Path
 import page_shell
 import seo
 
-CONTENT = Path(__file__).resolve().parent.parent / 'generator/vision'
-TEXTS = json.loads((CONTENT / 'texts.json').read_text(encoding='utf-8'))
-MOVED = ('roadmap', 'submit', 'proposals')
+ROOT = Path(__file__).resolve().parent.parent
+CONTENT = ROOT / 'generator/vision'
+THEMES = json.loads((CONTENT / 'themes.json').read_text(encoding='utf-8'))
+WRITING = {'address': 'vision/in-writing', 'title': 'Our vision, in writing',
+           'description': 'What trampoline athletes see in their sport today, what they stand for and why, with the numbers behind it.'}
+ADDRESSES = [f'vision/{theme["slug"]}' for theme in THEMES] + [WRITING['address']]
 
 
-def address_of(text):
-    return f'vision/{text["slug"]}'
+def read_data(name):
+    return json.loads((ROOT / 'site/data' / name).read_text(encoding='utf-8'))
 
 
-def addresses():
-    return [address_of(text) for text in TEXTS]
+def fill(name, values):
+    """Each {{name}} of the page takes its value; {{bed}} is left for page_shell."""
+    page = (CONTENT / f'{name}.html').read_text(encoding='utf-8')
+    for key, value in values.items():
+        page = page.replace('{{' + key + '}}', str(value))
+    return page
 
 
-def fill(template, values):
-    """Each {{name}} of the template takes its value; {{bed}} is left for page_shell."""
-    for name, value in values.items():
-        template = template.replace('{{' + name + '}}', value)
-    return template
-
-
-def words(text):
-    return {name: html.escape(text[name], quote=False) for name in ('theme', 'title', 'summary')} | {'link': '/' + address_of(text)}
-
-
-def row(text):
-    return fill('<li><a href="{{link}}"><span class="vs-theme">{{theme}}</span><h3>{{title}}</h3><p>{{summary}}</p></a></li>', words(text))
+def words_of(theme):
+    lines = [html.escape(line, quote=False) for line in theme['lines']]
+    return {'slug': theme['slug'], 'theme': html.escape(theme['theme']), 'title': '<br>'.join(lines), 'link': f'/vision/{theme["slug"]}'}
 
 
 def front_page(home):
     page = seo.PAGES['vision']
-    template = (CONTENT / 'front.html').read_text(encoding='utf-8')
-    content = fill(template, words(TEXTS[0]) | {'others': '\n'.join(map(row, TEXTS[1:]))})
-    return page_shell.assemble(home, content, page_shell.head(page['title'], page['description'], '/vision', 'vision'))
+    content = fill('front', {'doors': '\n'.join(fill('door', words_of(theme)).strip() for theme in THEMES)})
+    return page_shell.assemble(home, content, page_shell.head(page['title'], page['description'], '/vision', 'vision'), 'vision')
 
 
-def text_page(home, text, following):
-    template = (CONTENT / 'text.html').read_text(encoding='utf-8')
-    body = (CONTENT / f'{text["slug"]}.html').read_text(encoding='utf-8').strip()
-    ahead = {f'next_{name}': value for name, value in words(following).items()}
-    content = fill(template, words(text) | ahead | {'body': body})
-    return page_shell.assemble(home, content, page_shell.head(text['title'], text['summary'], '/' + address_of(text), 'vision'))
+def theme_page(home, theme):
+    head = page_shell.head(' '.join(theme['lines']).rstrip('.'), theme['description'], f'/vision/{theme["slug"]}', 'vision')
+    return page_shell.assemble(home, fill(theme['slug'], words_of(theme)), head, f'vision/{theme["slug"]}')
+
+
+def difficulty_in_words(chart):
+    """The chart of the difficulty for who cannot see it: the first and the last value between two changes of the table."""
+    years = chart['years']
+    lines = []
+    for gender in ('Men', 'Women'):
+        marks = chart[gender]
+        spans = [f'{marks[part[0]]} in {years[part[0]]} to {marks[part[-1]]} in {years[part[-1]]}' for part in chart['parts']]
+        lines.append(f'{gender}: {"; ".join(spans)}.')
+    changes = ' and in '.join(str(years[part[0]]) for part in chart['parts'][1:])
+    return f'{" ".join(lines)} The table of difficulty changed in {changes}.'
+
+
+def most_titles():
+    """Everybody who shares the record of individual world titles, women first."""
+    records = read_data('apparatus.json')['TRA']['records']
+    record = next(one for one in records if one['name'] == 'Most world titles')
+    return '\n'.join(f'<li><b>{html.escape(holder["name"])}</b><span>{record[gender]["value"]} titles</span></li>'
+                     for gender in ('Women', 'Men') for holder in record[gender]['holders'])
+
+
+def numbers():
+    data = read_data('vision.json')
+    first, latest, season = data['worlds']['first'], data['worlds']['latest'], data['season']
+    charts = read_data('sport_numbers.json')['worlds']['disciplines']['TRA']['scores']
+    return {f'first_{key}': value for key, value in first.items()} | {f'latest_{key}': value for key, value in latest.items()} | {
+        f'share_{key}': round(100 * first[key] / latest[key], 1) for key in ('athletes', 'countries')} | {
+        'season': season['year'], 'competitions': season['competitions'], 'competition_countries': season['countries'],
+        'difficulty_in_words': difficulty_in_words(next(chart for chart in charts if chart['name'] == 'difficulty')),
+        'most_titles': most_titles()}
+
+
+def written_page(home):
+    head = page_shell.head(WRITING['title'], WRITING['description'], '/' + WRITING['address'], 'vision-writing')
+    return page_shell.assemble(home, fill('in-writing', numbers()), head, 'vision/difficulty')
 
 
 def build(home):
     """Address -> finished page. home: the finished HTML of index.html."""
-    pages = {'vision': front_page(home)}
-    for place, text in enumerate(TEXTS):
-        pages[address_of(text)] = text_page(home, text, TEXTS[(place + 1) % len(TEXTS)])
-    return pages
-
-
-def redirects():
-    """The pages the blog replaced: their old addresses lead to it."""
-    return ''.join(f'/{route} /vision 301\n' for route in MOVED)
+    pages = {'vision': front_page(home), WRITING['address']: written_page(home)}
+    return pages | {f'vision/{theme["slug"]}': theme_page(home, theme) for theme in THEMES}

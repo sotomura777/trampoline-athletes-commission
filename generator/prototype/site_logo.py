@@ -12,7 +12,7 @@ def apply(h):
     n=0
     def hd(m):
         nonlocal n; n+=1
-        return '<a class="brand" href="#home" aria-label="Trampoline Athletes\' Commission · European Gymnastics"><span class="blogo">'+ids(dark(C),f'h{n}')+'</span></a>'
+        return '<a class="brand" href="#home" aria-label="European Trampoline Athletes\' Group"><span class="blogo">'+ids(dark(C),f'h{n}')+'</span></a>'
     h=re.sub(r'<a class="brand" href="#home"><span class="mark">.*?</span><span class="bname">.*?</span></a>',hd,h,flags=re.S)
     h=re.sub(r'(<div class="hub0">)<span class="mark">.*?</span>',lambda m:m.group(1)+'<span class="hsym">'+ids(SYM,'u')+'</span>',h,flags=re.S)
     h=h.replace('<footer><div class="fin"><div>','<footer><div class="fin"><div class="flogo"><span class="fa">'+ids(dark(A),'f')+'</span><span class="fd">'+ids(dark(D),'d')+'</span></div><div>',1)

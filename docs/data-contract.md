@@ -18,7 +18,7 @@ Changing a shape means changing this page, the writer, the reader and the test i
 | `site/data/athletes.js` | `generator/build_site.py`, through `tools/split_site.py` | `site/assets/js/site.js` |
 | `site/data/bests/<wg_id>.json`, `site/data/national_records/<country>.json` | `stats/personal_bests.py` | `site/assets/js/bests/` |
 | `site/data/share_cards.json`, `site/data/share_card_bests/<gender>.json`, `site/data/share_cards/<wg_id>.json` | `stats/share_cards.py` | `site/assets/js/share-cards/window.js` |
-| `site/data/previews/<event_id>.json` | `stats/competition_preview.py` | `/preview` and the posts of the commission |
+| `site/data/previews/<event_id>.json` | `stats/competition_preview.py` | `/preview` and the posts of the group |
 | `site/data/posts/<event_id>.json` | `stats/competition_posts.py` | `/preview`, "Were you there?" |
 | `site/data/country_medals.json` | `stats/country_medals.py` | `site/assets/js/country-medals.js` (`/countries`) |
 | `site/data/world/country_medals.json` | `stats/country_medals.py` | `site/assets/js/country-medals.js` (`/countries`, outside Europe) |
@@ -31,6 +31,7 @@ Changing a shape means changing this page, the writer, the reader and the test i
 | `site/data/represented.json` | `stats/country_medals.py` | `site/assets/js/result-notes.js` (`/athlete`) |
 | `site/data/one_source.json` | `stats/one_source.py` | `site/assets/js/result-notes.js` (`/athlete`) |
 | `site/data/feats.json` | `stats/feats.py` | `site/assets/js/feats.js` (`/feats`) |
+| `site/data/vision.json` | `stats/vision.py` | `tools/vision_pages.py`, when the site is built (`/vision/in-writing`) |
 | `site/data/open_questions.json` | `stats/open_questions.py` | `site/assets/js/questions.js` (`/questions`) and `worker/answers.js` |
 | `site/data/photos.json` | `tools/photos/build.py` | `site/assets/js/photos.js`, `site/assets/js/eras/people.js` |
 
@@ -321,6 +322,12 @@ How much data there is, for `/data`, written into the page when the site is buil
 `athletes_with_results`, `competitions`, `competitions_by_level` (name of the group → number), `competitions_with_totals_only`, `first_year`,
 `last_year`, `routines`, `routines_that_add_up` (the marks give the printed total), `historic_places`, `historic_places_confirmed` (official or
 in two sources) and `routines_by_kind`: `{"name", "routines", "from", "to"}`, in the order of `database/rules/about_data.json`.
+
+### `site/data/vision.json`
+
+The numbers of `/vision/in-writing`, written into the page when the site is built. Written by `stats/vision.py`: `worlds` → `first` and
+`latest`: `{"year", "city", "athletes", "countries"}` of the individual trampoline, women and men together; `season`: `{"year",
+"competitions", "countries"}`, the major senior competitions of the last season that is over.
 
 ### `site/data/open_questions.json`
 

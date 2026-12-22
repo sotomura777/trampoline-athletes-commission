@@ -24,7 +24,7 @@ AW=''.join([awc('MVP · Women','Athletes\' vote','tra','Athlete of the Year'),aw
  awc('Routine of the Year','Athletes\' vote','tum','Final · competition name',True),awc('Most Improved','By the numbers','tra','Biggest rise in score, season to season'),awc('Clutch Award','By the numbers','dmt','Biggest gain from qualification to final'),
  awc('Coach of the Year','Athletes\' vote','tra','Chosen by the athletes'),awc('Sportsmanship Award','Athletes\' vote','tum','Fair play, voted by rivals')])
 AWARDS=wrap('aw',True,phero('haw','Season awards','The best<br>of the season','Voted by the athletes or decided by the numbers. One 1st Team, one MVP, one season to remember.'),'Season awards','The All-Europe teams','Pick a season',
- bibs(['2026','2025','2024'])+TEAM+f'<div class="sh" style="margin-top:54px"><div><div class="kick">Individual awards</div><h2 style="margin-top:8px">The trophies of the season</h2></div></div><div class="awgrid">{AW}</div>'+NOTE('awards, names and criteria to be decided by the commission.'))
+ bibs(['2026','2025','2024'])+TEAM+f'<div class="sh" style="margin-top:54px"><div><div class="kick">Individual awards</div><h2 style="margin-top:8px">The trophies of the season</h2></div></div><div class="awgrid">{AW}</div>'+NOTE('awards, names and criteria still to be decided.'))
 # ---- leaders
 _FL=set(__import__('json').load(open(paths.PROTO+'flags/codes.json')))
 def flag(c): return f'<svg class="flg" aria-hidden="true"><use href="#fl-{c}"/></svg>' if c in _FL else ''
@@ -131,6 +131,6 @@ html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="
 <style>{CSS}{HCSS}{XCSS}{ACSS}</style></head><body>
 {header('-')}<div class="vsw" role="tablist" aria-label="Pages"><button class="on" data-v="aw">Awards</button><button data-v="ld">Leaders</button><button data-v="at">Athlete</button><button data-v="lv">Live</button></div>
 <main>{AWARDS}{LEAD}{ATH}{LIVE}</main>
-<footer><div class="fin"><div><b>Trampoline Athletes' Commission</b><br>An independent project by the athletes, for the athletes.</div><div>Trampoline · Double mini-trampoline · Tumbling</div><div>Prototype · content to be confirmed</div></div></footer>
+<footer><div class="fin"><div><b>European Trampoline Athletes' Group</b><br>An independent project by the athletes, for the athletes.</div><div>Trampoline · Double mini-trampoline · Tumbling</div><div>Prototype · content to be confirmed</div></div></footer>
 <script>{JS}</script></body></html>'''
 os.makedirs(paths.WORK+'awards',exist_ok=True); open(paths.WORK+'awards/index.html','w').write(html); print('awards',len(html))

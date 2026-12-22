@@ -232,7 +232,7 @@ footer b{color:#fff}
 /* DMT path */
 .dmtbox{background:#fff;border-radius:28px;padding:26px 26px 20px;box-shadow:0 18px 40px -26px rgba(0,15,60,.5)}
 .dmtsvg{width:100%;height:auto;display:block}
-.dsteps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:10px}
+.dsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
 .dstep{text-align:left;border:0;background:#eef2fb;border-radius:16px;padding:14px 16px;cursor:pointer;font:inherit;color:#000f3c;transition:background .25s,color .25s}
 .dstep b{display:block;font-family:'Barlow Condensed';font-size:22px;margin:4px 0}.dstep span{font-size:13px;color:#3b4570}
 .dstep .dn{font-family:'Barlow Condensed';font-weight:800;color:#e60046;font-size:15px}

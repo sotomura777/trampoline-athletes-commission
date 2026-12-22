@@ -40,7 +40,7 @@ def build(wrap,phero,NOTE,flag):
           '<span><b>Tell us the account and the competition and it goes on this page.</b></span><u>Tell us →</u></button>')
     body='<div class="ls-list">'+''.join(card(e) for e in evs)+'</div>'+tell
     return wrap('lv',False,phero('hlv','Live','Watch every<br>competition','Where to watch trampoline, double mini-trampoline and tumbling: the official streams and the Instagram accounts that go live from the hall.'),
-                'Where to watch','Competition by competition','',body+NOTE('Competitions from the official World Gymnastics calendar. Stream links and Instagram accounts are added by the commission as they are announced; an account is listed only after it is confirmed.'))
+                'Where to watch','Competition by competition','',body+NOTE('Competitions from the official World Gymnastics calendar. Stream links and Instagram accounts are added as they are announced; an account is listed only after it is confirmed.'))
 
 CSS=r'''
 .ls-list{display:grid;gap:14px}

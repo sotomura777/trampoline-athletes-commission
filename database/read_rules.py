@@ -1,4 +1,4 @@
-"""Reads the decisions of the commission, kept as data in database/rules/."""
+"""Reads the decisions of the group, kept as data in database/rules/."""
 import csv
 import json
 from pathlib import Path

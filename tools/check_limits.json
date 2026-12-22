@@ -16,6 +16,7 @@
   "generated": [
     "site/index.html",
     "site/404.html",
+    "site/submit.html",
     "site/why.html",
     "site/vision.html",
     "site/vision/",
@@ -33,7 +34,6 @@
     "site/data/athletes.js": 1800,
     "site/assets/css/site.css": 155,
     "site/assets/js/site.js": 100,
-    "site/assets/img/share.png": 710,
     "database/data/worldgymnastics_event_results.csv": 7000
   },
   "older_code": {

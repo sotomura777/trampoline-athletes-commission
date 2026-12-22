@@ -1,4 +1,4 @@
-// "Fix or add data": on every page, anyone can send a correction, new data or feedback to the commission.
+// "Fix or add data": on every page, anyone can send a correction, new data or feedback to the group.
 // The page of the open questions uses the same window for its answers (event 'tac:answer').
 // It is saved by worker/contributions.js. Nothing in the database changes before someone checks it.
 (() => {
@@ -60,13 +60,13 @@
         <label class="cb-thank"><input type="checkbox" name="may_thank">
           <span>If this solves it, you may thank me by name on the site.</span></label>
         <label class="cb-trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-        <p class="cb-note">Name and email are optional. Only the commission sees them, in case we need to ask you something.</p>
+        <p class="cb-note">Name and email are optional. Only we see them, in case we need to ask you something.</p>
         <p class="cb-error" role="alert" hidden></p>
-        <button class="cb-send" type="submit">Send to the commission</button>
+        <button class="cb-send" type="submit">Send it to us</button>
       </form>
       <div class="cb-done" tabindex="-1" hidden>
         <h3>Thank you!</h3>
-        <p>Your message reached the commission. We check everything before it goes into the database.</p>
+        <p>Your message reached us. We check everything before it goes into the database.</p>
         <button class="cb-again" type="button">Send another one</button>
       </div>
     </dialog>`;
@@ -166,7 +166,7 @@
       fail(offline ? 'It was not sent. Check your connection and try again: your text is still here.' : problem.message);
     } finally {
       send.disabled = false;
-      send.textContent = 'Send to the commission';
+      send.textContent = 'Send it to us';
     }
   }
 

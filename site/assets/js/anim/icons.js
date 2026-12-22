@@ -10,8 +10,8 @@ const PAGE_ICON = {
   ranking: 'powerRanking', race: 'race', preview: 'search', leaders: 'statistics', records: 'recordBook', eras: 'calendar',
   athlete: 'commission', countries: 'results', stats: 'ideas', rules: 'proposals', data: 'search',
   awards: 'results', champions: 'race', hof: 'hallOfFame', legends: 'legends',
-  votes: 'votes', guide: 'guide',
-  commission: 'commission', vision: 'guide', why: 'ideas',
+  votes: 'votes', guide: 'guide', submit: 'proposals',
+  about: 'commission', vision: 'guide', why: 'ideas',
   calendar: 'calendar', predict: 'predictions', live: 'live', news: 'ideas',
 };
 const TITLED = ['ranking', 'race', 'preview', 'leaders', 'records', 'athlete', 'countries', 'rules', 'data', 'awards', 'champions', 'hof',

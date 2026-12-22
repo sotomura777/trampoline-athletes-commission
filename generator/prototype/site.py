@@ -8,15 +8,15 @@ with contextlib.redirect_stdout(io.StringIO()):
 T=M['T']; H=T['H']; ns=H['ns']
 CSS=H['CSS']; FCSS=H['FCSS']; TCSS=T['TCSS']; ACSS=M['ACSS']; suf=H['suf']; HERO_PLAIN=H['HERO_PLAIN']; LOGO=H['LOGO']; HINT=H['HINT']; sec=H['sec']
 icon=ns['icon']; MEMBERS=ns['MEMBERS']; bhtml=ns['html']; tag=ns['tag']
-NAV=[('home','Home'),('stats','Statistics'),('tra','TRA'),('dmt','DMT'),('tum','TUM'),('commission','Commission'),('news','News')]
+NAV=[('home','Home'),('stats','Statistics'),('tra','TRA'),('dmt','DMT'),('tum','TUM'),('about','Who we are'),('news','News')]
 navl=''.join(f'<a href="#{k}" data-r="{k}">{t}</a>' for k,t in NAV)
-MOB=[('home','Home','Home'),('stats','Stats','Statistics'),('tra','Apparatus','Results'),('commission','Commission','Commission'),('news','News','Calendar')]
+MOB=[('home','Home','Home'),('stats','Stats','Statistics'),('tra','Apparatus','Results'),('about','Who we are','Commission'),('news','News','Calendar')]
 mob=''.join(f'<a href="#{k}" data-r="{k}"><span class="mi">{icon(ic,26)}</span><span>{t}</span></a>' for k,t,ic in MOB)
-HEADER=f'''<header class="top clear"><div class="top-in"><a class="brand" href="#home"><span class="mark">{LOGO}</span><span class="bname">Athletes' Commission<small>Trampoline · DMT · Tumbling</small></span></a>
-<nav class="nav">{navl}</nav><a class="btn red cta" href="#vision">Our vision</a></div></header>'''
+HEADER=f'''<header class="top clear"><div class="top-in"><a class="brand" href="#home"><span class="mark">{LOGO}</span><span class="bname">Athletes' Group<small>Trampoline · DMT · Tumbling</small></span></a>
+<nav class="nav">{navl}</nav><a class="btn red cta" href="#submit">Have your say</a></div></header>'''
 # ---- home + apparatus (fix links)
 home=H['FINAL']
-for a,b in [('href="#">Submit a proposal','href="#vision">Read our vision'),('href="#">See the roadmap','href="#why">Why we built this'),('href="#">How we work','href="#commission">How we work'),('href="#">All news','href="#news">All news'),
+for a,b in [('href="#">Have your say','href="#submit">Have your say'),('href="#">See the roadmap','href="#vision">Read our vision'),('href="#">How we work','href="#about">How we work'),('href="#">All news','href="#news">All news'),
             ('href="#trampoline"','href="#tra"'),('href="#double-mini"','href="#dmt"'),('href="#tumbling"','href="#tum"'),('class="ncard" href="#news"','class="ncard" href="#news"')]:
     home=home.replace(a,b)
 apps=''
@@ -39,7 +39,7 @@ STATS=f'''<div class="var" id="v-stats">{phero('st','Statistics','The sport<br>i
 {sport_choice()}
 <div class="chart sn-grid on" id="t-ev"></div><div class="chart sn-grid" id="t-sc"></div>
 <div class="disclaim"><i></i>Seniors, from the official result books. World Championships since 2003, Europeans since 2012, Olympic Games since 2000, World Cups and all the major competitions together since 2021. With several competitions in a year, each athlete counts once, with the best of the year, and the number of competitions changes from year to year. Red dotted lines mark a new Code of Points. When the mark of one of the best 8 is not known, that year is left out. The synchronised results of the 2018 Europeans are missing.</div></section></div></div>'''
-# ---- commission
+# ---- who we are
 import math
 SEATS=[('TRA',-120),('TRA',-60),('DMT',0),('DMT',60),('TUM',120),('TUM',180)]
 APN={'TRA':'Trampoline','DMT':'Double mini-trampoline','TUM':'Tumbling'}
@@ -48,9 +48,9 @@ places=''.join(f'<span class="place" style="transform:rotate({a+90}deg) translat
 TABLE=f"""<div class="room"><div class="rt"><div class="tbl"><span class="sec meshsoft sT"></span><span class="sec pad sD"></span><span class="sec sU"></span><span class="rim"></span>{places}
 <div class="hub"><div class="hub0"><span class="mark">{LOGO}</span><b>6 athletes</b><small>3 apparatus · 1 voice</small></div><div class="hub1"><small class="hk"></small><b class="hn">Member name</b><small class="hc">Portugal</small><span class="hl">Bio and role to be added</span></div></div></div>{seats}</div>
 <div class="rlegend"><span><i class="ctra"></i>Trampoline</span><span><i class="cdmt"></i>Double mini</span><span><i class="ctum"></i>Tumbling</span>{HINT("Pick a seat to meet the member")}</div></div>"""
-COM=f"""<div class="var" id="v-commission">{phero('cm','The Commission','Who we are and<br>how we work','Six elected athletes, two per apparatus. We are independent, and we work inside the European Gymnastics structure to bring the athlete voice to every decision.')}
+COM=f"""<div class="var" id="v-about">{phero('cm','About us','Who we are and<br>how we work','Six athletes, two per apparatus. We are an independent group, and we take the voice of the athletes to the technical committee.')}
 <div class="wrap"><section class="block" style="padding-top:50px"><div class="sh"><div><div class="kick">Who we are</div><h2 style="margin-top:8px">One round table, six athletes</h2></div></div>{TABLE}</section>
-<section class="block"><div class="sh"><div><div class="kick">The path of a proposal</div><h2 style="margin-top:8px">From an athlete's idea to a decision</h2></div></div><div class="flow">{ns['flow_html']}</div></section></div></div>"""
+<section class="block"><div class="sh"><div><div class="kick">How it works</div><h2 style="margin-top:8px">From the athletes to the technical committee</h2></div></div><div class="flow">{ns['flow_html']}</div></section></div></div>"""
 # ---- news
 a=bhtml.index('<a class="feat"'); b=bhtml.index('</main>',a); newsb=bhtml[a:b]
 newsb=newsb[:newsb.rindex('</div></div>')].replace(tag('TRA'),tag('TUM'),1)
@@ -158,17 +158,17 @@ labs.forEach((l,i)=>l.onclick=()=>set(i));window._st=()=>{sx=snaps()[cur];draw(s
 /* news filter */
 document.querySelectorAll('.chip2').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip2').forEach(x=>x.classList.toggle('on',x===c));const k=c.dataset.k;document.querySelectorAll('#v-news .nrow').forEach(r=>r.classList.toggle('hide',k!=='all'&&!r.querySelector('.tg.'+k)&&!r.querySelector('.tg.all')))});
 /* router */
-const R={home:'v-a',tra:'v-tra',dmt:'v-dmt',tum:'v-tum',stats:'v-stats',commission:'v-commission',news:'v-news',};
+const R={home:'v-a',tra:'v-tra',dmt:'v-dmt',tum:'v-tum',stats:'v-stats',about:'v-about',news:'v-news',};
 function route(){const h=(location.hash||'#home').slice(1);if(!R[h])return;document.querySelectorAll('.var').forEach(v=>v.classList.toggle('on',v.id===R[h]));document.querySelectorAll('[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===h));scrollTo(0,0);tc();if(h==='stats')_st();}
 addEventListener('hashchange',route);route();
 '''
 html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Trampoline Athletes' Commission</title>
+<title>European Trampoline Athletes' Group</title>
 <meta name="claude:search" content="Clickable website prototype for an athletes' commission in trampoline, double mini-trampoline and tumbling. A blue trampoline-bed landing that bounces, a competition floor that opens a page for each apparatus, a themed roadmap on a tumbling track, statistics charts switched with a steel spring, the commission members and how proposals travel, a proposal form and news.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}{FCSS}{TCSS}{ACSS}{SCSS}</style></head><body>
 {HEADER}<main>{home}{apps}{STATS}{COM}{NEWS}</main>
-<footer><div class="fin"><div><b>Trampoline Athletes' Commission</b><br>An independent project by the athletes, for the athletes.<br><a class="flink" href="#why">Why we built this</a></div><div>Trampoline · Double mini-trampoline · Tumbling</div><div>Prototype · content to be confirmed</div></div></footer>
+<footer><div class="fin"><div><b>European Trampoline Athletes' Group</b><br>An independent group of athletes, not an official body of any federation.<br><a class="flink" href="#why">Why we built this</a></div><div>Trampoline · Double mini-trampoline · Tumbling</div><div>Prototype · content to be confirmed</div></div></footer>
 <nav class="mnav">{mob}</nav>
 <script>{JS}</script></body></html>'''
 os.makedirs(paths.WORK+'site2',exist_ok=True); open(paths.WORK+'site2/index.html','w').write(html); print('site',len(html))

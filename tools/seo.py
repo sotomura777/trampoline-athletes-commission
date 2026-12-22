@@ -66,7 +66,7 @@ def rewrite_js(js):
 
 def head_tags():
     url, name, desc = CONFIG['site_url'], CONFIG['site_name'], PAGES['home']['description']
-    image = url + '/assets/img/share.png'
+    image = url + '/assets/img/share-group.jpg'
     org = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'SportsOrganization', '@id': url + '/#organization', 'name': name, 'url': url + '/',
          'logo': url + '/assets/logo/icon-512.png', 'sport': ['Trampoline', 'Double mini-trampoline', 'Tumbling']},
@@ -106,6 +106,11 @@ def hidden_pages_headers():
     """Pages that still hold examples ("hidden" in site_pages.json) stay out of search engines."""
     hidden = [route for route, page in PAGES.items() if page.get('hidden')]
     return ''.join(f'\n{path_of(route)}\n  X-Robots-Tag: noindex\n' for route in hidden)
+
+
+def redirects():
+    """Addresses that changed name: the links already shared keep working."""
+    return ''.join(f'{old} {new} 301\n' for old, new in CONFIG['old_addresses'].items())
 
 
 def robots_txt():
