@@ -66,6 +66,15 @@ test('a change without an official reason says so', () => {
   assert.match(pages.tumbling.changesHTML('tum-double'), /We found no official reason/);
 });
 
+test('the records of trampoline are the highest official marks of full routines', () => {
+  const { DATA, dataHTML, ERAS } = pages.trampoline;
+  const record = (era, measure) => DATA[era].records.find(([key]) => key === measure).slice(1);
+  assert.deepEqual([...record('allout', 'score')], ['57.21', 'Bryony Page, Birmingham 2023', '63.42', 'Ivan Litvinovich, Paris 2024']);
+  assert.equal(record('allout', 'D')[2], '18.5');
+  assert.equal(record('hangtime', 'T')[2], '18.405');
+  assert.match(dataHTML(ERAS.find((era) => era.id === 'hangtime'), 2), /Full routines only/);
+});
+
 test('time of flight is explained in one easy sentence and in detail', () => {
   const html = pages.trampoline.changesHTML('hangtime');
   assert.match(html, /Time of flight now counts/);

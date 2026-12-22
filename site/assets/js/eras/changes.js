@@ -86,21 +86,44 @@ const CHANGES = {
       detail: {
         before: 'The two qualification routines and the final were added up: 111.0 points won the Worlds of 1999.',
         after: 'Only the routine of the final counts: 41.7 won in Sydney and 43.5 at the Worlds of 2001.',
-        notes: ['The Europeans of 2000 still added three routines. From 2002 their final also starts from zero.'],
-        sources: ['games', 'worlds', 'europeans'],
+        notes: [
+          'It had been tried in 1993 and 1994. In 1995 most people at a technical forum of the federation wanted it for good.',
+          'The Europeans of 2000 still added three routines. From 2002 their final also starts from zero.',
+        ],
+        sources: ['games', 'worlds', 'europeans', 'fit1995'],
       },
     },
     {
-      year: 2008,
-      easy: 'By the Beijing Games, hard skills also count in the first routine.',
+      year: 2001,
+      easy: 'Every somersault is worth more, so hard routines score higher.',
+      why: { none: true },
+      detail: {
+        before: 'A somersault 0.4, a double 0.8, a piked double 1.0.',
+        after: 'A somersault 0.5, a double 1.0, a piked double 1.2.',
+        notes: ['The best difficulty of the men’s finals goes from 14.0 in Sydney 2000 to 16.3 in 2002.'],
+        sources: ['tables2005', 'timeline', 'games', 'europeans'],
+      },
+    },
+    {
+      year: 2005,
+      easy: 'Hard skills also count in the first routine.',
+      why: { none: true },
       detail: {
         before: 'First routine judged only on execution: the best mark in Athens 2004 was 28.3, out of 30.',
         after: 'The difficulty of two skills is added: the best mark in Beijing 2008 was 31.2.',
-        notes: [
-          'The rule changed between the two Games. The exact year needs checking.',
-          'From 2009 the results print it apart: usually close to 2.8 points, 4.2 at most.',
-        ],
-        sources: ['games', 'worlds'],
+        notes: ['From 2009 the results print it apart: usually close to 2.8 points, 4.2 at most.'],
+        sources: ['study2005', 'games', 'worlds'],
+      },
+    },
+    {
+      year: 2009,
+      easy: 'Triple somersaults are worth a little more.',
+      why: { none: true },
+      detail: {
+        before: 'A triple 1.5, or 1.7 in pike or straight position.',
+        after: 'A triple 1.6, or 1.9 in pike or straight position. A quadruple 2.2.',
+        notes: ['These values stayed until 2024.'],
+        sources: ['code2010', 'code2022'],
       },
     },
     {

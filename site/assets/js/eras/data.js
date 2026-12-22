@@ -1,6 +1,7 @@
 // The fixed page of each era: how a routine was scored, the records, who won most and every European champion.
 // What changed in each era is in changes.js. Individual trampoline, athletes of European federations.
 // Champions: published lists of the Games, Worlds and Europeans.
+// Records: free routines of any round of the Games, Worlds, Europeans and World Cups, read in the official result books.
 const ERAS_PATH = '/eras';
 const DATA = {
   pioneer: {
@@ -8,7 +9,10 @@ const DATA = {
       ['D', 'Difficulty'],
       ['E', 'Execution, out of 30'],
     ],
-    records: [],
+    records: [
+      ['score', '39.8', 'Irina Karavaeva, Porto 1994', '41.0', 'Alexander Moskalenko, Porto 1994'],
+    ],
+    recordsNote: 'Final of the World Championships of 1994, which started from zero. The results of the older years are not all complete.',
     titles: [
       T(1969, 'E', 'Ute Czech, FRG', 'Paul Luxon, GBR'),
       T(1971, 'E', 'Margarete Duell, FRG', 'Paul Luxon, GBR'),
@@ -48,7 +52,10 @@ const DATA = {
       ['D', 'Difficulty'],
       ['E', 'Execution, out of 30'],
     ],
-    records: [['score', '39.6', 'Anna Dogonadze, 2004', '41.7', 'Alexander Moskalenko, 2000']],
+    records: [
+      ['score', '41.3', 'Irina Karavaeva, Hannover 2003', '43.5', 'Alexander Moskalenko, Odense 2001'],
+    ],
+    recordsNote: 'Any round of the big events. Some competitions of these years only have the final printed.',
     titles: [
       T(2000, 'O', 'Irina Karavaeva, RUS', 'Alexander Moskalenko, RUS'),
       T(2000, 'E', 'Irina Karavaeva, RUS', 'German Khnytchev, RUS'),
@@ -71,11 +78,13 @@ const DATA = {
       ['T', 'Time of flight, in seconds', 1],
     ],
     records: [
-      ['score', '56.04', 'Bryony Page, 2016', '61.769', 'Dmitrii Ushakov, 2012'],
-      ['D', '15.0', 'Yana Pavlova and Pamela Clark, 2016', '17.5', 'Uladzislau Hancharou, 2016'],
-      ['E', '25.8', 'Nana Gogashvili, 2016', '25.8', 'Dmitrii Ushakov, 2016'],
-      ['T', '16.38', 'Luba Golovina, 2016', '18.04', 'Dmitrii Ushakov, 2016'],
+      ['score', '56.675', 'Tatsiana Piatrenia, Odense 2015', '61.9', 'Dmitrii Ushakov, London 2012'],
+      ['D', '15.2', 'Pamela Clark, Odense 2015', '17.8', 'Dmitrii Ushakov, Valladolid 2016'],
+      ['E', '25.8', 'Tatsiana Piatrenia, Odense 2015', '26.7', 'Uladzislau Hancharou, Odense 2015'],
+      ['T', '16.875', 'Susana Kochesok, Valladolid 2016', '18.405', 'Andrey Yudin, Odense 2015'],
     ],
+    recordsNote: 'Full routines only. In much easier ones, with a difficulty below 10, Artsiom Zhuk flew for 18.785 seconds'
+      + ' and Nana Gogashvili had 26.1 for execution, both in Valladolid 2016.',
     titles: [
       T(2012, 'E', 'Tatsiana Piatrenia, BLR', 'Dmitrii Ushakov, RUS'),
       T(2014, 'E', 'Hanna Harchonak, BLR', 'Uladzislau Hancharou, BLR'),
@@ -91,12 +100,14 @@ const DATA = {
       ['T', 'Time of flight, in seconds'],
     ],
     records: [
-      ['score', '57.635', 'Yana Pavlova, 2017', '62.505', 'Uladzislau Hancharou, 2021'],
-      ['D', '15.4', 'Yana Pavlova, 2018', '18.2', 'Ivan Litvinovich, 2021'],
-      ['E', '17.1', 'Maryia Makharynskaya, 2018', '17.0', 'Dmitrii Ushakov, 2018, and Andrew Stamp, 2019'],
-      ['T', '16.55', 'Luba Golovina, 2018', '18.035', 'Ivan Litvinovich, 2019'],
-      ['H', '9.9', 'Luba Golovina, 2021', '9.9', 'Allan Morante, 2021'],
+      ['score', '57.635', 'Yana Pavlova, Loulé 2017', '62.945', 'Ivan Litvinovich, Sochi 2021'],
+      ['D', '15.4', 'Yana Pavlova, Baku 2018', '18.2', 'Andrey Yudin, St Petersburg 2018, and Ivan Litvinovich, Tokyo 2021'],
+      ['E', '17.1', 'Maryia Makharynskaya, Baku 2018', '17.4', 'Dmitrii Ushakov, Sofia 2017'],
+      ['T', '16.57', 'Anhelina Khatsian, Sofia 2017', '18.285', 'Ivan Litvinovich, Sochi 2021'],
+      ['H', '9.9', 'Anna Kornetskaya, Brescia 2021, and Luba Golovina, Baku 2021', '9.9', 'Allan Morante, St Petersburg 2018'],
     ],
+    recordsNote: 'Full routines only. In a much easier one, with a difficulty of 8.6, Nana Gogashvili had 17.2 for execution'
+      + ' in Sochi 2021.',
     titles: [
       T(2017, 'W', 'Tatsiana Piatrenia, BLR', ''),
       T(2018, 'E', 'Yana Pavlova, RUS', 'Diogo Ganchinho, POR'),
@@ -113,12 +124,14 @@ const DATA = {
       ['T', 'Time of flight, in seconds'],
     ],
     records: [
-      ['score', '57.03', 'Anzhela Bladtseva, 2024', '63.09', 'Ivan Litvinovich, 2024'],
-      ['D', '15.2', 'Bryony Page, 2023', '17.4', 'Benny Wizani, 2023, and David Franco, 2024'],
-      ['E', '17.9', 'Luba Golovina, 2022', '16.6', 'Tyler Cole-Dyer, 2022'],
-      ['T', '16.43', 'Luba Golovina, 2022', '17.67', 'Jorge Martin, 2023'],
-      ['H', '9.8', 'Diana Sarafova, 2022, and two more', '9.8', 'Fabian Vogel, 2022, and three more'],
+      ['score', '57.21', 'Bryony Page, Birmingham 2023', '63.42', 'Ivan Litvinovich, Paris 2024'],
+      ['D', '15.8', 'Bryony Page, Birmingham 2023', '18.5', 'Zak Perzamanos, Paris 2024'],
+      ['E', '17.4', 'Iana Lebedeva, Coimbra 2024', '17.0', 'Mihael Mitev, Arosa 2022'],
+      ['T', '16.56', 'Viyaleta Bardzilouskaya, Paris 2024', '18.64', 'Stanislau Yaskevich, Arosa 2024, and Ivan Litvinovich, Coimbra 2024'],
+      ['H', '10.0', 'Bryony Page, Sofia 2022', '9.8', 'Andrew Stamp, Sofia 2022, and eight more'],
     ],
+    recordsNote: 'Full routines only. In a much easier one, with a difficulty of 8.1, Luba Golovina had 18.0 for execution'
+      + ' in Rimini 2022.',
     titles: [
       T(2022, 'E', 'Bryony Page, GBR', 'Allan Morante, FRA'),
       T(2023, 'W', 'Bryony Page, GBR', ''),
@@ -134,11 +147,11 @@ const DATA = {
       ['T', 'Time of flight, in seconds'],
     ],
     records: [
-      ['score', '58.81', 'Anzhela Bladtseva, 2026', '66.39', 'Ivan Litvinovich, 2025'],
-      ['D', '15.9', 'Anzhela Bladtseva, 2026', '24.3', 'Gabriel Albuquerque, 2026'],
-      ['E', '18.3', 'Iana Lebedeva, 2026', '18.2', 'Stanislau Yaskevich, 2026'],
-      ['T', '16.55', 'Mariia Mikhailova, 2026', '18.48', 'Ivan Litvinovich, 2026'],
-      ['H', '9.8', 'Isabelle Songhurst, 2026, and two more', '9.8', 'Oleksandr Ishchenko, 2026'],
+      ['score', '59.35', 'Iana Lebedeva, Nanjing 2026', '67.29', 'Ivan Litvinovich, Pamplona 2025'],
+      ['D', '16.3', 'Seljan Mahsudova, Coimbra 2025', '24.3', 'Gabriel Albuquerque, Nanjing 2026'],
+      ['E', '18.3', 'Iana Lebedeva, Nanjing 2026', '18.2', 'Ivan Litvinovich, Coimbra 2025, and Stanislau Yaskevich, Portimão 2026'],
+      ['T', '16.74', 'Mariia Mikhailova, Arosa 2026', '18.51', 'Stanislau Yaskevich, Coimbra 2026'],
+      ['H', '9.9', 'Silvia Coluzzi, Coimbra 2025, and Michaela Jurickova, Arosa 2026', '10.0', 'Andrei Builou, Nanjing 2026'],
     ],
     titles: [T(2026, 'E', 'Anzhela Bladtseva, AIN', 'Ivan Litvinovich, AIN'), T(2026, 'W', '', 'Ivan Litvinovich, BLR')],
     open: 1,
