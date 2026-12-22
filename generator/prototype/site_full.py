@@ -41,14 +41,14 @@ nav=('<nav class="nav"><a href="#home" data-r="home">Home</a><a href="#roadmap" 
  +grp('Disciplines',[('tra','Trampoline'),('dmt','Double mini'),('tum','Tumbling')])
  +grp('Stats',[('ranking','Power ranking'),('race','World Cup race'),('preview','Preview'),('leaders','Stat leaders'),('records','Record book'),('eras','Eras'),('athlete','Athletes'),('countries','Countries'),('stats','Evolution & scores'),('rules','Rule changes'),('data','About the data')])
  +grp('Awards',[('awards','Season awards'),('champions','Reigning champions'),('hof','Hall of Fame'),('legends','Legends')])
- +grp('Athletes',[('votes','Votes'),('proposals','Proposal status'),('guide','Athlete guide')])+grp('<i class="ldot"></i>Events',[('calendar','Calendar'),('predict','Predictions'),('live','Live streams')])+'<a href="#commission" data-r="commission">Commission</a><a href="#news" data-r="news">News</a></nav>')
+ +grp('Athletes',[('votes','Votes'),('proposals','Proposal status'),('guide','Athlete guide'),('why','Why we built this')])+grp('<i class="ldot"></i>Events',[('calendar','Calendar'),('predict','Predictions'),('live','Live streams')])+'<a href="#commission" data-r="commission">Commission</a><a href="#news" data-r="news">News</a></nav>')
 rep(old,nav)
 # ---- mobile: last slot becomes "More" and opens a sheet with every page
 mi=html.index('<nav class="mnav">'); mj=html.index('</nav>',mi); m=html[mi:mj]
 k=m.rindex('<a href="#news"'); 
 more='<a href="#more" class="mmore" role="button"><span class="mi"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h16M5 13h16M5 19h16"/></g></svg></span><span>More</span></a>'
 SHEET=[('Disciplines',[('tra','Trampoline'),('dmt','Double mini'),('tum','Tumbling')]),('Stats',[('ranking','Power ranking'),('race','World Cup race'),('preview','Preview'),('leaders','Stat leaders'),('records','Record book'),('eras','Eras'),('athlete','Athletes'),('countries','Countries'),('stats','Evolution & scores'),('rules','Rule changes'),('data','About the data')]),
- ('Awards',[('awards','Season awards'),('champions','Reigning champions'),('hof','Hall of Fame'),('legends','Legends')]),('Athletes',[('votes','Votes'),('proposals','Proposal status'),('guide','Athlete guide'),('submit','Submit a proposal')]),('Events',[('calendar','Calendar'),('predict','Predictions'),('live','Live streams'),('news','News')])]
+ ('Awards',[('awards','Season awards'),('champions','Reigning champions'),('hof','Hall of Fame'),('legends','Legends')]),('Athletes',[('votes','Votes'),('proposals','Proposal status'),('guide','Athlete guide'),('submit','Submit a proposal'),('why','Why we built this')]),('Events',[('calendar','Calendar'),('predict','Predictions'),('live','Live streams'),('news','News')])]
 sheet='<div class="msheet" id="msheet">'+''.join(f'<div class="mg"><small>{t}</small>'+''.join(f'<a href="#{r}" data-r="{r}">{n}</a>' for r,n in it)+'</div>' for t,it in SHEET)+'</div>'
 html=html[:mi]+sheet+m[:k]+more+html[mj:]
 # ---- css

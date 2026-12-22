@@ -1,0 +1,87 @@
+/* "Why we built this" (/why). Class prefix: wy. */
+
+.wy-story {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 170px;
+  gap: 24px 32px;
+  padding-top: 64px;
+}
+.wy-story h2,
+.wy-h2 { margin-top: 8px; }
+.wy-story h2 { font-size: 52px; text-wrap: balance; }
+.wy-text { grid-column: 2 / -1; max-width: 640px; }
+.wy-text p { margin: 0 0 18px; font-size: 18px; line-height: 1.6; color: #3b4570; }
+.wy-text p:first-child { font-size: 23px; line-height: 1.45; font-weight: 500; color: #000f3c; }
+
+/* ---- what we are building: one line each, the whole line is the link */
+.wy-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(15, 35, 160, 0.16); }
+.wy-list li { border-bottom: 1px solid rgba(15, 35, 160, 0.16); }
+.wy-list a {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 170px;
+  gap: 8px 32px;
+  align-items: center;
+  padding: 24px 0;
+  transition: padding 0.25s, background 0.25s;
+}
+.wy-list b { font: 700 29px/1.05 'Barlow Condensed', sans-serif; }
+.wy-list span { font-size: 16px; line-height: 1.5; color: #3b4570; }
+.wy-list em { justify-self: end; font-style: normal; font-size: 14px; font-weight: 700; color: #1f4fd8; white-space: nowrap; }
+.wy-list a:focus-visible { outline: 3px solid #1f4fd8; outline-offset: 2px; border-radius: 6px; }
+@media (hover: hover) {
+  .wy-list a:hover { padding-left: 18px; background: rgba(255, 255, 255, 0.6); }
+  .wy-list a:hover em { text-decoration: underline; }
+}
+
+/* ---- open and unfinished: the bed is still being woven */
+.wy-open {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #0f23a0;
+  color: #fff;
+}
+.wy-say { padding: 52px 20px 52px 52px; }
+.wy-say .lab { color: #9fb2ff; }
+.wy-say h2 {
+  margin: 10px 0 18px;
+  font: italic 900 54px/0.92 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.wy-say p { margin: 0 0 14px; max-width: 520px; font-size: 17px; line-height: 1.55; color: #d7defc; }
+.wy-say .btn { margin-top: 12px; }
+.wy-bed { display: block; width: 100%; height: 100%; min-height: 360px; transform: scaleX(-1); }
+.wy-bed line {
+  stroke: #e9edf8;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: var(--long);
+  stroke-dashoffset: var(--long);
+  transition: stroke-dashoffset 1.1s cubic-bezier(0.3, 0.7, 0.2, 1) var(--wait);
+}
+.wy-bed line.red { stroke: #e60046; stroke-width: 7; }
+.wy-bed.woven line { stroke-dashoffset: 0; }
+
+@media (max-width: 900px) {
+  .wy-story { grid-template-columns: minmax(0, 1fr); padding-top: 40px; }
+  .wy-text { grid-column: 1; }
+  .wy-list a { grid-template-columns: minmax(0, 1fr); padding: 20px 0; }
+  .wy-list em { justify-self: start; }
+  .wy-open { grid-template-columns: minmax(0, 1fr); }
+  .wy-say { padding: 34px 24px 28px; }
+  .wy-bed { height: 210px; min-height: 0; }
+}
+
+@media (max-width: 680px) {
+  .wy-story h2 { font-size: 40px; }
+  .wy-text p { font-size: 16.5px; }
+  .wy-text p:first-child { font-size: 20px; }
+  .wy-list b { font-size: 26px; }
+  .wy-say h2 { font-size: 42px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wy-bed line { transition: none; stroke-dashoffset: 0; }
+}
