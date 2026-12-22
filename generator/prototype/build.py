@@ -24,13 +24,13 @@ HERO_SVG=_svg.replace('width="1440" height="640"','class="hsvg" preserveAspectRa
 ns={}; sys.argv=['gen6.py','58','-32','0.9','0px','-10px']
 exec(open(paths.INPUTS+'cards/'+'gen6.py').read(),ns)
 DMT_WORLD=ns['world']
-# --- charts
-nm={}; exec(open(paths.INPUTS+'charts/'+'mk.py').read(),nm)
-ns2={}; exec(open(paths.INPUTS+'charts/'+'sc.py').read(),ns2)
-EV=[nm['c1'],nm['c2']]; SC=ns2['cards']
-chart_css=re.search(r'<style>(.*?)</style>',open(paths.WORK+'ev.html').read(),re.S).group(1).replace('{{','{').replace('}}','}')
-chart_css=re.sub(r'body\{[^}]*\}|\.wrap\{[^}]*\}|\.h\{[^}]*\}|\.k\{[^}]*\}|\.row\{[^}]*\}','',chart_css)
-chart_css=chart_css.replace('.card{','.chart .card{')
+# --- the charts are drawn by site/assets/js/numbers/. Other parts of the prototype still use these short names of their old styles
+chart_css='''.t{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:700}
+.s{font-size:14px;color:#3b4570;margin:2px 0 8px}
+.n{font-size:12px;color:#5a6490;min-height:16px}
+.lg{display:inline-flex;align-items:center;gap:8px;margin-right:22px;font-size:14px;font-weight:600}
+.lg i{width:14px;height:14px;border-radius:3px;display:inline-block}
+'''
 FLAG='<svg width="22" height="15" viewBox="0 0 22 15"><rect width="9" height="15" fill="#046a38"/><rect x="9" width="13" height="15" fill="#da291c"/><circle cx="9" cy="7.5" r="3" fill="#ffe900"/></svg>'
 SIL='<svg class="sil" viewBox="0 0 200 240"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4a86"/><stop offset="1" stop-color="#0b1a4f"/></linearGradient></defs><circle cx="100" cy="78" r="42" fill="url(#sg)"/><path d="M18 240 C22 160 58 132 100 132 C142 132 178 160 182 240Z" fill="url(#sg)"/></svg>'
 def bg(app):
@@ -204,7 +204,7 @@ section.block{padding:34px 0}
 .tabs button.on{background:#000f3c;color:#fff}
 .chart{display:none;flex-wrap:wrap;gap:24px;margin-top:22px}
 .chart.on{display:flex}
-.chart .card{flex:1 1 520px;min-width:0;padding:22px 20px 16px}.chart .card svg{width:100%;height:auto}
+.chart .card{flex:1 1 520px;min-width:0;padding:22px 20px 16px}
 .legend{display:flex;gap:18px;font-size:14px;font-weight:600}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
 .disclaim{margin-top:18px;font-size:13px;color:#5a6490;display:flex;gap:10px;align-items:center}
 .disclaim i{width:10px;height:10px;border-radius:50%;background:#e60046;display:inline-block}
@@ -296,7 +296,6 @@ html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="
 <div class="page" id="p-roadmap"><div class="wrap"><div class="ph"><div class="kick">Vision & Roadmap</div><h1>Where we want the sport to go</h1><p>Our proposals, grouped by theme and backed by data. Each proposal follows the path Commission → Trampoline Committee → Executive Committee.</p></div>{theme_html}</div></div>
 <div class="page" id="p-stats"><div class="wrap"><div class="ph"><div class="kick">Statistics</div><h1>The sport in numbers</h1><p>How trampoline, double mini-trampoline and tumbling are evolving, from the official results of the European Championships.</p></div>
 <div style="display:flex;align-items:center;gap:26px;flex-wrap:wrap"><div class="tabs"><button class="on" data-t="ev">Evolution</button><button data-t="sc">Scores</button></div><div class="legend"><span><i style="background:#1f4fd8"></i>Trampoline</span><span><i style="background:#000f3c"></i>Double mini</span><span><i style="background:#d81e3a"></i>Tumbling</span></div></div>
-<div class="chart on" id="t-ev">{''.join(EV)}</div><div class="chart" id="t-sc">{''.join(SC)}</div>
 <div class="disclaim"><i></i>Prototype: figures to be confirmed by the commission before publication. Red dotted lines mark a new FIG Code of Points.</div></div></div>
 <div class="page" id="p-history"><div class="wrap"><div class="ph"><div class="kick">History & references</div><h1>Where our sport comes from</h1><p>The story of each apparatus, its milestones and records, and the athletes who shaped it.</p></div>
 <div class="hnav"><a href="#history" data-h="TRA">Trampoline</a><a href="#history" data-h="DMT">Double mini</a><a href="#history" data-h="TUM">Tumbling</a></div>{HIST}</div></div>

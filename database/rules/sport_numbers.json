@@ -1,0 +1,29 @@
+{
+ "competitions": {
+  "europe": {"event_type": "European Championships", "name": "European Championships", "from": 2012},
+  "world": {"event_type": "World Championships", "name": "World Championships", "from": 2003}
+ },
+ "neutral": ["AIN", "ANA"],
+ "without_flag": ["AIN", "ANA", "RGF"],
+ "top": 8,
+ "countries_shown": 5,
+ "codes": [2005, 2009, 2013, 2017, 2022, 2025],
+ "marks": {
+  "TRA": ["difficulty", "time_of_flight", "execution"],
+  "SYN": ["difficulty", "synchronisation"],
+  "DMT": ["difficulty", "execution"],
+  "TUM": ["difficulty", "execution"]
+ },
+ "scale_changes": {
+  "TRA": {"difficulty": [2009, 2025], "execution": [2017]},
+  "SYN": {"difficulty": [2009, 2025]},
+  "DMT": {"difficulty": [2005], "execution": [2022]},
+  "TUM": {"difficulty": [2017, 2025], "execution": [2022]}
+ },
+ "shown_from": {"TUM": {"difficulty": 2009}},
+ "notes": {
+  "europe": {"2021": "2021 was held during the pandemic, in Sochi."},
+  "world": {}
+ },
+ "decided": "The charts and the lines of the codes are the ones the owner approved (19 December 2026). The Worlds and the years before 2016 are new."
+}

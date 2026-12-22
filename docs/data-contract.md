@@ -25,6 +25,7 @@ Changing a shape means changing this page, the writer, the reader and the test i
 | `site/data/apparatus.json` | `stats/apparatus.py` | `generator/apparatus/sections.py`, when the site is built (`/tra`, `/dmt`, `/tum`) |
 | `site/data/leaders.json` | `stats/leaders.py` | `site/assets/js/leaders.js` (`/leaders`) |
 | `site/data/rule_changes.json` | `stats/rule_changes.py` | `site/assets/js/rule-changes.js` (`/rules`) |
+| `site/data/sport_numbers.json` | `stats/sport_numbers.py` | `site/assets/js/numbers/page.js` (`/stats`, `/tra`, `/dmt`, `/tum`) |
 | `site/data/record_book.json` | `stats/record_book.py` | `site/assets/js/record-book.js` (`/records`) |
 | `site/data/represented.json` | `stats/country_medals.py` | `site/assets/js/result-notes.js` (`/athlete`) |
 | `site/data/one_source.json` | `stats/one_source.py` | `site/assets/js/result-notes.js` (`/athlete`) |
@@ -219,6 +220,14 @@ The timeline of `/rules`. Written by `stats/rule_changes.py`; what is shown: `da
 (in words), `kind`, `easy`, `detail`, `checked` (how we know it), `sources` and, when there is one, `reading` (how to read the results) and
 `why` (`text`, `sources`). A source: `name` and, on the web, `url`. `disciplines`: `TRA`, `SYN`, `DMT`, `TUM` → periods, the newest first →
 `title` and `changes` (positions in the list `changes`).
+
+### `site/data/sport_numbers.json`
+
+The charts of `/stats` and of the pages of each apparatus. Written by `stats/sport_numbers.py`; what is shown:
+`database/rules/sport_numbers.json`. `europe` (European Championships) and `world` (World Championships) → `name`, `notes` (year → words) and
+`disciplines` → `TRA`, `SYN`, `DMT`, `TUM` → `evolution` and `scores` (charts) and `top` (`from`, `to`, `Women` and `Men` → `country`, `places`).
+A chart: `name`, `years`, `Women` and `Men` (one value per year, null when it is not known), `parts` (positions of the years that share a
+scale: the line breaks between two parts) and `codes` (years of a new Code of Points).
 
 ### `site/data/record_book.json`
 
