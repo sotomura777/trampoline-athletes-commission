@@ -60,13 +60,15 @@ It sets `window.TAC_DATA`. Lists are read by position; the order is written here
 
 Senior medals of each European federation. A result counts for the country the athlete represented on that day; a pair or a team is one medal.
 
-`countries` → country code → `{"athletes", "finals", "total": {"gold", "silver", "bronze"}, "medals", "best"}`
+`countries` → country code → `{"name", "athletes", "finals", "total": {"gold", "silver", "bronze"}, "medals", "best"}`
 
 - `medals`: discipline (`TRA`, `SYN`, `DMT`, `TUM`, or `TEAM` for every team event) → `Women`, `Men` or `Mixed` → `{"gold", "silver", "bronze"}`.
   A discipline or a gender without medals is left out.
 - `best`: the athletes with most medals for this country (`athletes_shown` of `database/rules/country_medals.json`):
   `{"wg_id", "name", "gender", "born", "has_page", "disciplines", "finals", "gold", "silver", "bronze"}`. `has_page` is false when the athlete
   represents a country outside Europe today and is not on the site.
+
+A former country with a name in `database/rules/represented_country.csv` (`URS`) has an entry of its own.
 
 ### `site/data/represented.json`
 

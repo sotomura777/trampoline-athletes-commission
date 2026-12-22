@@ -1,5 +1,6 @@
 // "Make a share card": the button on the page of each athlete. The cards themselves are only loaded when it is pressed.
 const holder = document.getElementById('axcard');
+const withoutCard = new Set();   // athletes with nothing to share: asked once, never again
 
 function addStyles() {
   const link = document.createElement('link');
@@ -11,7 +12,9 @@ function addStyles() {
 // the button names the latest moment of the athlete, when there is one
 async function nameButton(button, id) {
   const answer = await fetch(`/data/share_cards/${id}.json`);
-  if (!answer.ok) {
+  // the hosting answers a missing file with the home page, not with an error
+  if (!answer.ok || !answer.headers.get('content-type')?.includes('json')) {
+    withoutCard.add(id); // before the button goes: its removal calls addButton again
     button.remove();
     return;
   }
@@ -35,6 +38,7 @@ async function addButton() {
   const profile = holder.querySelector('.sx-nm .axlink');
   if (!profile || holder.querySelector('.sk-open')) return;
   const id = new URL(profile.href).searchParams.get('id');
+  if (withoutCard.has(id)) return;
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'sk-open';

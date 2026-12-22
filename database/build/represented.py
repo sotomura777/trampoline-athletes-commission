@@ -19,7 +19,7 @@ class Countries:
 
     def counts_for(self, printed, today):
         """today: the country of the profile."""
-        if printed in self.former:
+        if printed in self.former and printed not in self.printed:
             later = self.former[printed]
             return later[0] if len(later) == 1 else today
         country = self.printed.get(printed, printed)

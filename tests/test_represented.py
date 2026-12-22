@@ -5,7 +5,7 @@ import pytest
 
 from stats import common, country_medals
 
-INGRID_MAIOR, IANA_LEBEDEVA = 29820, 39939
+INGRID_MAIOR, IANA_LEBEDEVA, RUSUDAN_KHOPERIA = 29820, 39939, 749
 AIN_RESULTS = "SELECT DISTINCT wg_ids FROM event_results WHERE country = 'AIN' AND wg_ids NOT LIKE '%|%'"
 
 
@@ -44,3 +44,16 @@ def test_the_initials_of_the_russian_federation_are_russia(db):
 def test_every_result_has_a_country(db):
     results = db.execute('SELECT COUNT(*) FROM results JOIN athletes USING(wg_id)').fetchone()[0]
     assert db.execute('SELECT COUNT(*) FROM represented WHERE country IS NOT NULL').fetchone()[0] == results
+
+
+def test_the_soviet_union_has_a_line_of_its_own(db, countries):
+    """The case the owner saw: gold of Rusudan Khoperia at the World Championships of 1988, today in the register of Georgia."""
+    assert represented(db, RUSUDAN_KHOPERIA, 'World Championships', 1988, 'Women Individual') == 'URS'
+    assert countries['URS']['name'] == 'Soviet Union'
+    # 1988 and 1990: Khoperia, Polyarush and Moskalenko, eight medals
+    assert countries['URS']['total'] == {'gold': 4, 'silver': 4, 'bronze': 0}
+
+
+def test_nobody_represented_the_soviet_union_after_it_ended(db):
+    last = db.execute("SELECT MAX(year) FROM represented JOIN competitions USING(competition_id) WHERE country = 'URS'").fetchone()[0]
+    assert last <= 1991
