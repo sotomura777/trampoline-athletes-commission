@@ -54,7 +54,6 @@ It sets `window.TAC_DATA`. Lists are read by position; the order is written here
 | `WS` | World Cup series titles, by `wg_id` | `[season, category]`, and `1` at the end when only one source gives it |
 | `QT` | Times left out by the limit per country, by `wg_id` | `[year, competition, category, phase missed, place]` |
 | `RF` | Last five individual competitions, by `wg_id` | `[date, competition, city, place, phase, score]` |
-| `PK` | Power ranking, by year and category | `[wg_id, name, country, points]` first; the rest is defined in `site_home.py` of the generator |
 | `WR` | World Cup race | `{season, cats}`, defined in `site_race.py` |
 | `OQ` | Road to Paris 2024 | `{cats, rounds}`, defined in `site_olympic.py` |
 | `PD` | Predictions: contests, categories and candidates | `{season, contests, cats, cands, candsEU, picks}`, defined in `site_predict.py` |
@@ -184,32 +183,34 @@ The small file has:
 
 ### `site/data/world_ranking.json`
 
-The power ranking of every federation. Written by `stats/power_ranking.py`, read by the ranking page when "World" is chosen.
+The power ranking of every federation. Written by `stats/power_ranking.py`, read by the ranking page.
 
 `seasons` → year → event (`Men Individual`...) → `athletes`: the first ten, `{"wg_ids", "name", "country", "points"}` (a pair has two
 `wg_ids`), and `countries`: the first ten, `{"country", "points"}`, with the points of all their athletes.
 
 ### `site/data/legends.json`
 
-The golden cards of `/legends`: retired athletes with a senior medal. Written by `stats/legends.py`, how many: `database/rules/legends.json`.
+The golden cards of `/legends`: retired athletes of the whole world with a senior medal. Written by `stats/legends.py`, how many:
+`database/rules/legends.json`. `shown_first`: how many cards are shown before the button for the others.
 
-`europe` and `world` (Europe included) → discipline (`TRA`, `SYN`, `DMT`, `TUM`) → `Women`, `Men` or `Mixed` → cards, the first is the best.
-A card: `athletes` (`{"wg_id", "first", "last"}`, two for a pair), `country`, `from`, `to` (years with finals), `finals`, `gold`, `silver`,
+`disciplines` → discipline (`TRA`, `SYN`, `DMT`, `TUM`) → `Women`, `Men` or `Mixed` → cards, the first is the best.
+A card: `athletes` (`{"wg_id", "first", "last"}`, two for a pair; `wg_id` is null for a champion of before the official profiles), `country`, `from`, `to` (years with finals), `finals`, `gold`, `silver`,
 `bronze` and, in trampoline, `teams` (the medals of the team events, only when there are some). Trampoline counts the individual event only.
 
 ### `site/data/apparatus.json`
 
 The history, records and reference athletes of `/tra`, `/dmt` and `/tum`. Written by `stats/apparatus.py`, read by the build, not by the browser.
 
-`lowest_difficulty`: discipline → difficulty below which the execution of a routine is not a record. `TRA`, `DMT`, `TUM` → `milestones` (`year`, `title`,
+`lowest_difficulty`: discipline → `Women` and `Men` → difficulty below which the execution of a routine is not a record. `TRA`, `DMT`, `TUM` → `milestones` (`year`, `title`,
 `text`), `records` and `athletes` (`wg_id`, `name`, `country`, `from`, `to`). A record: `name`, `Women` and `Men` → `value`, `holders`
 (`wg_id` or null, `name`, `country`, the first to reach it comes first) and, for a mark, `rules` (in words) and in each holder `event` and `year`.
-The record of titles has `first`, the year of the first European Championships of the discipline.
+The record of titles has `first`, the year of the first world champion of the discipline.
 
 ### `site/data/leaders.json`
 
 The boards of `/leaders`: the best marks of the season, every phase of the major senior competitions. Written by `stats/leaders.py`; what is shown:
-`database/rules/leaders.json`. `season`; `europe` and `world` (Europe included) → `TRA`, `SYN`, `DMT`, `TUM` → `Women`, `Men` or `Mixed`
+`database/rules/leaders.json`. `season`; `competitions` → kind (`all`, `olympics`, `worlds`, `europeans`,
+`world_cups`: `database/rules/major_competitions.json`; a kind without results in the season is absent) → `TRA`, `SYN`, `DMT`, `TUM` → `Women`, `Men` or `Mixed`
 (synchronised only) → boards in the order of the page. A board: `mark`, `lines` (the best first) and `tied` (how many more have the last value).
 A line: `place` (equal marks share it), `athletes` (`wg_id` or null, `name`; two for a pair), `country`, `value`, `bar` (length of the bar,
 percent), `event` and `city` (may be empty).
@@ -225,19 +226,21 @@ The timeline of `/rules`. Written by `stats/rule_changes.py`; what is shown: `da
 ### `site/data/sport_numbers.json`
 
 The charts of `/stats` and of the pages of each apparatus. Written by `stats/sport_numbers.py`; what is shown:
-`database/rules/sport_numbers.json`. `europe` (European Championships) and `world` (World Championships) → `name`, `notes` (year → words) and
+`database/rules/sport_numbers.json`. `worlds`, `europeans`, `olympics`, `world_cups` and `all` → `name`, `notes` (year → words), `whole_year`
+(true when a year has several competitions: an athlete counts once, with the best of the year) and
 `disciplines` → `TRA`, `SYN`, `DMT`, `TUM` → `evolution` and `scores` (charts) and `top` (`from`, `to`, `Women` and `Men` → `country`, `places`).
 A chart: `name`, `years`, `Women` and `Men` (one value per year, null when it is not known), `parts` (positions of the years that share a
 scale: the line breaks between two parts) and `codes` (years of a new Code of Points).
 
 ### `site/data/record_book.json`
 
-The table of `/records`. Written by `stats/record_book.py`. `europe`: European Championships since 2012. `world`: World Championships
-since 2009. Every phase, team finals included, with the same rule for much easier routines as the national records.
+The table of `/records`. Written by `stats/record_book.py`. `competitions` → `all`, `olympics`, `worlds`, `europeans` and
+`world_cups` (`database/rules/major_competitions.json`, with the first year of each). Every phase, team finals included, with the same rule for much easier routines as the national records.
 
 Each is a list, the latest first, of `discipline`, `gender`, `year`, `rules` (years with the same rules for the total, in words), `compulsory`
 (only in the line of the compulsory routine: what it asked for) and `marks` → `total`, `difficulty`, `execution`, `time_of_flight`,
-`horizontal_displacement` → `value`, `holders` (at most two, `{"wg_id" or null, "name", "country"}`) and `more` (how many others have it).
+`horizontal_displacement` → `value`, `holders` (at most two, `{"wg_id" or null, "name", "country"}` and, in `all` and
+`world_cups`, `place`: the competition and the city) and `more` (how many others have it).
 
 ### `site/data/previews/index.json`
 

@@ -23,10 +23,15 @@ function wordsOf(name, discipline) {
   return [title, PASSES.includes(discipline) ? about.replace('best routine', 'best pass') : about];
 }
 
+// several competitions in one year: the best eight are the ones of the year
+const ofTheYear = (words) => words.replace('in qualification', 'of the year')
+  .replace('in the first round', 'in at least one competition of the year');
+
 const key = () => make('div', 'sn-key', make('span', 'sn-key-men', 'Men'), make('span', 'sn-key-women', 'Women'));
 
-function chartCard(chart, discipline, width, notes) {
-  const [title, about] = wordsOf(chart.name, discipline);
+function chartCard(chart, discipline, width, notes, wholeYear = false) {
+  const [title, words] = wordsOf(chart.name, discipline);
+  const about = wholeYear ? ofTheYear(words) : words;
   const held = COUNTS.includes(chart.name) ? chart.years.map((year) => notes[year]).filter(Boolean) : [];
   const breaks = chart.parts.length > 1 ? ['The line breaks where the marks changed scale: the two sides cannot be compared.'] : [];
   return make('div', `card sn-card sn-${discipline.toLowerCase()}`, make('h3', 't', title), make('div', 's', about), key(),
@@ -40,12 +45,13 @@ function countryRow({ country, places }, most) {
     make('b', '', String(places)));
 }
 
-function topCard(top, discipline) {
+function topCard(top, discipline, wholeYear) {
   const most = Math.max(...['Women', 'Men'].flatMap((gender) => top[gender].map((one) => one.places)));
   const lists = ['Women', 'Men'].map((gender) => make('div', '', make('h4', '', gender),
     make('ol', '', ...top[gender].map((one) => countryRow(one, most)))));
   return make('div', `card sn-card sn-${discipline.toLowerCase()}`, make('h3', 't', 'Who reaches the top 8'),
-    make('div', 's', `Places in the top 8 of qualification, ${top.from} to ${top.to}`), make('div', 'sn-top', ...lists));
+    make('div', 's', `Places in the top 8 of ${wholeYear ? 'the year' : 'qualification'}, ${top.from} to ${top.to}`),
+    make('div', 'sn-top', ...lists));
 }
 
 // the drawing fills the card: half of the room on a computer, all of it on a phone
@@ -82,16 +88,20 @@ function statisticsPage(page) {
   const evolution = document.getElementById('t-ev');
   const scores = document.getElementById('t-sc');
   const room = evolution.parentElement;
-  const chosen = { scope: 'europe', discipline: 'TRA' };
+  const chosen = { scope: 'worlds', discipline: 'TRA' };
   const draw = async () => {
     const data = await load();
     if (!room.clientWidth) return;
     const { discipline } = chosen;
-    const { notes, disciplines } = data[chosen.scope];
+    const { notes, disciplines, whole_year: wholeYear } = data[chosen.scope];
     const numbers = disciplines[discipline];
-    const cards = (charts) => charts.map((chart) => chartCard(chart, discipline, widthInside(room.clientWidth), notes));
+    if (!numbers) {
+      [evolution, scores].forEach((view) => view.replaceChildren(make('p', 'sn-none', 'This discipline is not in these competitions.')));
+      return;
+    }
+    const cards = (charts) => charts.map((chart) => chartCard(chart, discipline, widthInside(room.clientWidth), notes, wholeYear));
     evolution.replaceChildren(...cards(numbers.evolution));
-    scores.replaceChildren(...cards(numbers.scores), topCard(numbers.top, discipline));
+    scores.replaceChildren(...cards(numbers.scores), topCard(numbers.top, discipline, wholeYear));
   };
   Object.keys(chosen).forEach((name) => group(page, name, (value) => {
     chosen[name] = value;
@@ -100,11 +110,11 @@ function statisticsPage(page) {
   whenItHasWidth(room, draw);
 }
 
-// two charts of the Europeans on the page of an apparatus, chosen by the page: data-numbers="TRA difficulty time_of_flight"
+// two charts of the World Championships on the page of an apparatus, chosen by the page: data-numbers="TRA difficulty time_of_flight"
 function apparatusCharts(place) {
   const [discipline, ...names] = place.dataset.numbers.split(' ');
   whenItHasWidth(place, async () => {
-    const { notes, disciplines } = (await load()).europe;
+    const { notes, disciplines } = (await load()).worlds;
     if (!place.clientWidth) return;
     const charts = [...disciplines[discipline].evolution, ...disciplines[discipline].scores];
     const width = widthInside(place.clientWidth);

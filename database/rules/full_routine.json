@@ -1,5 +1,10 @@
 {
-  "lowest_difficulty": {"TRA": 10, "SYN": 10},
+  "lowest_difficulty": {
+    "TRA": {"Women": 10, "Men": 10},
+    "SYN": {"Women": 10, "Men": 10, "Mixed": 10},
+    "DMT": {"Women": 4, "Men": 6},
+    "TUM": {"Women": 4, "Men": 6}
+  },
   "marks": ["execution", "time_of_flight", "horizontal_displacement", "synchronisation"],
-  "decided": "A much easier routine is not a record of execution, flight or displacement (owner, 22 December 2026, for the eras, the national records and the record book). Personal bests count every routine."
+  "decided": "A much easier routine is not a record of execution, flight or displacement (owner, 22 December 2026, for the eras, the national records and the record book). Personal bests count every routine. Double mini and tumbling: owner, 22 December 2026. The records start in 2013, long after the last change of the double mini table that made these numbers mean something else (2005)."
 }

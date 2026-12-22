@@ -1,4 +1,5 @@
 """What every statistic shares: the database, the rule files and the way to write a data file."""
+import csv
 import json
 import sqlite3
 from pathlib import Path
@@ -40,12 +41,18 @@ def small_competitions(db):
 
 
 def can_be_a_record(row, mark):
-    """False for the execution, flight and displacement of a voluntary routine much easier than a full one."""
+    """False for the execution, flight and displacement of a voluntary routine or pass much easier than a full one."""
     if row[mark] is None:
         return False
     if mark not in FULL_ROUTINE['marks'] or row['compulsory'] or row['difficulty'] is None:
         return True
-    return row['difficulty'] >= FULL_ROUTINE['lowest_difficulty'].get(row['discipline'], 0)
+    return row['difficulty'] >= FULL_ROUTINE['lowest_difficulty'][row['discipline']][row['gender'].title()]
+
+
+def read_facts(name):
+    """The rows of a file of researched facts."""
+    with (ROOT / 'database/sources/facts' / name).open(encoding='utf-8', newline='') as file:
+        return list(csv.DictReader(file))
 
 
 def display_name(row):
@@ -64,3 +71,20 @@ def result_name(gymnast):
 def athletes_with_page(db):
     """The page of an athlete is made of official results: the few without any have no page, so nothing links to them."""
     return {row['wg_id'] for row in db.execute('SELECT DISTINCT wg_id FROM results')}
+
+
+MAJOR = rule_json('major_competitions.json')
+ALL_MAJOR = MAJOR['all']['id']
+
+
+def major_kind(event):
+    """'olympics', 'worlds', 'europeans' or 'world_cups'. None for every other competition: World Games, other continents..."""
+    if any(word in event for word in MAJOR['never']):
+        return None
+    return next((kind['id'] for kind in MAJOR['kinds'] if any(word in event for word in kind['words'])), None)
+
+
+def by_kind(rows):
+    """{kind: rows}: every major competition together, then each kind that has a button of its own. The kinds without rows are left out."""
+    found = {ALL_MAJOR: rows} | {kind['id']: [row for row in rows if major_kind(row['event']) == kind['id']] for kind in MAJOR['kinds']}
+    return {kind: own for kind, own in found.items() if own}

@@ -105,8 +105,8 @@ PR_EURO_CHAMPION=_PR['european_champion_olympic_event']      # above gold at an 
 PR_LEVELS=[(r['name'],r['code']) for r in read_rules.rule_rows('competition_names.csv')]
 def _pct(place): return power_ranking.percent(place)
 def power_rows(year=None):
-    """{event: [(wg_ids, names, country, points)]} of the European federations. The points are worked out in stats/power_ranking.py."""
-    return power_ranking.season(power_ranking.common.database(),year or PR_YEAR,read_rules.european_federations())
+    """{event: [(wg_ids, names, country, points)]} of the whole world. The points are worked out in stats/power_ranking.py."""
+    return power_ranking.season(power_ranking.common.database(),year or PR_YEAR)
 PR_TABS=[('tra','Trampoline','Individual · Olympic event',[('Women','Women Individual'),('Men','Men Individual')]),
          ('syn','Synchronised','Pairs',[('Women','Women Synchro'),('Men','Men Synchro'),('Mixed','Mixed Synchro')]),
          ('dmt','Double mini','',[('Women','Women Double-Mini'),('Men','Men Double-Mini')]),
@@ -124,7 +124,6 @@ def power(wrap,phero,NOTE,flag,lead_spring,lead_track,known):
         return f'<article class="poll voted lead hm-pk"><div class="phd"><span class="tg {"tra" if k=="syn" else k}">{("TRA" if k=="syn" else k.upper())}</span><span class="stt">{gen} · {PR_YEAR}</span></div><h3>{gen}</h3><div class="opts">{inner}</div></article>'
     years='<div class="ytabs hm-py">'+''.join(f'<button class="ybib{" on" if y==PR_YEAR else ""}" data-y="{y}"><small>Season</small><b>{y}</b></button>' for y in PR_YEARS)+'</div>'
     tabs=years+'<div class="filt hm-pt">'+''.join(f'<button type="button" class="chip2{" on" if i==0 else ""}" data-t="{k}">{t}</button>' for i,(k,t,_,_) in enumerate(PR_TABS))+'</div>'
-    tabs='<div class="filt hm-pz"><button type="button" class="chip2 on" data-z="eu">Europe</button><button type="button" class="chip2" data-z="w">World</button></div>'+tabs
     tabs+='<div class="filt hm-pv"><button type="button" class="chip2 on" data-v="ath">Athletes</button><button type="button" class="chip2" data-v="nat">Countries</button></div>'
     panels='<div id="hmpk"></div>'
     pl=[1,2,3,4,5,6,7,8,9,16,24,25,30]
@@ -135,7 +134,7 @@ def power(wrap,phero,NOTE,flag,lead_spring,lead_track,known):
          '<p class="hm-src">Each competition has a value and each place takes a share of it: finalists first to eighth, then a step down for semifinalists (9th to 24th) and another for places 25 to 30. '
          'Everything an athlete did in the season is added up. Individual events only; in synchronised a pair is ranked as a pair. The country ranking adds up the points of all the athletes of each federation in that event. An athlete who earned the next phase but was left out by the limit per country takes the points of the last place of that phase.</p>'+pt+'</section>')
     PAGE=wrap('pk',False,phero('hpk','Power ranking','Who had the best season','Every final, semifinal and place of the season, weighed by how much each competition matters.'),
-              'Season by season','Power ranking','',tabs+panels+how+NOTE('Europe shows the European federations only, World shows every federation. Results from the official World Gymnastics event pages; points and values set by the commission and open to tuning. In the World list, these competitions outside Europe are still missing: the Pan American and African Championships of 2022, the Asian Games and the Pan American Championships and Games of 2023, and the African Championships of 2024 and 2026. South American, Central American and Pacific Rim competitions give no points.'))
+              'Season by season','Power ranking','',tabs+panels+how+NOTE('Every federation of the world. Results from the official World Gymnastics event pages; points and values set by the commission and open to tuning. These competitions outside Europe are still missing: the Pan American and African Championships of 2022, the Asian Games and the Pan American Championships and Games of 2023, and the African Championships of 2024 and 2026. South American, Central American and Pacific Rim competitions give no points.'))
     def top1(cat):
         r=R.get(cat,[]); 
         return f'{flag(r[0][2])}{_h.escape(" & ".join(_name(n.strip()) for n in r[0][1].split(" / ")))}<i>{r[0][3]}</i>' if r else '—'
@@ -143,7 +142,7 @@ def power(wrap,phero,NOTE,flag,lead_spring,lead_track,known):
           +''.join(f'<span><small>{t}</small><b>{top1(g[0][1])}</b><b>{top1(g[1][1])}</b></span>' for k,t,_,g in PR_TABS if k!='syn')+'<u>Full ranking →</u></a>')
     return PAGE,HOME
 PCSS=r'''
-.hm-pt,.hm-pz{margin-bottom:10px}.hm-pv{margin-bottom:18px}.hm-pv .chip2{font-size:15px;padding:6px 14px}.hm-pp{display:none}.hm-pp.on{display:block}.hm-ps{font:700 11px 'Inter Tight';letter-spacing:.14em;text-transform:uppercase;color:#b98512;margin:0 0 14px}
+.hm-pt{margin-bottom:10px}#hmpk:empty{min-height:420px}.hm-pv{margin-bottom:18px}.hm-pv .chip2{font-size:15px;padding:6px 14px}.hm-pp{display:none}.hm-pp.on{display:block}.hm-ps{font:700 11px 'Inter Tight';letter-spacing:.14em;text-transform:uppercase;color:#b98512;margin:0 0 14px}
 .hm-pk .hm-n{font:inherit}.hm-pk .amp{font-style:normal;opacity:.55}
 .hm-tb{width:100%;border-collapse:collapse;margin:18px 0 6px;font:500 14px 'Inter Tight';color:#000f3c}.hm-tb th{text-align:left;font:700 10.5px 'Inter Tight';letter-spacing:.12em;text-transform:uppercase;color:#4a5578;padding:8px 10px;border-bottom:2px solid #000f3c}
 .hm-tb td{padding:9px 10px;border-bottom:1px solid rgba(0,15,60,.12)}.hm-tb td:first-child{font-weight:700}
@@ -213,36 +212,18 @@ def apply(SD):
     k='function find(q){'
     assert SD['JS'].count(k)==1
     SD['JS']=SD['JS'].replace(k,JS+PJS+k)
-    assert SD['DATA'].count(',"EF":')==1
-    SD['DATA']=SD['DATA'].replace(',"EF":',',"PK":'+json.dumps(power_data(),separators=(',',':'))+',"EF":')
-
-def power_data():
-    out={}
-    for y in PR_YEARS:
-        R=power_rows(y)
-        out[y]={cat:[[str(i),' & '.join(_name(n.strip()) for n in names.split(' / ')),cc,pts] for i,names,cc,pts in R.get(cat,[])[:10]] for _,_,_,gens in PR_TABS for _,cat in gens}
-        nat={}
-        for _,_,_,gens in PR_TABS:
-            for _,cat in gens:
-                t={}
-                for i,names,cc,pts in R.get(cat,[]): t[cc]=t.get(cc,0)+pts
-                nat[cat]=sorted(([cc,p] for cc,p in t.items()),key=lambda x:-x[1])[:10]
-        out[y]['NAT']=nat
-    return out
 PJS=r"""
-/* power ranking: boards drawn from D.PK */
-{const box=document.getElementById('hmpk'),TABS="""+json.dumps([[k,sub,gens] for k,_,sub,gens in PR_TABS])+r""",ix={has:id=>/^\d+$/.test(id)};let V='ath',W=null,Z='eu',Y='"""+str(PR_YEAR)+r"""',T='tra';
+/* power ranking: boards drawn from site/data/world_ranking.json */
+{const box=document.getElementById('hmpk'),TABS="""+json.dumps([[k,sub,gens] for k,_,sub,gens in PR_TABS])+r""",ix={has:id=>/^\d+$/.test(id)};let V='ath',W=null,Y='"""+str(PR_YEAR)+r"""',T='tra';
 const nm=r=>{const ids=r[0].split('|'),ns=r[1].split(' & ');return ns.map((n,k)=>ix.has(ids[k])?`<button type="button" class="hm-n" data-wg="${ids[k]}">${esc(n)}</button>`:esc(n)).join(' <i class="amp">&amp;</i> ')};
-function draw(){if(!box)return;const t=TABS.find(x=>x[0]===T),P0=(Z==='w'?W:D.PK||{})[Y]||{},P=V==='nat'?(P0.NAT||{}):P0;
+function draw(){if(!box||!W)return;const t=TABS.find(x=>x[0]===T),P0=(W||{})[Y]||{},P=V==='nat'?(P0.NAT||{}):P0;
 box.innerHTML=(t[1]?`<p class="hm-ps">${t[1]}</p>`:'')+'<div class="pgrid">'+t[2].map(g=>{const rows=P[g[1]]||[];if(!rows.length)return `<article class="poll lead soonb hm-pk"><div class="phd"><span class="stt">${g[0]} · ${Y}</span></div><h3>${g[0]}</h3><div class="psub">No results for this season in our data yet.</div></article>`;const mx=V==='nat'?rows[0][1]:rows[0][3];
 return `<article class="poll voted lead hm-pk"><div class="phd"><span class="tg ${T==='syn'?'tra':T}">${T==='syn'?'TRA':T.toUpperCase()}</span><span class="stt">${g[0]} · ${Y}</span></div><h3>${g[0]}</h3><div class="opts">`+rows.map((r,k)=>{if(V==='nat')r=['',D.CN[r[0]]||r[0],r[0],r[1]];const p=Math.round(100*r[3]/mx),who=`<i class="rk">${k+1}</i>${V==='nat'?esc(r[1]):nm(r)} <small>${fl(r[2])}${r[2]}</small>`;
 return T==='tum'?`<div class="lane${k?'':' win'}" style="--n:${p}"><i class="fill"></i><span class="lb">${who}</span><em><b>${r[3]}</b> pts</em></div>`:`<div class="spo${k?'':' win'}" style="--p:${p}%"><span class="sl">${who}</span><span class="sline"><i class="spad"></i><span class="sp">${sp}</span><i class="knob"></i><em>${r[3]}<small> pts</small></em></span></div>`}).join('')+'</div></article>'}).join('')+'</div>'}
 const py=document.querySelector('.hm-py'),pt=document.querySelector('.hm-pt');
 if(py)py.addEventListener('click',e=>{const b=e.target.closest('.ybib');if(!b)return;Y=b.dataset.y;py.querySelectorAll('.ybib').forEach(x=>x.classList.toggle('on',x===b));draw()});
 if(pt)pt.addEventListener('click',e=>{const b=e.target.closest('.chip2');if(!b)return;T=b.dataset.t;pt.querySelectorAll('.chip2').forEach(x=>x.classList.toggle('on',x===b));draw()});
-/* the world: site/data/world_ranking.json, in the shape of D.PK */
 const world=()=>W?Promise.resolve():fetch('/data/world_ranking.json').then(r=>r.json()).then(j=>{W={};for(const y in j.seasons){W[y]={NAT:{}};for(const c in j.seasons[y]){const e=j.seasons[y][c];W[y][c]=e.athletes.map(x=>[x.wg_ids.join('|'),x.name,x.country,x.points]);W[y].NAT[c]=e.countries.map(x=>[x.country,x.points])}}});
-const pz=document.querySelector('.hm-pz');if(pz)pz.addEventListener('click',e=>{const b=e.target.closest('.chip2');if(!b)return;(b.dataset.z==='w'?world():Promise.resolve()).then(()=>{Z=b.dataset.z;pz.querySelectorAll('.chip2').forEach(x=>x.classList.toggle('on',x===b));draw()}).catch(()=>{})});
 const pv=document.querySelector('.hm-pv');if(pv)pv.addEventListener('click',e=>{const b=e.target.closest('.chip2');if(!b)return;V=b.dataset.v;pv.querySelectorAll('.chip2').forEach(x=>x.classList.toggle('on',x===b));draw()});
-draw()}
+if(box)new IntersectionObserver((es,o)=>{if(!es.some(e=>e.isIntersecting))return;o.disconnect();world().then(draw).catch(()=>{})}).observe(box)}
 """

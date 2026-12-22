@@ -1,7 +1,8 @@
 """The sport in numbers: how many athletes and countries compete, and how the marks of the best eight move from one edition to the next.
 
-Seniors, the first round of the European and of the World Championships, one discipline at a time, women and men apart. In synchronised a
-pair is one entry. Writes site/data/sport_numbers.json; the years and the marks are in database/rules/sport_numbers.json.
+Seniors, the first round of each kind of major competition, one discipline at a time, women and men apart. In synchronised a
+pair is one entry. The World Cups are many in a year: there an athlete counts once, with the best of the year.
+Writes site/data/sport_numbers.json; the years and the marks are in database/rules/sport_numbers.json.
 """
 from collections import Counter, defaultdict
 from statistics import mean
@@ -9,10 +10,12 @@ from statistics import mean
 from stats import common
 
 RULES = common.rule_json('sport_numbers.json')
+EUROPEANS = 'European Championships'
 GENDERS = ('Women', 'Men')
 BOOKS = """SELECT year, discipline, gender, COALESCE(NULLIF(wg_id, ''), athlete) AS who, country, CAST(rank AS INTEGER) AS place,
         score, difficulty, execution, time_of_flight, synchronisation
-    FROM exercises WHERE level = 'senior' AND phase = 'qualification' AND event_type = ? AND year >= ? AND gender IN ('Women', 'Men')"""
+    FROM exercises WHERE level = 'senior' AND phase = 'qualification' AND event_type IN ({types}) AND year >= ?
+    AND gender IN ('Women', 'Men')"""
 # The books of the Europeans in our database miss 2018: its qualification comes from the lists of the European federation.
 LISTS = """SELECT year, discipline, gender, COALESCE(wg_id, athlete_name) AS who, country_code AS country, q_rank AS place,
         total AS score, difficulty, execution, time_of_flight, NULL AS synchronisation
@@ -21,14 +24,33 @@ LISTS = """SELECT year, discipline, gender, COALESCE(wg_id, athlete_name) AS who
 
 def entries(db, competition):
     """{(discipline, gender): {year: {who: [their routines]}}}."""
-    rows = [dict(row) for row in db.execute(BOOKS, (competition['event_type'], competition['from']))]
-    if competition['event_type'] == 'European Championships':
+    types = competition['event_types']
+    books = BOOKS.format(types=','.join('?' * len(types)))
+    rows = [dict(row) for row in db.execute(books, (*types, competition['from']))]
+    if types == [EUROPEANS]:
         in_books = {(row['year'], row['discipline']) for row in rows}
         rows += [dict(row) for row in db.execute(LISTS, (competition['from'],)) if (row['year'], row['discipline']) not in in_books]
     found = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
     for row in rows:
-        found[row['discipline'], row['gender']][row['year']][row['who']].append(row)
+        found[row['discipline'], row['gender']][row['year']][in_order(row['who'])].append(row)
+    if competition.get('whole_year'):
+        for years in found.values():
+            for athletes in years.values():
+                place_by_best_score(athletes)
     return found
+
+
+def in_order(who):
+    """A pair is the same whoever is printed first."""
+    return '|'.join(sorted(str(who).split('|')))
+
+
+def place_by_best_score(athletes):
+    """With many competitions in a year, the place is the one of the best score of the year."""
+    best = {who: max(routine['score'] or 0 for routine in routines) for who, routines in athletes.items()}
+    for place, who in enumerate(sorted(best, key=best.get, reverse=True), 1):
+        for routine in athletes[who]:
+            routine['place'] = place
 
 
 def countries_of(athletes):
@@ -109,8 +131,10 @@ def collect(db):
     content = {}
     for scope, competition in RULES['competitions'].items():
         found = entries(db, competition)
-        content[scope] = {'name': competition['name'], 'notes': RULES['notes'][scope],
-                          'disciplines': {discipline: numbers_of(found, discipline, home) for discipline in RULES['marks']}}
+        content[scope] = {'name': competition['name'], 'notes': RULES['notes'].get(scope, {}),
+                          'whole_year': competition.get('whole_year', False),
+                          'disciplines': {discipline: numbers_of(found, discipline, home) for discipline in RULES['marks']
+                                          if any(found[discipline, gender] for gender in GENDERS)}}
     return content
 
 

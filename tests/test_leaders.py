@@ -20,25 +20,32 @@ def first(lists, scope, discipline, gender, mark):
 
 
 @pytest.mark.parametrize('scope, discipline, gender, mark, expected', [
-    ('europe', 'TRA', 'Men', 'difficulty', ('Gabriel Albuquerque', 24.3, 'Nanjing')),
-    ('europe', 'TRA', 'Women', 'total', ('Iana Lebedeva', 59.35, 'Nanjing')),
-    ('europe', 'TUM', 'Men', 'difficulty', ('Mikhail Malkin', 13.7, 'Coimbra')),
-    ('europe', 'SYN', 'Men', 'synchronisation', ('Diogo Abreu & Pedro Ferreira', 19.36, 'Nanjing')),
-    ('world', 'TRA', 'Men', 'total', ('Zisai Wang', 67.17, 'Arosa')),
+    ('all', 'TRA', 'Men', 'difficulty', ('Gabriel Albuquerque', 24.3, 'Nanjing')),
+    ('all', 'TRA', 'Women', 'total', ('Iana Lebedeva', 59.35, 'Nanjing')),
+    ('all', 'TUM', 'Men', 'difficulty', ('Mikhail Malkin', 13.7, 'Coimbra')),
+    ('worlds', 'SYN', 'Men', 'synchronisation', ('Diogo Abreu & Pedro Ferreira', 19.36, 'Nanjing')),
+    ('world_cups', 'TRA', 'Men', 'total', ('Zisai Wang', 67.17, 'Arosa')),
 ])
 def test_who_leads(lists, scope, discipline, gender, mark, expected):
     assert first(lists, scope, discipline, gender, mark) == expected
 
 
 def test_small_and_regional_competitions_do_not_count(lists):
-    events = {line['event'] for genders in lists['world'].values() for boards in genders.values()
+    events = {line['event'] for genders in lists['all'].values() for boards in genders.values()
               for board in boards for line in board['lines']}
     left_out = ('Loulé', 'Cascais', 'Scalabis', 'Friendship', 'Dutch', 'South American', 'Suramericanos')
     assert not [event for event in events if any(word in event for word in left_out)]
 
 
+def test_each_kind_has_only_its_competitions(lists):
+    events = {line['event'] for genders in lists['worlds'].values() for boards in genders.values()
+              for board in boards for line in board['lines']}
+    assert events == {'World Championships'}
+    assert 'olympics' not in lists      # there were no Games in 2026
+
+
 def test_places_and_bars_follow_the_marks(lists):
-    for genders in lists['europe'].values():
+    for genders in lists['all'].values():
         for boards in genders.values():
             for board in boards:
                 values = [line['value'] for line in board['lines']]

@@ -18,7 +18,9 @@ Changing a rule is editing one of these files and running `python3 generator/bui
 | `small_competitions.json` | Which competitions are not major: only for personal bests, national records and facts, and always marked |
 | `leaders.json` | Marks and number of athletes on `/leaders`, and the kinds of competition left out |
 | `city_names.csv` | Cities that the official results print without accents |
-| `full_routine.json` | The lowest difficulty of a routine that can be a record. Personal bests count every routine |
+| `major_competitions.json` | The kinds of major competition with a button of their own, the words that tell them and the first year of each in the record book |
+| `old_names.csv` | Other spellings of champions without an official profile, in the old lists and books |
+| `full_routine.json` | The lowest difficulty of a routine or pass that can be a record, women and men apart. Personal bests count every routine |
 | `completed_routine.json` | When a routine counts as completed (an estimate) |
 | `country_limit.json` | How many per country go through to a semifinal and a final |
 | `competition_levels.csv` | Competitions that are junior or age group. All others are senior |

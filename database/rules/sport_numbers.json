@@ -1,7 +1,11 @@
 {
  "competitions": {
-  "europe": {"event_type": "European Championships", "name": "European Championships", "from": 2012},
-  "world": {"event_type": "World Championships", "name": "World Championships", "from": 2003}
+  "worlds": {"event_types": ["World Championships"], "name": "World Championships", "from": 2003},
+  "europeans": {"event_types": ["European Championships"], "name": "European Championships", "from": 2012},
+  "olympics": {"event_types": ["Olympic Games"], "name": "Olympic Games", "from": 2000},
+  "world_cups": {"event_types": ["World Cup"], "name": "World Cups", "from": 2021, "whole_year": true},
+  "all": {"event_types": ["Olympic Games", "World Championships", "European Championships", "World Cup", "World Games", "Multi-sport games",
+   "Other continental championships"], "name": "All major", "from": 2021, "whole_year": true}
  },
  "neutral": ["AIN", "ANA"],
  "without_flag": ["AIN", "ANA", "RGF"],
@@ -22,8 +26,7 @@
  },
  "shown_from": {"TUM": {"difficulty": 2009}},
  "notes": {
-  "europe": {"2021": "2021 was held during the pandemic, in Sochi."},
-  "world": {}
+  "europeans": {"2021": "2021 was held during the pandemic, in Sochi."}
  },
- "decided": "The charts and the lines of the codes are the ones the owner approved (19 December 2026). The Worlds and the years before 2016 are new."
+ "decided": "The charts and the lines of the codes are the ones the owner approved (19 December 2026). The Worlds and the years before 2016 are new. The whole world and the choice of competition: owner, 22 December 2026. World Cups, and all the major competitions together, start in 2021, the first year with every phase of the World Cups: before it, more competitions in our data would look like more athletes."
 }

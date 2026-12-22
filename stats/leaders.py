@@ -1,7 +1,8 @@
-"""The leaders of the season in each part of the score, by discipline, women and men apart, Europe and the whole world.
+"""The leaders of the season in each part of the score, by discipline, women and men apart, for the whole world.
 
-Every phase of the major senior competitions of the season, one line per athlete or pair with the best mark. Much easier trampoline
-routines do not lead in execution, flight or displacement (database/rules/full_routine.json). Writes site/data/leaders.json.
+Every phase of the major senior competitions of the season, all together and each kind of competition apart, one line per athlete
+or pair with the best mark. Much easier routines do not lead in execution, flight or displacement (database/rules/full_routine.json).
+Writes site/data/leaders.json.
 """
 from collections import defaultdict
 
@@ -75,24 +76,28 @@ def board(rows, mark, names, pages):
     return {'mark': mark, 'lines': lines} | ({'tied': tied} if tied else {})
 
 
+def boards_of(rows, names, pages):
+    """{discipline: {gender: [boards]}} of one kind of competition."""
+    groups = defaultdict(list)
+    for row in rows:
+        groups[row['discipline'], row['gender']].append(row)
+    found = {}
+    for (discipline, gender), own in sorted(groups.items(), key=lambda group: (DISCIPLINES.index(group[0][0]), group[0][1])):
+        boards = [board(own, mark, names, pages) for mark in RULES['marks'][discipline]]
+        found.setdefault(discipline, {})[gender] = [one for one in boards if one]
+    return found
+
+
 def collect(db):
     names = {row['wg_id']: common.display_name(row) for row in db.execute('SELECT * FROM athletes')}
     pages = common.athletes_with_page(db)
-    groups = defaultdict(list)
-    for row in individual(db) + pairs(db):
-        groups[row['discipline'], row['gender']].append(row)
-    europe = common.european_federations()
-    lists = {'europe': {}, 'world': {}}
-    for (discipline, gender), rows in sorted(groups.items(), key=lambda group: (DISCIPLINES.index(group[0][0]), group[0][1])):
-        for scope, chosen in (('europe', [row for row in rows if row['country'] in europe]), ('world', rows)):
-            boards = [board(chosen, mark, names, pages) for mark in RULES['marks'][discipline]]
-            lists[scope].setdefault(discipline, {})[gender] = [one for one in boards if one]
-    return lists
+    rows = individual(db) + pairs(db)
+    return {kind: boards_of(own, names, pages) for kind, own in common.by_kind(rows).items()}
 
 
 def build():
     db = common.database()
     content = {'season': SEASON, 'coverage': 'Seniors, every phase of the major competitions of the season.', 'estimated': False,
-               **collect(db)}
+               'competitions': collect(db)}
     db.close()
     return common.write_site_data('leaders.json', content)

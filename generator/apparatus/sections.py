@@ -62,10 +62,12 @@ def records(discipline):
     cards = ''.join(
         f'<div class="rec"><span class="rl">{escape(record["name"])}</span><span class="rs">{rules_line(record)}</span>'
         f'{"".join(best(gender, record[gender]) for gender in GENDERS)}</div>' for record in CONTENT[discipline]['records'])
-    note = 'European athletes, any round of a senior competition.'
-    lowest = CONTENT['lowest_difficulty'].get(discipline)
-    if lowest:
-        note += f' Full routines only: the much easier ones, with a difficulty below {lowest}, are not counted.'
+    note = 'Athletes of the whole world, any round of a major senior competition.'
+    lowest = CONTENT['lowest_difficulty'][discipline]
+    women, men = lowest['Women'], lowest['Men']
+    below = f'{women}' if women == men else f'{women} for women and {men} for men'
+    what = 'routines' if discipline == 'TRA' else 'passes'
+    note += f' Much easier {what}, with a difficulty below {below}, are not records of execution.'
     return f'<div class="recs ap-records">{cards}</div><p class="ap-note">{note}</p>'
 
 

@@ -36,16 +36,16 @@ def value(content, scope, discipline, name, gender, year):
     ('TUM', 'athletes', 'Women', 2022, 27),
 ])
 def test_values_of_the_approved_charts(content, discipline, name, gender, year, expected):
-    assert value(content, 'europe', discipline, name, gender, year) == expected
+    assert value(content, 'europeans', discipline, name, gender, year) == expected
 
 
 def test_the_line_breaks_when_execution_changes_scale(content):
-    chart = chart_of(content, 'europe', 'TRA', 'execution')
+    chart = chart_of(content, 'europeans', 'TRA', 'execution')
     assert [[chart['years'][place] for place in part] for part in chart['parts']] == [[2012, 2014, 2016], [2018, 2021, 2022, 2024, 2026]]
 
 
 def test_time_of_flight_starts_when_it_enters_the_score(content):
-    assert chart_of(content, 'world', 'TRA', 'time_of_flight')['years'][0] == 2011
+    assert chart_of(content, 'worlds', 'TRA', 'time_of_flight')['years'][0] == 2011
 
 
 def test_neutral_athletes_are_not_a_country():
@@ -62,3 +62,13 @@ def test_a_neutral_athlete_counts_for_the_country_of_the_profile(content):
 def test_no_average_when_one_mark_is_missing():
     athletes = {place: [{'place': place, 'score': 50, 'difficulty': None if place == 3 else 10}] for place in range(1, 9)}
     assert sport_numbers.average(athletes, 'difficulty') is None
+
+
+def test_with_several_competitions_in_a_year_an_athlete_counts_once():
+    athletes = {'a': [{'score': 50}, {'score': 60}], 'b': [{'score': 55}]}
+    sport_numbers.place_by_best_score(athletes)
+    assert [routine['place'] for routine in athletes['a']] == [1, 1] and athletes['b'][0]['place'] == 2
+
+
+def test_only_trampoline_is_olympic(content):
+    assert list(content['olympics']['disciplines']) == ['TRA']

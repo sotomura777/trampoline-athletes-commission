@@ -1,5 +1,6 @@
 # Full clickable site v2: Blend landing + Bounce home + Arena + apparatus pages + remaining pages
 import paths
+import scope
 import io, contextlib, re, os
 M={}
 with contextlib.redirect_stdout(io.StringIO()):
@@ -33,19 +34,19 @@ ROAD=f'''<div class="var" id="v-roadmap">{phero('rd','Vision & Roadmap','Where w
 <div class="wrap"><section class="block" style="padding-top:44px"><div class="lab" style="color:#0f23a0;margin-bottom:10px">Three themes · run down the track</div>
 <div class="tsel"><i class="cl"></i><i class="l1"></i><i class="l2"></i><i class="seams"></i><i class="runner2"></i>{stations}<span class="tend"></span></div></section>{th}</div></div>'''
 # ---- stats: the charts are drawn by site/assets/js/numbers/page.js from site/data/sport_numbers.json
+SPORT_KINDS=[{'id':k,'name':n} for k,n in (('worlds','Worlds'),('europeans','Europeans'),('olympics','Olympic Games'),
+                                              ('world_cups','World Cups'),('all','All major'))]
 def sport_choice():
     disciplines=(('TRA','Trampoline'),('SYN','Synchronised'),('DMT','Double mini'),('TUM','Tumbling'))
     chips=''.join(f'<button class="chip2{" on" if k=="TRA" else ""}" data-discipline="{k}"><i class="c{k.lower()}"></i>{n}</button>' for k,n in disciplines)
-    scopes=''.join(f'<button class="chip2{" on" if k=="europe" else ""}" data-scope="{k}">{n}</button>'
-                   for k,n in (('europe','Europeans'),('world','Worlds')))
-    return f'<div class="sn-choice"><div class="filt">{scopes}</div><div class="filt">{chips}</div></div>'
-STATS=f'''<div class="var" id="v-stats">{phero('st','Statistics','The sport<br>in numbers','How trampoline, double mini-trampoline and tumbling are evolving, from the official results of the European and World Championships.')}
+    return f'<div class="sn-choice"><div class="filt">{scope.buttons(SPORT_KINDS)}</div><div class="filt">{chips}</div></div>'
+STATS=f'''<div class="var" id="v-stats">{phero('st','Statistics','The sport<br>in numbers','How trampoline, double mini-trampoline and tumbling are evolving, from the official results of the major competitions of the whole world.')}
 <div class="wrap"><section class="block" style="padding-top:44px"><div class="lab" style="color:#0f23a0;margin-bottom:10px">Stretch the spring to change the view</div>
 <div class="spring s2"><svg class="spsvg" viewBox="0 0 1000 80" preserveAspectRatio="none" style="overflow:visible" aria-hidden="true"><defs><linearGradient id="stl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6170"/><stop offset=".35" stop-color="#ffffff"/><stop offset=".6" stop-color="#b9bfcc"/><stop offset="1" stop-color="#4a4f5c"/></linearGradient></defs><rect x="0" y="16" width="22" height="48" rx="4" fill="#1f4fd8"/><path id="coilB" fill="none" stroke="#5b6170" stroke-width="3.2" vector-effect="non-scaling-stroke"/><path id="hk" fill="none" stroke="#7d87a3" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path id="coilE" fill="none" stroke="#39415a" stroke-width="7" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path id="coil" fill="none" stroke="url(#stl)" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
 <div class="sph"><span data-t="ev">Evolution</span><span data-t="sc">Scores</span></div><button class="sknob" aria-label="Drag to change the view"><i></i></button></div>
 {sport_choice()}
 <div class="chart sn-grid on" id="t-ev"></div><div class="chart sn-grid" id="t-sc"></div>
-<div class="disclaim"><i></i>Seniors, from the official result books. Europeans since 2012, World Championships since 2003. Red dotted lines mark a new Code of Points. When the mark of one of the best 8 is not known, that year is left out. The synchronised results of the 2018 Europeans are missing.</div></section></div></div>'''
+<div class="disclaim"><i></i>Seniors, from the official result books. World Championships since 2003, Europeans since 2012, Olympic Games since 2000, World Cups and all the major competitions together since 2021. With several competitions in a year, each athlete counts once, with the best of the year, and the number of competitions changes from year to year. Red dotted lines mark a new Code of Points. When the mark of one of the best 8 is not known, that year is left out. The synchronised results of the 2018 Europeans are missing.</div></section></div></div>'''
 # ---- commission
 import math
 SEATS=[('TRA',-120),('TRA',-60),('DMT',0),('DMT',60),('TUM',120),('TUM',180)]
