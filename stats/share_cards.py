@@ -86,7 +86,7 @@ def athlete_card(row, moments, own_bests, points, everything, rules, latest_day)
 
 
 def collect(db):
-    rules = common.rule_json('share_cards.json')
+    rules = common.rule_json('share_cards.json') | {'medal_order': common.rule_json('medal_order.json')}
     europe = common.european_federations()
     performances = bests.performances(db, rules)
     top = bests.tops(performances)
