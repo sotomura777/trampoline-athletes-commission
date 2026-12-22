@@ -16,6 +16,8 @@ Changing a rule is editing one of these files and running `python3 generator/bui
 | `country_limit.json` | How many per country go through to a semifinal and a final |
 | `competition_levels.csv` | Competitions that are junior or age group. All others are senior |
 | `european_federations.csv` | Federations whose athletes are shown |
+| `history_names.csv` | Which athlete is behind another spelling of a name in the old lists, read one by one |
+| `former_countries.csv` | Countries that took the place of a former one (URS, GDR, YUG...), only to find an athlete in the register |
 | `preview.json`, `predictions.json` | Competition previewed, form window, season and candidates of the predictions |
 | `share_cards.json`, `world_records.csv` | Choices of the share cards and confirmed world records |
 
