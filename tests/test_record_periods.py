@@ -45,5 +45,5 @@ def test_an_era_begins_only_with_a_change_of_its_discipline():
 
 def test_order_of_medals():
     order = rule_json('medal_order.json')
-    assert order['olympic_event'] == ['OG', 'W', 'E1', 'OQ', 'E', 'G', 'WC', 'C']
+    assert order['olympic_event'] == ['OG', 'W', 'WG', 'E1', 'OQ', 'E', 'G', 'WC', 'C']
     assert order['other_events'] == ['WG', 'W', 'E', 'G', 'WC', 'C']

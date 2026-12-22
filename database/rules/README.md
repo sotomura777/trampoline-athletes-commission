@@ -17,6 +17,7 @@ Changing a rule is editing one of these files and running `python3 generator/bui
 | `competition_levels.csv` | Competitions that are junior or age group. All others are senior |
 | `european_federations.csv` | Federations whose athletes are shown |
 | `history_names.csv` | Which athlete is behind another spelling of a name in the old lists, read one by one |
+| `retired.json` | Years without a senior competition after which an athlete counts as retired |
 | `same_athlete.csv` | Athletes with two official profiles: the results of the second one go to the main one |
 | `former_countries.csv` | Countries that took the place of a former one (URS, GDR, YUG...), only to find an athlete in the register |
 | `predictions.json` | Season and candidates of the predictions |
