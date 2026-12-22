@@ -17,7 +17,7 @@ Changing a shape means changing this page, the writer, the reader and the test i
 |---|---|---|
 | `site/data/athletes.js` | `generator/build_site.py`, through `tools/split_site.py` | `site/assets/js/site.js` |
 | `site/data/share_cards.json`, `site/data/share_cards/<wg_id>.json` | `stats/share_cards.py` | `site/assets/js/share-cards/window.js` |
-| `site/data/previews/<event_id>.json` | `stats/competition_preview.py` | no page yet: the preview page and the posts of the commission |
+| `site/data/previews/<event_id>.json` | `stats/competition_preview.py` | `/competition` and the posts of the commission |
 | `site/data/photos.json` | `tools/photos/build.py` | `site/assets/js/photos.js`, `site/assets/js/eras/people.js` |
 
 ### `site/data/athletes.js` (to be retired)
@@ -120,7 +120,8 @@ Form and duels use only the 12 months before the first day; `result` is the only
 | Key | What it is |
 | --- | --- |
 | `updated`, `coverage`, `estimated`, `source` | day the list was read, what the file covers, `false`, and `title` and `url` of the official list |
-| `event` | `event_id`, `title`, `city`, `host` (country code), `start` (first day) |
+| `event` | `event_id`, `title`, `city`, `host` (country code), `start` (first day), `end` (last day, `null` when not known) |
+| `entered` | how many `athletes` and `countries` are on the list of names |
 | `changes` | who came in or went out between two versions: `seen_on`, `change` (`in`, `out`), `wg_id`, `country`, `name`, `discipline`, `gender` |
 | `events` | one block per `discipline` (TRA, SYN, TUM, DMT) and `gender` (Women, Men, Mixed) |
 

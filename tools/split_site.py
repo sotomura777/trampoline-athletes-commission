@@ -93,6 +93,8 @@ DESC = "The Trampoline Athletes' Commission: the voice of European trampoline, d
 html = html.replace('</head>', f'<meta name="description" content="{DESC}"><meta property="og:title" content="Trampoline Athletes\' Commission"><meta property="og:description" content="{DESC}"><meta property="og:type" content="website"><meta name="theme-color" content="#0f23a0"><link rel="icon" type="image/svg+xml" href="assets/logo/symbol.svg"><link rel="apple-touch-icon" href="assets/logo/icon-180.png"></head>', 1)
 html = seo.rewrite_html(html).replace('</head>', seo.head_tags() + '</head>')
 write('index.html', html.strip() + '\n')
+sprite = open(os.path.join(ROOT, 'generator/prototype/flags/sprite.svg.html'), encoding='utf-8').read()
+write('assets/img/flags.svg', sprite.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1).strip() + '\n')
 for route in page_shell.routes():
     write(route + '.html', page_shell.build(route, html))
 write('sitemap.xml', seo.sitemap(data['A']))

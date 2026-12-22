@@ -33,6 +33,12 @@ def test_the_real_podium(cottbus):
     assert winner['wg_ids'] == [YUSEI_MATSUMOTO] and winner['score'] == 63.32
 
 
+def test_who_is_entered_and_when(db):
+    found = competition_preview.preview(db, COTTBUS)
+    assert found['entered'] == {'athletes': 75, 'countries': 19}
+    assert (found['event']['start'], found['event']['end']) == ('2026-10-17', '2026-10-18')
+
+
 def test_who_did_not_jump_has_no_place(db):
     """Entered athletes without a rank used to get a place at the bottom of the list."""
     jumped = history.results_of(db, 'TRA', 'Men', event_id=COTTBUS)

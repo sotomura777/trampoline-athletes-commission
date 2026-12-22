@@ -120,5 +120,10 @@
     "title": "Why we built this",
     "description": "Why athletes are building one place for the records, the history and the heroes of trampoline, and how you can help complete it.",
     "standalone": true
+  },
+  "competition": {
+    "title": "Competition preview",
+    "description": "Before a trampoline competition: the favourites, who jumps with whom, the closest duels and, afterwards, what happened.",
+    "standalone": true
   }
 }
