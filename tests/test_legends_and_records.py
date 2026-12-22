@@ -44,10 +44,10 @@ def test_the_order_of_europe_is_the_one_the_page_had(cards):
     assert names(cards['europe']['SYN']['Women'])[0] == 'Movchan & Tsyhuleva'
 
 
-def test_olympic_champions_of_beijing_are_legends_of_the_world(cards):
-    """Lu Chunlong and He Wenna, gold in 2008."""
-    assert names(cards['world']['TRA']['Men'])[:2] == ['Moskalenko', 'Lu']
-    assert names(cards['world']['TRA']['Women'])[0] == 'He'
+def test_olympic_champions_are_legends_of_the_world(cards):
+    """Dong Dong and Rosie MacLennan stopped in 2021, asked for by the owner. Lu Chunlong and He Wenna won in 2008."""
+    assert names(cards['world']['TRA']['Men'])[:3] == ['Dong', 'Moskalenko', 'Lu']
+    assert names(cards['world']['TRA']['Women'])[:2] == ['Maclennan', 'He']
 
 
 def test_highest_difficulty_ever(book):
