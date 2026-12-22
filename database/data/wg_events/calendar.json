@@ -1,1 +1,313 @@
-{"data":[{"id":18659,"startevent":"2027-05-28","endevent":"2027-05-30","title":"Trampoline & Tumbling World Cup (Qualifying OG LA28)","minisiteUrl":null,"city":{"name":"BAKU","country":{"code":"AZE"}},"status":"approved","disciplines":[{"code":"TRA"},{"code":"TUM"},{"code":"DMT"}],"hasresults":false},{"id":18672,"startevent":"2027-06-11","endevent":"2027-06-13","title":"Trampoline & Tumbling World Cup (Qualifying OG LA28)","minisiteUrl":null,"city":{"name":"METZ","country":{"code":"FRA"}},"status":"approved","disciplines":[{"code":"TRA"},{"code":"TUM"}],"hasresults":false},{"id":18515,"startevent":"2027-06-16","endevent":"2027-06-27","title":"2027 European Games","minisiteUrl":null,"city":{"name":"ISTANBUL","country":{"code":"TUR"}},"status":"scheduled","disciplines":[{"code":"MAG"},{"code":"WAG"},{"code":"RGI"},{"code":"RGG"},{"code":"TRA"},{"code":"TUM"},{"code":"DMT"},{"code":"ACRO"},{"code":"AER"},{"code":"PKSP"},{"code":"PKFS"}],"hasresults":false},{"id":18661,"startevent":"2027-07-02","endevent":"2027-07-04","title":"Trampoline & Tumbling World Cup","minisiteUrl":null,"city":{"name":"COIMBRA","country":{"code":"POR"}},"status":"approved","disciplines":[{"code":"TRA"},{"code":"DMT"}],"hasresults":false},{"id":18671,"startevent":"2027-10-01","endevent":"2027-10-03","title":"Trampoline & Tumbling World Cup (Qualifying OG LA28)","minisiteUrl":null,"city":{"name":"RICCIONE","country":{"code":"ITA"}},"status":"approved","disciplines":[{"code":"TRA"}],"hasresults":false},{"id":18660,"startevent":"2027-10-08","endevent":"2027-10-10","title":"Trampoline & Tumbling World Cup","minisiteUrl":null,"city":{"name":"COTTBUS","country":{"code":"GER"}},"status":"approved","disciplines":[{"code":"TRA"}],"hasresults":false},{"id":17546,"startevent":"2027-11-10","endevent":"2027-11-13","title":"40th Trampoline & Tumbling World Championships","minisiteUrl":null,"city":{"name":"SOFIA","country":{"code":"BUL"}},"status":"approved","disciplines":[{"code":"TRA"},{"code":"TUM"},{"code":"DMT"}],"hasresults":false},{"id":17560,"startevent":"2027-11-17","endevent":"2027-11-20","title":"4th Trampoline & Tumbling Junior World Championships and 33rd  World Age Group Competitions","minisiteUrl":null,"city":{"name":"SOFIA","country":{"code":"BUL"}},"status":"approved","disciplines":[{"code":"TRA"},{"code":"TUM"},{"code":"DMT"}],"hasresults":false},{"id":18824,"startevent":"2028-02-07","endevent":"2028-02-09","title":"Trampoline & Tumbling World Cup","minisiteUrl":null,"city":{"name":"LUBBOCK","country":{"code":"USA"}},"status":"scheduled","disciplines":[{"code":"TRA"},{"code":"TUM"},{"code":"DMT"}],"hasresults":false},{"id":18669,"startevent":"2028-03-10","endevent":"2028-03-13","title":"Trampoline World Cup","minisiteUrl":null,"city":{"name":"ISHIKAWA","country":{"code":"JPN"}},"status":"scheduled","disciplines":[{"code":"TRA"}],"hasresults":false},{"id":18662,"startevent":"2028-03-23","endevent":"2028-03-25","title":"Trampoline World Cup","minisiteUrl":null,"city":{"name":"ALKMAAR","country":{"code":"NED"}},"status":"scheduled","disciplines":[{"code":"TRA"},{"code":"DMT"}],"hasresults":false},{"id":18664,"startevent":"2028-04-21","endevent":"2028-04-23","title":"Trampoline World Cup","minisiteUrl":null,"city":{"name":"CHANGSHA","country":{"code":"CHN"}},"status":"scheduled","disciplines":[{"code":"TRA"}],"hasresults":false},{"id":18214,"startevent":"2028-07-14","endevent":"2028-07-30","title":"Games of the XXXIV Olympiad","minisiteUrl":null,"city":{"name":"LOS ANGELES","country":{"code":"USA"}},"status":"approved","disciplines":[{"code":"MAG"},{"code":"WAG"},{"code":"RGI"},{"code":"RGG"},{"code":"TRA"}],"hasresults":false}]}
+{
+ "data": [
+  {
+   "id": 18659,
+   "startevent": "2027-05-28",
+   "endevent": "2027-05-30",
+   "title": "Trampoline & Tumbling World Cup (Qualifying OG LA28)",
+   "city": {
+    "name": "BAKU",
+    "country": {
+     "code": "AZE"
+    }
+   },
+   "status": "approved",
+   "disciplines": [
+    {
+     "code": "DMT"
+    },
+    {
+     "code": "TRA"
+    },
+    {
+     "code": "TUM"
+    }
+   ]
+  },
+  {
+   "id": 18672,
+   "startevent": "2027-06-11",
+   "endevent": "2027-06-13",
+   "title": "Trampoline & Tumbling World Cup (Qualifying OG LA28)",
+   "city": {
+    "name": "METZ",
+    "country": {
+     "code": "FRA"
+    }
+   },
+   "status": "approved",
+   "disciplines": [
+    {
+     "code": "TRA"
+    },
+    {
+     "code": "TUM"
+    }
+   ]
+  },
+  {
+   "id": 18515,
+   "startevent": "2027-06-16",
+   "endevent": "2027-06-27",
+   "title": "2027 European Games",
+   "city": {
+    "name": "ISTANBUL",
+    "country": {
+     "code": "TUR"
+    }
+   },
+   "status": "scheduled",
+   "disciplines": [
+    {
+     "code": "ACRO"
+    },
+    {
+     "code": "AER"
+    },
+    {
+     "code": "DMT"
+    },
+    {
+     "code": "MAG"
+    },
+    {
+     "code": "PKFS"
+    },
+    {
+     "code": "PKSP"
+    },
+    {
+     "code": "RGG"
+    },
+    {
+     "code": "RGI"
+    },
+    {
+     "code": "TRA"
+    },
+    {
+     "code": "TUM"
+    },
+    {
+     "code": "WAG"
+    }
+   ]
+  },
+  {
+   "id": 18661,
+   "startevent": "2027-07-02",
+   "endevent": "2027-07-04",
+   "title": "Trampoline & Tumbling World Cup",
+   "city": {
+    "name": "COIMBRA",
+    "country": {
+     "code": "POR"
+    }
+   },
+   "status": "approved",
+   "disciplines": [
+    {
+     "code": "DMT"
+    },
+    {
+     "code": "TRA"
+    }
+   ]
+  },
+  {
+   "id": 18671,
+   "startevent": "2027-10-01",
+   "endevent": "2027-10-03",
+   "title": "Trampoline & Tumbling World Cup (Qualifying OG LA28)",
+   "city": {
+    "name": "RICCIONE",
+    "country": {
+     "code": "ITA"
+    }
+   },
+   "status": "approved",
+   "disciplines": [
+    {
+     "code": "TRA"
+    }
+   ]
+  },
+  {
+   "id": 18660,
+   "startevent": "2027-10-08",
+   "endevent": "2027-10-10",
+   "title": "Trampoline & Tumbling World Cup",
+   "city": {
+    "name": "COTTBUS",
+    "country": {
+     "code": "GER"
+    }
+   },
+   "status": "approved",
+   "disciplines": [
+    {
+     "code": "TRA"
+    }
+   ]
+  },
+  {
+   "id": 17546,
+   "startevent": "2027-11-10",
+   "endevent": "2027-11-13",
+   "title": "40th Trampoline & Tumbling World Championships",
+   "city": {
+    "name": "SOFIA",
+    "country": {
+     "code": "BUL"
+    }
+   },
+   "status": "approved",
+   "disciplines": [
+    {
+     "code": "DMT"
+    },
+    {
+     "code": "TRA"
+    },
+    {
+     "code": "TUM"
+    }
+   ]
+  },
+  {
+   "id": 17560,
+   "startevent": "2027-11-17",
+   "endevent": "2027-11-20",
+   "title": "4th Trampoline & Tumbling Junior World Championships and 33rd  World Age Group Competitions",
+   "city": {
+    "name": "SOFIA",
+    "country": {
+     "code": "BUL"
+    }
+   },
+   "status": "approved",
+   "disciplines": [
+    {
+     "code": "DMT"
+    },
+    {
+     "code": "TRA"
+    },
+    {
+     "code": "TUM"
+    }
+   ]
+  },
+  {
+   "id": 18824,
+   "startevent": "2028-02-07",
+   "endevent": "2028-02-09",
+   "title": "Trampoline & Tumbling World Cup",
+   "city": {
+    "name": "LUBBOCK",
+    "country": {
+     "code": "USA"
+    }
+   },
+   "status": "scheduled",
+   "disciplines": [
+    {
+     "code": "DMT"
+    },
+    {
+     "code": "TRA"
+    },
+    {
+     "code": "TUM"
+    }
+   ]
+  },
+  {
+   "id": 18669,
+   "startevent": "2028-03-10",
+   "endevent": "2028-03-13",
+   "title": "Trampoline World Cup",
+   "city": {
+    "name": "ISHIKAWA",
+    "country": {
+     "code": "JPN"
+    }
+   },
+   "status": "scheduled",
+   "disciplines": [
+    {
+     "code": "TRA"
+    }
+   ]
+  },
+  {
+   "id": 18662,
+   "startevent": "2028-03-23",
+   "endevent": "2028-03-25",
+   "title": "Trampoline World Cup",
+   "city": {
+    "name": "ALKMAAR",
+    "country": {
+     "code": "NED"
+    }
+   },
+   "status": "scheduled",
+   "disciplines": [
+    {
+     "code": "DMT"
+    },
+    {
+     "code": "TRA"
+    }
+   ]
+  },
+  {
+   "id": 18664,
+   "startevent": "2028-04-21",
+   "endevent": "2028-04-23",
+   "title": "Trampoline World Cup",
+   "city": {
+    "name": "CHANGSHA",
+    "country": {
+     "code": "CHN"
+    }
+   },
+   "status": "scheduled",
+   "disciplines": [
+    {
+     "code": "TRA"
+    }
+   ]
+  },
+  {
+   "id": 18214,
+   "startevent": "2028-07-14",
+   "endevent": "2028-07-30",
+   "title": "Games of the XXXIV Olympiad",
+   "city": {
+    "name": "LOS ANGELES",
+    "country": {
+     "code": "USA"
+    }
+   },
+   "status": "approved",
+   "disciplines": [
+    {
+     "code": "MAG"
+    },
+    {
+     "code": "RGG"
+    },
+    {
+     "code": "RGI"
+    },
+    {
+     "code": "TRA"
+    },
+    {
+     "code": "WAG"
+    }
+   ]
+  }
+ ]
+}

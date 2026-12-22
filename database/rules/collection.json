@@ -4,5 +4,6 @@
     "18347": "https://backend.europeangymnastics.com/node/3262"
   },
   "days_ahead": 300,
-  "days_after": 14
+  "days_after": 14,
+  "calendar": { "years_ahead": 2, "most_lost_in_a_day": 3 }
 }
