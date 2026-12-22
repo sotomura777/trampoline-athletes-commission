@@ -30,12 +30,19 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/why</loc><priority>0.8</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Irina%20Karavaeva&amp;id=697</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Rusudan%20Khoperia&amp;id=749</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Simon%20Mark%20Flannery&amp;id=1003</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Stuart%20Harper&amp;id=1005</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Andrea%20Martonova&amp;id=4125</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Evangelos%20Kolozakis&amp;id=11232</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Zsolt%20Mate%20Juhasz&amp;id=12697</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Joao%20Marques&amp;id=13367</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Petra%20Jurickova&amp;id=13463</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Jacek%20Czerniak&amp;id=13580</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Amanda%20Parker&amp;id=16836</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Dmitrii%20Ushakov&amp;id=16903</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Natalia%20Chernova&amp;id=17159</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Ilse%20Despriet&amp;id=17189</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Damien%20Debecker&amp;id=17226</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Vladimir%20Kakorko&amp;id=17338</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Dimitri%20Polyarush&amp;id=17339</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Galina%20Lebedeva&amp;id=17343</loc><priority>0.5</priority></url>
@@ -45,9 +52,11 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Alena%20Tarasevich&amp;id=17445</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Radostin%20Rachev&amp;id=17637</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Antonia%20Ivanova&amp;id=17738</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Stanislav%20Stoyanov&amp;id=17746</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Victoria%20Voronina&amp;id=18046</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Katsiaryna%20Mironava&amp;id=18048</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Claudia%20Prat&amp;id=18049</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Petr%20Dufek&amp;id=18069</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Diogo%20Ganchinho&amp;id=18104</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Tengizi%20Koshkadze&amp;id=18105</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Viacheslav%20Makovetskyi&amp;id=18106</loc><priority>0.5</priority></url>
@@ -84,6 +93,7 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Jaime%20Moore&amp;id=18498</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Martin%20Jyde%20Nielsen&amp;id=18507</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Jacob%20Hansen&amp;id=18508</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Asier%20Zumeta%20Vicario&amp;id=18593</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Javier%20Guerrero&amp;id=18662</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Kirsten%20Boersma&amp;id=18735</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Dennis%20Luxon-%20Pitkamin&amp;id=18736</loc><priority>0.5</priority></url>
@@ -103,6 +113,8 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Guillaume%20Bourgeon&amp;id=18967</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Alexandre%20Dechanet&amp;id=18970</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Nicolas%20Fournials&amp;id=18971</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Ga%C3%ABl%20Manry&amp;id=18972</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Mariama%20Ndour&amp;id=18973</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=M%C3%A9lanie%20Avisse&amp;id=18974</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Chrystel%20Robert&amp;id=18975</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Magali%20Trouche&amp;id=18985</loc><priority>0.5</priority></url>
@@ -132,6 +144,8 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Samantha%20Palmer&amp;id=19369</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Mark%20Alexander&amp;id=19373</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Marine%20Debauve&amp;id=19404</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Adam%20Goetz&amp;id=19524</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Michael%20Kubicka&amp;id=19525</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Stefan%20Reithofer&amp;id=19590</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Tina%20Ludwig&amp;id=19593</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Patricia%20Meijer&amp;id=19665</loc><priority>0.5</priority></url>
@@ -141,6 +155,7 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Siarhei%20Artsemenka&amp;id=20058</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Yauhen%20Zhukouski&amp;id=20082</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Siarhei%20Prymakou&amp;id=20114</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Sebastian%20Sondel&amp;id=20119</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Bruno%20Nobre&amp;id=20120</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Mariya%20Kozlova&amp;id=20121</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Galina%20Goncharenko&amp;id=20122</loc><priority>0.5</priority></url>
@@ -150,10 +165,14 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Nico%20Gaertner&amp;id=20146</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Matthew%20Swaffer&amp;id=20152</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Philip%20Dodson&amp;id=20154</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Pauric%20Dooley&amp;id=20196</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Elina%20Angelidou&amp;id=20293</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Andrei%20Kabishau&amp;id=20594</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Alexandr%20Goncharov&amp;id=20672</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Gary%20Short&amp;id=20979</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Alexander%20Barkov&amp;id=21043</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Vladimir%20Cojoc&amp;id=21157</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Milco%20Riepma&amp;id=21246</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Orlando%20Gotschin&amp;id=21257</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Maila%20Walmod&amp;id=21309</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Alan%20Villafuerte&amp;id=21339</loc><priority>0.5</priority></url>
@@ -161,7 +180,9 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Marta%20Kubiak&amp;id=21473</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Sylwia%20Durlik&amp;id=21474</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Konrad%20Bojakowski&amp;id=21512</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Arkadiusz%20Pilch&amp;id=21513</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Anastasia%20Velichko&amp;id=21514</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Alexander%20Podlesnyy&amp;id=21527</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Tagir%20Murtazaev&amp;id=21528</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Michael%20Barnes&amp;id=21531</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Jozef%20Wadecki&amp;id=21584</loc><priority>0.5</priority></url>
@@ -200,6 +221,7 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Alexandre%20Skorodumov&amp;id=22395</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Leonie%20Adam&amp;id=22412</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Oliver%20Amann&amp;id=22414</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Nuno%20Merino&amp;id=22585</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Olena%20Syvanych&amp;id=22589</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Aleksandar%20Petkov&amp;id=22591</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Kirill%20Ivanov&amp;id=22599</loc><priority>0.5</priority></url>
@@ -209,8 +231,10 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Ekaterina%20Reynbakh&amp;id=22617</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Sergey%20Chumak&amp;id=22667</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Emilia%20Zawadzka&amp;id=22668</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Anton%20Gonakov&amp;id=22672</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Henriette%20Verstraten&amp;id=22673</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Andrey%20Krylov&amp;id=22676</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Alexander%20Dramaretskiy&amp;id=22695</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Petra%20Anyzova&amp;id=22876</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Zita%20Frydrychova&amp;id=22879</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Martin%20Pelc&amp;id=22882</loc><priority>0.5</priority></url>
@@ -226,6 +250,7 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Hafiz%20Rzayev&amp;id=23055</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Tim%20Lunding&amp;id=23123</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Nils%20Melkerud&amp;id=23167</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Mathias%20Lindeberg&amp;id=23170</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Oleksandr%20Chernonos&amp;id=23213</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Justine%20Brodelet&amp;id=23239</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Kevin%20Vandamme&amp;id=23249</loc><priority>0.5</priority></url>
@@ -241,6 +266,7 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Andrea%20Lenders&amp;id=23295</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Jonas%20Nordfors&amp;id=23328</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Tatiana%20Maslennikova&amp;id=23333</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Vasily%20Kirillov&amp;id=23334</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Evgeny%20Chernoivanov&amp;id=23335</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Vladyslav%20Sheremeta&amp;id=23340</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Viktor%20Kyforenko&amp;id=23341</loc><priority>0.5</priority></url>
@@ -266,6 +292,7 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Jimmy%20Raymond&amp;id=23439</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Bartlomiej%20Hes&amp;id=23445</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Daniel%20Praest&amp;id=23452</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Daniel%20Vidstrup&amp;id=23453</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Christian%20Andersen&amp;id=23454</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Johanne%20Noerby&amp;id=23456</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Peter%20Rasmussen&amp;id=23461</loc><priority>0.5</priority></url>
@@ -285,12 +312,16 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Zara%20Mclean&amp;id=23562</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Alexander%20Foster&amp;id=23566</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Robyn%20Osborne&amp;id=23567</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Ievgen%20Doka&amp;id=23582</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Nikita%20Fedorenko&amp;id=23585</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Aleksandr%20Naumov&amp;id=23586</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Mikhail%20Melnik&amp;id=23587</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Ilya%20Grishunin&amp;id=23589</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Sergei%20Azarian&amp;id=23591</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Oxana%20Tsyhuleva&amp;id=23594</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Svetlana%20Karavaeva&amp;id=23595</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Natalia%20Parakhina&amp;id=23612</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Evgeniy%20Strogov&amp;id=23615</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Mikhail%20Zalomin&amp;id=23617</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Valery%20Anisimov&amp;id=23618</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Evgeny%20Zinukov&amp;id=23620</loc><priority>0.5</priority></url>
@@ -307,6 +338,7 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Romee%20Pol&amp;id=23778</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Georgi%20Iliev&amp;id=23795</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Valeriya%20Yordanova&amp;id=23796</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Yonko%20Donchev&amp;id=23798</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Boyd%20Cathcart&amp;id=23808</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Sviatlana%20Makshtarova&amp;id=23833</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Emmet%20Valfredini&amp;id=23844</loc><priority>0.5</priority></url>
@@ -329,6 +361,7 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Daria%20Romanova&amp;id=23991</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Anna%20Kornetskaia&amp;id=23992</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Nadezhda%20Glebova&amp;id=23994</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Anastasia%20Shcheglakova&amp;id=23997</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Alexander%20Bezyulev&amp;id=24000</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Viktoriia%20Danilenko&amp;id=24001</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Mikhail%20Manin&amp;id=24006</loc><priority>0.5</priority></url>
@@ -344,6 +377,7 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Stefano%20Crastolla&amp;id=24071</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Adrian%20Brylka&amp;id=24072</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Y.%20R.&amp;id=24076</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Olena%20Dribna&amp;id=24080</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Yakau%20Rakitski&amp;id=24082</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Claire%20Lizarraga%20Capdepon&amp;id=24084</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Mikhail%20Malkin&amp;id=24650</loc><priority>0.5</priority></url>
@@ -351,6 +385,7 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Romain%20Legros&amp;id=24659</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Dmitriy%20Fedorovskiy&amp;id=24744</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Marina%20Murinova&amp;id=24787</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Inna%20Vinogradova&amp;id=25149</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Fabian%20Wyler&amp;id=25157</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Lina%20Sjoeberg&amp;id=25212</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Tatsiana%20Leaniuk&amp;id=25242</loc><priority>0.5</priority></url>
@@ -360,11 +395,15 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Karolina%20Sikorova&amp;id=25623</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Sandra%20Opalecka&amp;id=25624</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Krystof%20Baeumelt&amp;id=25636</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Boyana%20Dimitrova&amp;id=25729</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Plamen%20Karaivanov&amp;id=25736</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Nail%20Iksanov&amp;id=25753</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Yana%20Pavlova&amp;id=25757</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Tatiana%20Shchekina&amp;id=25760</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Evgeny%20Roik&amp;id=25767</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Pavel%20Dimitrov&amp;id=25772</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Irina%20Kundius&amp;id=25773</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Andrey%20Gornyak&amp;id=25776</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Mariyan%20Mihalev&amp;id=25778</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Mariela%20Peneva&amp;id=25796</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Hristina%20Peneva&amp;id=25797</loc><priority>0.5</priority></url>
@@ -383,6 +422,7 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Veronika%20Zemlianaia&amp;id=26229</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Oleg%20Piunov&amp;id=26241</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Cristina%20Masfret&amp;id=26288</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Jakob%20Wallentin&amp;id=26420</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Martin%20Spatt&amp;id=26424</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Dmytro%20Sobakar&amp;id=26686</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Mykyta%20Panasevych&amp;id=26687</loc><priority>0.5</priority></url>
@@ -418,6 +458,7 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Maksym%20Volianskyi&amp;id=27646</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Palina%20Zayats&amp;id=27655</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Andrei%20Gladenkov&amp;id=27657</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Iryna%20Kisialiova&amp;id=27665</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Leonid%20Pantelo&amp;id=27670</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Olga%20Pashkova&amp;id=27671</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Lizaveta%20Kazlova&amp;id=27672</loc><priority>0.5</priority></url>
@@ -447,6 +488,7 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Mickael%20Renault&amp;id=28232</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Gauthier%20Horemans&amp;id=28236</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Bruno%20Tarbes&amp;id=28243</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Ivan%20Estevez%20Benavides&amp;id=28408</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Ruslana%20Petrenko&amp;id=28815</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Stefanos%20Kakogiannis&amp;id=28834</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Apostolos%20Koutavas&amp;id=28840</loc><priority>0.5</priority></url>
@@ -544,6 +586,7 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Niamh%20Slattery&amp;id=31454</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Courtney%20Warne&amp;id=31503</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Christopher%20Kuhnert&amp;id=31619</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Marcus%20Sickmoeller&amp;id=31669</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Karolina%20Dolejsova&amp;id=31730</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Carlijn%20Blekkink&amp;id=31759</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Rick%20Nadler&amp;id=31794</loc><priority>0.5</priority></url>
@@ -556,8 +599,10 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Dorota%20Balko&amp;id=32552</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Zofia%20Berlikowska&amp;id=32558</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Peter%20Sandor%20Drozdik&amp;id=32667</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Ilya%20Dobrovolskiy&amp;id=32670</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Timoteus%20Karlsson&amp;id=32848</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Joao%20Caeiro&amp;id=33004</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Laura%20Csanicz&amp;id=33768</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Ran%20Markovich&amp;id=33774</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=David%20Machuca&amp;id=33779</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Dylan%20Marshall&amp;id=33784</loc><priority>0.5</priority></url>
@@ -594,6 +639,7 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Diogo%20Carvalho%20Costa&amp;id=34122</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Anna%20Zarubina&amp;id=34172</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Vladyslav%20Strevaliuk&amp;id=34408</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Hayk%20Avagyan&amp;id=34449</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Alicja%20Ogrodnik&amp;id=35037</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Robin%20Hartey&amp;id=35096</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Denis%20Dubinovic&amp;id=35117</loc><priority>0.5</priority></url>
@@ -666,6 +712,7 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Dzmitry%20Hutsau&amp;id=36828</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Mikhail%20Khomchanka&amp;id=36829</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Edhar%20Vichys&amp;id=36830</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Pavel%20Hlaholeu&amp;id=36832</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Mikita%20Paulenka&amp;id=36833</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Yan%20Shaubakou&amp;id=36834</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Alexander%20Mironov&amp;id=36908</loc><priority>0.5</priority></url>
@@ -859,6 +906,7 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Jose%20Domingues&amp;id=40382</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Mariana%20Carvalho&amp;id=40383</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Mariana%20Horta&amp;id=40384</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Akos%20Vincze&amp;id=40395</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Kallum%20Mulhall&amp;id=40421</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Florestan%20Riou&amp;id=40422</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Anne%20Denglos&amp;id=40423</loc><priority>0.5</priority></url>
@@ -1037,6 +1085,7 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Carlos%20Pinto&amp;id=48624</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Paul%20Perkins&amp;id=48643</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Filip%20Klevell&amp;id=51188</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Joao%20Castelo&amp;id=53790</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Isabella%20Murgo&amp;id=54203</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Samuele%20Patisso%20Colonna&amp;id=54204</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Nicolo%20Giovannoni&amp;id=54205</loc><priority>0.5</priority></url>
@@ -1097,6 +1146,7 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Sophio%20Dashniani&amp;id=55192</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Megi%20Parulua&amp;id=55193</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Margot%20Decock&amp;id=55288</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Jara%20Deneire&amp;id=55528</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Alejandro%20Laprida&amp;id=55578</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Marina%20Chavarria&amp;id=55579</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Magnus%20Lindholmer&amp;id=55606</loc><priority>0.5</priority></url>
@@ -1158,6 +1208,7 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Zuzanna%20Seklecka&amp;id=56375</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Weronika%20Lesik&amp;id=56376</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Josef%20Drtina&amp;id=56412</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Nada%20Palacka&amp;id=56413</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Claudia%20Ledo&amp;id=56423</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Aintzane%20Dapena&amp;id=56425</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Monica%20Zamora&amp;id=56448</loc><priority>0.5</priority></url>
@@ -1224,6 +1275,7 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Zoraida%20Tarraga&amp;id=57040</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Carmen%20Zarzuela&amp;id=57050</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Keitlyn-Merit%20Sepp&amp;id=57091</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Diogo%20Costa&amp;id=57092</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Dominik%20Figlak&amp;id=57124</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Piotr%20Konarzewski&amp;id=57125</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Marta%20Kluczynska&amp;id=57126</loc><priority>0.5</priority></url>
@@ -1378,6 +1430,7 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Gaetan%20Labdiedo&amp;id=62996</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Kim%20Steenhouwer&amp;id=62998</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Hanna%20De%20Smet&amp;id=63028</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Merel%20Wirtgen&amp;id=63111</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Femke%20Van%20Heuverswyn&amp;id=63163</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Darwin%20Billiet&amp;id=63209</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Tea%20Ala-%20Laurila&amp;id=63364</loc><priority>0.5</priority></url>
@@ -1385,14 +1438,15 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Lior%20Gomberg&amp;id=63623</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Sabrina%20Teixeira&amp;id=64196</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Alla%20Trifona&amp;id=64197</loc><priority>0.5</priority></url>
-<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Marina%20Mourinova&amp;id=64198</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Mads%20Sejeroe&amp;id=64199</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Serhiy%20Burkhovtsev&amp;id=64200</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Flemming%20Johansen&amp;id=64204</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Elena%20Bloujina&amp;id=64206</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Tetyana%20Zhoutodup&amp;id=64207</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Alexei%20Kryjanovski&amp;id=64208</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Evgeni%20Kolokolytsev&amp;id=64217</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Irina%20Vasilyeva&amp;id=64219</loc><priority>0.5</priority></url>
-<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Anzhelika%20Soldatkina&amp;id=64226</loc><priority>0.5</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Dmitry%20Federovskiy&amp;id=64223</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Joerg%20Gehrke&amp;id=64230</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Ryan%20Brown&amp;id=64663</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Stanislav%20Podostroiets&amp;id=65567</loc><priority>0.5</priority></url>

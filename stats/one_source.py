@@ -17,7 +17,7 @@ def collect(db, europe):
 
 def build():
     db = common.database()
-    content = {'coverage': 'World Cup Finals from 1993 to 2000. World Championships and World Games are still being checked.',
+    content = {'coverage': 'World Championships from 1964 to 2007, World Cup Finals from 1993 to 2008 and World Games.',
                'estimated': False, 'athletes': collect(db, common.european_federations())}
     db.close()
     return common.write_site_data('one_source.json', content)

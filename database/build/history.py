@@ -21,6 +21,7 @@ from read_rules import rule_rows
 FAMILIES = {'World Championships': 'World Championships', 'World Cup Final': 'World Cup Final', 'The World Games': 'The World Games'}
 SETTLED = {row['printed_name']: int(row['wg_id']) for row in rule_rows('history_names.csv')}   # other spellings, read one by one
 COUNTS_AS = {'World Championships': 'World Championships', 'The World Games': 'The World Games', 'World Cup Final': 'World Cup'}
+TEAMS = {'TRA': 'Team Trampoline', 'DMT': 'Team Double-Mini', 'TUM': 'Team Tumbling'}
 EVENTS = {'TRA': 'Individual', 'SYN': 'Synchro', 'DMT': 'Double-Mini', 'TUM': 'Tumbling'}   # names of the official categories
 YOUNGEST, OLDEST = 10, 55   # a namesake outside these ages in the year of the competition is another person
 
@@ -62,8 +63,8 @@ def read_places(folder):
 
 
 def members_of(place, known, later_countries):
-    """Teams are printed by country only, and so are some pairs: those places have no members."""
-    if place.kind == 'team' or not place.name:
+    """Most teams without a medal are printed by country only, and so are some pairs: those places have no members."""
+    if not place.name or (place.kind == 'team' and ' / ' not in place.name):
         return []
     names = place.name.split(' / ')
     printed_ids = place.wg_ids.split('|') if place.wg_ids else [''] * len(names)
@@ -107,22 +108,42 @@ def save_history(db, folder, athletes, competitions):
 
 
 def add_to_results(db):
-    """The places of the competitions that the official profiles do not have, in the same tables as the official ones."""
-    missing = db.execute(f"""SELECT history_id, family, year, city FROM history_competitions
-        WHERE in_results = 0 AND family IN ({','.join('?' * len(COUNTS_AS))}) ORDER BY year, family""", list(COUNTS_AS)).fetchall()
+    """Every place of an athlete with a profile that the profile does not have, in the same tables as the official ones."""
     db.execute('ALTER TABLE results ADD COLUMN status TEXT')
-    next_id = db.execute('SELECT MAX(competition_id) + 1 FROM competitions').fetchone()[0]
-    for competition_id, (history_id, family, year, city) in enumerate(missing, next_id):
-        db.execute("INSERT INTO competitions(competition_id, family, year, name, level) VALUES (?, ?, ?, ?, 'senior')",
-                   (competition_id, COUNTS_AS[family], year, f'{family} {year} {city.upper()}'))
-        places = db.execute("""SELECT m.wg_id, p.discipline, p.gender, p.rank, p.score, p.status FROM history_places p
+    found = db.execute('SELECT history_id, family, year, city, in_results FROM history_competitions ORDER BY year, family').fetchall()
+    for history_id, family, year, city, in_results in found:
+        competition_id = competition_of(db, COUNTS_AS[family], year) if in_results else create_competition(db, family, year, city)
+        places = db.execute("""SELECT m.wg_id, p.discipline, p.gender, p.kind = 'team', p.rank, p.score, p.status FROM history_places p
             JOIN history_members m USING(place_id) WHERE p.history_id = ? AND m.wg_id IS NOT NULL AND p.status <> 'disputed'
             AND NOT (p.rank = 1 AND ? = 'World Cup Final')""", (history_id, family)).fetchall()
-        db.executemany("""INSERT INTO results(wg_id, competition_id, category, discipline, gender, is_team, is_olympic_event,
-            rank_final, score_final, status) VALUES (?, ?, ?, ?, ?, 0, ?, ?, ?, ?)""",
-                       [(wg_id, competition_id, f'{gender} {EVENTS[discipline]}', discipline, gender, int(discipline == 'TRA'),
-                         rank, score, status)
-                        for wg_id, discipline, gender, rank, score, status in places])
+        for wg_id, discipline, gender, is_team, *place in places:
+            save_result(db, wg_id, competition_id, discipline, gender, is_team, place)
+
+
+def competition_of(db, family, year):
+    return db.execute("SELECT competition_id FROM competitions WHERE family = ? AND year = ? AND level = 'senior'",
+                      (family, year)).fetchone()[0]
+
+
+def create_competition(db, family, year, city):
+    competition_id = db.execute('SELECT MAX(competition_id) + 1 FROM competitions').fetchone()[0]
+    db.execute("INSERT INTO competitions(competition_id, family, year, name, level) VALUES (?, ?, ?, ?, 'senior')",
+               (competition_id, COUNTS_AS[family], year, f'{family} {year} {city.upper()}'))
+    return competition_id
+
+
+def save_result(db, wg_id, competition_id, discipline, gender, is_team, place):
+    """A result of the official profile is completed only where it has no final place."""
+    category = f'{gender} {TEAMS[discipline] if is_team else EVENTS[discipline]}'
+    key = (wg_id, competition_id, category)
+    official = db.execute('SELECT rank_final FROM results WHERE wg_id = ? AND competition_id = ? AND category = ?', key).fetchone()
+    if official is None:
+        db.execute("""INSERT INTO results(wg_id, competition_id, category, discipline, gender, is_team, is_olympic_event,
+            rank_final, score_final, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                   (*key, discipline, gender, is_team, int(discipline == 'TRA' and not is_team), *place))
+    elif official[0] is None:
+        db.execute('UPDATE results SET rank_final = ?, score_final = ?, status = ? WHERE wg_id = ? AND competition_id = ? AND category = ?',
+                   (*place, *key))
 
 
 def save_world_cup_titles(db):

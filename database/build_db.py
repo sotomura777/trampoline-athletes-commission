@@ -3,7 +3,9 @@ Sources: World Gymnastics athlete profiles (data/), official European Championsh
 import sqlite3, re, os, shutil, unicodedata, pandas as pd
 from pathlib import Path
 from build.average_by_period import save_average_by_period
+from build.book_places import add_missing
 from build.entries import save_entries, with_new_results
+from build.exercises import save_exercises
 from build.history import save_history, save_world_cup_titles
 from build.junior_results import separate_juniors
 from build.represented import save_represented
@@ -27,6 +29,7 @@ key=lambda s: re.sub(r'[^a-z]','',unicodedata.normalize('NFKD',str(s)).encode('a
 idx=pd.read_csv(B+'data/worldgymnastics_tra_athletes_index.csv'); pro=pd.read_csv(B+'data/worldgymnastics_tra_athletes_profiles.csv')
 ath=idx.rename(columns={'country':'country_code'}).merge(pro[['wg_id','country','year_of_birth']].rename(columns={'country':'country_name'}),on='wg_id',how='left')
 ath['profile_downloaded']=ath.wg_id.isin(pro.wg_id).astype(int)
+for row in rule_rows('represented_career.csv'): ath.loc[ath.wg_id==int(row['wg_id']),['country_code','profile_downloaded']]=row['country_code'],1
 ath.to_sql('athletes',db,index=False)
 # competitions + results
 r=pd.read_csv(B+'data/worldgymnastics_tra_results.csv',dtype=str); r['year']=r.year.astype(int); r['wg_id']=r.wg_id.astype(int)
@@ -81,6 +84,7 @@ event_results.to_sql('event_results',db,index=False)
 save_entries(db,SOURCES)
 use_second_finals(db,SOURCES)
 save_history(db,SOURCES/'history',ath,comp)
+add_missing(db,save_exercises(db,SOURCES/'exercises'),SOURCES/'competitions.csv')
 join_second_profiles(db)
 save_world_cup_titles(db)
 save_represented(db)

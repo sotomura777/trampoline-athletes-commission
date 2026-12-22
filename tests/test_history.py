@@ -15,7 +15,7 @@ def world_titles(db, wg_id):
 
 
 def test_every_source_line_is_in_the_database(db):
-    assert value(db, 'SELECT COUNT(*) FROM history_places') == 1487 + 264 + 366
+    assert value(db, 'SELECT COUNT(*) FROM history_places') == 1660 + 264 + 366
 
 
 def test_a_pair_is_one_row_per_athlete(db):
@@ -41,18 +41,18 @@ def test_known_world_champions(db):
 
 
 def test_places_agree_with_the_official_results(db):
-    """Where both sources have the competition. Tumbling at the World Games 2022 (two finals) is still being checked."""
+    """Where both sources have the competition."""
     different = db.execute('''SELECT c.history_id, p.discipline, p.gender, m.name, p.rank, r.rank_final
         FROM history_members m JOIN history_places p USING(place_id) JOIN history_competitions c USING(history_id)
         JOIN competitions k ON k.family = c.family AND k.year = c.year AND k.level = 'senior'
         JOIN results r ON r.competition_id = k.competition_id AND r.wg_id = m.wg_id AND r.discipline = p.discipline AND r.is_team = 0
-        WHERE p.kind <> 'team' AND r.rank_final IS NOT p.rank AND NOT (c.year = 2022 AND p.discipline = 'TUM')''').fetchall()
+        WHERE p.kind <> 'team' AND r.rank_final IS NOT p.rank''').fetchall()
     assert different == []
 
 
 def test_old_world_titles_count_in_the_results(db):
     gold = """SELECT COUNT(*) FROM v_medals_senior
-        WHERE wg_id = ? AND rank_final = 1 AND discipline = 'TRA' AND family = 'World Championships'"""
+        WHERE wg_id = ? AND rank_final = 1 AND category LIKE '% Individual' AND family = 'World Championships'"""
     assert value(db, gold, MOSKALENKO) == 5
     assert value(db, gold, KARAVAEVA) == 5   # 2007 was already in the official profile and counts once
 
@@ -75,7 +75,7 @@ def test_two_profiles_of_one_athlete_are_one(db):
     """Nikolai and Mikalai Kazak are the same athlete, written in Russian and in Belarusian."""
     assert value(db, 'SELECT COUNT(*) FROM results WHERE wg_id = 64201') == 0
     medals = db.execute("""SELECT year FROM v_medals_senior WHERE wg_id = 62587 AND category = 'Men Individual' AND year < 2005
-        AND family <> 'World Cup' ORDER BY year""").fetchall()
+        AND family IN ('World Championships', 'The World Games') ORDER BY year""").fetchall()
     assert medals == [(1994,), (1997,), (1998,), (1999,)]
 
 
@@ -96,5 +96,5 @@ def test_second_and_third_of_a_world_cup_final_have_world_cup_medals(db):
 
 def test_a_disputed_place_is_not_in_the_results(db):
     disputed = "SELECT m.name FROM history_members m JOIN history_places USING(place_id) WHERE status = 'disputed'"
-    assert [name for name, in db.execute(disputed)] == ['Markus Kubicka']
+    assert [name for name, in db.execute(disputed)] == ['Daisuke Nakata', 'Yosuke Kataoka', 'Nuno Lico', 'Joao Marques', 'Markus Kubicka']
     assert value(db, "SELECT COUNT(*) FROM results WHERE status = 'disputed'") == 0

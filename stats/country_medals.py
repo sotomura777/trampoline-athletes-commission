@@ -97,7 +97,7 @@ def other_countries(db, europe):
 def build():
     db = common.database()
     europe = common.european_federations()
-    coverage = 'Senior medals of the official athlete profiles and of the World Championships and World Games before them.'
+    coverage = 'Senior medals of the official athlete profiles and, before them, of the World Championships, World Games and Europeans.'
     countries = collect(db, common.rule_json('country_medals.json'), europe)
     lines = [common.write_site_data('country_medals.json', {'coverage': coverage, 'estimated': False, 'countries': countries}),
              common.write_site_data('represented.json', {'coverage': 'Results of athletes who represented another country than today.',
