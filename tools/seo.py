@@ -101,6 +101,12 @@ def robots_header():
     return '' if CONFIG['indexable'] else '  X-Robots-Tag: noindex\n'
 
 
+def hidden_pages_headers():
+    """Pages that still hold examples ("hidden" in site_pages.json) stay out of search engines."""
+    hidden = [route for route, page in PAGES.items() if page.get('hidden')]
+    return ''.join(f'\n{path_of(route)}\n  X-Robots-Tag: noindex\n' for route in hidden)
+
+
 def robots_txt():
     return f"User-agent: *\nAllow: /\n\nSitemap: {CONFIG['site_url']}/sitemap.xml\n"
 
@@ -109,6 +115,6 @@ def sitemap(athletes):
     """athletes: rows of the data file, [wg_id, name, ...]."""
     url = CONFIG['site_url']
     rows = [f'<url><loc>{url}{path_of(r)}</loc><priority>{"1.0" if r == "home" else "0.8"}</priority></url>'
-            for r, p in PAGES.items() if p.get('sitemap', True)]
+            for r, p in PAGES.items() if p.get('sitemap', True) and not p.get('hidden')]
     rows += [f'<url><loc>{url}/athlete?a={quote(a[1])}&amp;id={a[0]}</loc><priority>0.5</priority></url>' for a in athletes]
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(rows) + '\n</urlset>\n'

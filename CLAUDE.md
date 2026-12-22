@@ -42,6 +42,7 @@ adding a page, a statistic or a data source.
 | `site/assets/css/polish.css`, `site/assets/js/motion.js` | Fixes and movement shared by every page, written by hand and loaded after the prototype's files, so a new build keeps them | Rules of one page only |
 | `site/assets/js/anim/`, `site/assets/css/anim.css`, `icons.css` | Animations and icons approved by the owner, written by hand: the gymnast that follows the scroll on computers (`floor-line.js`) and waits at the end of the page on phones (`page-end.js`), movements in `passes.js`, apparatus in `apparatus.js`, time of flight, medals, page change, icons | Statistics, rules |
 | `site/assets/css/mobile.css`, `mobile-tables.css`, `site/assets/js/mobile.js` | The phone version of every page: only rules for narrow screens, loaded last. Check 320, 360 and 390 px | Anything that changes the desktop |
+| `tools/site_menu.json` | The menu: the groups, the pages of each, the tabs of the phone bar and the links of the footer, approved by the owner (22 Dec 2026). Drawn by `site_menu.py`. A page with example content has `"hidden": true` in `site_pages.json`: its address works, but it is in no menu and in no search engine | |
 | `generator/` | `build_site.py`, the one command that builds the site, and `prototype/`, the older scripts, which only get smaller | New features |
 | `tests/` | One test file per statistic and per parser | |
 | `docs/data-contract.md` | The shape of every file in `site/data/` | |
@@ -69,7 +70,7 @@ through `tools/split_site.py`. GitHub runs it on every pull request and refuses 
 - No inline `<script>` or `on...=` handlers (the Content Security Policy forbids them). No requests to third-party hosts: fonts and images are served by the site.
   The one exception, asked for by the owner, is the Cloudflare Web Analytics script (no cookies), switched on by a token in `tools/site_config.json`.
 - Every page has a real address (`/ranking`, `/athlete?id=...`), never a `#` address: search engines ignore what comes after `#`.
-  A new page needs an entry in `tools/site_pages.json` (title and description). The address of the site, whether search engines may
+  A new page needs an entry in `tools/site_pages.json` (title and description) and one place in `tools/site_menu.json`. The address of the site, whether search engines may
   index it and the metrics token live in `tools/site_config.json`; `tools/seo.py` builds the sitemap, robots.txt and sharing tags from them.
 - CSS classes of a page or component share a short prefix so they cannot collide.
 - Never edit the SQLite file or anything in `site/data/` by hand. Rebuild.

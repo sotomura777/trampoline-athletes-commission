@@ -4,15 +4,16 @@
 /* ---- menu "More" (phones and tablets): every link is reachable, also on short screens */
 @media (max-width: 1240px) {
   .msheet.open {
-    display: block;
-    columns: 2;
-    column-gap: 18px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 0 18px;
     max-height: calc(100vh - 112px);
     max-height: calc(100dvh - 112px);
     overflow-y: auto;
     overscroll-behavior: contain;
   }
-  .msheet .mg { break-inside: avoid; margin-bottom: 14px; }
+  .msheet .mg { margin-bottom: 14px; }
 }
 
 @media (max-width: 680px) {

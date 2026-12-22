@@ -129,7 +129,7 @@ write('_headers', """/*
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Cross-Origin-Opener-Policy: same-origin
-""" + seo.robots_header() + """
+""" + seo.robots_header() + seo.hidden_pages_headers() + """
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 

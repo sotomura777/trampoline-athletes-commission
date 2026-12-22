@@ -16,10 +16,9 @@
   });
 
   // --- the tab of the menu stays lit on every page of its group, not only on the first one
-  const TABS = { Disciplines: 'tra', Stats: 'stats' };
   function lightTab() {
     const link = sheet.querySelector(`a[href="${location.pathname}"]`);
-    const tab = link && TABS[link.closest('.mg').querySelector('small').textContent];
+    const tab = link && link.closest('.mg').dataset.tab;
     if (tab) document.querySelector(`.mnav a[data-r="${tab}"]`).classList.add('on');
   }
 
