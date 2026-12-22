@@ -6,6 +6,7 @@ from stats import common
 from stats.share_card_results import competition_title, city_title
 
 TEAM_FINAL = 'team final'
+ONE_SOURCE = 'one source only'
 METRIC_COLUMNS = {
     'score': 'total',
     'difficulty': 'difficulty',
@@ -18,7 +19,7 @@ def performances(db, rules):
     """One entry per number of the table `performances`: who, what, how much, where. The compulsory routine is left out."""
     found = []
     small = common.small_competitions(db)
-    for row in db.execute('SELECT * FROM performances WHERE compulsory = 0 ORDER BY date, rowid'):
+    for row in db.execute('SELECT * FROM performances WHERE compulsory = 0 ORDER BY date, one_source, rowid'):
         for metric, column in METRIC_COLUMNS.items():
             period = period_of(row['discipline'], row['gender'], column, row['year'])
             if row[column] is None or not period or metric not in rules['metrics'][row['discipline']]:
@@ -26,7 +27,7 @@ def performances(db, rules):
             found.append({'wg_id': row['wg_id'], 'country': row['country'], 'gender': row['gender'], 'discipline': row['discipline'],
                           'metric': metric, 'value': round(row[column], 3), 'year': row['year'], 'era': period, 'event': row['event'],
                           'phase': row['phase'], 'city': row['city'], 'date': row['date'],
-                          'small': (row['event'], row['city']) in small})
+                          'small': (row['event'], row['city']) in small, 'one_source': bool(row['one_source'])})
     return found
 
 
@@ -73,7 +74,8 @@ def moments(wg_id, top, national, rules, taken):
             item = own[metric]
             is_national = national[national_key(item)] == item['value']
             event = city_title(competition_title(item['event'], rules), item['year'], item['city'])
-            notes = ['team final'] * (item['phase'] == TEAM_FINAL) + [common.SMALL['words']] * item['small']
+            notes = ['team final'] * (item['phase'] == TEAM_FINAL) + [common.SMALL['words']] * item['small'] \
+                + [ONE_SOURCE] * item['one_source']
             out.append({
                 'id': f'{discipline}-{metric}'.lower(),
                 'kind': 'national_best' if is_national else 'personal_best',

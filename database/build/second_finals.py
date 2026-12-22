@@ -16,8 +16,13 @@ def use_second_finals(db, sources):
 
 
 def correct_event_result(db, row, category):
-    changed = db.execute('UPDATE event_results SET rank_final = ?, score_final = ? WHERE event_id = ? AND category = ? AND wg_ids = ?',
-                         (row['right_place'] or None, row['right_score'], row['event_id'], category, row['wg_id'])).rowcount
+    """In 2026 the service has the junior double mini of the Junior World Championships only in the World Age Group Competitions of that
+    week: with no result in the competition of the book, the one of the same level in the competition named in the file is corrected."""
+    update = 'UPDATE event_results SET rank_final = ?, score_final = ? WHERE category = ? AND wg_ids = ? AND '
+    values = (row['right_place'] or None, row['right_score'], category, row['wg_id'])
+    changed = db.execute(update + 'event_id = ?', (*values, row['event_id'])).rowcount
+    if not changed:
+        changed = db.execute(update + 'event = ? AND level = ?', (*values, row['event'], row['level'])).rowcount
     assert changed == 1, f"second final without one event result: {row['event']}, {row['athlete']}"
 
 

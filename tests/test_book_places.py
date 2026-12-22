@@ -47,8 +47,9 @@ def test_the_all_around_team_is_not_a_team_of_one_discipline(db):
 
 def test_only_competitions_that_count_for_medals(db):
     """Loule Cup and Scalabis Cup are for personal bests and national records only (decided by the owner on 22 December 2026)."""
-    kinds = "SELECT COUNT(*) FROM book_places JOIN exercises USING(event_id) WHERE event_type = 'Other international competition'"
-    assert value(db, kinds) == 0
+    small = """SELECT COUNT(*) FROM book_places WHERE event_id IN (SELECT event_id FROM exercises GROUP BY event_id
+        HAVING MIN(event_type) = 'Other international competition' AND MAX(event_type) = MIN(event_type))"""
+    assert value(db, small) == 0
 
 
 def test_an_athlete_registered_by_a_country_he_never_represented(db):

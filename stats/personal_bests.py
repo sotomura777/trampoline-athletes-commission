@@ -4,6 +4,7 @@ Writes site/data/bests/<wg_id>.json and site/data/national_records/<country>.jso
 affect it, and the compulsory routine of trampoline has bests of its own (decided by the owner on 22 December 2026).
 National records of execution, flight and displacement leave out much easier routines (`full_routine.json`), personal bests do not.
 Competitions that are not major count here, marked as `small` (`small_competitions.json`), and so do team finals.
+`one_source` marks the ones that no official sheet confirms.
 """
 import re
 from collections import defaultdict
@@ -27,10 +28,10 @@ def short_name(event, year):
 
 
 def performances(db):
-    """The oldest first, so the first time that a mark was reached is the one that is kept."""
+    """The oldest first, so the first time that a mark was reached is the one that is kept. Of two copies of a mark, the official one."""
     small = common.small_competitions(db)
     return [dict(row) | {'small': (row['event'], row['city']) in small}
-            for row in db.execute('SELECT * FROM performances ORDER BY date, rowid')]
+            for row in db.execute('SELECT * FROM performances ORDER BY date, one_source, rowid')]
 
 
 def reached(row, mark):
@@ -57,7 +58,8 @@ def entry(key, row):
     return {'discipline': discipline, 'mark': mark, 'period': period, 
             'compulsory': COMPULSORY[period] if compulsory else None, 'value': round(row[mark], 3),
             'event': short_name(row['event'], row['year']), 'year': row['year'],
-            'phase': None if row['phase'] == ONE_LIST else row['phase']} | ({'small': True} if row['small'] else {})
+            'phase': None if row['phase'] == ONE_LIST else row['phase']} \
+        | {name: True for name in ('small', 'one_source') if row[name]}
 
 
 def order(best):

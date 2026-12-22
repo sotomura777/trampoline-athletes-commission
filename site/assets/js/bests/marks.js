@@ -31,10 +31,11 @@ export function rules(discipline, bests) {
   ].filter((group) => group.bests.length);
 }
 
-// a mark made in a competition that is not one of the major ones always says so
+// a mark made in a competition that is not one of the major ones, or that no official sheet confirms, always says so
 export function placeOf(best) {
   const words = [best.event, best.year, best.phase].filter(Boolean).join(' · ');
-  return best.small ? [`${words} `, make('span', 'pb-small', 'smaller competition')] : [words];
+  const notes = [best.small && 'smaller competition', best.one_source && 'one source only'].filter(Boolean);
+  return [words, ...notes.flatMap((note) => [' ', make('span', 'pb-small', note)])];
 }
 
 const files = {};

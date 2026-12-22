@@ -45,7 +45,8 @@ def best_mark(rows, mark, people, with_place):
     holders = {}
     for row in measured:
         if row[mark] == value:
-            holders.setdefault(row['wg_id'], holder(row, people) | ({'place': place_of(row)} if with_place else {}))
+            holders.setdefault(row['wg_id'], holder(row, people)
+                               | ({'place': place_of(row)} if with_place else {}) | ({'one_source': True} if row['one_source'] else {}))
     best = {'value': round(value, DECIMALS.get(mark, 1)), 'holders': list(holders.values())[:HOLDERS_SHOWN]}
     return best | ({'more': len(holders) - HOLDERS_SHOWN} if len(holders) > HOLDERS_SHOWN else {})
 
@@ -84,7 +85,7 @@ def collect(db):
     pages = common.athletes_with_page(db)
     people = {row['wg_id']: {'name': common.display_name(row), 'has_page': row['wg_id'] in pages}
               for row in db.execute('SELECT * FROM athletes')}
-    rows = [dict(row) for row in db.execute('SELECT * FROM performances ORDER BY date, rowid') if counts(row, small)]
+    rows = [dict(row) for row in db.execute('SELECT * FROM performances ORDER BY date, one_source, rowid') if counts(row, small)]
     return {kind: years_of([row for row in own if row['year'] >= FIRST_YEAR[kind]], people, kind in WITH_PLACE)
             for kind, own in common.by_kind(rows).items()}
 

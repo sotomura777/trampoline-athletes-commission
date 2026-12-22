@@ -50,8 +50,9 @@ def test_juniors_never_win_senior_medals(db):
     events = db.execute("""SELECT c.year, c.name, r.category, COUNT(*) FROM results r JOIN competitions c USING(competition_id)
         WHERE c.level = 'senior' AND c.family = 'Continental Championships' AND r.is_team = 0 AND r.discipline <> 'SYN'
           AND r.rank_final = 1 GROUP BY 1, 2, 3 HAVING COUNT(*) > 1""").fetchall()
-    tie = (2012, 'European Championships 2012 ST PETERSBURG', 'Women Tumbling', 2)   # Letsche and Korobeynikova, 65.2 each
-    assert events == [tie]
+    ties = [(2012, 'European Championships 2012 ST PETERSBURG', 'Women Tumbling', 2),   # Letsche and Korobeynikova, 65.2 each
+            (2016, 'Pan American Championships 2016 BOGOTA (COL)', 'Women Double-Mini', 2)]   # Oh and Colombo, and no second place
+    assert events == ties
     level = """SELECT level FROM v_medals WHERE year = 2018 AND family LIKE '%Continental%' AND category = 'Men Individual'
         AND rank_final = 1 AND lastname = ?"""
     assert value(db, level, 'LITVINOVICH') == 'junior'
