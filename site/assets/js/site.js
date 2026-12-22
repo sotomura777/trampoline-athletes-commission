@@ -224,22 +224,6 @@ ${SXE(a)}<div class="sx-rl">${lg?'Legends':'Top active athletes'}${wo?' of the w
 card.addEventListener('click',e=>{const t=e.target.closest('[data-sx]');if(t&&!t.classList.contains('on')){show(+t.dataset.sx)}});
 card.addEventListener('mousemove',e=>{const c=card.querySelector('.sx-gc');if(!c||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/r.width,y=(e.clientY-r.top-r.height/2)/r.height;if(Math.abs(x)>1.2||Math.abs(y)>1.2)return;c.style.setProperty('--ry',(x*16)+'deg');c.style.setProperty('--rx',(-y*10)+'deg');c.style.setProperty('--sx',(x*60)+'%')});
 
-/* legends page: retired athletes with senior medals, by discipline and then women / men */
-{const LN={TRA:'Trampoline',SYN:'Synchronised',DMT:'Double mini',TUM:'Tumbling'},LB={},lb=document.getElementById('sxlbody');
-for(let j=0;j<A.length;j++){if(!A[j][5])continue;const t={};D.R[j].forEach(r=>{if(!isSen(r)||!r[2])return;const d=DISC(r[1]);if(!d)return;const x=t[d]||(t[d]={m:[0,0,0],f:0,y:[],v:SXN0(),tm:[0,0,0]});if(d==='TRA'&&!isOly(r)){if(r[2]<4)x.tm[r[2]-1]++;return}x.f++;x.y.push(D.C[r[0]][0]);if(r[2]<4)x.m[r[2]-1]++;SXA(x.v,r,d==='TRA')});
-for(const d in t){if(t[d].m.some(Boolean))(LB[d+A[j][3]]||(LB[d+A[j][3]]=[])).push([j,t[d]])}}
-for(const k in LB)LB[k].sort((x,y)=>SXK(x[1].v,y[1].v)||y[1].f-x[1].f);
-function lrow(d,g){const L=(LB[d+g]||[]).slice(0,6);return `<div class="sx-lh">${d==='TRA'?'Individual trampoline · Olympic event':LN[d]} · ${g==='W'?'Women':'Men'}</div>`+(L.length?`<div class="sx-lw">${L.map((x,n)=>{const a=A[x[0]],t=x[1];return `<button type="button" class="sx-lc" data-lg="${x[0]}"><span class="rk">${n+1}</span><span class="in">${SXF}${SXS[d==='SYN'?'TRA':d]}</span><b>${esc(a[1].slice(a[6]||0).trim()||a[1])}</b><small>${fl(a[2])}${esc(a[1].slice(0,a[6]||0).trim())} · ${Math.min(...t.y)}–${Math.max(...t.y)}</small><span class="m"><i class="g">${t.m[0]}</i><i class="s">${t.m[1]}</i><i class="b">${t.m[2]}</i><em>${t.f} final${t.f===1?"":"s"}</em></span>${t.tm.some(Boolean)?`<small>Trampoline teams ${t.tm.join(' · ')}</small>`:''}</button>`}).join('')}</div>`:'<p class="sx-le">No retired medallist in our records yet.</p>')}
-/* synchronised: a legend is the PAIR (Pedro, 20/12). Partners are matched by competition, event, country, final rank and score; both retired. */
-const PK={},LP={W:[],M:[],X:[]};for(let j=0;j<A.length;j++)D.R[j].forEach(r=>{if(!isSen(r)||!r[2]||DISC(r[1])!=='SYN')return;const k=r[0]+'|'+r[1]+'|'+A[j][2]+'|'+r[2]+'|'+r[3];(PK[k]||(PK[k]=[])).push(j)});
-{const P={};for(const k in PK){const v=PK[k];if(v.length!==2||!A[v[0]][5]||!A[v[1]][5])continue;const q=k.split('|'),id=Math.min(...v)+'-'+Math.max(...v),c=D.K[+q[1]],x=P[id]||(P[id]={a:Math.min(...v),b:Math.max(...v),g:/Mixed/.test(c)?'X':/Women/.test(c)?'W':'M',m:[0,0,0],f:0,y:[],v:SXN0()});x.f++;x.y.push(D.C[+q[0]][0]);if(+q[3]<4)x.m[+q[3]-1]++;SXA(x.v,[+q[0],+q[1],+q[3]],false)}
-for(const id in P){const x=P[id];if(x.m.some(Boolean))LP[x.g].push(x)}for(const g in LP)LP[g].sort((x,y)=>SXK(x.v,y.v)||y.f-x.f)}
-const sn=j=>esc(A[j][1].slice(A[j][6]||0).trim()||A[j][1]);
-function prow(g){const L=LP[g].slice(0,6),gn={W:'Women',M:'Men',X:'Mixed'}[g];if(g==='X'&&!L.length)return '';return `<div class="sx-lh">Synchronised pairs · ${gn}</div>`+(L.length?`<div class="sx-lw">${L.map((x,n)=>`<div class="sx-lc pr"><span class="rk">${n+1}</span><span class="in"><span>${SXF}${SXS.TRA}</span><span>${SXF}${SXS.TRA}</span></span><b><button type="button" data-lg="${x.a}">${sn(x.a)}</button><button type="button" data-lg="${x.b}">${sn(x.b)}</button></b><small>${fl(A[x.a][2])}${esc(A[x.a][2])} · ${Math.min(...x.y)}–${Math.max(...x.y)}</small><span class="m"><i class="g">${x.m[0]}</i><i class="s">${x.m[1]}</i><i class="b">${x.m[2]}</i><em>${x.f} final${x.f===1?'':'s'}</em></span></div>`).join('')}</div>`:'<p class="sx-le">No retired pair with a medal in our records yet.</p>')}
-function ldraw(d){if(d==='SYN'){document.querySelectorAll('#sxlch button').forEach(b=>b.classList.toggle('on',b.dataset.d===d));lb.innerHTML=prow('W')+prow('M')+prow('X');return}document.querySelectorAll('#sxlch button').forEach(b=>b.classList.toggle('on',b.dataset.d===d));lb.innerHTML=lrow(d,'W')+lrow(d,'M')}
-document.querySelectorAll('#sxlch button').forEach(b=>b.onclick=()=>ldraw(b.dataset.d));lb.addEventListener('click',e=>{const t=e.target.closest('[data-lg]');if(t){show(+t.dataset.lg);TAC_GO('athlete');scrollTo(0,0)}});
-ldraw(/[?&]ld=(\w+)/.exec(location.search)?.[1]||'TRA')}
-
 /* home: next competitions, live now; champions page */
 {const D0=new Date(),T=new Date(D0.getFullYear(),D0.getMonth(),D0.getDate()).getTime(),day=864e5,P=s=>{const a=s.split('-');return new Date(+a[0],a[1]-1,+a[2]).getTime()};
 const es=[...document.querySelectorAll('.hm-ev')];let n=0,lv=[];
@@ -426,16 +410,6 @@ document.getElementById('axsug').innerHTML='Try: '+sug.map(i=>`<button type="but
 const iq=/[?&]id=(\d+)/.exec(location.search),ii=iq?A.findIndex(a=>a[0]==iq[1]):-1;addEventListener('popstate',()=>{const q=/[?&]id=(\d+)/.exec(location.search),k=q?A.findIndex(a=>a[0]==q[1]):-1;if(q&&k!==cur)openId(q[1])});const aq=/[?&]a=([^&#]+)/.exec(location.search);if(ii>=0)show(ii);else if(iq)openId(iq[1]).then(ok=>{if(!ok&&sug.length)show(sug[0])});else if(aq)axShow(decodeURIComponent(aq[1]));else if(sug.length)show(sug[0]);
 /* home search goes to the athlete card */
 const hs=document.querySelector('#v-a .tsearch');if(hs){hs.querySelector('.sq').placeholder='Search an athlete by name or country';hs.onsubmit=e=>{e.preventDefault();const v=hs.querySelector('.sq').value;if(v.trim())axShow(v).then(()=>{TAC_GO('athlete')})}}
-/* record book */
-{const ST=[['Total score',5,''],['Difficulty',6,''],['Execution',7,''],['Time of flight',8,' s'],['Horizontal displacement',9,'']];let rd='TRA',rg='W';
-function rec(){const rows=D.EB.filter(r=>r[1]===rd&&r[2]===rg),ys=[...new Set(rows.map(r=>r[0]))].sort((a,b)=>b-a),st=ST.filter(s=>rows.some(r=>r[s[1]]!=null));
-const cell=(y,sp,s)=>{const v=rows.filter(r=>r[0]===y&&!!r[11]===sp&&r[s[1]]!=null);if(!v.length)return '<td>—</td>';const m=Math.max(...v.map(r=>r[s[1]])),h=v.filter(r=>r[s[1]]===m);return `<td><b>${m.toFixed(s[1]===5||s[1]===8?2:1)}${s[2]}</b><small>${h.slice(0,2).map(r=>`${r[10]?`<a href="#athlete" data-w="${r[10]}">`:''}${esc(r[3])}${r[10]?'</a>':''} ${fl(r[4])}${r[4]}`).join('<br>')}${h.length>2?'<br>+'+(h.length-2)+' more':''}</small></td>`};
-let era='';const tr=y=>{const e=(rows.find(r=>r[0]===y)||[])[12],head=e!==era?`<tr class="era"><td colspan="${st.length+1}">Total scores under the rules ${e}</td></tr>`:'';era=e;
-return head+`<tr><td class="y">${y}</td>${st.map(s=>cell(y,false,s)).join('')}</tr>`+(compulsory=>compulsory?`<tr class="xsp"><td class="y">${y}<small>Compulsory routine, ${compulsory[11]}</small></td>${st.map(s=>cell(y,true,s)).join('')}</tr>`:'')(rows.find(r=>r[0]===y&&r[11]))};
-document.getElementById('rcbody').innerHTML=`<div class="axtb"><div class="axscroll"><table class="rct"><thead><tr><th>Europeans</th>${st.map(s=>`<th>${s[0]}</th>`).join('')}</tr></thead><tbody>${ys.map(tr).join('')}</tbody></table></div></div>`;
-document.querySelectorAll('#rcbody a[data-w]').forEach(a=>a.onclick=()=>{const i=A.findIndex(x=>x[0]==a.dataset.w);if(i>=0)show(i)})}
-document.querySelectorAll('#v-rc [data-rd]').forEach(c=>c.onclick=()=>{rd=c.dataset.rd;document.querySelectorAll('#v-rc [data-rd]').forEach(x=>x.classList.toggle('on',x===c));rec()});
-document.querySelectorAll('#v-rc [data-rg]').forEach(c=>c.onclick=()=>{rg=c.dataset.rg;document.querySelectorAll('#v-rc [data-rg]').forEach(x=>x.classList.toggle('on',x===c));rec()});rec()}
 /* countries */
 {const byC={};A.forEach((a,i)=>(byC[a[2]]=byC[a[2]]||[]).push(i));
 const top=Object.keys(byC).sort((p,q)=>byC[q].reduce((n,i)=>n+D.R[i].length,0)-byC[p].reduce((n,i)=>n+D.R[i].length,0));

@@ -199,7 +199,7 @@
   /* ---------- the legends page ---------- */
   function dressLegends() {
     legends.querySelectorAll('.sx-lc[data-lg]').forEach(button => {
-      const set = photosOf(+button.dataset.lg);
+      const set = photos[button.dataset.lg];
       const figure = button.querySelector('.sx-fig');
       if (!set || !figure) return;
       const photo = set.portrait || set.flight;

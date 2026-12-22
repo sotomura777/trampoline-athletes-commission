@@ -46,7 +46,7 @@ def rewrite_html(html):
 def rewrite_js(js):
     """The prototype routes with location.hash; the site routes with the path."""
     swaps = [("(location.hash||'#home').slice(1)", 'TAC_ROUTE()', 2),
-             ("location.hash='#athlete'", "TAC_GO('athlete')", 3),
+             ("location.hash='#athlete'", "TAC_GO('athlete')", 2),
              ("addEventListener('hashchange',", "addEventListener('tac:route',", 3),
              ("cur=i}", "cur=i;TAC_ATHLETE(a)}", 1),
              ("const aq=/[?&]a=([^&#]+)/.exec(location.search);if(aq)",

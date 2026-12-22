@@ -64,13 +64,13 @@ def athletes(rows):
     return {wg_id: sorted(bests, key=order) for wg_id, bests in found.items()}
 
 
-def countries(rows, europe, db):
+def countries(rows, db):
     names = {row['wg_id']: common.display_name(row) for row in db.execute('SELECT * FROM athletes')}
+    pages = common.athletes_with_page(db)
     found = defaultdict(list)
     for key, row in best_marks(rows, 'country').items():
-        if key[0] in europe:
-            athlete = {'gender': key[2], 'wg_id': row['wg_id'], 'name': names[row['wg_id']]}
-            found[key[0]].append(entry(key, row) | athlete)
+        athlete = {'gender': key[2], 'wg_id': row['wg_id'] if row['wg_id'] in pages else None, 'name': names[row['wg_id']]}
+        found[key[0]].append(entry(key, row) | athlete)
     return {country: sorted(records, key=lambda record: (*order(record), record['gender'])) for country, records in sorted(found.items())}
 
 
@@ -85,9 +85,8 @@ def write_folder(folder, contents):
 
 def build():
     db = common.database()
-    europe = common.european_federations()
     rows = performances(db)
     own = {wg_id: {'bests': bests} for wg_id, bests in athletes(rows).items()}
-    national = {country: {'records': records} for country, records in countries(rows, europe, db).items()}
+    national = {country: {'records': records} for country, records in countries(rows, db).items()}
     db.close()
     return write_folder(FOLDER, own), write_folder(COUNTRY_FOLDER, national)

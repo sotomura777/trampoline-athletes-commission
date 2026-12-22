@@ -2,7 +2,7 @@
 # (from database/context_changes.csv). Exec'd by site_full.py, which provides `spring` (svg markup) and `phero`, `wrap`, `NOTE`.
 import paths
 import read_rules
-from record_periods import compulsory_names, in_words, period_of
+import scope
 import sqlite3, json, re, html as _h, pandas as pd
 _DB=sqlite3.connect(paths.DATABASE+'trampoline.sqlite'); _q=lambda s: pd.read_sql(s,_DB)
 def _name(f,l): return (str(f)+' '+' '.join(w.capitalize() if w.isupper() else w for w in re.split(r'(?<=[ \-])',str(l)))).replace('  ',' ').strip()
@@ -18,11 +18,8 @@ _e=_q("select * from v_europeans_best where wg_id is not null"); E={}
 for t in _e.itertuples(): E.setdefault(int(t.wg_id),[]).append([t.year,t.discipline,_n(t.best_total),_n(t.best_difficulty,1),_n(t.best_execution,1),_n(t.best_time_of_flight),_n(t.best_horizontal_displacement,1)])
 _m=_q("select year,discipline,gender,max(best_total) t,max(best_difficulty) d,max(best_execution) e,max(best_time_of_flight) f,max(best_horizontal_displacement) h from v_europeans_best group by 1,2,3")
 M={f'{t.year}{t.discipline}{t.gender[0]}':[_n(t.t),_n(t.d,1),_n(t.e,1),_n(t.f),_n(t.h,1)] for t in _m.itertuples()}
-_eb=pd.concat([_q("select *,0 sp from v_europeans_best"),_q("select *,1 sp from v_europeans_best_special")])
-def _compulsory(t): return compulsory_names()[period_of('TRA',t.gender,'total',int(t.year),compulsory=True)] if t.sp else 0
-EB=[[t.year,t.discipline,t.gender[0],_name(*reversed(t.athlete_name.split(' ',1))) if False else ' '.join([w for w in t.athlete_name.split(' ') if not w.isupper()]+[w.capitalize() for w in t.athlete_name.split(' ') if w.isupper()]),t.country_code[:3],_n(t.best_total),_n(t.best_difficulty,1),_n(t.best_execution,1),_n(t.best_time_of_flight),_n(t.best_horizontal_displacement,1),_n(t.wg_id,0),_compulsory(t),in_words(period_of(t.discipline,t.gender,'total',int(t.year)))] for t in _eb.itertuples() if not pd.isna(t.best_total)]
 _cn=_q("select country_code,country_name n from (select country_code,country_name,count(*) k from athletes where country_name is not null group by 1,2 order by k) group by country_code having k=max(k)"); CN={t.country_code:t.n for t in _cn.itertuples()}
-DATA=json.dumps({'EB':EB,'CN':CN,'A':[[int(t.wg_id),_name(t.firstname,t.lastname),t.country_code,'W' if t.gender=='female' else 'M',_n(t.year_of_birth,0) or 0,1 if t.status=='retired' else 0,len(str(t.firstname))] for t in _a.itertuples()],
+DATA=json.dumps({'CN':CN,'A':[[int(t.wg_id),_name(t.firstname,t.lastname),t.country_code,'W' if t.gender=='female' else 'M',_n(t.year_of_birth,0) or 0,1 if t.status=='retired' else 0,len(str(t.firstname))] for t in _a.itertuples()],
  'C':[[int(t.year),_fam.index(t.family),t.name]+([] if t.level=='senior' else [2] if t.level=='regional' else [1]) for t in _c.itertuples()],'F':_fam,'K':_cat,'R':R,'E':E,'M':M},separators=(',',':'),ensure_ascii=False).replace('</','<\\/')
 def build(spring,phero,wrap,NOTE,tsearch):
     ATH=wrap('at',False,phero('hat','Athlete card','Every athlete,<br>every number','Search any athlete and see the results, medals and best scores, from the official records.'),'Athlete card','Find an athlete','',
@@ -45,9 +42,9 @@ def build(spring,phero,wrap,NOTE,tsearch):
     RULES=wrap('rl',False,phero('hrl','Rule changes','Same sport,<br>different rules','Codes, apparatus and formats change. Every chart on this site has to be read with these dates in mind.'),'Timeline','What changed, and when','Filter by kind of change',
      f'<div class="filt">{chips}</div><div class="rltl">{"".join(yrs)}</div>'+NOTE('first list, built from the official Codes of Points and from the results. More changes (apparatus, earlier codes) are being added.'))
     dch=''.join(f'<button class="chip2{" on" if i==0 else ""}" data-rd="{k}"><i class="c{k.lower()}"></i>{n}</button>' for i,(k,n) in enumerate([('TRA','Trampoline'),('DMT','Double mini'),('TUM','Tumbling')]))
-    RECORDS=wrap('rc',False,phero('hrc','Record book','The best of<br>every championships','The highest total, difficulty, execution, time of flight and horizontal displacement at each European Championships.'),'Record book','Pick a discipline, then women or men','Championships by championships',
-     f'<div class="lsel"><div class="filt" style="margin:0">{dch}</div><div class="tabs2 rcg"><button class="on" data-rg="W">Women</button><button data-rg="M">Men</button></div></div><div id="rcbody"></div>'
-     +NOTE('senior European Championships, qualification, best single routine or pass, grouped by the rules that decide the total score: different rules are never compared. In trampoline until 2021 the first qualification routine was compulsory: only 2 elements counted for difficulty until 2016, then 4. Its bests are on their own grey line, never mixed with the voluntary routine. Years are shown apart because the rules changed between them: see <a href="#rules" style="color:#0f23a0;font-weight:700">Rule changes</a>. 2021 has no detailed scores yet.'))
+    RECORDS=wrap('rc',False,phero('hrc','Record book','The best of<br>every championships','The highest total, difficulty, execution, time of flight and horizontal displacement at each European Championships and each World Championships.'),'Record book','Pick a discipline, then women or men','Championships by championships',
+     scope.CHOICE+f'<div class="lsel"><div class="filt" style="margin:0">{dch}</div><div class="tabs2 rcg"><button class="on" data-rg="W">Women</button><button data-rg="M">Men</button></div></div><div id="rcbody"></div>'
+     +NOTE('seniors, best single routine or pass. Europe: European Championships, qualification. World: World Championships since 2009, every phase, team finals included; double mini and tumbling since 2013. Grouped by the rules that decide the total score: different rules are never compared. In trampoline until 2021 the first qualification routine was compulsory: only 2 elements counted for difficulty until 2016, then 4. Its bests are on their own grey line, never mixed with the voluntary routine. Years are shown apart because the rules changed between them: see <a href="#rules" style="color:#0f23a0;font-weight:700">Rule changes</a>. The Europeans of 2021 have no detailed scores yet.'))
     COUNTRIES=wrap('co',False,phero('hco','Countries','Every federation,<br>one page','Athletes, finals and medals of each country, by discipline, women and men apart.'),'Countries','Pick a country','',
      '<div class="filt" id="cochips"></div><div id="cobody"></div>'+NOTE('all senior medals count: final ranks 1 to 3 in individual, synchronised and team events (a pair or a team counts once for the country) at the Olympic Games, World Championships, continental championships, World Cups and World Games, from the official athlete profiles. A medal counts for the country the athlete represented on that day. Medals won as a neutral athlete count for the country of the athlete, and medals of the Soviet Union for the Soviet Union. Some competitions are still missing.'))
     return ATH,RULES,RECORDS,COUNTRIES
@@ -167,16 +164,6 @@ document.getElementById('axsug').innerHTML='Try: '+sug.map(i=>`<button type="but
 const aq=/[?&]a=([^&#]+)/.exec(location.search);if(aq)axShow(decodeURIComponent(aq[1]));else if(sug.length)show(sug[0]);
 /* home search goes to the athlete card */
 const hs=document.querySelector('#v-a .tsearch');if(hs){hs.querySelector('.sq').placeholder='Search an athlete by name or country';hs.onsubmit=e=>{e.preventDefault();const v=hs.querySelector('.sq').value;if(v.trim())axShow(v).then(()=>{location.hash='#athlete'})}}
-/* record book */
-{const ST=[['Total score',5,''],['Difficulty',6,''],['Execution',7,''],['Time of flight',8,' s'],['Horizontal displacement',9,'']];let rd='TRA',rg='W';
-function rec(){const rows=D.EB.filter(r=>r[1]===rd&&r[2]===rg),ys=[...new Set(rows.map(r=>r[0]))].sort((a,b)=>b-a),st=ST.filter(s=>rows.some(r=>r[s[1]]!=null));
-const cell=(y,sp,s)=>{const v=rows.filter(r=>r[0]===y&&!!r[11]===sp&&r[s[1]]!=null);if(!v.length)return '<td>—</td>';const m=Math.max(...v.map(r=>r[s[1]])),h=v.filter(r=>r[s[1]]===m);return `<td><b>${m.toFixed(s[1]===5||s[1]===8?2:1)}${s[2]}</b><small>${h.slice(0,2).map(r=>`${r[10]?`<a href="#athlete" data-w="${r[10]}">`:''}${esc(r[3])}${r[10]?'</a>':''} ${fl(r[4])}${r[4]}`).join('<br>')}${h.length>2?'<br>+'+(h.length-2)+' more':''}</small></td>`};
-let era='';const tr=y=>{const e=(rows.find(r=>r[0]===y)||[])[12],head=e!==era?`<tr class="era"><td colspan="${st.length+1}">Total scores under the rules ${e}</td></tr>`:'';era=e;
-return head+`<tr><td class="y">${y}</td>${st.map(s=>cell(y,false,s)).join('')}</tr>`+(compulsory=>compulsory?`<tr class="xsp"><td class="y">${y}<small>Compulsory routine, ${compulsory[11]}</small></td>${st.map(s=>cell(y,true,s)).join('')}</tr>`:'')(rows.find(r=>r[0]===y&&r[11]))};
-document.getElementById('rcbody').innerHTML=`<div class="axtb"><div class="axscroll"><table class="rct"><thead><tr><th>Europeans</th>${st.map(s=>`<th>${s[0]}</th>`).join('')}</tr></thead><tbody>${ys.map(tr).join('')}</tbody></table></div></div>`;
-document.querySelectorAll('#rcbody a[data-w]').forEach(a=>a.onclick=()=>{const i=A.findIndex(x=>x[0]==a.dataset.w);if(i>=0)show(i)})}
-document.querySelectorAll('#v-rc [data-rd]').forEach(c=>c.onclick=()=>{rd=c.dataset.rd;document.querySelectorAll('#v-rc [data-rd]').forEach(x=>x.classList.toggle('on',x===c));rec()});
-document.querySelectorAll('#v-rc [data-rg]').forEach(c=>c.onclick=()=>{rg=c.dataset.rg;document.querySelectorAll('#v-rc [data-rg]').forEach(x=>x.classList.toggle('on',x===c));rec()});rec()}
 /* countries */
 {const byC={};A.forEach((a,i)=>(byC[a[2]]=byC[a[2]]||[]).push(i));
 const top=Object.keys(byC).sort((p,q)=>byC[q].reduce((n,i)=>n+D.R[i].length,0)-byC[p].reduce((n,i)=>n+D.R[i].length,0));

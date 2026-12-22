@@ -20,6 +20,9 @@ Changing a shape means changing this page, the writer, the reader and the test i
 | `site/data/share_cards.json`, `site/data/share_card_bests/<gender>.json`, `site/data/share_cards/<wg_id>.json` | `stats/share_cards.py` | `site/assets/js/share-cards/window.js` |
 | `site/data/previews/<event_id>.json` | `stats/competition_preview.py` | `/preview` and the posts of the commission |
 | `site/data/country_medals.json` | `stats/country_medals.py` | `site/assets/js/country-medals.js` (`/countries`) |
+| `site/data/world/country_medals.json` | `stats/country_medals.py` | `site/assets/js/country-medals.js` (`/countries`, outside Europe) |
+| `site/data/legends.json` | `stats/legends.py` | `site/assets/js/legends.js` (`/legends`) |
+| `site/data/record_book.json` | `stats/record_book.py` | `site/assets/js/record-book.js` (`/records`) |
 | `site/data/represented.json` | `stats/country_medals.py` | `site/assets/js/result-notes.js` (`/athlete`) |
 | `site/data/one_source.json` | `stats/one_source.py` | `site/assets/js/result-notes.js` (`/athlete`) |
 | `site/data/feats.json` | `stats/feats.py` | `site/assets/js/feats.js` (`/feats`) |
@@ -42,7 +45,6 @@ It sets `window.TAC_DATA`. Lists are read by position; the order is written here
 | `R` | Results, by athlete index | `[index in C, index in K, final place, final score, qualification place, qualification score]` |
 | `E` | Best marks at each Europeans, by `wg_id` | `[year, discipline, total, difficulty, execution, time of flight, horizontal displacement]` |
 | `M` | Best marks of each Europeans, by year + discipline + gender (`2016DMTM`) | `[total, difficulty, execution, time of flight, horizontal displacement]` |
-| `EB` | Best marks at the Europeans, all athletes | `[year, discipline, gender, name, country, total, difficulty, execution, time of flight, horizontal displacement, wg_id, 0 or, for the compulsory routine, what it asked for (`2 difficulty elements`), years with the same rules for the total]` |
 | `CN` | Country names, by code | text |
 | `EF` | Completed routines (estimate), by `wg_id` | `["y", "c" or "a" (year, cycle, all time), period, routines, completed, % completed, average of the completed (years only)]`, or `["p", period with the same rules, completed routines, average]` |
 | `WS` | World Cup series titles, by `wg_id` | `[season, category]`, and `1` at the end when only one source gives it |
@@ -57,7 +59,7 @@ It sets `window.TAC_DATA`. Lists are read by position; the order is written here
 
 ### `site/data/country_medals.json`
 
-Senior medals of each European federation. A result counts for the country the athlete represented on that day; a pair or a team is one medal.
+Senior medals of each European federation; `site/data/world/country_medals.json` has the same shape for the others. A result counts for the country the athlete represented on that day; a pair or a team is one medal.
 
 `countries` → country code → `{"name", "athletes", "finals", "total": {"gold", "silver", "bronze"}, "one_source", "medals", "best"}`
 
@@ -66,8 +68,9 @@ Senior medals of each European federation. A result counts for the country the a
 - `medals`: discipline (`TRA`, `SYN`, `DMT`, `TUM`, or `TEAM` for every team event) → `Women`, `Men` or `Mixed` → `{"gold", "silver", "bronze"}`.
   A discipline or a gender without medals is left out.
 - `best`: the athletes with most medals for this country (`athletes_shown` of `database/rules/country_medals.json`):
-  `{"wg_id", "name", "gender", "born", "has_page", "disciplines", "finals", "gold", "silver", "bronze"}`. `has_page` is false when the athlete
-  represents a country outside Europe today and is not on the site.
+  `{"wg_id", "name", "gender", "born", "disciplines", "finals", "gold", "silver", "bronze"}`.
+
+`elsewhere` (only in the European file): code → name of the federations that are in the other file.
 
 A former country with a name in `database/rules/represented_country.csv` (`URS`) has an entry of its own.
 
@@ -140,7 +143,7 @@ routine used until 2021 is left out.
 ### `site/data/bests/<wg_id>.json` and `site/data/national_records/<country>.json`
 
 Written by `stats/personal_bests.py`, read by `site/assets/js/bests/`. One small file per athlete (`bests`) and per federation
-(`records`), European federations only, loaded when the athlete or the country is opened. Each entry is the best mark of one period of the
+(`records`), of the whole world, loaded when the athlete or the country is opened. Each entry is the best mark of one period of the
 rules (`database/rules/record_periods.csv`):
 
 | Key | What it is |
@@ -151,7 +154,7 @@ rules (`database/rules/record_periods.csv`):
 | `compulsory` | What the compulsory routine asked for, or `null` for the voluntary one |
 | `value`, `event`, `year` | The mark and the competition where it was first reached |
 | `phase` | `qualification`, `semifinal`, `final`, `team final`, `team all-around final`, or `null` when the competition had one list |
-| `gender`, `wg_id`, `name` | Only in the records: who did it, for the country represented on that day |
+| `gender`, `wg_id`, `name` | Only in the records: who did it, for the country represented on that day. `wg_id` is `null` when the athlete has no page |
 
 Seniors since 2009. Competitions that are not major count here and in no other statistic. Not used: exercises that the book does not let us
 verify, and interrupted trampoline exercises (estimated, `database/rules/completed_routine.json`).
@@ -179,6 +182,23 @@ The power ranking of every federation. Written by `stats/power_ranking.py`, read
 
 `seasons` → year → event (`Men Individual`...) → `athletes`: the first ten, `{"wg_ids", "name", "country", "points"}` (a pair has two
 `wg_ids`), and `countries`: the first ten, `{"country", "points"}`, with the points of all their athletes.
+
+### `site/data/legends.json`
+
+The golden cards of `/legends`: retired athletes with a senior medal. Written by `stats/legends.py`, how many: `database/rules/legends.json`.
+
+`europe` and `world` (Europe included) → discipline (`TRA`, `SYN`, `DMT`, `TUM`) → `Women`, `Men` or `Mixed` → cards, the first is the best.
+A card: `athletes` (`{"wg_id", "first", "last"}`, two for a pair), `country`, `from`, `to` (years with finals), `finals`, `gold`, `silver`,
+`bronze` and, in trampoline, `teams` (the medals of the team events, only when there are some). Trampoline counts the individual event only.
+
+### `site/data/record_book.json`
+
+The table of `/records`. Written by `stats/record_book.py`. `europe`: qualification of the European Championships. `world`: every phase of the
+World Championships since 2009, team finals included.
+
+Each is a list, the latest first, of `discipline`, `gender`, `year`, `rules` (years with the same rules for the total, in words), `compulsory`
+(only in the line of the compulsory routine: what it asked for) and `marks` → `total`, `difficulty`, `execution`, `time_of_flight`,
+`horizontal_displacement` → `value`, `holders` (at most two, `{"wg_id" or null, "name", "country"}`) and `more` (how many others have it).
 
 ### `site/data/previews/index.json`
 

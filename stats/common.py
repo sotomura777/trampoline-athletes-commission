@@ -33,3 +33,8 @@ def result_name(gymnast):
     capitals = next((at for at, word in enumerate(words) if not word.isupper()), len(words))
     capitals = max(1, min(capitals, len(words) - 1))
     return ' '.join(words[capitals:] + [word.title() for word in words[:capitals]])
+
+
+def athletes_with_page(db):
+    """The page of an athlete is made of official results: the few without any have no page, so nothing links to them."""
+    return {row['wg_id'] for row in db.execute('SELECT DISTINCT wg_id FROM results')}

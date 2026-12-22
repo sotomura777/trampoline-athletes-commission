@@ -5,3 +5,12 @@
 .sx-br b { flex: 0 0 52px; font: italic 900 30px/1 'Barlow Condensed'; color: #0f23a0; }
 .sx-br span { font: 700 14px/1.35 'Inter Tight'; color: #000f3c; }
 .sx-br small { display: block; font: 600 12px/1.4 'Inter Tight'; color: #5a6490; }
+
+/* Europe or the whole world, above the list */
+.scope { margin: 0 0 12px; }
+
+/* The golden cards of the legends are links to the athletes. */
+a.sx-lc { display: block; text-decoration: none; }
+
+/* The record book: who has the mark, one per line. */
+.rc-who { display: block; }
