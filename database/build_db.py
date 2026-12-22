@@ -115,8 +115,6 @@ INSERT INTO sources VALUES
  ('europeans_qualification_routines','Official result PDFs, European Gymnastics','Seniors, qualification, 2016-2026, individual TRA/DMT/TUM','2021 has counts only. No synchro, no finals. Execution scale of DMT/TUM changed after 2018'),
  ('acrobaticsports_champions_partial','acrobaticsports.com','First 12 rows of each table only','Not verified');
 ''')
-# context: changes in the code, apparatus, competition format and calendar that affect how results are read (edit context_changes.csv)
-pd.read_csv(B+'context_changes.csv').to_sql('context_changes',db,index=False)
 # Efficiency and average score (trampoline, Europeans qualification): hit rate = completed routines / routines performed;
 # the average counts completed routines only. period_type = year | cycle | all time.
 _EFF="SELECT '{pt}' AS period_type,{pv} AS period,discipline,gender,athlete_name,country_code,wg_id,COUNT(*) AS routines,SUM(completed) AS completed_routines,ROUND(100.0*SUM(completed)/COUNT(*),1) AS hit_rate_pct,ROUND(AVG(CASE WHEN completed=1 THEN total END),3) AS avg_total_completed,MAX(completed_source) AS completed_source FROM europeans_qualification_routines WHERE completed IS NOT NULL GROUP BY {pv},discipline,gender,athlete_name,country_code"

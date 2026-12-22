@@ -15,7 +15,6 @@
 | `exercises` | One exercise of a result book, 1969-2026, with its marks | 82,317 |
 | `book_places` | One place of an athlete worked out from the exercises | 10,904 |
 | `performances` | One completed exercise that can be a personal best or a national record, from every source, seniors only | 40,435 |
-| `context_changes` | One change in the Code of Points, the apparatus, the competition format or the calendar, with the years it applies to and what it means for analysis | 16 |
 | `sources` | Where each table comes from, what it covers and its limits | 4 |
 | `corrections` | Log of every manual correction applied | 0 |
 
@@ -33,7 +32,8 @@ Every statistic is split by `discipline` (TRA, SYN, DMT, TUM) and `gender` (Wome
 
 ## Changes that affect analysis
 
-`context_changes.csv` lists changes in the code, apparatus, competition format and calendar. Columns: years it applies to, type (`code`, `apparatus`, `format`, `calendar`), discipline, description, effect on analysis, status (`verified`, `stated by Pedro`, `observed in data`, `to confirm`) and source. Add a line and run `python3 build_db.py`.
+The changes of the rules, the format and the equipment are not a table: the researched timeline is `sources/facts/history_timeline.csv`
+and what `/rules` shows of it is chosen in `rules/rule_changes.json`.
 
 ## Correcting an error
 

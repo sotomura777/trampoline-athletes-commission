@@ -24,6 +24,7 @@ Changing a shape means changing this page, the writer, the reader and the test i
 | `site/data/legends.json` | `stats/legends.py` | `site/assets/js/legends.js` (`/legends`) |
 | `site/data/apparatus.json` | `stats/apparatus.py` | `generator/apparatus/sections.py`, when the site is built (`/tra`, `/dmt`, `/tum`) |
 | `site/data/leaders.json` | `stats/leaders.py` | `site/assets/js/leaders.js` (`/leaders`) |
+| `site/data/rule_changes.json` | `stats/rule_changes.py` | `site/assets/js/rule-changes.js` (`/rules`) |
 | `site/data/record_book.json` | `stats/record_book.py` | `site/assets/js/record-book.js` (`/records`) |
 | `site/data/represented.json` | `stats/country_medals.py` | `site/assets/js/result-notes.js` (`/athlete`) |
 | `site/data/one_source.json` | `stats/one_source.py` | `site/assets/js/result-notes.js` (`/athlete`) |
@@ -210,6 +211,14 @@ The boards of `/leaders`: the best marks of the season, every phase of the major
 (synchronised only) → boards in the order of the page. A board: `mark`, `lines` (the best first) and `tied` (how many more have the last value).
 A line: `place` (equal marks share it), `athletes` (`wg_id` or null, `name`; two for a pair), `country`, `value`, `bar` (length of the bar,
 percent), `event` and `city` (may be empty).
+
+### `site/data/rule_changes.json`
+
+The timeline of `/rules`. Written by `stats/rule_changes.py`; what is shown: `database/rules/rule_changes.json`, tied to
+`database/sources/facts/history_timeline.csv`. `kinds`: `score`, `format`, `equipment` → name. `changes`: the newest first. A change: `years`
+(in words), `kind`, `easy`, `detail`, `checked` (how we know it), `sources` and, when there is one, `reading` (how to read the results) and
+`why` (`text`, `sources`). A source: `name` and, on the web, `url`. `disciplines`: `TRA`, `SYN`, `DMT`, `TUM` → periods, the newest first →
+`title` and `changes` (positions in the list `changes`).
 
 ### `site/data/record_book.json`
 

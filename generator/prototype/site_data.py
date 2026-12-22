@@ -1,9 +1,9 @@
-# Real-data pages for the full site: athlete search + athlete card (from database/trampoline.sqlite) and the rule-changes timeline
-# (from database/context_changes.csv). Exec'd by site_full.py, which provides `spring` (svg markup) and `phero`, `wrap`, `NOTE`.
+# Real-data pages for the full site: athlete search + athlete card (from database/trampoline.sqlite) and the places
+# of the rule changes, the record book and the countries. Exec'd by site_full.py, which provides `spring` (svg markup) and `phero`, `wrap`, `NOTE`.
 import paths
 import read_rules
 import scope
-import sqlite3, json, re, html as _h, pandas as pd
+import sqlite3, json, re, pandas as pd
 _DB=sqlite3.connect(paths.DATABASE+'trampoline.sqlite'); _q=lambda s: pd.read_sql(s,_DB)
 def _name(f,l): return (str(f)+' '+' '.join(w.capitalize() if w.isupper() else w for w in re.split(r'(?<=[ \-])',str(l)))).replace('  ',' ').strip()
 def _n(x,d=2): return None if pd.isna(x) else (int(x) if d==0 else round(float(x),d))
@@ -26,21 +26,14 @@ def build(spring,phero,wrap,NOTE,tsearch):
      f'''{tsearch}<div class="axres" id="axres"></div><div class="axsug" id="axsug"></div><div id="axcard"></div><template id="axspring">{spring()}</template>'''
      +'<details class="sx-how sx-how-page"><summary>Learn more about the data</summary>'
      +NOTE('senior results are always shown apart from junior and age-group results. Results come from the official World Gymnastics athlete profiles (2000 to 2026), with the World Championships from 1964 to 2007, the World Games from 1981 on and the European Championships until 2014 and of 2022 added from result books and published medal lists, and component scores from the official European Championships qualification results (2016 to 2026). Some competitions are still missing. To be confirmed by the commission before going live.')+'</details>')
-    ch=pd.read_csv(paths.DATABASE+'context_changes.csv').fillna('')
-    TY={'code':'Code of Points','apparatus':'Apparatus','format':'Competition format','calendar':'Calendar'}; DN={'ALL':'All disciplines','TRA':'Trampoline','SYN':'Synchronised','DMT':'Double mini','TUM':'Tumbling'}
-    ST={'verified':'Checked in the official document','stated by Pedro':'From the commission','observed in data':'Seen in the results','to confirm':'To be confirmed'}
-    def item(t):
-        url=re.search(r'https?://[^\s)]+',t.source); src=f'<a class="rlsrc" href="{url.group(0)}" target="_blank" rel="noopener">Source →</a>' if url else ''
-        k=t.discipline.lower() if t.discipline!='ALL' else 'all'
-        fx=f'<p class="rlfx"><b>For analysis</b>{_h.escape(t.effect_on_analysis)}</p>' if t.effect_on_analysis else ''
-        return f'<article class="rlit" data-t="{t.change_type}"><div class="rlh"><span class="tg {k}">{t.discipline}</span><span class="rlty">{TY[t.change_type]}</span><span class="rlst s-{t.status.split()[0]}">{ST[t.status]}</span></div><h3>{_h.escape(t.title)}</h3><p>{_h.escape(t.description)}</p>{fx}{src}</article>'
-    yrs=[]; 
-    for y,g in ch.groupby('valid_from_year',sort=True):
-        lab=str(int(y)) if y!='' else 'Year?'
-        yrs.append(f'<div class="rlyr"><div class="rlbib"><small>From</small><b>{lab}</b></div><div class="rlits">{"".join(item(t) for t in g.itertuples())}</div></div>')
-    chips='<button class="chip2 on" data-rt="all">All changes</button>'+''.join(f'<button class="chip2" data-rt="{k}">{v}</button>' for k,v in TY.items())
-    RULES=wrap('rl',False,phero('hrl','Rule changes','Same sport,<br>different rules','Codes, apparatus and formats change. Every chart on this site has to be read with these dates in mind.'),'Timeline','What changed, and when','Filter by kind of change',
-     f'<div class="filt">{chips}</div><div class="rltl">{"".join(yrs)}</div>'+NOTE('first list, built from the official Codes of Points and from the results. More changes (apparatus, earlier codes) are being added.'))
+    # the timeline is drawn by site/assets/js/rule-changes.js from site/data/rule_changes.json
+    disciplines=''.join(f'<button class="chip2" data-discipline="{k}"><i class="c{k.lower()}"></i>{n}</button>'
+                        for k,n in (('TRA','Trampoline'),('SYN','Synchronised'),('DMT','Double mini'),('TUM','Tumbling')))
+    kinds=''.join(f'<button class="chip2" data-kind="{k}">{n}</button>'
+                  for k,n in (('all','All'),('score','The score'),('format','Format'),('equipment','Equipment')))
+    RULES=wrap('rl',False,phero('hrl','Rule changes','Same sport,<br>different rules','The score, the format and the equipment change. Two results can only be compared when the rules were the same.'),'Timeline','What changed, and when','Pick a discipline',
+     f'<div class="filt" style="margin:0">{disciplines}</div><div class="filt rl-kinds">{kinds}</div><div id="rlbody"></div>'
+     +NOTE('from the Codes of Points, the result books and the archives of the federations. Each change says how we know it and where to read it. When we found no official reason, we say so.'))
     dch=''.join(f'<button class="chip2{" on" if i==0 else ""}" data-rd="{k}"><i class="c{k.lower()}"></i>{n}</button>' for i,(k,n) in enumerate([('TRA','Trampoline'),('DMT','Double mini'),('TUM','Tumbling')]))
     RECORDS=wrap('rc',False,phero('hrc','Record book','The best of<br>every championships','The highest total, difficulty, execution, time of flight and horizontal displacement at each European Championships and each World Championships.'),'Record book','Pick a discipline, then women or men','Championships by championships',
      scope.CHOICE+f'<div class="lsel"><div class="filt" style="margin:0">{dch}</div><div class="tabs2 rcg"><button class="on" data-rg="W">Women</button><button data-rg="M">Men</button></div></div><div id="rcbody"></div>'
@@ -74,18 +67,7 @@ CSS=r'''
 .axtb td.y{font:italic 900 22px/1 'Barlow Condensed';color:#0f23a0;white-space:nowrap}.axtb td small{display:block;color:#5a6490;font-weight:600;font-size:12px}
 .axtb .pod{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:7px;font-weight:800;padding:0 6px}.axtb .p1{background:#f6d04a}.axtb .p2{background:#d5dae6}.axtb .p3{background:#e3a56f}
 .axscroll{overflow-x:auto}
-.rltl{position:relative;margin-top:26px}.rltl::before{content:"";position:absolute;left:52px;top:0;bottom:0;width:14px;border-radius:7px;background:linear-gradient(90deg,#d81e3a 0 5px,#fff 5px 9px,#d81e3a 9px)}
-.rlyr{position:relative;display:grid;grid-template-columns:120px 1fr;gap:26px;margin-bottom:26px;align-items:start}
-.rlbib{position:relative;z-index:1;background:#fff;border:3px solid #000f3c;border-radius:12px;text-align:center;padding:8px 6px 6px;box-shadow:0 12px 24px -16px rgba(0,15,60,.6)}
-.rlbib small{display:block;font:700 10px 'Inter Tight';letter-spacing:.14em;text-transform:uppercase;color:#e60046}.rlbib b{font:italic 900 40px/1 'Barlow Condensed';color:#000f3c}
-.rlits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.rlit{background:#fff;border-radius:20px;padding:18px 20px;box-shadow:0 22px 44px -32px rgba(0,15,60,.55)}.rlit.hide{display:none}
-.rlh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.rlty{font:700 11px 'Inter Tight';letter-spacing:.12em;text-transform:uppercase;color:#5a6490}
-.rlst{margin-left:auto;font:700 11px 'Inter Tight';color:#5a6490}.rlst::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#9aa3c0;margin-right:6px}
-.rlst.s-verified::before{background:#16a36a}.rlst.s-to::before{background:#e60046}.rlst.s-stated::before,.rlst.s-observed::before{background:#1f4fd8}
-.rlit h3{font-size:25px;margin:10px 0 6px}.rlit p{font:500 14px/1.5 'Inter Tight';color:#27325e;margin:0}
-.rlit .rlfx{margin-top:10px;padding-top:10px;border-top:1px solid #e3e7f5}.rlfx b{display:block;font:700 11px 'Inter Tight';letter-spacing:.12em;text-transform:uppercase;color:#0f23a0;margin-bottom:3px}
-.rlsrc{display:inline-block;margin-top:10px;font:700 13px 'Inter Tight';color:#0f23a0}.tg.all{background:#000f3c;color:#fff}.tg.syn{background:#1f4fd8;color:#fff}
+.tg.all{background:#000f3c;color:#fff}.tg.syn{background:#1f4fd8;color:#fff}
 .axcmp .cmpin{position:relative;max-width:420px;margin-top:10px}.cmpin input{width:100%;border:2px solid #000f3c;border-radius:12px;padding:11px 14px;font:600 15px 'Inter Tight';color:#000f3c;background:#fff}
 #cmpl{position:absolute;left:0;right:0;top:100%;z-index:4;background:#fff;border-radius:12px;box-shadow:0 20px 40px -18px rgba(0,15,60,.6)}#cmpl button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;padding:9px 12px;font:700 14px 'Inter Tight';color:#000f3c;cursor:pointer;text-align:left}#cmpl button:hover{background:#eef1fb}#cmpl .cc{font:800 11px 'Inter Tight';background:#000f3c;color:#fff;border-radius:6px;padding:3px 6px}
 .cmpt{margin-top:16px}.cmpt th small{font-weight:700;color:#e60046}.axtb td.win{font-weight:800;color:#0f23a0}.axtb td.win::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#e60046;margin-right:7px;vertical-align:2px}
@@ -93,7 +75,7 @@ CSS=r'''
 .tabs2.rcg{display:inline-flex;background:#000f3c;border-radius:12px;padding:4px}.tabs2.rcg button{border:0;background:none;color:#fff;padding:8px 16px;border-radius:9px;font:800 16px 'Barlow Condensed';text-transform:uppercase;letter-spacing:.05em;cursor:pointer}.tabs2.rcg button.on{background:#fff;color:#000f3c}
 #cochips{align-items:center}#cosel{margin-left:6px;border:2px solid #000f3c;border-radius:12px;padding:9px 12px;font:700 14px 'Inter Tight';color:#000f3c;background:#fff;max-width:260px}
 .cogrid{display:grid;grid-template-columns:330px 1fr;gap:22px;align-items:start;margin-top:22px}.cogrid .tg{margin-right:6px}
-@media (max-width:1240px){.cogrid{grid-template-columns:1fr}.rlits{grid-template-columns:1fr}}
+@media (max-width:1240px){.cogrid{grid-template-columns:1fr}}
 @media (max-width:680px){.rlyr{grid-template-columns:1fr;gap:12px}.rltl::before{display:none}.rlbib{display:inline-flex;gap:8px;align-items:baseline;width:max-content;padding:6px 12px}.rlbib b{font-size:30px}.axres .axl{right:0}.axbib b{font-size:72px}.axtb{padding:16px 14px;border-radius:20px}.axtb table{font-size:13px;min-width:560px}}
 '''
 JS=r'''
@@ -176,6 +158,6 @@ document.querySelectorAll('#cobody a[data-i]').forEach(a=>a.onclick=()=>show(+a.
 document.querySelectorAll('#cochips .chip2').forEach(c=>c.onclick=()=>country(c.dataset.cc));document.getElementById('cosel').onchange=e=>country(e.target.value);
 country(/[?&]cc=(\w+)/.exec(location.search)?.[1]||'POR')}
 /* rule changes filter */
-document.querySelectorAll('#v-rl .chip2').forEach(c=>c.onclick=()=>{document.querySelectorAll('#v-rl .chip2').forEach(x=>x.classList.toggle('on',x===c));document.querySelectorAll('#v-rl .rlit').forEach(p=>p.classList.toggle('hide',c.dataset.rt!=='all'&&p.dataset.t!==c.dataset.rt));document.querySelectorAll('#v-rl .rlyr').forEach(y=>y.style.display=y.querySelector('.rlit:not(.hide)')?'':'none')});
+
 }
 '''

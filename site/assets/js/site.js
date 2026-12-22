@@ -419,7 +419,7 @@ document.querySelectorAll('#cobody a[data-i]').forEach(a=>a.onclick=()=>show(+a.
 document.querySelectorAll('#cochips .chip2').forEach(c=>c.onclick=()=>country(c.dataset.cc));document.getElementById('cosel').onchange=e=>country(e.target.value);
 country(/[?&]cc=(\w+)/.exec(location.search)?.[1]||'POR')}
 /* rule changes filter */
-document.querySelectorAll('#v-rl .chip2').forEach(c=>c.onclick=()=>{document.querySelectorAll('#v-rl .chip2').forEach(x=>x.classList.toggle('on',x===c));document.querySelectorAll('#v-rl .rlit').forEach(p=>p.classList.toggle('hide',c.dataset.rt!=='all'&&p.dataset.t!==c.dataset.rt));document.querySelectorAll('#v-rl .rlyr').forEach(y=>y.style.display=y.querySelector('.rlit:not(.hide)')?'':'none')});
+
 }
 
 /* extra pages */
