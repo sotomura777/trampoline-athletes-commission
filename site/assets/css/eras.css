@@ -444,12 +444,6 @@ footer p {
     margin-top: 10px;
     line-height: 1.3;
   }
-  .changes li {
-    grid-template-columns: 86px 1fr;
-  }
-  .changes span {
-    font-size: 16px;
-  }
   .row {
     grid-template-columns: 1fr 84px 1fr;
   }

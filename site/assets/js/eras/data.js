@@ -1,5 +1,6 @@
-// The fixed page of each era: how a routine was scored, what changed, the records, who won most and every European champion.
-// Individual trampoline, athletes of European federations. Champions: published lists of the Games, Worlds and Europeans.
+// The fixed page of each era: how a routine was scored, the records, who won most and every European champion.
+// What changed in each era is in changes.js. Individual trampoline, athletes of European federations.
+// Champions: published lists of the Games, Worlds and Europeans.
 const KIND = {
   O: ['Olympic Games', 'Olympic'],
   W: ['World Championships', 'World'],
@@ -16,12 +17,6 @@ const DATA = {
     score: [
       ['D', 'Difficulty'],
       ['E', 'Execution, out of 30'],
-    ],
-    changes: [
-      [1964, 'London hosts the first World Championships.'],
-      [1969, 'Paris hosts the first European Championships.'],
-      [1994, 'The 6×4 mm string bed becomes the standard.'],
-      [1998, 'The last year of the sport’s own international federation. Trampoline joins gymnastics.'],
     ],
     records: [],
     titles: [
@@ -63,10 +58,6 @@ const DATA = {
       ['D', 'Difficulty'],
       ['E', 'Execution, out of 30'],
     ],
-    changes: [
-      [2000, 'Trampoline becomes an Olympic event in Sydney.'],
-      [2010, 'The 4×4 mm string bed becomes the standard and athletes fly higher.'],
-    ],
     records: [['score', '39.6', 'Anna Dogonadze, 2004', '41.7', 'Alexander Moskalenko, 2000']],
     titles: [
       T(2000, 'O', 'Irina Karavaeva, RUS', 'Alexander Moskalenko, RUS'),
@@ -89,11 +80,6 @@ const DATA = {
       ['E', 'Execution, out of 30'],
       ['T', 'Time of flight, in seconds', 1],
     ],
-    changes: [
-      [2011, 'Time of flight is added to the score.'],
-      [2013, 'The World Championships get a semifinal.'],
-      [2016, 'Until this year, only two skills of the first routine count for difficulty.'],
-    ],
     records: [
       ['score', '56.04', 'Bryony Page, 2016', '61.769', 'Dmitrii Ushakov, 2012'],
       ['D', '15.0', 'Yana Pavlova and Pamela Clark, 2016', '17.5', 'Uladzislau Hancharou, 2016'],
@@ -113,11 +99,6 @@ const DATA = {
       ['E', 'Execution, now out of 20', 1],
       ['H', 'Horizontal displacement, out of 10', 1],
       ['T', 'Time of flight, in seconds'],
-    ],
-    changes: [
-      [2017, 'Every landing is measured. The closer to the cross, the more points.'],
-      [2017, 'Four skills of the first routine now count for difficulty.'],
-      [2021, 'The last year of the easier first routine.'],
     ],
     records: [
       ['score', '57.635', 'Yana Pavlova, 2017', '62.505', 'Uladzislau Hancharou, 2021'],
@@ -141,10 +122,6 @@ const DATA = {
       ['H', 'Horizontal displacement, out of 10'],
       ['T', 'Time of flight, in seconds'],
     ],
-    changes: [
-      [2022, 'The easier first routine is gone. Qualification is two free routines.'],
-      [2022, 'Only the better of the two counts.'],
-    ],
     records: [
       ['score', '57.03', 'Anzhela Bladtseva, 2024', '63.09', 'Ivan Litvinovich, 2024'],
       ['D', '15.2', 'Bryony Page, 2023', '17.4', 'Benny Wizani, 2023, and David Franco, 2024'],
@@ -165,10 +142,6 @@ const DATA = {
       ['E', 'Execution, out of 20'],
       ['H', 'Horizontal displacement, out of 10'],
       ['T', 'Time of flight, in seconds'],
-    ],
-    changes: [
-      [2025, 'Double, triple and quadruple somersaults earn a bonus.'],
-      [2025, 'Two rounds of qualification, and a final that starts from zero.'],
     ],
     records: [
       ['score', '58.81', 'Anzhela Bladtseva, 2026', '66.39', 'Ivan Litvinovich, 2025'],
