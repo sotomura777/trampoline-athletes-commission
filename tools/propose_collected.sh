@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Looks for new entry lists and results and opens one pull request per competition, for the owner to approve.
-# Run by .github/workflows/collect.yml from a clean copy of main. It never touches main.
+# Run by .github/workflows/collect.yml from a clean copy of main, with the ids to look at in EVENTS. It never touches main.
 set -euo pipefail
 
 collector=database/sources/entries/collect.py
@@ -14,6 +14,7 @@ propose() {
     echo "Collected from the official pages. Merging publishes it on the site."
     echo
     cat "$report"
+    if [ "$2" = ok ] && grep -q '^- Official results' "$report"; then python3 tools/medal_links.py "$1"; fi
     [ "$2" = ok ] || echo "- ⚠ The tests failed with this data. Do not merge before a person looks at it."
   } > "$body"
   git checkout -q -B "$branch"
@@ -31,12 +32,23 @@ propose() {
   fi
 }
 
-for event in $(python3 "$collector" --list); do
+# true when the pull request of this competition already has exactly this data: nothing to build or to tell the owner again
+already_proposed() {
+  git fetch -q origin "collect/$1" 2>/dev/null || return 1
+  git add database/sources
+  git diff --cached --quiet FETCH_HEAD -- database/sources
+}
+
+for event in $EVENTS; do
   git checkout -q --detach origin/main
   git clean -fdq database/sources site
   python3 "$collector" --event "$event" --report "$report"
   if [ ! -s "$report" ]; then
     git checkout -q -- .
+    continue
+  fi
+  if [ -n "${ONLY_RUNNING:-}" ] && already_proposed "$event"; then
+    git reset -q --hard
     continue
   fi
   state=ok

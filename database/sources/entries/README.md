@@ -10,6 +10,9 @@ Collected by `collect.py` from the official pages, once a day (`.github/workflow
 | `nominative_<year>.csv` | An athlete entered in one event. In synchronised, the two of a pair share country and `entry` |
 | `changes_<year>.csv` | Someone who came in or went out between two versions of a list |
 
+On the days of a competition and the day after, the robot looks every hour. While the competition runs it only takes the events whose
+final has a winner, and the pull request says so. The day after the last one, it takes everything.
+
 Results of new competitions go to `database/sources/results/<year>.csv`, in the shape of `database/data/worldgymnastics_event_results.csv`.
 
 - **Coverage:** World Cups and World Championships from October 2026. European Championships need the address of their page in

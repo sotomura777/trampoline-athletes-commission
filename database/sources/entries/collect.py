@@ -8,6 +8,7 @@ It publishes nothing: the robot (.github/workflows/collect.yml) puts the changes
 import argparse
 import json
 import tempfile
+from collections import Counter
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -87,11 +88,30 @@ def warnings(problems):
     return [f'- ⚠ {problem}' for problem in problems]
 
 
-def collect_results(event, storage):
+def decided(rows):
+    """The events that already have a winner of the final. Before that, a place would be the one of the qualification."""
+    over = {(row['age_category'], row['category']) for row in rows if row['rank_final'] == 1}
+    return [row for row in rows if (row['age_category'], row['category']) in over]
+
+
+def small_finals(rows):
+    """While the competition runs, a final with few names may still be going on: a person has to look."""
+    finals = Counter((row['age_category'], row['category']) for row in rows if row['rank_final'])
+    return [f'{age}, {category}: only {size} in the final. Check that it is over.' for (age, category), size in finals.items()
+            if size < RULES['finalists']]
+
+
+def collect_results(event, today, storage):
+    is_over = event['endevent'] < today.isoformat()
     rows = official.results(event['id'])
+    if not is_over:
+        rows = decided(rows)
     if not rows or not storage.save_results(event, rows):
         return []
-    return [f'- Official results: {len(rows)} athletes, pairs and teams.']
+    lines = [f'- Official results: {len(rows)} athletes, pairs and teams.']
+    if not is_over:
+        lines += ['- The competition is not over: only the events with a final are here.', *warnings(small_finals(rows))]
+    return lines
 
 
 def lists_for(event, detail):
@@ -107,6 +127,12 @@ def is_followed(event, detail):
 def upcoming(today):
     first, last = today - timedelta(days=RULES['days_after']), today + timedelta(days=RULES['days_ahead'])
     return official.calendar(first, last)
+
+
+def running(today):
+    """The competitions of today, and the ones that have just ended."""
+    first = (today - timedelta(days=RULES['days_of_hourly_results_after'])).isoformat()
+    return [event for event in upcoming(today) if event['startevent'] <= today.isoformat() and event['endevent'] >= first]
 
 
 def collect(today, storage, index, only=None):
@@ -126,8 +152,8 @@ def collect_event(event, today, storage, index):
     if is_followed(event, detail):
         storage.save_event(event, detail)
         lines += collect_lists(event, *lists_for(event, detail), storage, index)
-    if event['hasresults'] and event['endevent'] < today.isoformat():
-        lines += collect_results(event, storage)
+    if event['hasresults'] and event['startevent'] <= today.isoformat():
+        lines += collect_results(event, today, storage)
     return lines
 
 
@@ -137,9 +163,10 @@ def main():
     options.add_argument('--today', type=date.fromisoformat, default=date.today(), help='collect as if it were this day')
     options.add_argument('--event', type=int, action='append', help='only this competition')
     options.add_argument('--list', action='store_true', help='only write the ids of the competitions in the calendar')
+    options.add_argument('--running', action='store_true', help='with --list: only the competitions of today')
     chosen = options.parse_args()
     if chosen.list:
-        print('\n'.join(str(event['id']) for event in upcoming(chosen.today)))
+        print('\n'.join(str(event['id']) for event in (running if chosen.running else upcoming)(chosen.today)))
         return
     report = collect(chosen.today, Storage(), AthleteIndex.from_files(), chosen.event)
     text = '\n'.join(report)

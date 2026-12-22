@@ -26,7 +26,7 @@ adding a page, a statistic or a data source.
 | Path | What belongs there | What does not |
 |---|---|---|
 | `database/sources/` | Raw data exactly as collected (CSV), one file per source, plus the script that collected it | Anything computed or edited by hand |
-| `database/sources/entries/` | Official entry lists, starting orders and new results, collected once a day by `.github/workflows/collect.yml`. Each competition arrives in a pull request of its own that the owner approves: never merge one without his yes | Edits by hand |
+| `database/sources/entries/` | Official entry lists, starting orders and new results, collected once a day, and every hour during a competition, by `.github/workflows/collect.yml`. Each competition arrives in a pull request of its own that the owner approves: never merge one without his yes | Edits by hand |
 | `database/corrections.csv` | One line per fix to a wrong source value, with date and reason | Rule changes |
 | `database/rules/` | The commission's decisions as data: points per competition and place, competition levels, Olympic cycle dates, European federations, completion thresholds | Code |
 | `database/build/` | One module per table. `build_db.py` only calls them in order | Statistics, HTML |
