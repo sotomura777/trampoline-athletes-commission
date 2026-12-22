@@ -62,7 +62,7 @@ function dataHTML(e, k) {
     .map(t => `<span>${esc(t)}</span>`)
     .join(' ')}</h1><p class="years">${e.from} to ${d.open ? 'today' : e.to}</p><p class="lead">${esc(e.beats[0].line)}</p></div></header>
   <section><h2>The score</h2><div class="sum">${d.score.map(([l, t, fresh]) => `<p class="${fresh ? 'fresh' : ''}"><b>${l}</b><span>${t}${fresh ? ' <em>new</em>' : ''}</span></p>`).join('')}</div></section>
-  <section><h2>What changed</h2><ol class="changes">${d.changes.map(([y, t]) => `<li><b>${y}</b><span>${esc(t)}</span></li>`).join('')}</ol></section>
+  ${changesHTML(e.id)}
   <section class="mirror"><h2>The records</h2>${d.records.length ? `<div class="row head"><p>Women</p><i></i><p>Men</p></div>${d.records.map(([s, w, wn, m, mn]) => `<div class="row"><p><b>${w}</b>${esc(wn)}</p><h3>${mark(s)}${STAT[s]}</h3><p><b>${m}</b>${esc(mn)}</p></div>`).join('')}` : '<p class="none">Scores from before 2000 are not in our database yet.</p>'}</section>
   <section class="mirror"><h2>Most titles</h2><div class="row head"><p>Women</p><i></i><p>Men</p></div><div class="row tops">${champion(e.id, 'women')}<i></i>${champion(e.id, 'men')}</div><p class="key"><span class="discs"><i class="O"></i></span>Olympic <span class="discs"><i class="W"></i></span>World <span class="discs"><i class="E"></i></span>European</p></section>
   <section class="mirror"><h2>Every champion</h2><div class="row head"><p>Women</p><i></i><p>Men</p></div>${d.titles.map(t => `<div class="row year-row ${t.kind}"><p>${people(t.women)}</p><h3><b>${t.year}</b>${KIND[t.kind][1]}</h3><p>${people(t.men)}</p></div>`).join('')}</section>

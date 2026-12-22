@@ -36,7 +36,7 @@
     "database/data/wg_events/flat.py": { "lines": 300, "long_lines": 2 },
     "database/data/wg_events/parse_books.py": { "lines": 300, "long_lines": 3 },
     "database/stats/parse.py": { "lines": 300, "long_lines": 2 },
-    "site/assets/css/eras.css": { "lines": 593, "long_lines": 0 },
+    "site/assets/css/eras.css": { "lines": 587, "long_lines": 0 },
     "site/assets/js/contribute.js": { "lines": 300, "long_lines": 2 },
     "site/assets/js/eras/data-view.js": { "lines": 300, "long_lines": 8 },
     "site/assets/js/eras/story-view.js": { "lines": 300, "long_lines": 4 },
