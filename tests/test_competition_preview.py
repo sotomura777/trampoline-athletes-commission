@@ -54,3 +54,9 @@ def test_form_index():
 def test_names_are_written_as_people_write_them():
     assert history.display_name('PATISSO COLONNA Samuele') == 'Samuele Patisso Colonna'
     assert history.display_name('MCKENNA Molly') == 'Molly McKenna'
+
+
+def test_the_list_of_competitions_starts_with_the_latest(db):
+    events = [competition_preview.competition(db, event_id) for event_id in (COTTBUS, 18189)]
+    assert [(row['name'], row['city']) for row in competition_preview.index_of(events)] == [
+        ('World Championships', 'Nanjing'), ('World Cup', 'Cottbus')]

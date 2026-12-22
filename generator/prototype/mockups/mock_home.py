@@ -314,7 +314,7 @@ arena_nav=(arena.replace('<button class="ap apTRA on" data-k="TRA">','<a class="
  .replace('<button class="ap apTUM" data-k="TUM">','<a class="ap apTUM" data-k="TUM" href="#tumbling" aria-label="Open the tumbling page">')
  .replace('</button>','</a>'))
 ainf=''.join(f"""<div class="appb{" on" if k=="TRA" else ""}" data-k="{k}"><div class="kick">{k}</div><h3>{DATA[k][2]}</h3>
-<p>History, records, reference athletes, statistics and news for {DATA[k][2].lower()}.</p>
+<p>History, records, reference athletes and statistics for {DATA[k][2].lower()}.</p>
 <div class="arow2"><div><b>{DATA[k][0]}</b><span>seniors 2026</span></div><div><b>{DATA[k][1]}</b><span>nations</span></div></div>
 <a class="btn navy" href="#{SLUG[k]}" style="margin-top:18px">Enter the {DATA[k][2].lower()} page →</a></div>""" for k in DATA)
 ARSEC=f"""<section class="block"><div class="sh"><div><div class="kick">Explore by apparatus</div><h2 style="margin-top:8px">Step onto the floor</h2></div></div>
@@ -322,7 +322,7 @@ ARSEC=f"""<section class="block"><div class="sh"><div><div class="kick">Explore 
 APPC={'TRA':'tra','DMT':'dmt','TUM':'tum'}
 mini=''.join(f'<a class="mini" href="#"><span class="mav m{APPC[k]}"><span class="av2"></span></span><span><b>Member name</b><small>{k} · POR</small></span></a>' for k in ['TRA','TRA','DMT','DMT','TUM','TUM'])
 COMSEC=f"""<section class="block"><div class="comsmall"><div class="chead"><div><div class="kick">The Commission</div><h3>Six athletes, two per apparatus</h3></div><a class="more" href="#">How we work →</a></div><div class="minis">{''.join(member(k) for k in ['TRA','TRA','DMT','DMT','TUM','TUM'])}</div></div></section>"""
-FINAL=A.replace(MEMSEC+NEWSSEC,ARSEC+NEWSSEC+COMSEC).replace('<div class="var" id="v-a">','<div class="var on" id="v-a">')
+FINAL=A.replace(MEMSEC+NEWSSEC,ARSEC+COMSEC).replace('<div class="var" id="v-a">','<div class="var on" id="v-a">')
 FCSS=XCSS+r'''
 .arsec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:start}
 .arleft{position:sticky;top:110px;display:grid;gap:14px}

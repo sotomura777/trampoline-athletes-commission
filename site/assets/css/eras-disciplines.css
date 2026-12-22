@@ -1,0 +1,179 @@
+/* Eras of double mini and tumbling (prefix ed), the links between the three disciplines and the judges' marks (prefix mk) */
+#data.dmt-oldschool,
+#data.tum-oldschool {
+  --bg: #dcdad3;
+}
+#data.dmt-clean,
+#data.tum-thirty {
+  --bg: #ffb08a;
+  --hot: #a80034;
+}
+#data.dmt-bigbang,
+#data.tum-heavy {
+  --bg: #1b3fe0;
+  --ink: #fffaf4;
+  --hot: #ffd84d;
+}
+#data.dmt-showdown {
+  --bg: #e60046;
+  --ink: #fffaf4;
+  --hot: #0a0f3c;
+}
+#data.tum-showdown {
+  --bg: #bfe3ff;
+}
+#data.tum-double {
+  --bg: #ffd84d;
+}
+.ed #line {
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  grid-auto-flow: column;
+}
+.ed #line .on i b {
+  width: 100%;
+}
+.ed nav button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.ed #data header canvas {
+  top: auto;
+  bottom: 70px;
+  height: 44%;
+}
+.ed #data header .words {
+  width: auto;
+  right: 6vw;
+  top: 90px;
+  bottom: calc(44% + 40px);
+}
+.ed #data header .era span {
+  display: inline-block;
+}
+.ed-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+}
+.ed-links a {
+  font: italic 900 26px/1 BC;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: inherit;
+  padding: 12px 0;
+  border-bottom: 3px solid transparent;
+}
+.ed-links a[aria-current],
+.ed-links a:hover {
+  border-color: currentcolor;
+}
+.ed-top {
+  position: absolute;
+  z-index: 8;
+  left: calc(6vw + 90px);
+  top: 26px;
+}
+#finale .ed-links {
+  margin-bottom: 34px;
+}
+#data .discs .G {
+  background: #ffc21a;
+}
+.ch-why {
+  margin-top: 8px;
+  max-width: 42em;
+  font-size: 17px;
+}
+.ch-why b {
+  font: italic 900 22px/1 BC;
+  text-transform: uppercase;
+  color: var(--hot);
+}
+.ch-why small {
+  display: block;
+  margin-top: 3px;
+  font-size: 14px;
+  opacity: 0.85;
+}
+.ch-why a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.mk {
+  margin-top: clamp(40px, 7vh, 70px);
+  max-width: 760px;
+}
+.mk-how {
+  font-size: clamp(18px, 1.9vw, 28px);
+  line-height: 1.3;
+}
+.mk-who {
+  margin-top: 26px;
+  font-weight: 600;
+}
+.mk-judges {
+  display: flex;
+  gap: clamp(14px, 3vw, 34px);
+  margin-top: 8px;
+}
+.mk-judges b,
+.mk-judges s {
+  font: italic 900 clamp(40px, 5.4vw, 76px)/1 BC;
+}
+.mk-judges s {
+  opacity: 0.45;
+  text-decoration-thickness: 4px;
+}
+.mk-rule {
+  font-size: 15px;
+}
+.mk .ch-routine {
+  margin-top: 14px;
+}
+.mk-effect {
+  margin-top: 18px;
+  font-weight: 600;
+}
+@media (max-width: 819px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) 84px minmax(0, 1fr);
+  }
+  .ed .most h4 {
+    font-size: min(34px, 5.1vw);
+  }
+  .ed #data header .words {
+    left: 20px;
+    right: 20px;
+    top: 120px;
+    bottom: 40%;
+    justify-content: flex-start;
+  }
+  .ed #data header canvas {
+    height: 30%;
+  }
+  .ed-top {
+    left: 20px;
+    right: 12px;
+    top: 72px;
+  }
+  .ed-links {
+    gap: 0 18px;
+  }
+  .ed-links a {
+    font-size: 21px;
+  }
+  .ch-why {
+    font-size: 15px;
+  }
+}
+@media (max-width: 360px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) 70px minmax(0, 1fr);
+  }
+  .most h4 {
+    font-size: 5.6vw;
+  }
+  .year-row p span {
+    font-size: 19px;
+  }
+}

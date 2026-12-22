@@ -38,7 +38,9 @@ def test_an_era_begins_only_with_a_change_of_its_discipline():
     groups = {}
     for row in rule_rows('eras.csv'):
         groups.setdefault(row['group'], []).append(int(row['from_year']))
-    assert groups == {'TRA': [1964, 2000, 2011, 2017, 2022, 2025], 'DMT': [1964, 2022], 'TUM': [1964, 2017, 2022, 2025]}
+    assert groups == {
+        'TRA': [1964, 2000, 2011, 2017, 2022, 2025], 'DMT': [1976, 2001, 2005, 2022], 'TUM': [1965, 2001, 2017, 2022, 2025],
+    }
 
 
 def test_order_of_medals():

@@ -17,7 +17,7 @@ Changing a shape means changing this page, the writer, the reader and the test i
 |---|---|---|
 | `site/data/athletes.js` | `generator/build_site.py`, through `tools/split_site.py` | `site/assets/js/site.js` |
 | `site/data/share_cards.json`, `site/data/share_cards/<wg_id>.json` | `stats/share_cards.py` | `site/assets/js/share-cards/window.js` |
-| `site/data/previews/<event_id>.json` | `stats/competition_preview.py` | `/competition` and the posts of the commission |
+| `site/data/previews/<event_id>.json` | `stats/competition_preview.py` | `/preview` and the posts of the commission |
 | `site/data/photos.json` | `tools/photos/build.py` | `site/assets/js/photos.js`, `site/assets/js/eras/people.js` |
 
 ### `site/data/athletes.js` (to be retired)
@@ -49,7 +49,6 @@ It sets `window.TAC_DATA`. Lists are read by position; the order is written here
 | `PK` | Power ranking, by year and category | `[wg_id, name, country, points]` first; the rest is defined in `site_home.py` of the generator |
 | `WR` | World Cup race | `{season, cats}`, defined in `site_race.py` |
 | `OQ` | Road to Paris 2024 | `{cats, rounds}`, defined in `site_olympic.py` |
-| `PV` | Preview of the next event | `{cats}`, defined in `site_preview.py` |
 | `PD` | Predictions: contests, categories and candidates | `{season, contests, cats, cands, candsEU, picks}`, defined in `site_predict.py` |
 
 `mark` in `PB` and `NR`: 0 total, 1 execution, 2 difficulty, 3 time of flight, 4 horizontal displacement.
@@ -111,6 +110,11 @@ What the bests cover: scores from every semifinal, final and (trampoline, since 
 time of flight only from qualifications of the World Championships and European Championships. Double mini and tumbling components
 come only from the European Championships. The compulsory routine used until 2021 is left out.
 "National best" is the highest value of that federation in these results, in one period of the rules.
+
+### `site/data/previews/index.json`
+
+The competitions with a preview, the latest first: `event_id`, `name` (short, as the site says it), `city`, `start` and `end` (`null` when not
+known). Written by `stats/competition_preview.py`, read by `/preview`.
 
 ### `site/data/previews/<event_id>.json`
 

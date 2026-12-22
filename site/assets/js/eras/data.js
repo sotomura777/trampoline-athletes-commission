@@ -1,17 +1,7 @@
 // The fixed page of each era: how a routine was scored, the records, who won most and every European champion.
 // What changed in each era is in changes.js. Individual trampoline, athletes of European federations.
 // Champions: published lists of the Games, Worlds and Europeans.
-const KIND = {
-  O: ['Olympic Games', 'Olympic'],
-  W: ['World Championships', 'World'],
-  E: ['European Championships', 'European'],
-};
-const T = (year, kind, women, men) => ({
-  year,
-  kind,
-  women: women ? women.split(' & ') : [],
-  men: men ? men.split(' & ') : [],
-});
+const ERAS_PATH = '/eras';
 const DATA = {
   pioneer: {
     score: [

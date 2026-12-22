@@ -60,7 +60,7 @@ def _need(pts_list,target):
 
 def olympic_data():
     c=sqlite3.connect(DB)
-    out={'cats':{},'rounds':[]}
+    out={'cats':{},'rounds':[],'last':_OQ['last_place_went_to']}
     for eid,kind in OQ_ROUNDS:
         s,city=c.execute('select min(start),city from event_results where event_id=?',(eid,)).fetchone()
         y,m,d=s.split('-'); out['rounds'].append({'city':city.title(),'date':f'{int(d)} {MON[int(m)-1]} {y}','kind':kind})
@@ -137,7 +137,9 @@ const nm=r=>ix.has(r[1])?`<button type="button" class="hm-n" data-wg="${r[1]}">$
 function big(r){const ps=r[2].split(' ');return `<small>${esc(ps.slice(0,-1).join(' '))}</small><span>${esc(ps.slice(-1)[0])}</span>`}
 function duel(d,S){if(!d)return '';const a=S.rows.find(r=>r[0]===d.a+1),b=S.rows.find(r=>r[0]===d.b+1);if(!a||!b)return '';const nx=d.next!=null?O.rounds[d.next]:null,sa=esc(a[2].split(' ').slice(-1)[0]),sb=esc(b[2].split(' ').slice(-1)[0]);
 const cor=(r,side,lab)=>`<div class="wr-co ${side}"><em>${lab} · ${ord(r[0])} in the ranking</em><p class="wr-fl">${fl(r[3])}<b>${r[3]}</b></p><h4>${big(r)}</h4><strong>${r[4]}<small>pts</small></strong><p class="wr-lk">${nm(r)}</p></div>`;
-let mv;if(!nx)mv=`<div class="wr-mv fin"><div><small>Final cut</small><b>${sa} goes to Paris</b><span>${d.gap} point${d.gap===1?'':'s'} ahead of ${sb}</span></div></div>`;
+let mv;const other=O.last[C];if(!nx&&other)mv=`<div class="wr-mv fin"><div><small>Final cut</small><b>${other.name} got the place</b>
+<span>${sa} was last in by the ranking, ${d.gap} point${d.gap===1?'':'s'} ahead of ${sb}, but did not go to Paris</span></div></div>`;
+else if(!nx)mv=`<div class="wr-mv fin"><div><small>Final cut</small><b>${sa} goes to Paris</b><span>${d.gap} point${d.gap===1?'':'s'} ahead of ${sb}</span></div></div>`;
 else{const t=n=>n===1?'Win':'Top '+n,L=d.safe===99?['Safe','cannot be caught in '+esc(nx.city)]:d.safe>0?[t(d.safe),'keeps the place whatever '+sb+' does']:['Open duel','a win for '+sb+' changes it'],
 Rr=d.need>0?[t(d.need),'jumps above '+sa+' if '+sa+' adds no points']:['Out of reach','not even a win is enough'];
 mv=`<div class="wr-mv"><div><small>${sa} needs</small><b>${L[0]}</b><span>${L[1]}</span></div><p>Next World Cup<b>${esc(nx.city)}</b><span>${nx.date}</span></p><div><small>${sb} needs</small><b>${Rr[0]}</b><span>${Rr[1]}</span></div></div>`}
@@ -148,7 +150,9 @@ function draw(){if(!box)return;const A2=O.cats[C];if(!A2)return;if(R<0)R=A2.leng
 document.querySelector('.oq-rd').innerHTML=O.rounds.map((r,i)=>`<button type="button" class="${i===R?'on ':''}${r.kind}" data-r="${i}"><small>${r.kind==='wch'?'World Championships':'World Cup'} · ${r.date}</small><b>${esc(r.city)}</b></button>`).join('');
 const li=S.duel?S.duel.a+1:null,fo=S.duel?S.duel.b+1:null;let rows='';
 S.rows.forEach(r=>{const m=r[7],mv=m==null?'<i class="mv eq">new</i>':m>0?`<i class="mv up">▲${m}</i>`:m<0?`<i class="mv dn">▼${-m}</i>`:'<i class="mv eq">–</i>';
-rows+=`<div class="oq-r ${r[6]}${r[0]===li||r[0]===fo?' bub':''}"><span class="ps">${r[0]}</span>${mv}<span class="nm">${nm(r)}<small>${fl(r[3])}${r[3]}</small></span><span class="rs">${r[5]} result${r[5]===1?'':'s'}</span><span class="pt">${r[4]}</span><span class="st">${ST[r[6]]}</span></div>`;
+rows+=`<div class="oq-r ${r[6]}${r[0]===li||r[0]===fo?' bub':''}"><span class="ps">${r[0]}</span>${mv}<span class="nm">${nm(r)}<small>${fl(r[3])}${r[3]}</small></span>
+<span class="rs">${r[5]} result${r[5]===1?'':'s'}</span><span class="pt">${r[4]}</span>
+<span class="st">${R===A2.length-1&&r[0]===li&&O.last[C]?'Place to '+O.last[C].country:ST[r[6]]}</span></div>`;
 if(r[0]===li)rows+=`<div class="oq-cut">Cut line</div>`});
 box.innerHTML=(S.worlds.length?`<div class="oq-wq"><small>Qualified at the Worlds</small>${S.worlds.map(w=>`<span>${fl(w[2])}${esc(w[1])}</span>`).join('')}</div>`:'')+duel(S.duel,S)+`<div class="oq-grid">${rows}</div>`}
 const pg=document.getElementById('v-wr');

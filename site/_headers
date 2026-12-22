@@ -6,6 +6,18 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Cross-Origin-Opener-Policy: same-origin
 
+/awards
+  X-Robots-Tag: noindex
+
+/hof
+  X-Robots-Tag: noindex
+
+/votes
+  X-Robots-Tag: noindex
+
+/news
+  X-Robots-Tag: noindex
+
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 

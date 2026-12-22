@@ -3,7 +3,9 @@ Sources: World Gymnastics athlete profiles (data/), official European Championsh
 import sqlite3, re, os, shutil, unicodedata, pandas as pd
 from pathlib import Path
 from build.entries import save_entries, with_new_results
+from build.history import save_history
 from build.junior_results import separate_juniors
+from build.second_finals import use_second_finals
 from read_rules import rule_json, rule_rows
 B=os.path.dirname(os.path.abspath(__file__))+'/'; OUT=B+'trampoline.sqlite'; TMP=OUT+'.tmp'
 if os.path.exists(TMP): os.remove(TMP)
@@ -73,6 +75,8 @@ pd.read_csv(B+'data/world_cup_series_top3.csv').to_sql('world_cup_series_top3',d
 # results by event from the official World Gymnastics results pages (api/sportevents/<id>/results): qualification, SEMIFINAL and final rank and total score; one row per entry (a synchro pair or a team is one row, wg_ids joined by |)
 event_results.to_sql('event_results',db,index=False)
 save_entries(db,SOURCES)
+use_second_finals(db,SOURCES)
+save_history(db,SOURCES/'history',ath,comp)
 db.executescript('''
 CREATE INDEX i_res_ath ON results(wg_id); CREATE INDEX i_res_comp ON results(competition_id); CREATE INDEX i_res_disc ON results(discipline,gender);
 CREATE INDEX i_eur ON europeans_qualification_routines(year,discipline,gender); CREATE UNIQUE INDEX i_ath ON athletes(wg_id);

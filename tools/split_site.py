@@ -48,7 +48,7 @@ css = m.group(1).replace('@@IMG@@', '../img/')
 # the two fonts of the first screen are asked for at once, so the text does not jump when they arrive
 PRELOAD = ''.join(f'<link rel="preload" href="/assets/fonts/{name}.woff2" as="font" type="font/woff2" crossorigin>'
                   for name in ('BarlowCondensed-BlackItalic', 'InterTight'))
-html = html[:m.start()] + PRELOAD + '<link rel="stylesheet" href="assets/css/fonts.css"><link rel="stylesheet" href="assets/css/site.css"><link rel="stylesheet" href="assets/css/contribute.css"><link rel="stylesheet" href="assets/css/photos.css"><link rel="stylesheet" href="assets/css/polish.css"><link rel="stylesheet" href="assets/css/anim.css"><link rel="stylesheet" href="assets/css/icons.css"><link rel="stylesheet" href="assets/css/mobile.css"><link rel="stylesheet" href="assets/css/mobile-tables.css">' + html[m.end():]
+html = html[:m.start()] + PRELOAD + '<link rel="stylesheet" href="assets/css/fonts.css"><link rel="stylesheet" href="assets/css/site.css"><link rel="stylesheet" href="assets/css/contribute.css"><link rel="stylesheet" href="assets/css/photos.css"><link rel="stylesheet" href="assets/css/polish.css"><link rel="stylesheet" href="assets/css/anim.css"><link rel="stylesheet" href="assets/css/icons.css"><link rel="stylesheet" href="assets/css/springs.css"><link rel="stylesheet" href="assets/css/mobile.css"><link rel="stylesheet" href="assets/css/mobile-tables.css">' + html[m.end():]
 html = html.replace('@@IMG@@', 'assets/img/')
 write('assets/css/site.css', css.strip() + '\n')
 
@@ -131,7 +131,7 @@ write('_headers', """/*
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Cross-Origin-Opener-Policy: same-origin
-""" + seo.robots_header() + """
+""" + seo.robots_header() + seo.hidden_pages_headers() + """
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 

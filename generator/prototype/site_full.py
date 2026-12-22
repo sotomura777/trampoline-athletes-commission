@@ -2,6 +2,7 @@
 # Run this to build the full site. Chain: site_hof.py (-> mock_hof -> site.py ...) and mockups/mock_awards.py (-> mock_votes).
 import paths
 import io, contextlib, os, re
+import site_menu
 P=paths.PROTO
 H={}; A={}
 with contextlib.redirect_stdout(io.StringIO()):
@@ -16,7 +17,6 @@ SD={}; exec(open(P+'site_data.py').read(),SD)
 SX={}; exec(open(P+'site_select.py').read(),SX); SX['apply'](SD)
 HM={}; exec(open(P+'site_home.py').read(),HM); HM['apply'](SD)
 WR={}; exec(open(P+'site_race.py').read(),WR); WR['apply'](SD)
-PV={}; exec(open(P+'site_preview.py').read(),PV); PV['apply'](SD)
 OQ={}; exec(open(P+'site_olympic.py').read(),OQ); OQ['apply'](SD)
 PD={}; exec(open(P+'site_predict.py').read(),PD); PD['apply'](SD)  # predictions (21/12)
 # the eras page is a page of its own in the repository (site/eras.html), no longer built here (21/12)
@@ -29,28 +29,17 @@ V4=V['V4'].replace('Votes · springs and track','Open votes').replace('Springs f
 pages=V4+''.join((ATHR if k=='ATH' else A[k]).replace('class="var on"','class="var"') for k in ('AWARDS','LEAD','ATH','LIVE'))+RULES+RECORDS+COUNTRIES+'<script type="application/json" id="axdata">'+SD['DATA']+'</script>'
 MX={}; exec(open(P+'site_more.py').read(),MX); MP=MX['build'](A['wrap'],A['phero'],A['NOTE'],A['spring'],A['flag'])
 HP=HM['build'](A['wrap'],A['phero'],A['NOTE'],A['flag'],A['lead_spring'],A['lead_track'])
-pages+=SX['page'](A['wrap'],A['phero'],A['NOTE'])+HP['PAGE']+WR['build'](A['wrap'],A['phero'],A['NOTE'],A['flag']).replace('<!--OQPANE-->',OQ['pane']())+PV['build'](A['wrap'],A['phero'],A['NOTE'],A['flag'])+PD['build'](A['wrap'],A['phero'],A['NOTE'],A['flag'])+MP['CAL']+MP['PROP']+MP['GUIDE']+MP['DATA']
+pages+=SX['page'](A['wrap'],A['phero'],A['NOTE'])+HP['PAGE']+WR['build'](A['wrap'],A['phero'],A['NOTE'],A['flag']).replace('<!--OQPANE-->',OQ['pane']())+PD['build'](A['wrap'],A['phero'],A['NOTE'],A['flag'])+MP['CAL']+MP['PROP']+MP['GUIDE']+MP['DATA']
 rep('</main>',pages+'</main>')
 _h0=html.index('id="v-a"'); _h1=html.index('<div class="wrap">',_h0)+len('<div class="wrap">'); html=html[:_h1]+HP['HOME']+html[_h1:]
 rep('<body>','<body>'+open(P+'flags/sprite.svg.html').read())
 # ---- grouped menu (desktop)
 old=html[html.index('<nav class="nav">'):html.index('</nav>',html.index('<nav class="nav">'))+6]
-def grp(label,items):
-    return f'<div class="ng" data-rg="{",".join(r for r,_ in items)}"><button type="button">{label}<i></i></button><div class="dd">'+''.join(f'<a href="#{r}" data-r="{r}">{n}</a>' for r,n in items)+'</div></div>'
-nav=('<nav class="nav"><a href="#home" data-r="home">Home</a><a href="#roadmap" data-r="roadmap">Roadmap</a>'
- +grp('Disciplines',[('tra','Trampoline'),('dmt','Double mini'),('tum','Tumbling')])
- +grp('Stats',[('ranking','Power ranking'),('race','World Cup race'),('preview','Preview'),('leaders','Stat leaders'),('records','Record book'),('eras','Eras'),('athlete','Athletes'),('countries','Countries'),('stats','Evolution & scores'),('rules','Rule changes'),('data','About the data')])
- +grp('Awards',[('awards','Season awards'),('champions','Reigning champions'),('hof','Hall of Fame'),('legends','Legends')])
- +grp('Athletes',[('votes','Votes'),('proposals','Proposal status'),('guide','Athlete guide'),('why','Why we built this')])+grp('<i class="ldot"></i>Events',[('calendar','Calendar'),('predict','Predictions'),('live','Live streams')])+'<a href="#commission" data-r="commission">Commission</a><a href="#news" data-r="news">News</a></nav>')
-rep(old,nav)
-# ---- mobile: last slot becomes "More" and opens a sheet with every page
-mi=html.index('<nav class="mnav">'); mj=html.index('</nav>',mi); m=html[mi:mj]
-k=m.rindex('<a href="#news"'); 
-more='<a href="#more" class="mmore" role="button"><span class="mi"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h16M5 13h16M5 19h16"/></g></svg></span><span>More</span></a>'
-SHEET=[('Disciplines',[('tra','Trampoline'),('dmt','Double mini'),('tum','Tumbling')]),('Stats',[('ranking','Power ranking'),('race','World Cup race'),('preview','Preview'),('leaders','Stat leaders'),('records','Record book'),('eras','Eras'),('athlete','Athletes'),('countries','Countries'),('stats','Evolution & scores'),('rules','Rule changes'),('data','About the data')]),
- ('Awards',[('awards','Season awards'),('champions','Reigning champions'),('hof','Hall of Fame'),('legends','Legends')]),('Athletes',[('votes','Votes'),('proposals','Proposal status'),('guide','Athlete guide'),('submit','Submit a proposal'),('why','Why we built this')]),('Events',[('calendar','Calendar'),('predict','Predictions'),('live','Live streams'),('news','News')])]
-sheet='<div class="msheet" id="msheet">'+''.join(f'<div class="mg"><small>{t}</small>'+''.join(f'<a href="#{r}" data-r="{r}">{n}</a>' for r,n in it)+'</div>' for t,it in SHEET)+'</div>'
-html=html[:mi]+sheet+m[:k]+more+html[mj:]
+rep(old,site_menu.desktop())
+# ---- mobile: a bar with four tabs and "More", which opens a sheet with every page
+mi=html.index('<nav class="mnav">'); mj=html.index('</nav>',mi)+len('</nav>')
+html=html[:mi]+site_menu.phone_sheet()+site_menu.phone_bar(H['S']['icon'])+html[mj:]
+rep('<a class="flink" href="#why">Why we built this</a>',site_menu.footer())
 # ---- css
 NCSS=r'''
 .nav{position:relative}.ng{position:relative}
@@ -70,9 +59,9 @@ NCSS=r'''
 .msheet a{display:block;padding:7px 10px;margin:0 -10px;border-radius:10px;color:#fff;font:800 19px 'Barlow Condensed';text-transform:uppercase;letter-spacing:.04em}.msheet a.on{background:#fff;color:#000f3c}
 .mnav .mmore.on{background:#fff;color:#000f3c}}
 '''
-rep('</style></head>','.flg{display:inline-block;width:1.5em;height:1em;border-radius:2px;box-shadow:0 0 0 1px rgba(0,15,60,.18);vertical-align:-.14em;margin-right:.4em;flex:none}'+V['XCSS']+A['ACSS']+SD['CSS']+NCSS+MX['CSS']+HM['CSS']+HM['PCSS']+WR['CSS']+PV['CSS']+LS['CSS']+PD['CSS']+OQ['CSS']+'.ng>button .ldot{width:7px;height:7px;border:0;transform:none;opacity:1}'+'</style></head>')
+rep('</style></head>','.flg{display:inline-block;width:1.5em;height:1em;border-radius:2px;box-shadow:0 0 0 1px rgba(0,15,60,.18);vertical-align:-.14em;margin-right:.4em;flex:none}'+V['XCSS']+A['ACSS']+SD['CSS']+NCSS+MX['CSS']+HM['CSS']+HM['PCSS']+WR['CSS']+LS['CSS']+PD['CSS']+OQ['CSS']+'.ng>button .ldot{width:7px;height:7px;border:0;transform:none;opacity:1}'+'</style></head>')
 # ---- js
-rep("hof:'v-hof',","hof:'v-hof',votes:'v-v4',awards:'v-aw',leaders:'v-ld',athlete:'v-at',legends:'v-lg',champions:'v-ch',ranking:'v-pk',race:'v-wr',preview:'v-pv',predict:'v-pd',live:'v-lv',rules:'v-rl',records:'v-rc',countries:'v-co',calendar:'v-cal',proposals:'v-pr',guide:'v-gd',data:'v-ab',")
+rep("hof:'v-hof',","hof:'v-hof',votes:'v-v4',awards:'v-aw',leaders:'v-ld',athlete:'v-at',legends:'v-lg',champions:'v-ch',ranking:'v-pk',race:'v-wr',predict:'v-pd',live:'v-lv',rules:'v-rl',records:'v-rc',countries:'v-co',calendar:'v-cal',proposals:'v-pr',guide:'v-gd',data:'v-ab',")
 vj=V['JS']; vj=vj[vj.index('/* votes */'):]
 aj=A['JS'][len(V['JS']):].replace("document.querySelectorAll('.tabs2')","document.querySelectorAll('.team .tabs2')")
 NEW='#v-v4,#v-aw,#v-ld,#v-at,#v-lv'

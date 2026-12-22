@@ -150,14 +150,32 @@ def preview(db, event_id):
     }
 
 
+def short_name(title):
+    """The official title in the words of the site: "39th Trampoline & Tumbling World Championships" -> "World Championships"."""
+    return next((name for part, name in FORM['competition_names'].items() if part.lower() in title.lower()), title)
+
+
+def index_of(events):
+    """The competitions with a preview, the latest first."""
+    rows = [{'event_id': event['event_id'], 'name': short_name(event['title']), 'city': event['city'].title(),
+             'start': event['start'], 'end': event['end']} for event in events]
+    return sorted(rows, key=lambda row: row['start'], reverse=True)
+
+
+def write(name, content):
+    text = json.dumps(content, ensure_ascii=False, separators=(',', ':'), default=int)
+    (OUTPUT / f'{name}.json').write_text(text + '\n', encoding='utf-8')
+
+
 def build():
-    """Writes one file per competition with a list of names. Returns a line for the log."""
+    """Writes one file per competition with a list of names, and the list of them. Returns a line for the log."""
     db = sqlite3.connect(ROOT / 'database/trampoline.sqlite')
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    written = 0
+    events = []
     for (event_id,) in db.execute('SELECT DISTINCT event_id FROM entries ORDER BY event_id').fetchall():
-        path = OUTPUT / f'{event_id}.json'
-        path.write_text(json.dumps(preview(db, event_id), ensure_ascii=False, separators=(',', ':'), default=int) + '\n', encoding='utf-8')
-        written += 1
+        found = preview(db, event_id)
+        write(event_id, found)
+        events.append(found['event'])
+    write('index', index_of(events))
     db.close()
-    return f'{written} competitions'
+    return f'{len(events)} competitions'

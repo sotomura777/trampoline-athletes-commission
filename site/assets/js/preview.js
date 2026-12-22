@@ -1,16 +1,16 @@
-// One competition: /competition?id=<event_id>&event=<TRA-Men>&view=<before|after>. Reads /data/previews/<event_id>.json.
-import { result } from './competition/after.js';
-import { duels, favourites, groups, stories } from './competition/before.js';
-import { flag, keyOf, make } from './competition/parts.js';
+// One competition: /preview?id=<event_id>&event=<TRA-Men>&view=<before|after>. Reads /data/previews/index.json and <event_id>.json.
+import { result } from './preview/after.js';
+import { duels, favourites, groups, stories } from './preview/before.js';
+import { flag, keyOf, make } from './preview/parts.js';
 
 const DISCIPLINES = { TRA: 'Trampoline', SYN: 'Synchronised', DMT: 'Double mini', TUM: 'Tumbling' };
 const VIEWS = { before: 'Before the event', after: 'What happened' };
 const byId = (id) => document.getElementById(id);
 const page = byId('cp');
 const asked = new URLSearchParams(location.search);
-const eventId = /^\d+$/.test(asked.get('id') || '') ? asked.get('id') : page.dataset.event;
 const chosen = { discipline: '', gender: '', view: asked.get('view') === 'after' ? 'after' : 'before' };
 let preview = null;
+let competitions = [];
 
 function dates(start, end) {
   const day = (iso, options) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { timeZone: 'UTC', ...options });
@@ -23,8 +23,7 @@ function dates(start, end) {
 
 function heading() {
   const { event, entered, source, updated } = preview;
-  const city = event.city.charAt(0) + event.city.slice(1).toLowerCase();
-  const name = event.title.includes('World Cup') ? 'World Cup' : 'World Championships';
+  const { name, city } = competitions.find(({ event_id: id }) => id === event.event_id);
   byId('cp-title').replaceChildren(name, document.createElement('br'), city);
   const facts = `${dates(event.start, event.end)}. ${entered.athletes} athletes from ${entered.countries} countries.`;
   byId('cp-facts').replaceChildren(facts, document.createElement('br'), flag(event.host));
@@ -67,29 +66,55 @@ function draw() {
   buttons(byId('cp-when'), Object.entries(VIEWS), after ? 'after' : 'before', '', (value) => { chosen.view = value; });
   const rivals = new Map(block.entries.map((rival) => [keyOf(rival.wg_ids), rival]));
   const expected = new Map(block.expected_final.map((ids) => [keyOf(ids), 'expected final']));
-  const reached = new Map(after ? block.result.finalists.map(({ wg_ids: ids, place }) => [keyOf(ids), `final, ${place}`]) : []);
+  const finalists = after ? block.result.finalists : [];
+  const reached = new Map(finalists.map(({ wg_ids: ids, place }) => [keyOf(ids), `final, ${place}`]));
   const parts = after
     ? [result(block), groups(block, rivals, reached, { text: 'In bold, who reached the final and the place there.' })]
     : [favourites(block, rivals), groups(block, rivals, expected, { before: true, text: 'In bold, the expected finalists.' }),
       duels(block, rivals), stories(block)];
   byId('cp-body').replaceChildren(...parts.filter(Boolean));
   page.classList.toggle('tumbling', block.discipline === 'TUM');
-  const address = new URLSearchParams({ id: eventId, event: `${chosen.discipline}-${chosen.gender}`, view: after ? 'after' : 'before' });
+  const event = `${chosen.discipline}-${chosen.gender}`;
+  const address = new URLSearchParams({ id: preview.event.event_id, event, view: after ? 'after' : 'before' });
   history.replaceState(null, '', `${location.pathname}?${address}`);
 }
 
-async function start() {
-  const answer = await fetch(`/data/previews/${eventId}.json`);
-  if (!answer.ok) {
-    byId('cp-body').replaceChildren(make('p', 'cp-note', 'There is no preview for this competition yet.'));
-    return;
-  }
-  preview = await answer.json();
-  const [discipline, gender] = (asked.get('event') || '').split('-');
+// the next competition, or the last one when none is ahead. The list comes with the latest first.
+function nextCompetition() {
+  const today = new Date().toISOString().slice(0, 10);
+  const ahead = competitions.filter(({ start, end }) => (end || start) >= today);
+  return (ahead.at(-1) || competitions[0]).event_id;
+}
+
+async function read(name) {
+  const answer = await fetch(`/data/previews/${name}.json`);
+  if (!answer.ok) throw new Error(`${name}: ${answer.status}`);
+  return answer.json();
+}
+
+async function open(eventId) {
+  preview = await read(eventId);
+  const wanted = (asked.get('event') || '').split('-');
+  const [discipline, gender] = chosen.discipline ? [chosen.discipline, chosen.gender] : wanted;
   const first = preview.events.find((block) => block.discipline === discipline && block.gender === gender) || preview.events[0];
   Object.assign(chosen, { discipline: first.discipline, gender: first.gender });
   heading();
   draw();
 }
 
-start();
+function failed() {
+  byId('cp-body').replaceChildren(make('p', 'cp-note', 'This preview could not be opened. Try again in a moment.'));
+}
+
+async function start() {
+  competitions = await read('index');
+  const wanted = competitions.find(({ event_id: id }) => String(id) === asked.get('id'));
+  const picker = byId('cp-competition');
+  const label = ({ name, city, start: day }) => `${name} ${city}, ${day.slice(0, 4)}`;
+  picker.append(...competitions.map((competition) => new Option(label(competition), competition.event_id)));
+  picker.value = wanted ? wanted.event_id : nextCompetition();
+  picker.addEventListener('change', () => open(picker.value).catch(failed));
+  await open(picker.value);
+}
+
+start().catch(failed);

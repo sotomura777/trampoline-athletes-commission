@@ -1,7 +1,20 @@
-/* One competition, before and after (/competition). Class prefix: cp. The duel uses the versus stage of the World Cup race (wr). */
+/* One competition, before and after (/preview). Class prefix: cp. The duel uses the versus stage of the World Cup race (wr). */
 
 .cp-choose { padding-bottom: 0; }
 .cp-choose .filt { margin: 0; }
+.cp-pick { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 18px; }
+.cp-pick span { font-size: 15px; font-weight: 600; color: #3b4570; }
+.cp-pick select {
+  max-width: 100%;
+  min-height: 46px;
+  padding: 8px 14px;
+  border: 2px solid #0f23a0;
+  border-radius: 12px;
+  background: #fff;
+  color: #000f3c;
+  font: 800 20px 'Barlow Condensed', sans-serif;
+  cursor: pointer;
+}
 .cp-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; margin-top: 10px; }
 .cp-when { display: flex; padding: 4px; border-radius: 12px; background: #dbe3f8; }
 .cp-when[hidden] { display: none; }

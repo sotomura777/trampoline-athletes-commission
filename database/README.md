@@ -11,6 +11,7 @@
 | `results` | One athlete in one event of one competition: rank and total score, final and qualification | 22,817 |
 | `europeans_qualification_routines` | One routine or pass in qualification at the senior European Championships 2016-2026, with execution, difficulty, time of flight, horizontal displacement, penalty and total | 2,064 |
 | `acrobaticsports_champions_partial` | Champions listed on acrobaticsports.com (first page of each table only, not verified) | 352 |
+| `history_competitions`, `history_places`, `history_members` | World Championships 1964-2007, World Cup Finals 1993-2008 and World Games 1981-2025: one competition, one place, one athlete of that place (a pair is two). Not used by any statistic yet | 46, 1,995, 1,859 |
 | `context_changes` | One change in the Code of Points, the apparatus, the competition format or the calendar, with the years it applies to and what it means for analysis | 16 |
 | `sources` | Where each table comes from, what it covers and its limits | 4 |
 | `corrections` | Log of every manual correction applied | 0 |
@@ -41,6 +42,12 @@ date,table_name,where_sql,column_name,new_value,reason
 ```
 
 The build stops if a correction matches no rows, and every correction stays listed in the `corrections` table.
+
+## Finals of double mini and tumbling
+
+Since 2022 there are two finals and the medals are decided in Final 2. For four competitions (Europeans 2024 and 2026, World Cups of Coimbra
+and Riccione 2025) the official results service gives the places of Final 1. `sources/second_finals.csv` has the places and scores of Final 2,
+read in the result books, with the link and the page of each one. The build writes them over the ones of the service.
 
 ## Example questions
 
