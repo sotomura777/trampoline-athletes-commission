@@ -1,4 +1,4 @@
-// "Why we built this": the groups that open on a phone, the unfinished bed, and the button that opens "Fix or add data".
+// "Why we built this": the groups that open on a phone and the unfinished bed.
 const SVG = 'http://www.w3.org/2000/svg';
 const STEP = 20;
 const WIDTH = 560;
@@ -44,8 +44,6 @@ new IntersectionObserver((entries, watcher) => {
   bed.classList.add('woven');
   watcher.disconnect();
 }, { threshold: 0.25 }).observe(bed);
-
-document.querySelector('[data-contribute]').addEventListener('click', () => document.querySelector('.cb-open').click());
 
 // on a computer every group is always open; on a phone only the first, so the page stays short
 const groups = [...document.querySelectorAll('.wy-group')];

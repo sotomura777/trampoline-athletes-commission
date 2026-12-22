@@ -1,7 +1,7 @@
 // Which discipline a page is about: the one of the page, or the one chosen on it with its buttons.
 const PAGE_DISCIPLINE = {
   home: 'tum', tum: 'tum', hof: 'tum', news: 'tum', votes: 'tum', awards: 'tum',
-  dmt: 'dmt', roadmap: 'dmt', submit: 'dmt', proposals: 'dmt', commission: 'dmt', live: 'dmt', race: 'dmt', data: 'dmt',
+  dmt: 'dmt', commission: 'dmt', live: 'dmt', race: 'dmt', data: 'dmt',
 };
 const DEFAULT_DISCIPLINE = 'tra';
 const CHOSEN = '.chip2.on, .dsel.on, .sx, .hm-pt .on';

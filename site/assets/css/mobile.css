@@ -132,11 +132,6 @@
   .chart .in, .chart .cd { font-size: 15.5px; }
   .chart .lv, .chart .tot { font-size: 18px; }
 
-  /* ---- roadmap: the number beside the name of the theme, the text over the whole width */
-  .theme { padding: 22px 18px; border-radius: 22px; }
-  .th-h { gap: 14px; align-items: flex-start; }
-  .theme h3 { font-size: 32px; }
-
   /* ---- news lists */
   .nrow { grid-template-columns: auto 1fr auto; gap: 6px 10px; padding: 18px; align-items: center; }
   .nrow .tg { order: -1; }

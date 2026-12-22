@@ -112,10 +112,11 @@ def robots_txt():
     return f"User-agent: *\nAllow: /\n\nSitemap: {CONFIG['site_url']}/sitemap.xml\n"
 
 
-def sitemap(athletes):
-    """athletes: rows of the data file, [wg_id, name, ...]."""
+def sitemap(athletes, texts=()):
+    """athletes: rows of the data file, [wg_id, name, ...]. texts: addresses of the texts of /vision."""
     url = CONFIG['site_url']
     rows = [f'<url><loc>{url}{path_of(r)}</loc><priority>{"1.0" if r == "home" else "0.8"}</priority></url>'
             for r, p in PAGES.items() if p.get('sitemap', True) and not p.get('hidden')]
+    rows += [f'<url><loc>{url}/{address}</loc><priority>0.7</priority></url>' for address in texts]
     rows += [f'<url><loc>{url}/athlete?a={quote(a[1])}&amp;id={a[0]}</loc><priority>0.5</priority></url>' for a in athletes]
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(rows) + '\n</urlset>\n'

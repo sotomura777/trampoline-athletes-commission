@@ -35,8 +35,9 @@ def build(wrap,phero,NOTE,flag):
                 f'<a class="ls-of" href="{WG_EV}{e["id"]}" target="_blank" rel="noopener">Official event page →</a></div>'
                 f'<div class="ls-w"><small>Official stream</small><div>{watch}</div></div>'
                 f'<div class="ls-i"><small>Instagram lives</small><div>{insta}</div></div></article>')
-    tell=('<a class="hm-rc ls-tell" href="#submit"><em>Going live from a competition?<small>Athletes, clubs and federations</small></em>'
-          '<span><b>Tell us the account and the competition and it goes on this page.</b></span><u>Tell us →</u></a>')
+    tell=('<button class="hm-rc ls-tell" type="button" data-contribute>'
+          '<em>Going live from a competition?<small>Athletes, clubs and federations</small></em>'
+          '<span><b>Tell us the account and the competition and it goes on this page.</b></span><u>Tell us →</u></button>')
     body='<div class="ls-list">'+''.join(card(e) for e in evs)+'</div>'+tell
     return wrap('lv',False,phero('hlv','Live','Watch every<br>competition','Where to watch trampoline, double mini-trampoline and tumbling: the official streams and the Instagram accounts that go live from the hall.'),
                 'Where to watch','Competition by competition','',body+NOTE('Competitions from the official World Gymnastics calendar. Stream links and Instagram accounts are added by the commission as they are announced; an account is listed only after it is confirmed.'))
@@ -53,7 +54,7 @@ CSS=r'''
 .ls-no{font:600 13.5px 'Inter Tight';color:#6b7699;padding:9px 0}
 .ls-ig{display:grid;gap:1px;padding:8px 14px;border-radius:12px;background:#f3f5fc;color:#000f3c;text-decoration:none}
 .ls-ig b{font:800 15px 'Inter Tight'}.ls-ig small{font:500 11.5px 'Inter Tight';color:#4a5578}.ls-ig:hover{background:#e6ebfb}
-.ls-tell{margin-top:22px}
+.ls-tell{margin-top:22px;width:100%;border:0;font-family:inherit;text-align:left;cursor:pointer}
 @media (max-width:900px){.ls-ev{grid-template-columns:auto minmax(0,1fr);gap:14px 16px}.ls-w,.ls-i{grid-column:1/-1}}
 '''
 

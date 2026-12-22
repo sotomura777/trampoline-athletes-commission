@@ -3,10 +3,6 @@
     "title": "Home",
     "description": "The Trampoline Athletes' Commission: the voice of European trampoline, double mini-trampoline and tumbling athletes. Results, records, statistics and proposals."
   },
-  "roadmap": {
-    "title": "Vision and roadmap",
-    "description": "What the Trampoline Athletes' Commission is working on: visibility and media, competitions and athletes."
-  },
   "tra": {
     "title": "Trampoline: history, records and athletes",
     "description": "Trampoline gymnastics: the apparatus, the history, the milestones and the athletes of reference."
@@ -83,10 +79,6 @@
     "description": "Votes of the athletes on competitions, visibility and the future of trampoline gymnastics.",
     "hidden": true
   },
-  "proposals": {
-    "title": "Proposal status",
-    "description": "Follow the proposals of the athletes from the commission to the Trampoline Committee and the Executive Committee."
-  },
   "guide": {
     "title": "Trampoline athlete guide",
     "description": "A guide for trampoline athletes: how scores are built, the competition format and what the rules say."
@@ -107,10 +99,6 @@
     "title": "News",
     "description": "News from the Trampoline Athletes' Commission and from trampoline, double mini-trampoline and tumbling.",
     "hidden": true
-  },
-  "submit": {
-    "title": "Submit a proposal",
-    "description": "Send a proposal to the Trampoline Athletes' Commission. Any athlete can do it, with or without a name."
   },
   "predict": {
     "title": "Trampoline predictions",
@@ -146,6 +134,11 @@
   "why": {
     "title": "Why we built this",
     "description": "Why athletes are building one place for the records, the history and the heroes of trampoline, and how you can help complete it.",
+    "standalone": true
+  },
+  "vision": {
+    "title": "Our vision",
+    "description": "How we see trampoline, double mini-trampoline and tumbling today, and how we believe the sport should grow.",
     "standalone": true
   }
 }

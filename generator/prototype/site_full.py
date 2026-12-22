@@ -29,7 +29,7 @@ V4=V['V4'].replace('Votes · springs and track','Open votes').replace('Springs f
 pages=V4+''.join((ATHR if k=='ATH' else A[k]).replace('class="var on"','class="var"') for k in ('AWARDS','LEAD','ATH','LIVE'))+RULES+RECORDS+COUNTRIES+'<script type="application/json" id="axdata">'+SD['DATA']+'</script>'
 MX={}; exec(open(P+'site_more.py').read(),MX); MP=MX['build'](A['wrap'],A['phero'],A['NOTE'],A['spring'],A['flag'])
 HP=HM['build'](A['wrap'],A['phero'],A['NOTE'],A['flag'],A['lead_spring'],A['lead_track'])
-pages+=SX['page'](A['wrap'],A['phero'],A['NOTE'])+HP['PAGE']+WR['build'](A['wrap'],A['phero'],A['NOTE'],A['flag']).replace('<!--OQPANE-->',OQ['pane']())+PD['build'](A['wrap'],A['phero'],A['NOTE'],A['flag'])+MP['CAL']+MP['PROP']+MP['GUIDE']+MP['DATA']
+pages+=SX['page'](A['wrap'],A['phero'],A['NOTE'])+HP['PAGE']+WR['build'](A['wrap'],A['phero'],A['NOTE'],A['flag']).replace('<!--OQPANE-->',OQ['pane']())+PD['build'](A['wrap'],A['phero'],A['NOTE'],A['flag'])+MP['CAL']+MP['GUIDE']+MP['DATA']
 rep('</main>',pages+'</main>')
 _h0=html.index('id="v-a"'); _h1=html.index('<div class="wrap">',_h0)+len('<div class="wrap">'); html=html[:_h1]+HP['HOME']+html[_h1:]
 rep('<body>','<body>'+open(P+'flags/sprite.svg.html').read())
@@ -61,7 +61,7 @@ NCSS=r'''
 '''
 rep('</style></head>','.flg{display:inline-block;width:1.5em;height:1em;border-radius:2px;box-shadow:0 0 0 1px rgba(0,15,60,.18);vertical-align:-.14em;margin-right:.4em;flex:none}'+V['XCSS']+A['ACSS']+SD['CSS']+NCSS+MX['CSS']+HM['CSS']+HM['PCSS']+WR['CSS']+LS['CSS']+PD['CSS']+OQ['CSS']+'.ng>button .ldot{width:7px;height:7px;border:0;transform:none;opacity:1}'+'</style></head>')
 # ---- js
-rep("hof:'v-hof',","hof:'v-hof',votes:'v-v4',awards:'v-aw',leaders:'v-ld',athlete:'v-at',legends:'v-lg',champions:'v-ch',ranking:'v-pk',race:'v-wr',predict:'v-pd',live:'v-lv',rules:'v-rl',records:'v-rc',countries:'v-co',calendar:'v-cal',proposals:'v-pr',guide:'v-gd',data:'v-ab',")
+rep("hof:'v-hof',","hof:'v-hof',votes:'v-v4',awards:'v-aw',leaders:'v-ld',athlete:'v-at',legends:'v-lg',champions:'v-ch',ranking:'v-pk',race:'v-wr',predict:'v-pd',live:'v-lv',rules:'v-rl',records:'v-rc',countries:'v-co',calendar:'v-cal',guide:'v-gd',data:'v-ab',")
 vj=V['JS']; vj=vj[vj.index('/* votes */'):]
 aj=A['JS'][len(V['JS']):].replace("document.querySelectorAll('.tabs2')","document.querySelectorAll('.team .tabs2')")
 NEW='#v-v4,#v-aw,#v-ld,#v-at,#v-lv'

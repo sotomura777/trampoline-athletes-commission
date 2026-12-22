@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "a-place-of-our-own",
+    "theme": "Visibility",
+    "title": "Our sport deserves a place of its own",
+    "summary": "Trampoline shares its space with every other kind of gymnastics, and it is easy to miss. We want people to find it by itself."
+  },
+  {
+    "slug": "one-click-away",
+    "theme": "Following the sport",
+    "title": "Watching us should take one click",
+    "summary": "Where is the live stream? Where are the scores? Even people inside the sport have to ask."
+  },
+  {
+    "slug": "records-and-eras",
+    "theme": "Records",
+    "title": "A record only makes sense inside its era",
+    "summary": "The rules changed, the scores changed and the apparatus changed. So should the way we talk about records."
+  },
+  {
+    "slug": "know-the-legends",
+    "theme": "Heroes",
+    "title": "Every young gymnast should know the legends",
+    "summary": "Some of us met our heroes in old YouTube videos. The next generation deserves an easier way."
+  },
+  {
+    "slug": "a-stronger-voice",
+    "theme": "Our voice",
+    "title": "The more of us there are, the further we are heard",
+    "summary": "Visibility is not only about fame. It is how athletes gain a say in where the sport goes."
+  }
+]

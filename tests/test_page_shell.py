@@ -29,4 +29,4 @@ def test_the_links_of_the_text_lead_to_pages_that_exist():
 
 
 def test_the_page_is_in_the_menus_and_the_footer():
-    assert HOME.count('href="/why"') == 3
+    assert HOME.count('href="/why"') == 4  # menu, phone sheet, footer and the first screen
