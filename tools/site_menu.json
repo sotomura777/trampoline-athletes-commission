@@ -18,7 +18,8 @@
       { "route": "feats", "name": "Feats and firsts" },
       { "route": "records", "name": "Record book" },
       { "route": "champions", "name": "Champions" },
-      { "route": "legends", "name": "Legends" }
+      { "route": "legends", "name": "Legends" },
+      { "route": "questions", "name": "Open questions" }
     ] },
     { "name": "The sport", "pages": [
       { "route": "tra", "name": "Trampoline" },
