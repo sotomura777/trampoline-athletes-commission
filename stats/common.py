@@ -22,6 +22,18 @@ def write_site_data(name, content):
     return f'{path.relative_to(ROOT)} {path.stat().st_size} bytes'
 
 
+FULL_ROUTINE = rule_json('full_routine.json')
+
+
+def can_be_a_record(row, mark):
+    """False for the execution, flight and displacement of a voluntary routine much easier than a full one."""
+    if row[mark] is None:
+        return False
+    if mark not in FULL_ROUTINE['marks'] or row['compulsory'] or row['difficulty'] is None:
+        return True
+    return row['difficulty'] >= FULL_ROUTINE['lowest_difficulty'].get(row['discipline'], 0)
+
+
 def display_name(row):
     last = ' '.join(word.title() if word.isupper() else word for word in row['lastname'].split())
     return f"{row['firstname'] or ''} {last}".strip()

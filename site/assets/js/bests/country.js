@@ -8,8 +8,9 @@ const NOTE = 'Best completed routine or pass of an athlete who represented this 
   + ' horizontal displacement and execution out of 20 in 2017, new difficulty bonuses in 2025. Double mini: execution out of 20 since'
   + ' 2022. Tumbling: difficulty values changed in 2017, execution is out of 20 since 2022, and men have a new difficulty bonus since'
   + ' 2025. Until 2021 the first trampoline qualification routine was compulsory (2 elements counted for difficulty until 2016, then 4),'
-  + ' so each version has its own records. Seniors, from the result books we hold since 2009: major competitions and other international'
-  + ' competitions approved by the federation, team finals included.';
+  + ' so each version has its own records. In trampoline, execution, time of flight and horizontal displacement come from full'
+  + ' routines, with a difficulty of 10 or more. Seniors, from the result books we hold since 2009: major competitions and'
+  + ' other international competitions approved by the federation, team finals included.';
 
 const body = document.getElementById('cobody');
 

@@ -22,6 +22,8 @@ Changing a shape means changing this page, the writer, the reader and the test i
 | `site/data/country_medals.json` | `stats/country_medals.py` | `site/assets/js/country-medals.js` (`/countries`) |
 | `site/data/world/country_medals.json` | `stats/country_medals.py` | `site/assets/js/country-medals.js` (`/countries`, outside Europe) |
 | `site/data/legends.json` | `stats/legends.py` | `site/assets/js/legends.js` (`/legends`) |
+| `site/data/apparatus.json` | `stats/apparatus.py` | `generator/apparatus/sections.py`, when the site is built (`/tra`, `/dmt`, `/tum`) |
+| `site/data/leaders.json` | `stats/leaders.py` | `site/assets/js/leaders.js` (`/leaders`) |
 | `site/data/record_book.json` | `stats/record_book.py` | `site/assets/js/record-book.js` (`/records`) |
 | `site/data/represented.json` | `stats/country_medals.py` | `site/assets/js/result-notes.js` (`/athlete`) |
 | `site/data/one_source.json` | `stats/one_source.py` | `site/assets/js/result-notes.js` (`/athlete`) |
@@ -157,7 +159,8 @@ rules (`database/rules/record_periods.csv`):
 | `gender`, `wg_id`, `name` | Only in the records: who did it, for the country represented on that day. `wg_id` is `null` when the athlete has no page |
 
 Seniors since 2009. Competitions that are not major count here and in no other statistic. Not used: exercises that the book does not let us
-verify, and interrupted trampoline exercises (estimated, `database/rules/completed_routine.json`).
+verify, and interrupted trampoline exercises (estimated, `database/rules/completed_routine.json`). National records of execution, time of
+flight and horizontal displacement also leave out much easier routines (`database/rules/full_routine.json`): a federation may have none.
 "National best" is the highest value of that federation in these results, in one period of the rules.
 
 ### `site/data/world/index.json` and `site/data/world_athletes/<wg_id>.json`
@@ -191,10 +194,27 @@ The golden cards of `/legends`: retired athletes with a senior medal. Written by
 A card: `athletes` (`{"wg_id", "first", "last"}`, two for a pair), `country`, `from`, `to` (years with finals), `finals`, `gold`, `silver`,
 `bronze` and, in trampoline, `teams` (the medals of the team events, only when there are some). Trampoline counts the individual event only.
 
+### `site/data/apparatus.json`
+
+The history, records and reference athletes of `/tra`, `/dmt` and `/tum`. Written by `stats/apparatus.py`, read by the build, not by the browser.
+
+`lowest_difficulty`: discipline → difficulty below which the execution of a routine is not a record. `TRA`, `DMT`, `TUM` → `milestones` (`year`, `title`,
+`text`), `records` and `athletes` (`wg_id`, `name`, `country`, `from`, `to`). A record: `name`, `Women` and `Men` → `value`, `holders`
+(`wg_id` or null, `name`, `country`, the first to reach it comes first) and, for a mark, `rules` (in words) and in each holder `event` and `year`.
+The record of titles has `first`, the year of the first European Championships of the discipline.
+
+### `site/data/leaders.json`
+
+The boards of `/leaders`: the best marks of the season, every phase of the major senior competitions. Written by `stats/leaders.py`; what is shown:
+`database/rules/leaders.json`. `season`; `europe` and `world` (Europe included) → `TRA`, `SYN`, `DMT`, `TUM` → `Women`, `Men` or `Mixed`
+(synchronised only) → boards in the order of the page. A board: `mark`, `lines` (the best first) and `tied` (how many more have the last value).
+A line: `place` (equal marks share it), `athletes` (`wg_id` or null, `name`; two for a pair), `country`, `value`, `bar` (length of the bar,
+percent), `event` and `city` (may be empty).
+
 ### `site/data/record_book.json`
 
-The table of `/records`. Written by `stats/record_book.py`. `europe`: qualification of the European Championships. `world`: every phase of the
-World Championships since 2009, team finals included.
+The table of `/records`. Written by `stats/record_book.py`. `europe`: European Championships since 2012. `world`: World Championships
+since 2009. Every phase, team finals included, with the same rule for much easier routines as the national records.
 
 Each is a list, the latest first, of `discipline`, `gender`, `year`, `rules` (years with the same rules for the total, in words), `compulsory`
 (only in the line of the compulsory routine: what it asked for) and `marks` → `total`, `difficulty`, `execution`, `time_of_flight`,

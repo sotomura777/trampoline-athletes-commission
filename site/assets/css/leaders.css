@@ -1,0 +1,40 @@
+/* The boards of /leaders. Prefix: ld- */
+.ld-name {
+  color: inherit;
+  text-decoration: none;
+}
+.ld-name:hover {
+  text-decoration: underline;
+}
+.ld-at {
+  display: block;
+  margin: 1px 0 2px 28px;
+  font-size: 12px;
+  color: #5a6490;
+}
+.ld-lane .ld-at {
+  margin: 4px 0 6px 9px;
+}
+.lead .sl .flg,
+.lead .lb .flg {
+  margin-right: 4px;
+}
+.lead .sl small,
+.lead .lb small {
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .ld-lane .ld-who {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ld-lane .lane .lb {
+    max-width: calc(100% - 94px);
+    padding: 7px 8px;
+    font-size: 13px;
+  }
+  .ld-lane .lb .flg {
+    display: none;
+  }
+}
