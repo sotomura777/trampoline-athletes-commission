@@ -30,7 +30,7 @@ function statCaption(moment, metrics) {
   return [metrics[moment.discipline][moment.metric].name, year?.[0]].filter(Boolean).join(', ');
 }
 
-// Two athletes are compared only in the same discipline and the same era of the rules.
+// Two athletes are compared only in the same discipline and the same period of the rules, which each measure has its own.
 export function sharedMeasures(card, rival, data) {
   const measures = [];
   const { discipline } = card;
@@ -42,14 +42,14 @@ export function sharedMeasures(card, rival, data) {
       values: [String(card[SERIES]), String(rival[SERIES])],
     });
   }
-  const era = card.bests[discipline]?.era;
   for (const [metric, meta] of Object.entries(data.metrics[discipline])) {
     const [one, other] = [card.bests[discipline]?.[metric], rival.bests[discipline]?.[metric]];
-    if (one && other && era === rival.bests[discipline].era) {
+    const era = card.bests[discipline]?.era[metric];
+    if (one && other && era === rival.bests[discipline].era[metric]) {
       measures.push({
         id: metric,
         name: meta.name,
-        caption: `${meta.name}, ${era.replace('-', '–')} rules`,
+        caption: `${meta.name}, rules ${era}`,
         values: [one, other],
       });
     }

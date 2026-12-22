@@ -9,7 +9,8 @@ Changing a rule is editing one of these files and running `python3 generator/bui
 | `world_cup.json` | Official World Cup points per place (World Cup Rules 2025-2028, art. 16), rounds of the season and how many results count |
 | `olympic_qualification_2024.json` | Rounds and places of the road to Paris 2024 |
 | `olympic_cycles.csv` | Closing day of each Games. The cycle ends there |
-| `record_periods.csv` | Periods in which records and personal bests are kept apart |
+| `record_periods.csv` | For each mark (score, execution, difficulty, time of flight, HD), the years with the same rules. Records are never compared across them |
+| `medal_order.json` | Order of the competitions when medals are compared (athlete page, Legends). `E1` is the European champion of the Olympic event |
 | `eras.csv` | Names, years and changes of the eras |
 | `completed_routine.json` | When a routine counts as completed (an estimate) |
 | `country_limit.json` | How many per country go through to a semifinal and a final |

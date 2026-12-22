@@ -3,6 +3,7 @@
 # apply(SD) patches the JS/CSS strings of site_data.py. site_full.py runs it right after site_data.py.
 import paths
 import read_rules
+from record_periods import compulsory_names, period_of
 FIG='''<svg class="sx-fig" viewBox="0 0 200 520" aria-hidden="true"><g fill="currentColor"><circle cx="100" cy="62" r="27"/><path d="M78 100Q100 90 122 100L132 214Q134 262 122 286L78 286Q66 262 68 214Z"/>
 <path d="M80 104Q60 86 54 40Q52 18 60 10Q70 14 70 40Q74 76 94 96Z"/><path d="M120 104Q140 86 146 40Q148 18 140 10Q130 14 130 40Q126 76 106 96Z"/>
 <path d="M78 280L100 280L98 390Q97 450 94 500L74 500Q72 446 74 390Z"/><path d="M100 280L122 280L126 390Q128 446 126 500L106 500Q103 450 102 390Z"/>
@@ -25,7 +26,7 @@ TUM=_SV+'''<rect x="30" y="34" width="560" height="16" rx="3" fill="#d81e3a"/><r
 <rect x="596" y="20" width="184" height="36" rx="6" fill="#1f4fd8"/><rect x="596" y="36" width="184" height="2" fill="rgba(0,15,60,.35)"/><rect x="596" y="56" width="184" height="78" rx="4" fill="#173fb4"/></svg>'''
 DEFS='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="sxmesh" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#f3f5fc"/><path d="M0 0H8M0 0V8" stroke="#aab4d6" stroke-width="1.2"/></pattern><linearGradient id="sxst" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2e6f2"/><stop offset="1" stop-color="#7f88a6"/></linearGradient></defs></svg>'
 CSS='''
-.sx-pbe{flex-direction:column;gap:22px}.sx-pbe .grp.xsp{opacity:.78;padding-top:14px;border-top:1px dashed rgba(255,255,255,.25)}
+.sx-pbe{flex-direction:column;gap:22px}.sx-pbe .grp.xsp{padding-top:14px;border-top:1px dashed rgba(255,255,255,.25)}
 .nrh{margin:20px 0 8px;font:800 13px 'Inter Tight';color:#000f3c}.nrh .tg{margin-right:4px}
 .nrt td small{display:block;font:500 11px/1.35 'Inter Tight';color:#5b6b8f;margin-top:2px}.nrt td small a{color:#0f23a0;font-weight:700}.nrt tr.xsp td{background:#f3f5fb;color:#5b6b8f}.nrt tr.xsp td b{color:#5b6b8f}.nrt td:first-child{font-weight:700;min-width:150px}
 .axtb h3 small{font:600 12px 'Inter Tight';color:#5b6b8f;margin-left:6px;text-transform:none;letter-spacing:0}
@@ -71,19 +72,28 @@ CSS='''
 @media(prefers-reduced-motion:reduce){.sx-gc,.sx-rt{transition:none}}
 '''
 JS=r'''const SXSL={'Best score':'Score','Best execution':'Execution','Highest difficulty':'Difficulty','Best time of flight':'Time of flight','Best horizontal displacement':'HD'},SXSK=Object.keys(SXSL);
-function sxEra(e,sp,brief){return (brief?'':'Code of Points ')+e.replace('-','–')+(sp?(brief?' · 1st routine, special requirements':' · 1st qualification routine (special requirements)'):'')}
+function sxPer(e){return e.endsWith('-')?'since '+e.slice(0,-1):e.replace('-','–')}
 function sxFv(l,v){return l==='Highest difficulty'?v.toFixed(1):v.toFixed(2)}
-function sxEraKeys(r){const k=[...new Map(r.map(x=>[x[0]+'|'+x[1],[x[0],x[1]]])).values()];return k.sort((a,b)=>b[0].localeCompare(a[0])||a[1]-b[1])}
-function PBV(pb){const DN={TRA:'Trampoline',DMT:'Double mini',TUM:'Tumbling'},NT={TRA:'Best completed routine in each era of the Code of Points: eras are never compared. Until 2021 the first qualification routine had special requirements and was simpler (more time of flight, execution and HD), so it is shown apart. Score from every semifinal, final and qualification routine we hold; execution, difficulty, time of flight and HD only where the result book gives them (qualifications of the World Championships 2018 to 2026 and European Championships 2016 to 2026).',DMT:'Best pass in each era of the Code of Points (execution was out of 30 until 2018, out of 20 since). European Championships qualifications 2016 to 2026 only.'};NT.TUM=NT.DMT;
-return ['TRA','DMT','TUM'].filter(d=>pb.some(x=>x[0]===d)).map(d=>{const r=pb.filter(x=>x[0]===d);return `<div class="sx-ef"><h4>${DN[d]} · personal bests <i>by era of the rules</i></h4><div class="sx-efr sx-pbe">${sxEraKeys(r.map(x=>[x[1],x[2]])).map(([e,sp])=>`<div class="grp${sp?' xsp':''}"><span>${sxEra(e,sp)}</span>${SXSK.map((l,li)=>r.find(x=>x[1]===e&&x[2]===sp&&x[3]===li)).filter(Boolean).map(x=>`<div><b>${sxFv(SXSK[x[3]],x[4])}</b><small>${SXSL[SXSK[x[3]]]}</small><em>${esc(D.EVN[x[5]])} · ${x[6]} · ${{q:'qualification',s:'semifinal',f:'final'}[x[7]]}</em></div>`).join('')}</div>`).join('')}</div><small>${NT[d]}</small></div>`}).join('')}
+/* bests in groups: voluntary routines (rules in use, earlier rules), then the compulsory routine by number of difficulty elements */
+const SXCOMP=__COMPULSORY__;
+function sxGroups(discipline){const kind=discipline==='TRA'?'Voluntary · ':'',name=t=>kind?kind+t:t[0].toUpperCase()+t.slice(1);
+return [[name('rules in use'),(e,sp)=>!sp&&e.endsWith('-'),false],[name('earlier rules'),(e,sp)=>!sp&&!e.endsWith('-'),false],
+...Object.keys(SXCOMP).sort().reverse().map(p=>['Compulsory · '+SXCOMP[p],(e,sp)=>sp&&e===p,true])]}
+function PBV(pb){const DN={TRA:'Trampoline',DMT:'Double mini',TUM:'Tumbling'},NT={TRA:'Each mark is divided only by the changes of the code that affect it, and different periods are never compared. Until 2021 the first qualification routine was compulsory: only 2 elements counted for difficulty until 2016, then 4. Fewer hard elements change every mark, so the compulsory routine has its own bests, one set for each version. Score from every semifinal, final and qualification routine we hold; execution, difficulty, time of flight and HD only where the result book gives them (qualifications of the World Championships 2018 to 2026 and European Championships 2016 to 2026).',DMT:'Best pass. Each mark is divided only by the changes of the code that affect it (execution was out of 30 until 2021, out of 20 since). European Championships qualifications 2016 to 2026 only.'};NT.TUM=NT.DMT;
+return ['TRA','DMT','TUM'].filter(d=>pb.some(x=>x[0]===d)).map(d=>{const r=pb.filter(x=>x[0]===d);return `<div class="sx-ef"><h4>${DN[d]} · personal bests <i>by rules</i></h4><div class="sx-efr sx-pbe">${sxGroups(d).map(([t,is,comp])=>[t,comp,r.filter(x=>is(x[1],x[2])).sort((p,q)=>p[3]-q[3]||q[1].localeCompare(p[1]))]).filter(z=>z[2].length).map(([t,comp,v])=>`<div class="grp${comp?' xsp':''}"><span>${t}</span>${v.map(x=>`<div><b>${sxFv(SXSK[x[3]],x[4])}</b><small>${SXSL[SXSK[x[3]]]} · ${sxPer(x[1])}</small><em>${esc(D.EVN[x[5]])} · ${x[6]} · ${{q:'qualification',s:'semifinal',f:'final'}[x[7]]}</em></div>`).join('')}</div>`).join('')}</div><small>${NT[d]}</small></div>`}).join('')}
 
 /* athlete select screen (sx): every athlete on the apparatus of their own discipline; retired athletes get the golden card */
 const SXF=document.getElementById('sxfig').innerHTML,SXS={TRA:document.getElementById('sxtra').innerHTML,DMT:document.getElementById('sxdmt').innerHTML,TUM:document.getElementById('sxtum').innerHTML},SXN={TRA:'Trampoline',DMT:'Double mini',TUM:'Tumbling'},SXC={};
-/* importance ladders (Pedro, 20/12). Olympic event (individual trampoline): Olympic Games, World Championships, European champion,
-   Olympic-qualifying World Cup medal, European silver/bronze, other World Cups, European/Asian Games, other continental championships.
-   Non-Olympic events: World Championships, World Games, European Championships, World Cups, European/Asian Games, other continental championships. */
-const SXT=(r,ol)=>{const c=D.C[r[0]],f=D.F[c[1]],eu=/Europe/i.test(c[2]),wc=/World.*Cup/.test(f);if(ol)return f==='Olympic Games'?0:f==='World Championships'?1:f==='Continental Championships'&&eu?(r[2]===1?2:4):f==='World Cup qualifying for OG'?3:wc?5:f==='Multisport Events / Games'?6:f==='Continental Championships'?7:8;
-return f==='World Championships'?0:f==='The World Games'?1:f==='Continental Championships'&&eu?2:wc?3:f==='Multisport Events / Games'?4:f==='Continental Championships'?5:6};
+/* order of the competitions decided by the owner: database/rules/medal_order.json. E1 = European champion of the Olympic event. */
+const SXORDER=__MEDAL_ORDER__;
+function SXCODE(competition,rank,olympic){const family=D.F[competition[1]];
+if(family==='Olympic Games')return 'OG';if(family==='The World Games')return 'WG';if(family==='World Championships')return 'W';
+if(family==='Multisport Events / Games')return 'G';
+if(family==='Continental Championships')return !/Europe/i.test(competition[2])?'C':olympic&&rank===1?'E1':'E';
+if(family==='World Cup qualifying for OG')return olympic?'OQ':'WC';
+return /World.*Cup/.test(family)?'WC':''}
+function SXT(r,olympic){const order=olympic?SXORDER.olympic_event:SXORDER.other_events,at=order.indexOf(SXCODE(D.C[r[0]],r[2],olympic));
+return at<0?order.length:at}
 const SXN0=()=>new Array(27).fill(0),SXA=(v,r,ol)=>{if(r[2]&&r[2]<4)v[SXT(r,ol)*3+r[2]-1]++},SXK=(x,y)=>{for(let k=0;k<27;k++)if(x[k]!==y[k])return y[k]-x[k];return 0};
 function SXP(i){const n={TRA:0,DMT:0,TUM:0};D.R[i].forEach(r=>{let d=DISC(r[1]);if(d==='SYN')d='TRA';if(d)n[d]+=isSen(r)?3:1});return Object.keys(n).sort((x,y)=>n[y]-n[x])[0]}
 function SXR(p,g,ret){const k=p+g+ret;if(!SXC[k]){const o=[];for(let j=0;j<A.length;j++){if(A[j][3]!==g||(A[j][5]||0)!==ret)continue;const m=SXN0();let f=0;D.R[j].forEach(r=>{if(!isSen(r)||!r[2])return;const d=DISC(r[1]);if(d!==p||(p==='TRA'&&!isOly(r)))return;f++;SXA(m,r,p==='TRA')});if(f)o.push([j,m,f])}SXC[k]=o.sort((x,y)=>SXK(x[1],y[1])||y[2]-x[2]).slice(0,8).map(x=>x[0])}return SXC[k]}
@@ -177,23 +187,25 @@ def extra():
     print('series champions linked:',sum(len(v) for v in WS.values()),'not linked:',sorted(set(miss)))
     # personal bests (individual trampoline, major competitions) and times left out by the limit per country
     import pandas as pd
-    # personal bests by CODE OF POINTS ERA (Pedro, 21/12): never across eras; the simple first routine (special requirements, until 2021) apart
+    # personal bests by period of the rules, one list of periods for each mark (Pedro, 22/12): record_periods.csv; the compulsory routine (until 2021) apart, by its number of difficulty elements
     short=lambda e:re.sub(r'^\d+(st|nd|rd|th) |FIG |Trampoline Gymnastics |Trampoline & Tumbling |Senior ','',e).strip()
     STATS=(('total','Best score'),('execution','Best execution'),('difficulty','Highest difficulty'),('time_of_flight','Best time of flight'),('horizontal_displacement','Best horizontal displacement'))
-    m=pd.read_sql("select wg_id,gender,year,event,phase,total,execution,difficulty,time_of_flight,horizontal_displacement,code_era,compulsory from major_routines where completed=1",db)
+    m=pd.read_sql("select wg_id,gender,year,event,phase,total,execution,difficulty,time_of_flight,horizontal_displacement,compulsory from major_routines where completed=1",db)
     m['discipline']='TRA'
-    eq=pd.read_sql("select wg_id,gender,year,discipline,total,execution,difficulty,code_era,compulsory from europeans_qualification_routines where wg_id is not null and discipline in ('DMT','TUM') and total>0",db)
+    eq=pd.read_sql("select wg_id,gender,year,discipline,total,execution,difficulty,compulsory from europeans_qualification_routines where wg_id is not null and discipline in ('DMT','TUM') and total>0",db)
     eq['gender']=eq.gender.str.title(); eq['event']='European Championships'; eq['phase']='qualification'; eq['time_of_flight']=None; eq['horizontal_displacement']=None
     ALLR=pd.concat([m,eq],ignore_index=True); ALLR['wg_id']=ALLR.wg_id.astype(int)
+    def with_period(x,col):
+        x=x.copy(); x['period']=[period_of(d,g,col,int(y),s==1) for d,g,y,s in zip(x.discipline,x.gender,x.year,x.compulsory)]
+        return x[x.period.notna()]
     PB={}; EVN=[]; _evi={}
     def evx(n):
         if n not in _evi: _evi[n]=len(EVN); EVN.append(n)
         return _evi[n]
     for li,(col,lab) in enumerate(STATS):
         x=ALLR[ALLR[col].notna()]
-        if col=='difficulty': x=x[x.compulsory==0]   # difficulty of the simple routine counted only some elements
-        x=x.loc[x.groupby(['wg_id','discipline','code_era','compulsory'])[col].idxmax()]
-        for r in x.itertuples(): PB.setdefault(int(r.wg_id),[]).append([r.discipline,r.code_era,int(r.compulsory),li,round(float(getattr(r,col)),3),evx(short(r.event)),int(r.year),r.phase[0]])
+        x=with_period(x,col); x=x.loc[x.groupby(['wg_id','discipline','period','compulsory'])[col].idxmax()]
+        for r in x.itertuples(): PB.setdefault(int(r.wg_id),[]).append([r.discipline,r.period,int(r.compulsory),li,round(float(getattr(r,col)),3),evx(short(r.event)),int(r.year),r.phase[0]])
     QT={}
     for y,ev,cat,ph,ids,rk in db.execute("select year,event,category,phase_missed,wg_ids,rank_before from left_out_by_country_limit order by date"):
         for w in str(ids).split('|'): QT.setdefault(int(w),[]).append([y,short(ev),cat,ph,rk])
@@ -215,10 +227,9 @@ def extra():
     x0=ALLR.copy(); x0['cc']=x0.wg_id.map(cco); x0=x0[x0.cc.notna()]
     for li,(col,lab) in enumerate(STATS):
         x=x0[x0[col].notna()]
-        if col=='difficulty': x=x[x.compulsory==0]
-        x=x.loc[x.groupby(['cc','discipline','gender','code_era','compulsory'])[col].idxmax()]
+        x=with_period(x,col); x=x.loc[x.groupby(['cc','discipline','gender','period','compulsory'])[col].idxmax()]
         for r in x.itertuples():
-            NR.setdefault(r.cc,[]).append([r.discipline,r.gender[0],r.code_era,int(r.compulsory),li,round(float(getattr(r,col)),3),int(r.wg_id),evx(short(r.event)+(', qualification' if r.discipline!='TRA' else '')),int(r.year)])
+            NR.setdefault(r.cc,[]).append([r.discipline,r.gender[0],r.period,int(r.compulsory),li,round(float(getattr(r,col)),3),int(r.wg_id),evx(short(r.event)+(', qualification' if r.discipline!='TRA' else '')),int(r.year)])
     # keep only the athletes the site shows (European federations for now)
     import json as _j
     _eu=sorted(read_rules.european_federations())
@@ -235,8 +246,10 @@ def apply(SD):
     js=js.replace(k0,"""${(()=>{const nr=(D.NR||{})[cc];if(!nr)return '';const ix=new Map(A.map((a,i)=>[a[0],i])),DL={TRA:'Trampoline individual',DMT:'Double mini',TUM:'Tumbling'};
 const lk=x=>ix.has(x[6])?`<a href="#athlete" data-i="${ix.get(x[6])}">${esc(A[ix.get(x[6])][1])}</a>`:'';
 const body=['TRA','DMT','TUM'].flatMap(d=>['W','M'].map(g=>{const r=nr.filter(x=>x[0]===d&&x[1]===g);if(!r.length)return '';const cols=SXSK.map((l,li)=>li).filter(li=>r.some(x=>x[4]===li));
-return `<h4 class="nrh"><span class="tg ${d.toLowerCase()}">${d}</span> ${DL[d]} · ${g==='W'?'Women':'Men'}</h4><div class="axscroll"><table class="nrt"><thead><tr><th>Era of the rules</th>${cols.map(c=>`<th class="n">${SXSL[SXSK[c]]}</th>`).join('')}</tr></thead><tbody>${sxEraKeys(r.map(x=>[x[2],x[3]])).map(([e,sp])=>`<tr${sp?' class="xsp"':''}><td>${sxEra(e,sp,1)}</td>${cols.map(c=>{const v=r.find(x=>x[2]===e&&x[3]===sp&&x[4]===c);return v?`<td class="n"><b>${sxFv(SXSK[c],v[5])}</b><small>${lk(v)}<br>${esc(D.EVN[v[7]])} · ${v[8]}</small></td>`:'<td class="n">—</td>'}).join('')}</tr>`).join('')}</tbody></table></div>`}).join(''));
-return `<div class="axtb"><h3>National records <small>by era of the rules</small></h3>${body.join('')}<p class="axnone">Best completed routine or pass of an athlete of this federation in each era of the Code of Points. Eras are never compared: the scales and the rules changed (execution out of 30 until 2016 in trampoline and until 2018 in double mini and tumbling, horizontal displacement from 2017, new difficulty values from 2025). Until 2021 the first trampoline qualification routine had special requirements and was simpler, so its records are on their own line. Trampoline: semifinals and finals of all major competitions, plus the qualifications of the World Championships 2018 to 2026 and European Championships 2016 to 2026 (execution, difficulty, time of flight and HD only from those qualifications). Double mini and tumbling: European Championships qualifications 2016 to 2026 only.</p></div>`})()}"""+k0)
+return `<h4 class="nrh"><span class="tg ${d.toLowerCase()}">${d}</span> ${DL[d]} · ${g==='W'?'Women':'Men'}</h4><div class="axscroll"><table class="nrt"><thead><tr><th>Rules</th>${cols.map(c=>`<th class="n">${SXSL[SXSK[c]]}</th>`).join('')}</tr></thead><tbody>${sxGroups(d).flatMap(([t,is,comp])=>{const by=cols.map(c=>r.filter(x=>x[4]===c&&is(x[2],x[3])).sort((p,q)=>q[2].localeCompare(p[2])));
+return [...Array(Math.max(...by.map(v=>v.length))).keys()].map(n=>`<tr${comp?' class="xsp"':''}><td>${t}</td>${by.map((v,c)=>v[n]?`<td class="n"><b>${sxFv(SXSK[cols[c]],v[n][5])}</b><small>${lk(v[n])}<br>${esc(D.EVN[v[n][7]])} · ${v[n][8]}<br><i>${sxPer(v[n][2])}</i></small></td>`:'<td class="n">—</td>').join('')}</tr>`)}).join('')}</tbody></table></div>`}).join(''));
+return `<div class="axtb"><h3>National records <small>by rules</small></h3>${body.join('')}<p class="axnone">Best completed routine or pass of an athlete of this federation. Each mark is divided only by the changes of the code that affect it, and different periods are never compared. Trampoline: time of flight entered the score in 2011, horizontal displacement and execution out of 20 in 2017, new difficulty bonuses in 2025. Double mini: execution out of 20 since 2022. Tumbling: difficulty values changed in 2017, execution is out of 20 since 2022, and men have a new difficulty bonus since 2025. Until 2021 the first trampoline qualification routine was compulsory (2 elements counted for difficulty until 2016, then 4), so each version has its own records. Trampoline: semifinals and finals of all major competitions, plus the qualifications of the World Championships 2018 to 2026 and European Championships 2016 to 2026 (execution, difficulty, time of flight and HD only from those qualifications). Double mini and tumbling: European Championships qualifications 2016 to 2026 only.</p></div>`})()}"""+k0)
     k='function find(q){'; assert js.count(k)==1
-    SD['JS']=js.replace(k,JS+LJS+k); SD['CSS']+=CSS+LCSS
+    medal_order=json.dumps(read_rules.rule_json('medal_order.json'))
+    SD['JS']=js.replace(k,JS.replace('__MEDAL_ORDER__',medal_order).replace('__COMPULSORY__',json.dumps(compulsory_names()))+LJS+k); SD['CSS']+=CSS+LCSS
     SD['DATA']+='</script>'+DEFS+f'<template id="sxfig">{FIG}</template><template id="sxtra">{TRA}</template><template id="sxdmt">{DMT}</template><template id="sxtum">{TUM}</template><script type="application/json" id="sxnone">{{}}'
