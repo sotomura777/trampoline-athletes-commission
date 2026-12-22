@@ -84,6 +84,23 @@
 /* ---- footer: the way to "Why we built this" */
 .flink { display: inline-block; padding: 8px 0; color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
+/* ---- athlete page: where the averages and the scores come from, closed until asked */
+.sx-how { max-width: 900px; margin-top: 4px; }
+.sx-how summary {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; list-style: none;
+  font: 700 13px 'Inter Tight'; color: #fff; text-decoration: underline; text-underline-offset: 4px;
+}
+.sx-how summary::-webkit-details-marker { display: none; }
+.sx-how summary::after {
+  content: ''; width: 7px; height: 7px; margin-top: -4px;
+  border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.sx-how[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
+.sx-how summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.sx-how p { margin: 0 0 6px; font: 500 13px/1.5 'Inter Tight'; color: #b9c4ef; }
+.sx-how-page summary { color: #0f23a0; }
+.sx-how-page .disclaim { margin-top: 0; }
+
 /* ---- movement */
 .btn { transition: transform 0.35s cubic-bezier(0.3, 1.9, 0.5, 1), background 0.2s, box-shadow 0.2s; }
 .btn:active { transform: translateY(3px) scale(0.97); transition-duration: 0.08s; }
