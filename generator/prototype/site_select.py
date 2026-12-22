@@ -2,6 +2,7 @@
 # Rule: the stage is the apparatus of the athlete's own discipline (trampoline / double mini / tumbling track). Class prefix: sx.
 # apply(SD) patches the JS/CSS strings of site_data.py. site_full.py runs it right after site_data.py.
 import paths
+import read_rules
 FIG='''<svg class="sx-fig" viewBox="0 0 200 520" aria-hidden="true"><g fill="currentColor"><circle cx="100" cy="62" r="27"/><path d="M78 100Q100 90 122 100L132 214Q134 262 122 286L78 286Q66 262 68 214Z"/>
 <path d="M80 104Q60 86 54 40Q52 18 60 10Q70 14 70 40Q74 76 94 96Z"/><path d="M120 104Q140 86 146 40Q148 18 140 10Q130 14 130 40Q126 76 106 96Z"/>
 <path d="M78 280L100 280L98 390Q97 450 94 500L74 500Q72 446 74 390Z"/><path d="M100 280L122 280L126 390Q128 446 126 500L106 500Q103 450 102 390Z"/>
@@ -220,7 +221,7 @@ def extra():
             NR.setdefault(r.cc,[]).append([r.discipline,r.gender[0],r.code_era,int(r.compulsory),li,round(float(getattr(r,col)),3),int(r.wg_id),evx(short(r.event)+(', qualification' if r.discipline!='TRA' else '')),int(r.year)])
     # keep only the athletes the site shows (European federations for now)
     import json as _j
-    _eu=_j.load(open(paths.PROTO+'europe.json'))['codes']
+    _eu=sorted(read_rules.european_federations())
     keep={w for (w,) in db.execute('select wg_id from athletes where country_code in (%s)'%','.join('?'*len(_eu)),_eu)}
     EF,PB,QT,RF=[{k:v for k,v in d.items() if k in keep} for d in (EF,PB,QT,RF)]
     NR={k:v for k,v in NR.items() if k in set(_eu)}

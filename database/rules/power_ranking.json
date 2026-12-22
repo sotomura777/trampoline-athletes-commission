@@ -1,0 +1,13 @@
+{
+  "season": 2026,
+  "seasons_shown": [2022, 2023, 2024, 2025, 2026],
+  "value_of_competition": {
+    "olympic_event": { "OG": 1500, "W": 1000, "OQ": 600, "E": 500, "G": 400, "WC": 300, "C": 150 },
+    "other_events": { "WG": 1200, "W": 1000, "E": 600, "G": 400, "WC": 300, "C": 150 }
+  },
+  "european_champion_olympic_event": 650,
+  "percent_by_final_place": [100, 80, 70, 60, 55, 50, 45, 40],
+  "percent_in_semifinal": { "9": 25, "24": 10 },
+  "percent_in_qualification": { "25": 5, "30": 2 },
+  "left_out_by_country_limit": "last"
+}

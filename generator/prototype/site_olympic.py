@@ -3,16 +3,18 @@
 # of the World Championships 2023, the cut line and the bubble duel (last athlete in against the first one out).
 # Checked: with these five World Cups the ten World Cup places come out as the real ones for men (10 of 10) and women (9 of 10).
 import paths
+import read_rules
 import sqlite3, json
 DB=paths.DATABASE+'trampoline.sqlite'
-OQ_ROUNDS=[(17169,'wc'),(17178,'wc'),(17305,'wc'),(16244,'wch'),(17515,'wc'),(17521,'wc')]   # in date order
-OQ_BEST=3            # results that count
-OQ_WC_PLACES=10      # places given by the World Cup ranking per gender (after the World Championships places)
-OQ_WCH_FINAL=8       # World Championships: finalists earn a place, one per country
-OQ_TOP_SECOND=3      # the top three of the ranking may earn a second place for a country that qualified at the Worlds
-OQ_MAX_AIN=2
-OQ_POINTS={1:60,2:55,3:50,4:44,5:38,6:32,7:28,8:25}
-for _p in range(9,31): OQ_POINTS[_p]=31-_p
+_OQ=read_rules.rule_json('olympic_qualification_2024.json')
+OQ_ROUNDS=_OQ['rounds']   # in date order
+OQ_BEST=_OQ['results_that_count']            # results that count
+OQ_WC_PLACES=_OQ['places_from_world_cups']      # places given by the World Cup ranking per gender (after the World Championships places)
+OQ_WCH_FINAL=_OQ['places_from_world_championships']       # World Championships: finalists earn a place, one per country
+# the top three of the ranking may earn a second place for a country that qualified at the Worlds
+OQ_TOP_SECOND=_OQ['ranking_places_that_allow_a_second_athlete']
+OQ_MAX_AIN=_OQ['neutral_athletes_at_most']
+OQ_POINTS=read_rules.world_cup_points()
 OQ_CATS=[('Women','Women Individual'),('Men','Men Individual')]
 MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
 

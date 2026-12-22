@@ -3,16 +3,17 @@
 # 12 months before the competition. Example: World Championships 2026 (Nanjing), with the real result as a reveal.
 # Individual trampoline only (the only discipline with routine data). Executed by site_full.py like site_race.py.
 import paths
+import read_rules
 import sqlite3, json, html as _h
 DB=paths.DATABASE+'trampoline.sqlite'
-PV_EVENT=18189                     # event id of the competition previewed
-PV_TITLE='World Championships'; PV_PLACE='Nanjing 2026'
-PV_WINDOW_FROM='2025-11-04'        # 12 months before the first day
-PV_LAST=5                          # competitions in the form index
-PV_TOP=15                          # athletes shown
-PV_MIN_ROUTINES=6                  # routines needed for the consistency and scoring badges
-PV_POINTS={1:60,2:55,3:50,4:44,5:38,6:32,7:28,8:25}
-for _p in range(9,31): PV_POINTS[_p]=31-_p
+_PV=read_rules.rule_json('preview.json')
+PV_EVENT=_PV['event_id']                     # event id of the competition previewed
+PV_TITLE=_PV['title']; PV_PLACE=_PV['place']
+PV_WINDOW_FROM=_PV['form_from']        # 12 months before the first day
+PV_LAST=_PV['competitions_in_form_index']                          # competitions in the form index
+PV_TOP=_PV['athletes_shown']                          # athletes shown
+PV_MIN_ROUTINES=_PV['routines_needed_for_badges']                  # routines needed for the consistency and scoring badges
+PV_POINTS=read_rules.world_cup_points()
 PV_CATS=[('Women','Women Individual'),('Men','Men Individual')]
 
 def _name(s):

@@ -4,20 +4,22 @@
 # Class prefix: pd. Page v-pd, address /predict. Picks are saved by the site's server (worker/ in the repository, Cloudflare D1),
 # never in the repository. This module also writes worker/contests.json, the list the server checks every pick against.
 import paths
+import read_rules
 import json, re, os, sqlite3, html as _h
 CALF = paths.DATA+'wg_events/calendar.json'
 DBF = paths.DATABASE+'trampoline.sqlite'
-EUROPE = json.load(open(paths.PROTO+'europe.json'))['codes']
+EUROPE = read_rules.european_federations()
 REPO_WORKER = paths.REPO+'worker/contests.json'
-SEASON = 2027
-FORM_FROM_YEAR = 2025        # candidates: seniors with results in this year or later
-MAX_CANDIDATES = 48          # per category, ordered by finals and semifinals reached
+_RULES = read_rules.rule_json('predictions.json')
+SEASON = _RULES['season']
+FORM_FROM_YEAR = _RULES['candidates_with_results_from']        # candidates: seniors with results in this year or later
+MAX_CANDIDATES = _RULES['candidates_per_category']          # per category, ordered by finals and semifinals reached
 CATS = [  # code, category in the results, label, discipline of the calendar
     ('TW', 'Women Individual', 'Trampoline · Women', 'TRA'), ('TM', 'Men Individual', 'Trampoline · Men', 'TRA'),
     ('SW', 'Women Synchro', 'Synchronised · Women', 'TRA'), ('SM', 'Men Synchro', 'Synchronised · Men', 'TRA'),
     ('DW', 'Women Double-Mini', 'Double mini · Women', 'DMT'), ('DM', 'Men Double-Mini', 'Double mini · Men', 'DMT'),
     ('UW', 'Women Tumbling', 'Tumbling · Women', 'TUM'), ('UM', 'Men Tumbling', 'Tumbling · Men', 'TUM')]
-PICKS = {'champion': 1, 'finalists': 8, 'top8': 8}
+PICKS = _RULES['points']
 
 
 def _person(g):
