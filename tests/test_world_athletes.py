@@ -44,6 +44,8 @@ def test_best_result_is_the_most_important_one(world):
     index, files = world
     best = files[named(index, 'Rosannagh Maclennan')['id']]['best_results'][0]
     assert (best['place'], best['year'], best['event']) == (1, 2016, 'Women Individual')
+    olympic_champion = files[named(index, 'Dong Dong')['id']]['best_results'][0]
+    assert (olympic_champion['place'], olympic_champion['year'], olympic_champion['event']) == (1, 2012, 'Men Individual')
 
 
 def test_europeans_are_not_in_the_list(world):

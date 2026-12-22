@@ -89,9 +89,9 @@ def leaders(athletes, results):
 
 
 def best_results(rows):
-    """The best places of a career in finals: medals first, each in the order of importance of the competitions."""
+    """The best places of a career in finals: medals first, the Olympic event before the others, then the importance of the competition."""
     finals = [row for row in rows if row['level'] == 'senior' and row['rank_final']]
-    finals.sort(key=lambda row: (row['rank_final'] > 3, importance(row), row['rank_final'], -row['year']))
+    finals.sort(key=lambda row: (row['rank_final'] > 3, not row['is_olympic_event'], importance(row), row['rank_final'], -row['year']))
     return [{'place': int(row['rank_final']), 'event': row['category'], 'year': row['year'],
              'competition': athlete_extras.short_name(row['name'])} for row in finals[:BEST_RESULTS_SHOWN]]
 
