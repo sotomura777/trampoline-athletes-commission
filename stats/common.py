@@ -20,3 +20,8 @@ def write_site_data(name, content):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(content, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     return f'{path.relative_to(ROOT)} {path.stat().st_size} bytes'
+
+
+def display_name(row):
+    last = ' '.join(word.title() if word.isupper() else word for word in row['lastname'].split())
+    return f"{row['firstname'] or ''} {last}".strip()

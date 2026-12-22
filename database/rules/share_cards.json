@@ -18,7 +18,7 @@
   "single_routine_scores_from": 2022,
   "smallest_score_shown": { "TRA": 45, "DMT": 22, "TUM": 20 },
   "plausible_maximum": {
-    "TRA": { "score": 70, "difficulty": 26, "execution": 20, "time_of_flight": 19.5 },
+    "TRA": { "score": 70, "difficulty": 26, "execution": 30, "time_of_flight": 19.5, "horizontal_displacement": 10 },
     "DMT": { "score": 45, "difficulty": 15, "execution": 30 },
     "TUM": { "score": 45, "difficulty": 15, "execution": 30 }
   },

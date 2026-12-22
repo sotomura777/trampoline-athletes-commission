@@ -1,20 +1,12 @@
 // Athlete page: puts the medals and the time of flight in the card each time an athlete is shown.
 import { flightTime } from './flight-time.js';
 import { medalDrop } from './medals.js';
+import { newestFirst, read } from '../bests/marks.js';
 
-const TIME_OF_FLIGHT = 3; // number of this record in TAC_DATA.PB: 0 score, 1 execution, 2 difficulty, 3 time of flight, 4 HD
-const PHASES = { q: 'qualification', s: 'semifinal', f: 'final' };
-
-// the personal bests of the data file, with names instead of positions
-const personalBests = (id) => (TAC_DATA.PB[id] || []).map(([discipline, era, special, record, value, event, year, phase]) => ({
-  discipline, era, special: Boolean(special), record, value, event: TAC_DATA.EVN[event], year, phase: PHASES[phase],
-}));
-
-// best time of flight in the most recent era: eras are never compared
-function latestTimeOfFlight(id) {
-  return personalBests(id)
-    .filter((best) => best.discipline === 'TRA' && best.record === TIME_OF_FLIGHT && !best.special)
-    .sort((a, b) => b.era.localeCompare(a.era))[0];
+// best time of flight in the most recent period of the rules: different periods are never compared
+async function latestTimeOfFlight(id) {
+  const found = await read('bests', id);
+  return found?.bests.filter((best) => best.mark === 'time_of_flight' && !best.compulsory).sort(newestFirst)[0];
 }
 
 const card = document.getElementById('axcard');
@@ -39,12 +31,17 @@ function dress() {
     row.prepend(medals);
   }
 
-  const best = discipline === 'tra' && id ? latestTimeOfFlight(id) : null;
+  if (discipline === 'tra' && id) addTimeOfFlight(panel, id);
+}
+
+async function addTimeOfFlight(panel, id) {
+  const best = await latestTimeOfFlight(id);
   const facts = panel.querySelector('.sx-car');
   if (!best || !facts) return;
   const woman = /Women/.test(panel.querySelector('.sx-hd').textContent);
   const name = panel.querySelector('.sx-nm h3').innerText.replace(/\s+/g, ' ');
-  const where = `Best under the ${best.era.replace('-', '–')} rules: ${best.event} ${best.year}, ${best.phase}`;
+  const place = [`${best.event} ${best.year}`, best.phase].filter(Boolean).join(', ');
+  const where = `Best under the ${best.period.replace('-', '–')} rules: ${place}`;
   facts.after(flightTime({ name, seconds: best.value, where, woman }));
 }
 

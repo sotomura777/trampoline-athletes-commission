@@ -6,6 +6,9 @@ const source = readFileSync(new URL('../site/assets/js/share-cards/choices.js', 
 const choices = await import(`data:text/javascript,${encodeURIComponent(source)}`);
 const readData = (name) => JSON.parse(readFileSync(new URL(`../site/data/${name}`, import.meta.url), 'utf8'));
 const data = readData('share_cards.json');
+for (const gender of ['female', 'male']) {
+  for (const [wgId, bests] of Object.entries(readData(`share_card_bests/${gender}.json`))) data.athletes[wgId].bests = bests;
+}
 const gabriel = Object.assign(data.athletes['68540'], readData('share_cards/68540.json'));
 
 test('the select screen shows the record and then the best score', () => {

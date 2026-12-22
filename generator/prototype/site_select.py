@@ -3,7 +3,7 @@
 # apply(SD) patches the JS/CSS strings of site_data.py. site_full.py runs it right after site_data.py.
 import paths
 import read_rules
-from record_periods import compulsory_names, in_words, period_of
+from record_periods import in_words
 FIG='''<svg class="sx-fig" viewBox="0 0 200 520" aria-hidden="true"><g fill="currentColor"><circle cx="100" cy="62" r="27"/><path d="M78 100Q100 90 122 100L132 214Q134 262 122 286L78 286Q66 262 68 214Z"/>
 <path d="M80 104Q60 86 54 40Q52 18 60 10Q70 14 70 40Q74 76 94 96Z"/><path d="M120 104Q140 86 146 40Q148 18 140 10Q130 14 130 40Q126 76 106 96Z"/>
 <path d="M78 280L100 280L98 390Q97 450 94 500L74 500Q72 446 74 390Z"/><path d="M100 280L122 280L126 390Q128 446 126 500L106 500Q103 450 102 390Z"/>
@@ -58,18 +58,7 @@ CSS='''
 @media(max-width:980px){.sx{padding:22px 18px;border-radius:22px}.sx-mid{grid-template-columns:1fr;min-height:0}.sx-ctr{order:-1;max-width:340px;margin:10px auto 0;width:100%}.sx-fig{height:300px}.sx-gc .sx-fig{height:250px}.sx-car{grid-template-columns:repeat(3,minmax(0,1fr))}.sx-ros{overflow-x:auto;padding:8px 0 4px}.sx-rt{flex:0 0 104px}}
 @media(prefers-reduced-motion:reduce){.sx-gc,.sx-rt{transition:none}}
 '''
-JS=r'''const SXSL={'Best score':'Score','Best execution':'Execution','Highest difficulty':'Difficulty','Best time of flight':'Time of flight','Best horizontal displacement':'HD'},SXSK=Object.keys(SXSL);
-function sxPer(e){return e.endsWith('-')?'since '+e.slice(0,-1):e.replace('-','–')}
-function sxFv(l,v){return l==='Highest difficulty'?v.toFixed(1):v.toFixed(2)}
-/* bests in groups: voluntary routines (rules in use, earlier rules), then the compulsory routine by number of difficulty elements */
-const SXCOMP=__COMPULSORY__;
-function sxGroups(discipline){const kind=discipline==='TRA'?'Voluntary · ':'',name=t=>kind?kind+t:t[0].toUpperCase()+t.slice(1);
-return [[name('rules in use'),(e,sp)=>!sp&&e.endsWith('-'),false],[name('earlier rules'),(e,sp)=>!sp&&!e.endsWith('-'),false],
-...Object.keys(SXCOMP).sort().reverse().map(p=>['Compulsory · '+SXCOMP[p],(e,sp)=>sp&&e===p,true])]}
-function PBV(pb){const DN={TRA:'Trampoline',DMT:'Double mini',TUM:'Tumbling'},NT={TRA:'Each mark is divided only by the changes of the code that affect it, and different periods are never compared. Until 2021 the first qualification routine was compulsory: only 2 elements counted for difficulty until 2016, then 4. Fewer hard elements change every mark, so the compulsory routine has its own bests, one set for each version. Score from every semifinal and final, and from qualifications (World Championships since 2018, European Championships since 2016, World Cups since 2022); execution, difficulty, time of flight and HD only where the result book gives them (qualifications of the World Championships 2018 to 2026 and European Championships 2016 to 2026).',DMT:'Best pass. Each mark is divided only by the changes of the code that affect it (execution was out of 30 until 2021, out of 20 since). European Championships qualifications 2016 to 2026 only.'};NT.TUM=NT.DMT;
-return ['TRA','DMT','TUM'].filter(d=>pb.some(x=>x[0]===d)).map(d=>{const r=pb.filter(x=>x[0]===d);return `<div class="sx-ef"><h4>${DN[d]} · personal bests <i>by rules</i></h4><div class="sx-efr sx-pbe">${sxGroups(d).map(([t,is,comp])=>[t,comp,r.filter(x=>is(x[1],x[2])).sort((p,q)=>p[3]-q[3]||q[1].localeCompare(p[1]))]).filter(z=>z[2].length).map(([t,comp,v])=>`<div class="grp${comp?' xsp':''}"><span>${t}</span>${v.map(x=>`<div><b>${sxFv(SXSK[x[3]],x[4])}</b><small>${SXSL[SXSK[x[3]]]} · ${sxPer(x[1])}</small><em>${esc(D.EVN[x[5]])} · ${x[6]} · ${{q:'qualification',s:'semifinal',f:'final'}[x[7]]}</em></div>`).join('')}</div>`).join('')}</div><small>${NT[d]}</small></div>`}).join('')}
-
-/* athlete select screen (sx): every athlete on the apparatus of their own discipline; retired athletes get the golden card */
+JS=r'''/* athlete select screen (sx): every athlete on the apparatus of their own discipline; retired athletes get the golden card */
 const SXF=document.getElementById('sxfig').innerHTML,SXS={TRA:document.getElementById('sxtra').innerHTML,DMT:document.getElementById('sxdmt').innerHTML,TUM:document.getElementById('sxtum').innerHTML},SXN={TRA:'Trampoline',DMT:'Double mini',TUM:'Tumbling'},SXC={};
 /* order of the competitions decided by the owner: database/rules/medal_order.json. E1 = European champion of the Olympic event. */
 const SXORDER=__MEDAL_ORDER__;
@@ -85,13 +74,13 @@ const SXN0=()=>new Array(3*(SXORDER.olympic_event.length+1)).fill(0),SXA=(v,r,ol
 function SXP(i){const n={TRA:0,DMT:0,TUM:0};D.R[i].forEach(r=>{let d=DISC(r[1]);if(d==='SYN')d='TRA';if(d)n[d]+=isSen(r)?3:1});return Object.keys(n).sort((x,y)=>n[y]-n[x])[0]}
 function SXR(p,g,ret){const k=p+g+ret;if(!SXC[k]){const o=[];for(let j=0;j<A.length;j++){if(A[j][3]!==g||(A[j][5]||0)!==ret)continue;const m=SXN0();let f=0;D.R[j].forEach(r=>{if(!isSen(r)||!r[2])return;const d=DISC(r[1]);if(d!==p||(p==='TRA'&&!isOly(r)))return;f++;SXA(m,r,p==='TRA')});if(f)o.push([j,m,f])}SXC[k]=o.sort((x,y)=>SXK(x[1],y[1])||y[2]-x[2]).slice(0,8).map(x=>x[0])}return SXC[k]}
 const SXO=n=>n+(['th','st','nd','rd'][(n%100>10&&n%100<14)?0:n%10]||'th');
-function SXE(a){const ef=(D.EF||{})[a[0]],ws=(D.WS||{})[a[0]],pb=(D.PB||{})[a[0]],qt=(D.QT||{})[a[0]],rf=(D.RF||{})[a[0]];if(!ef&&!ws&&!pb&&!qt&&!rf)return '';const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function SXE(a){const ef=(D.EF||{})[a[0]],ws=(D.WS||{})[a[0]],qt=(D.QT||{})[a[0]],rf=(D.RF||{})[a[0]];const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const CYN={'2008-2012':'London','2012-2016':'Rio','2016-2021':'Tokyo','2021-2024':'Paris','2024-2028':'Los Angeles'},row=x=>`<div><b>${x[4].toFixed(0)}<i>%</i></b><small>${CYN[x[1]]?CYN[x[1]]+' '+x[1].replace('-','–'):x[1]}</small><em>${x[3]} of ${x[2]} routines${x[5]!=null?' · avg '+x[5].toFixed(2):''}</em></div>`;
 const al=ef&&ef.find(x=>x[0]==='a'),cy=ef?ef.filter(x=>x[0]==='c'):[],ys=ef?ef.filter(x=>x[0]==='y'):[],ps=ef?ef.filter(x=>x[0]==='p'):[];
 return `<div class="sx-ex">${rf?`<div class="sx-ef"><h4>Recent form <i>last ${rf.length} competition${rf.length>1?'s':''}</i></h4><div class="sx-rf">${rf.map(x=>`<div class="${x[4]==='final'?(x[3]<4?'md':'fi'):x[4]==='semifinal'?'se':'qu'}"><b>${SXO(x[3])}</b><small>${x[4]}${x[5]!=null?' · '+x[5].toFixed(2):''}</small><em>${esc(x[1])}<br>${esc(x[2])} · ${MON[+x[0].slice(5,7)-1]} ${x[0].slice(0,4)}</em></div>`).join('')}</div><small>Individual events at senior competitions, newest first. The place shown is the one of the last phase the athlete reached.</small></div>`:''}${ws?`<div class="sx-ws"><h4>World Cup series champion</h4><p>${ws.map(x=>`<span><b>${esc(x[0])}</b>${esc(x[1])}${x[2]?' <em>· one source only</em>':''}</span>`).join('')}</p><small>First of the official World Ranking of the season or, until 2008, winner of the World Cup Final. A title of its own, shown apart from medals.</small></div>`:''}
 ${ef?`<div class="sx-ef"><h4>Trampoline · completed routines <i>estimated</i></h4><div class="sx-efr"><div class="all"><b>${al[4].toFixed(0)}<i>%</i></b><small>All time</small><em>${al[3]} of ${al[2]} routines</em></div><div class="grp"><span>By Olympic cycle</span>${cy.map(row).join('')}</div>${ps.length?`<div class="grp"><span>Average score by rules</span>${ps.map(x=>`<div><b>${x[3].toFixed(2)}</b><small>${x[1]}</small><em>${x[2]} completed routine${x[2]>1?'s':''}</em></div>`).join('')}</div>`:''}<div class="grp"><span>By year</span>${ys.map(row).join('')}</div></div>
 <small>Individual trampoline, seniors: every semifinal and final routine at the Olympic Games, World Championships, World Cups, European Championships and other major events, plus the qualification routines taken one by one from the result books (World Championships 2018 to 2026 and European Championships 2016 to 2026 so far; World Cup qualifications still to be added). Hit rate = completed routines out of routines performed; the average counts completed voluntary routines only. Completion is estimated from time of flight and horizontal displacement where the result book gives them, and from the score of the routine in semifinals and finals. A cycle ends on the closing day of its Olympic Games: what comes after the Games in that year already counts for the next cycle. There is one average for each period with the same rules for the total score, and none for the whole career, because those scores are not comparable.</small></div>`:''}
-${pb?PBV(pb):''}
+<div data-bests="${a[0]}"></div>
 ${qt?`<div class="sx-ef"><h4>Left out by the limit per country <i>${qt.length} time${qt.length>1?'s':''}</i></h4><p class="sx-qt">${qt.slice().reverse().map(x=>`<span><b>${x[0]}</b>${esc(x[1])} · ${esc(x[2])}<em>${SXO(x[4])} in the ${x[3]==='final'?'round before, no place in the final':'qualification, no place in the semifinal'}</em></span>`).join('')}</p><small>Ranked high enough to go through, but the federation already had its places (3 gymnasts or 2 pairs in the semifinal, 2 gymnasts or 1 pair in the final). Worked out from the official results.</small></div>`:''}</div>`}
 function SXV(o){const a=o.a,i=o.i,p=SXP(i),lg=!!a[5],fn=a[1].slice(0,a[6]||0).trim(),ln=a[1].slice(a[6]||0).trim()||a[1],yrs=o.yrs,W=t=>Math.max(...t.split(/[\s-]+/).map(x=>x.length)),fs=Math.max(40,Math.min(88,Math.floor(330/(.44*Math.max(W(fn),.6*W(ln),1))))),era=yrs.length?Math.min(...yrs)+' – '+Math.max(...yrs):'',cc=esc(a[2]);
 /* best place at a competition = the INDIVIDUAL event of the athlete's own discipline only (Pedro, 20/12): never teams or synchronised.
@@ -149,7 +138,7 @@ ldraw(/[?&]ld=(\w+)/.exec(location.search)?.[1]||'TRA')}
 def page(wrap,phero,NOTE):
     return wrap('lg',False,phero('hlg','Legends','The legends<br>of the sport','Retired athletes who left their mark, on golden cards. Pick a discipline and open a card.'),'Legends','The golden cards','',
      '<div class="sx-lch" id="sxlch">'+''.join(f'<button type="button" data-d="{k}">{n}</button>' for k,n in (('TRA','Trampoline'),('SYN','Synchronised pairs'),('DMT','Double mini'),('TUM','Tumbling')))+'</div><div id="sxlbody"></div>'
-     +NOTE('a legend here is an athlete marked as retired in the official World Gymnastics profiles, or with no senior competition in the last 8 years, and with at least one senior medal in that discipline (individual and team events) in the results we hold: Olympic Games since 2000, World Championships since 1988 and World Games since 1989 (up to the first eight places until 2005), European Championships since 2013 World Cups since 2014 and World Cup Finals from 1993 to 2008 (second and third places). In synchronised, the legend is the pair: two retired athletes matched in the same final. The six highest are shown, ordered by the importance of the competition first (Olympic Games, World Championships, European title, and so on) and only then by the number of medals. The trampoline tab counts the individual event, which is Olympic; trampoline team medals are shown on the card. The European Championships and World Cups before those years are still being added, so some careers are incomplete, and the commission still has to decide its own criteria.'))
+     +NOTE('a legend here is an athlete marked as retired in the official World Gymnastics profiles, or with no senior competition in the last 8 years, and with at least one senior medal in that discipline (individual and team events) in the results we hold: Olympic Games since 2000, World Championships since 1988 and World Games since 1989 (up to the first eight places until 2007), European Championships since 1987, World Cups since 2014 and World Cup Finals from 1993 to 2008 (second and third places). In synchronised, the legend is the pair: two retired athletes matched in the same final. The six highest are shown, ordered by the importance of the competition first (Olympic Games, World Championships, European title, and so on) and only then by the number of medals. The trampoline tab counts the individual event, which is Olympic; trampoline team medals are shown on the card. Other World Cups before 2014 are still missing, so some careers are incomplete, and the commission still has to decide its own criteria.'))
 def extra():
     # efficiency (trampoline, estimated) and World Cup series champions, keyed by wg_id
     import sqlite3,unicodedata,re
@@ -176,32 +165,8 @@ def extra():
     for w,year,cat,status in db.execute('select wg_id,year,category,status from world_cup_titles order by year desc'):
         WS.setdefault(w,[]).append([f'{year} Final',cat]+([1] if status=='one_source' else []))   # until 2008 the final gave the title
     print('series champions linked:',sum(len(v) for v in WS.values()),'not linked:',sorted(set(miss)))
-    # personal bests (individual trampoline, major competitions) and times left out by the limit per country
     import pandas as pd
-    # personal bests by period of the rules, one list of periods for each mark (Pedro, 22/12): record_periods.csv; the compulsory routine (until 2021) apart, by its number of difficulty elements
     short=lambda e:re.sub(r'^\d+(st|nd|rd|th) |FIG |Trampoline Gymnastics |Trampoline & Tumbling |Senior ','',e).strip()
-    STATS=(('total','Best score'),('execution','Best execution'),('difficulty','Highest difficulty'),('time_of_flight','Best time of flight'),('horizontal_displacement','Best horizontal displacement'))
-    m=pd.read_sql("select wg_id,gender,year,event,phase,total,execution,difficulty,time_of_flight,horizontal_displacement,compulsory from major_routines where completed=1",db)
-    m['discipline']='TRA'
-    eq=pd.read_sql("select wg_id,gender,year,discipline,total,execution,difficulty,compulsory from europeans_qualification_routines where wg_id is not null and discipline in ('DMT','TUM') and total>0",db)
-    eq['gender']=eq.gender.str.title(); eq['event']='European Championships'; eq['phase']='qualification'; eq['time_of_flight']=None; eq['horizontal_displacement']=None
-    # since this year the score of a phase is the score of one routine, so the qualifications of the World Cups count too (score only)
-    cards=read_rules.rule_json('share_cards.json')
-    wq=pd.read_sql("select wg_ids as wg_id,category,year,event,score_qualif as total from event_results where level='senior' and year>=? and category in ('Men Individual','Women Individual') "
-                   "and wg_ids not like '%|%' and score_qualif>=? and score_qualif<=?",db,params=(cards['single_routine_scores_from'],cards['smallest_score_shown']['TRA'],cards['plausible_maximum']['TRA']['score']))
-    wq['gender']=wq.category.str.split().str[0]; wq['discipline']='TRA'; wq['phase']='qualification'; wq['compulsory']=0
-    ALLR=pd.concat([m,eq,wq],ignore_index=True); ALLR['wg_id']=ALLR.wg_id.astype(int)
-    def with_period(x,col):
-        x=x.copy(); x['period']=[period_of(d,g,col,int(y),s==1) for d,g,y,s in zip(x.discipline,x.gender,x.year,x.compulsory)]
-        return x[x.period.notna()]
-    PB={}; EVN=[]; _evi={}
-    def evx(n):
-        if n not in _evi: _evi[n]=len(EVN); EVN.append(n)
-        return _evi[n]
-    for li,(col,lab) in enumerate(STATS):
-        x=ALLR[ALLR[col].notna()]
-        x=with_period(x,col); x=x.loc[x.groupby(['wg_id','discipline','period','compulsory'])[col].idxmax()]
-        for r in x.itertuples(): PB.setdefault(int(r.wg_id),[]).append([r.discipline,r.period,int(r.compulsory),li,round(float(getattr(r,col)),3),evx(short(r.event)),int(r.year),r.phase[0]])
     QT={}
     for y,ev,cat,ph,ids,rk in db.execute("select year,event,category,phase_missed,wg_ids,rank_before from left_out_by_country_limit order by date"):
         for w in str(ids).split('|'): QT.setdefault(int(w),[]).append([y,short(ev),cat,ph,rk])
@@ -216,36 +181,19 @@ def extra():
         elif r.rank_qualif==r.rank_qualif: pl,ph,sc=int(r.rank_qualif),'qualification',r.score_qualif
         else: continue
         L.append([r.start,short(r.event),r.city.title(),pl,ph,None if sc!=sc else round(float(sc),2)])
-    # national records: best score, highest difficulty and best time of flight of each federation, by discipline and gender
-    cco={w:c for w,c in db.execute('select wg_id,country_code from athletes')}
-    nmf={w:(f or '')+' '+(l or '').title() for w,f,l in db.execute('select wg_id,firstname,lastname from athletes')}
-    NR={}
-    x0=ALLR.copy(); x0['cc']=x0.wg_id.map(cco); x0=x0[x0.cc.notna()]
-    for li,(col,lab) in enumerate(STATS):
-        x=x0[x0[col].notna()]
-        x=with_period(x,col); x=x.loc[x.groupby(['cc','discipline','gender','period','compulsory'])[col].idxmax()]
-        for r in x.itertuples():
-            NR.setdefault(r.cc,[]).append([r.discipline,r.gender[0],r.period,int(r.compulsory),li,round(float(getattr(r,col)),3),int(r.wg_id),evx(short(r.event)+(', qualification' if r.discipline!='TRA' else '')),int(r.year)])
     # keep only the athletes the site shows (European federations for now)
     import json as _j
     _eu=sorted(read_rules.european_federations())
     keep={w for (w,) in db.execute('select wg_id from athletes where country_code in (%s)'%','.join('?'*len(_eu)),_eu)}
-    EF,PB,QT,RF=[{k:v for k,v in d.items() if k in keep} for d in (EF,PB,QT,RF)]
-    NR={k:v for k,v in NR.items() if k in set(_eu)}
-    return EF,WS,PB,QT,RF,NR,EVN
+    EF,QT,RF=[{k:v for k,v in d.items() if k in keep} for d in (EF,QT,RF)]
+    return EF,WS,QT,RF
 def apply(SD):
     import json
-    EF,WS,PB,QT,RF,NR,EVN=extra(); SD['DATA']=SD['DATA'][:-1]+',"EF":'+json.dumps(EF,separators=(',',':'))+',"WS":'+json.dumps(WS,separators=(',',':'))+',"PB":'+json.dumps(PB,separators=(',',':'))+',"QT":'+json.dumps(QT,separators=(',',':'))+',"RF":'+json.dumps(RF,separators=(',',':'))+',"NR":'+json.dumps(NR,separators=(',',':'))+',"EVN":'+json.dumps(EVN,separators=(',',':'))+'}'
+    EF,WS,QT,RF=extra(); parts=''.join(',"%s":%s'%(k,json.dumps(v,separators=(',',':'))) for k,v in (('EF',EF),('WS',WS),('QT',QT),('RF',RF)))
+    SD['DATA']=SD['DATA'][:-1]+parts+'}'
     js=SD['JS']; a=js.index('card.innerHTML=`<div class="acard">'); b=js.index('<div class="axtb"><div class="axth">',a)
     js=js[:a]+'card.innerHTML=`${SXV({a,i,ds,med,omed,oly,rs,ag,amed,es,e,yrs,best,ord,euro,DN})}\n'+js[b:]
-    k0='<!--records-->'; assert js.count(k0)==1
-    js=js.replace(k0,"""${(()=>{const nr=(D.NR||{})[cc];if(!nr)return '';const ix=new Map(A.map((a,i)=>[a[0],i])),DL={TRA:'Trampoline individual',DMT:'Double mini',TUM:'Tumbling'};
-const lk=x=>ix.has(x[6])?`<a href="#athlete" data-i="${ix.get(x[6])}">${esc(A[ix.get(x[6])][1])}</a>`:'';
-const body=['TRA','DMT','TUM'].flatMap(d=>['W','M'].map(g=>{const r=nr.filter(x=>x[0]===d&&x[1]===g);if(!r.length)return '';const cols=SXSK.map((l,li)=>li).filter(li=>r.some(x=>x[4]===li));
-return `<h4 class="nrh"><span class="tg ${d.toLowerCase()}">${d}</span> ${DL[d]} · ${g==='W'?'Women':'Men'}</h4><div class="axscroll"><table class="nrt"><thead><tr><th>Rules</th>${cols.map(c=>`<th class="n">${SXSL[SXSK[c]]}</th>`).join('')}</tr></thead><tbody>${sxGroups(d).flatMap(([t,is,comp])=>{const by=cols.map(c=>r.filter(x=>x[4]===c&&is(x[2],x[3])).sort((p,q)=>q[2].localeCompare(p[2])));
-return [...Array(Math.max(...by.map(v=>v.length))).keys()].map(n=>`<tr${comp?' class="xsp"':''}><td>${t}</td>${by.map((v,c)=>v[n]?`<td class="n"><b>${sxFv(SXSK[cols[c]],v[n][5])}</b><small>${lk(v[n])}<br>${esc(D.EVN[v[n][7]])} · ${v[n][8]}<br><i>${sxPer(v[n][2])}</i></small></td>`:'<td class="n">—</td>').join('')}</tr>`)}).join('')}</tbody></table></div>`}).join(''));
-return `<div class="axtb"><h3>National records <small>by rules</small></h3>${body.join('')}<p class="axnone">Best completed routine or pass of an athlete of this federation. Each mark is divided only by the changes of the code that affect it, and different periods are never compared. Trampoline: time of flight entered the score in 2011, horizontal displacement and execution out of 20 in 2017, new difficulty bonuses in 2025. Double mini: execution out of 20 since 2022. Tumbling: difficulty values changed in 2017, execution is out of 20 since 2022, and men have a new difficulty bonus since 2025. Until 2021 the first trampoline qualification routine was compulsory (2 elements counted for difficulty until 2016, then 4), so each version has its own records. Trampoline: semifinals and finals of all major competitions, plus the qualifications of the World Championships 2018 to 2026, European Championships 2016 to 2026 and, for the score only, World Cups since 2022 (execution, difficulty, time of flight and HD only from the first two). Double mini and tumbling: European Championships qualifications 2016 to 2026 only.</p></div>`})()}""")
     k='function find(q){'; assert js.count(k)==1
     medal_order=json.dumps(read_rules.rule_json('medal_order.json'))
-    SD['JS']=js.replace(k,JS.replace('__MEDAL_ORDER__',medal_order).replace('__COMPULSORY__',json.dumps(compulsory_names()))+LJS+k); SD['CSS']+=CSS+LCSS
+    SD['JS']=js.replace(k,JS.replace('__MEDAL_ORDER__',medal_order)+LJS+k); SD['CSS']+=CSS+LCSS
     SD['DATA']+='</script>'+COIL_SYMBOL+f'<template id="sxfig">{FIG}</template><template id="sxtra">{TRA}</template><template id="sxdmt">{DMT}</template><template id="sxtum">{TUM}</template><script type="application/json" id="sxnone">{{}}'

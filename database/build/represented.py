@@ -3,7 +3,8 @@
 The official profiles only have the country of today. The official results have the country of the day, but no common number with the
 profiles, so the result is found by athlete, year, category and places. Table `represented`: one row per result.
 found_in says how the country was found: `result` (that result), `year` (other results of the same athlete in that year),
-`history` (the lists of old World Championships and World Games), `nearest year`, or `profile` (no official result says a country).
+`book` (the result book of that competition), `history` (the lists of old World Championships and World Games),
+`nearest year`, or `profile` (no official result says a country).
 """
 from collections import defaultdict
 
@@ -62,10 +63,19 @@ def save_represented(db):
     countries = Countries()
     by_result, by_year = official_countries(db, countries, today)
     history = history_countries(db, countries, today)
-    known_years = years_of(history, by_year)
+    books = {(wg_id, competition_id, category): countries.counts_for(printed, today[wg_id]) for wg_id, competition_id, category, printed
+             in db.execute('SELECT wg_id, competition_id, category, country FROM book_places') if printed and wg_id in today}
+    in_books = defaultdict(set)
+    for wg_id, year, printed in db.execute('SELECT wg_id, year, b.country FROM book_places b JOIN competitions USING(competition_id)'):
+        if printed and wg_id in today:
+            in_books[wg_id, year].add(countries.counts_for(printed, today[wg_id]))
+    known_years = years_of(history, in_books, by_year)
 
-    def country_of(wg_id, year, category, final, qualification):
+    def country_of(wg_id, competition_id, year, category, final, qualification):
         exact = by_result.get((wg_id, year, category, final, qualification), ())
+        book = books.get((wg_id, competition_id, category))
+        if len(exact) != 1 and book:
+            return book, 'book'
         for found, where in ((exact, 'result'), (by_year.get((wg_id, year), ()), 'year'), (history.get((wg_id, year), ()), 'history')):
             if len(found) == 1:
                 return next(iter(found)), where
@@ -79,5 +89,5 @@ def save_represented(db):
     rows = db.execute('''SELECT DISTINCT r.wg_id, r.competition_id, r.category, c.year, r.rank_final, r.rank_qualif
         FROM results r JOIN competitions c USING(competition_id) JOIN athletes USING(wg_id)''').fetchall()
     db.executemany('INSERT INTO represented VALUES (?, ?, ?, ?, ?)',
-                   [(wg_id, competition_id, category, *country_of(wg_id, year, category, final, qualification))
+                   [(wg_id, competition_id, category, *country_of(wg_id, competition_id, year, category, final, qualification))
                     for wg_id, competition_id, category, year, final, qualification in rows])

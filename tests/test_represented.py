@@ -27,7 +27,7 @@ def test_an_athlete_who_changed_country(db):
 
 
 def test_the_medal_leaves_the_country_of_today(countries):
-    assert countries['POR']['total'] == {'gold': 19, 'silver': 36, 'bronze': 49}   # 2008: Ganchinho and Merino, synchronised
+    assert countries['POR']['total'] == {'gold': 35, 'silver': 59, 'bronze': 60}   # with the Europeans before 2016 and the teams
     assert 'BRA' not in countries
 
 
@@ -50,8 +50,8 @@ def test_the_soviet_union_has_a_line_of_its_own(db, countries):
     """The case the owner saw: gold of Rusudan Khoperia at the World Championships of 1988, today in the register of Georgia."""
     assert represented(db, RUSUDAN_KHOPERIA, 'World Championships', 1988, 'Women Individual') == 'URS'
     assert countries['URS']['name'] == 'Soviet Union'
-    # 1988 and 1990: Khoperia, Polyarush and Moskalenko, eight medals
-    assert countries['URS']['total'] == {'gold': 4, 'silver': 4, 'bronze': 0}
+    # 1986 to 1991: Khoperia, Polyarush, Moskalenko and Dogonadze, teams included
+    assert countries['URS']['total'] == {'gold': 17, 'silver': 7, 'bronze': 1}
 
 
 def test_nobody_represented_the_soviet_union_after_it_ended(db):

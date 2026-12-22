@@ -1,27 +1,83 @@
-"""Personal bests and national records of the athlete and country pages, as published in site/data/athletes.js."""
-import json
-from pathlib import Path
+"""Personal bests and national records, with cases confirmed in the result books."""
+import sqlite3
+
+import pytest
+
+from stats import common, personal_bests
 
 GABRIEL_ALBUQUERQUE = 68540
-SCORE = 0
+RYAN_MACCAGNAN = 68587
+INGRID_MAIOR = 29820
 
 
-def published():
-    text = (Path(__file__).parent.parent / 'site/data/athletes.js').read_text(encoding='utf-8')
-    return json.loads(text[text.index('{'):text.rindex('}') + 1])
+@pytest.fixture(scope='module')
+def database(db):
+    connection = sqlite3.connect(db.execute('PRAGMA database_list').fetchone()[2])
+    connection.row_factory = sqlite3.Row
+    yield connection
+    connection.close()
 
 
-def test_interrupted_routines_of_the_world_cups_are_left_out():
+@pytest.fixture(scope='module')
+def rows(database):
+    return personal_bests.performances(database)
+
+
+@pytest.fixture(scope='module')
+def athletes(rows, database):
+    return personal_bests.athletes(rows, common.european_federations(), database)
+
+
+@pytest.fixture(scope='module')
+def countries(rows, database):
+    return personal_bests.countries(rows, common.european_federations(), database)
+
+
+def only(entries, **wanted):
+    found = [entry for entry in entries if all(entry[key] == value for key, value in wanted.items())]
+    assert len(found) == 1
+    return found[0]
+
+
+def test_interrupted_routines_are_left_out(rows):
     """18.99 of Ricardo Santos in 2024 is a routine that stopped."""
-    assert all(row[4] != 18.99 for rows in published()['PB'].values() for row in rows if row[:1] + row[3:4] == ['TRA', SCORE])
+    assert all(row['total'] != 18.99 for row in rows if row['discipline'] == 'TRA')
 
 
-def test_world_cup_qualification_counts_for_the_best_score():
+def test_world_cup_qualification_counts_for_the_best_score(athletes, countries):
     """65.90 in the qualification of Coimbra 2026 is above 64.69 of the World Championships 2025."""
-    data = published()
-    name = next(row[1] for row in data['A'] if row[0] == GABRIEL_ALBUQUERQUE)
-    assert name == 'Gabriel Albuquerque'
-    own = [row for row in data['PB'][str(GABRIEL_ALBUQUERQUE)] if row[:4] == ['TRA', '2025-', 0, SCORE]]
-    assert [row[4] for row in own] == [65.9]
-    national = [row for row in data['NR']['POR'] if row[:5] == ['TRA', 'M', '2025-', 0, SCORE]]
-    assert [(row[5], row[6]) for row in national] == [(65.9, GABRIEL_ALBUQUERQUE)]
+    wanted = {'discipline': 'TRA', 'mark': 'total', 'period': '2025-'}
+    assert only(athletes[GABRIEL_ALBUQUERQUE], **wanted)['value'] == 65.9
+    record = only(countries['POR'], gender='Men', **wanted)
+    assert (record['value'], record['wg_id']) == (65.9, GABRIEL_ALBUQUERQUE)
+
+
+def test_a_competition_that_is_not_major_counts(athletes):
+    """Final of the Loulé Cup 2023: difficulty 18.4, page 110 of the result book."""
+    best = only(athletes[GABRIEL_ALBUQUERQUE], discipline='TRA', mark='difficulty', period='2013-2024', compulsory=None)
+    assert (best['value'], best['year'], best['phase']) == (18.4, 2023, 'final')
+    assert 'Loulé Cup' in best['event']
+
+
+def test_a_team_final_counts_with_its_name(rows):
+    """Team final of the World Championships 2025, page 85 of the result book; 60.60 was the best in an individual list."""
+    best = personal_bests.best_marks(rows, 'wg_id')[RYAN_MACCAGNAN, 'TRA', 'Men', 'total', 0, '2025-']
+    assert (best['total'], best['phase']) == (61.75, 'team final')
+
+
+def test_each_version_of_the_compulsory_routine_has_its_own_bests(athletes):
+    versions = {best['compulsory'] for bests in athletes.values() for best in bests}
+    assert versions == {None, '2 difficulty elements', '4 difficulty elements'}
+
+
+def test_a_record_counts_for_the_country_of_that_day(rows):
+    """Ingrid Maior competed for Brazil until 2021."""
+    own = [row for row in rows if row['wg_id'] == INGRID_MAIOR]
+    assert {row['country'] for row in own if row['year'] <= 2021} == {'BRA'}
+    assert {row['country'] for row in own if row['year'] > 2021} == {'POR'}
+
+
+def test_the_same_periods_as_the_rules(athletes):
+    """Execution of trampoline is out of 20 since 2017."""
+    marks = [best for bests in athletes.values() for best in bests if best['discipline'] == 'TRA' and best['mark'] == 'execution']
+    assert all(best['value'] <= 20 for best in marks if int(best['period'][:4]) >= 2017)

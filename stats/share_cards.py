@@ -1,6 +1,7 @@
 """Share cards: for each athlete, the moments worth posting (records, bests, results, medals).
 
-Writes site/data/share_cards.json (everybody, to compare) and site/data/share_cards/<wg_id>.json (the moments of one athlete).
+Writes site/data/share_cards.json (everybody, to choose from), site/data/share_card_bests/<gender>.json (their numbers, to compare)
+and site/data/share_cards/<wg_id>.json (the moments of one athlete).
 Their shape is in docs/data-contract.md, the decisions in database/rules/share_cards.json.
 """
 from collections import Counter
@@ -10,7 +11,9 @@ from stats import common, share_card_bests as bests, share_card_results as resul
 
 FILE = 'share_cards.json'
 FOLDER = 'share_cards'
+BESTS_FOLDER = 'share_card_bests'
 OWN_FILE = ('moments', 'pairs', 'season', 'highlight')
+GENDERS = ('female', 'male')
 ONLY_HERE = ('place', 'individual', 'importance', 'date', 'final', 'scores')
 
 
@@ -80,6 +83,8 @@ def athlete_card(row, moments, own_bests, points, everything, rules, latest_day)
         'season': story.season(everything, main, rules['metrics'][main]['score']['decimals']),
         'highlight': story.highlight(moments, latest_day, rules),
     }
+    if main != 'TRA' and 'TRA' in own_bests:
+        card['also_trampoline'] = True
     if points is not None:
         card['series_points'] = points
     return card
@@ -90,7 +95,7 @@ def collect(db):
     europe = common.european_federations()
     performances = bests.performances(db, rules)
     top = bests.tops(performances)
-    national = bests.national_tops(performances, db)
+    national = bests.national_tops(performances)
     own_results = results.by_athlete(db, rules)
     records = common.rule_rows('world_records.csv')
     for record in records:
@@ -128,4 +133,7 @@ def build():
         old.unlink()
     for wg_id, card in data['athletes'].items():
         common.write_site_data(f'{FOLDER}/{wg_id}.json', {key: card.pop(key) for key in OWN_FILE})
+    for gender in GENDERS:
+        own = {wg_id: card.pop('bests') for wg_id, card in data['athletes'].items() if card['gender'] == gender}
+        common.write_site_data(f'{BESTS_FOLDER}/{gender}.json', {wg_id: bests for wg_id, bests in own.items() if bests})
     return common.write_site_data(FILE, data)

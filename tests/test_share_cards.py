@@ -71,8 +71,9 @@ def test_words():
 
 
 def test_first_medal_is_the_individual_one(athletes):
+    """Silver in Coimbra 2022: only the result book has it, the official service has no places."""
     first = moment(athletes, PEDRO_FERREIRA, 'first-medal-tra')
-    assert (first['label'], first['event']) == ('First individual medal', 'European Championships 2024, Guimaraes')
+    assert (first['label'], first['event']) == ('First individual medal', 'World Cup 2022, Coimbra')
 
 
 def test_season_in_numbers(athletes):

@@ -61,7 +61,7 @@ Each step leaves the site looking the same, compared by screenshots on a desktop
 |---|---|---|
 | 1. Bring the generator here (done) | `generator/` in the repository, no `/tmp`, one command, same page as before. The shared folder `prototype/` is no longer edited | None |
 | 2. Rules into `database/rules/` (done) | Points, importance, cycles, periods of the records, European federations, completed routines, country limit | None |
-| 3. Database in modules | `build/`, `event_id` everywhere, table of members of a pair or team, sources split by year. Started: `build/history.py` (competitions 1964-2008) | The research on history and marks, before its data comes in |
+| 3. Database in modules | `build/`, `event_id` everywhere, table of members of a pair or team, sources split by year. Started: `build/history.py` (competitions 1964-2008), `build/exercises.py` and `build/book_places.py` (82,317 exercises, one source file per year) | The research on history and marks, before its data comes in |
 | 4. Data by statistic and by athlete | `stats/` and small JSON files; the athlete page first | Athlete photos |
 | 5. One page per address | Out of `index.html` one at a time, the heaviest first. `/why` was born this way: `tools/page_shell.py` gives it the menu and footer | Phone and visual work, page by page |
 | 6. Hosting details | Names with a version for styles and scripts, a real "not found" page, running counts for predictions | None |

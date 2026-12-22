@@ -18,11 +18,6 @@ def no_medals():
     return dict.fromkeys(MEDALS.values(), 0)
 
 
-def display_name(row):
-    last = ' '.join(word.title() if word.isupper() else word for word in row['lastname'].split())
-    return f"{row['firstname'] or ''} {last}".strip()
-
-
 class Country:
     def __init__(self):
         self.finals = 0
@@ -34,7 +29,7 @@ class Country:
     def athlete(self, row, has_page):
         if row['wg_id'] not in self.athletes:
             self.athletes[row['wg_id']] = {
-                'wg_id': row['wg_id'], 'name': display_name(row), 'gender': 'Women' if row['sex'] == 'female' else 'Men',
+                'wg_id': row['wg_id'], 'name': common.display_name(row), 'gender': 'Women' if row['sex'] == 'female' else 'Men',
                 'born': int(row['year_of_birth']) if row['year_of_birth'] else None, 'has_page': has_page,
                 'disciplines': [], 'finals': 0, **no_medals()}
         return self.athletes[row['wg_id']]
@@ -97,7 +92,7 @@ def other_countries(db, europe):
 def build():
     db = common.database()
     europe = common.european_federations()
-    coverage = 'Senior medals of the official athlete profiles and of the World Championships and World Games before them.'
+    coverage = 'Senior medals of the official athlete profiles and, before them, of the World Championships, World Games and Europeans.'
     countries = collect(db, common.rule_json('country_medals.json'), europe)
     lines = [common.write_site_data('country_medals.json', {'coverage': coverage, 'estimated': False, 'countries': countries}),
              common.write_site_data('represented.json', {'coverage': 'Results of athletes who represented another country than today.',

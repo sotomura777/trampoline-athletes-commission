@@ -34,6 +34,7 @@ function statCaption(moment, metrics) {
 export function sharedMeasures(card, rival, data) {
   const measures = [];
   const { discipline } = card;
+  const [ownBests, rivalBests] = [card, rival].map(({ bests }) => bests?.[discipline]);
   if (card.discipline === rival.discipline && card[SERIES] && rival[SERIES]) {
     measures.push({
       id: SERIES,
@@ -43,9 +44,9 @@ export function sharedMeasures(card, rival, data) {
     });
   }
   for (const [metric, meta] of Object.entries(data.metrics[discipline])) {
-    const [one, other] = [card.bests[discipline]?.[metric], rival.bests[discipline]?.[metric]];
-    const era = card.bests[discipline]?.era[metric];
-    if (one && other && era === rival.bests[discipline].era[metric]) {
+    const [one, other] = [ownBests?.[metric], rivalBests?.[metric]];
+    const era = ownBests?.era[metric];
+    if (one && other && era === rivalBests.era[metric]) {
       measures.push({
         id: metric,
         name: meta.name,
@@ -63,7 +64,7 @@ export function rivalsOf(id, data) {
 }
 
 // Anyone from trampoline can be the partner: pairs change from one competition to the next, and there is mixed synchro.
-export const partnersOf = (id, data) => listed(id, data, (other) => other.discipline === 'TRA' || other.bests.TRA);
+export const partnersOf = (id, data) => listed(id, data, (other) => other.discipline === 'TRA' || other.also_trampoline);
 
 function listed(id, data, accepts) {
   const used = new Map();
@@ -115,7 +116,7 @@ export function ownResult({ measure, value, event }, card, data) {
   }
   const meta = data.metrics[card.discipline][measure];
   if (!meta || !/^\d{1,2}(\.\d{1,3})?$/.test(typed) || Number(typed) === 0) return null;
-  const best = card.bests[card.discipline]?.[measure];
+  const best = card.bests?.[card.discipline]?.[measure];
   const isBest = best && Number(typed) > Number(best);
   const decimals = Math.max(meta.decimals, (typed.split('.')[1] || '').length);
   return {

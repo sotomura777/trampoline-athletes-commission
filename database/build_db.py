@@ -3,9 +3,12 @@ Sources: World Gymnastics athlete profiles (data/), official European Championsh
 import sqlite3, re, os, shutil, unicodedata, pandas as pd
 from pathlib import Path
 from build.average_by_period import save_average_by_period
+from build.book_places import add_missing
 from build.entries import save_entries, with_new_results
+from build.exercises import save_exercises
 from build.history import save_history, save_world_cup_titles
 from build.junior_results import separate_juniors
+from build.performances import save_performances
 from build.represented import save_represented
 from build.retired import mark_retired
 from build.second_finals import use_second_finals
@@ -27,6 +30,7 @@ key=lambda s: re.sub(r'[^a-z]','',unicodedata.normalize('NFKD',str(s)).encode('a
 idx=pd.read_csv(B+'data/worldgymnastics_tra_athletes_index.csv'); pro=pd.read_csv(B+'data/worldgymnastics_tra_athletes_profiles.csv')
 ath=idx.rename(columns={'country':'country_code'}).merge(pro[['wg_id','country','year_of_birth']].rename(columns={'country':'country_name'}),on='wg_id',how='left')
 ath['profile_downloaded']=ath.wg_id.isin(pro.wg_id).astype(int)
+for row in rule_rows('represented_career.csv'): ath.loc[ath.wg_id==int(row['wg_id']),['country_code','profile_downloaded']]=row['country_code'],1
 ath.to_sql('athletes',db,index=False)
 # competitions + results
 r=pd.read_csv(B+'data/worldgymnastics_tra_results.csv',dtype=str); r['year']=r.year.astype(int); r['wg_id']=r.wg_id.astype(int)
@@ -81,6 +85,7 @@ event_results.to_sql('event_results',db,index=False)
 save_entries(db,SOURCES)
 use_second_finals(db,SOURCES)
 save_history(db,SOURCES/'history',ath,comp)
+add_missing(db,save_exercises(db,SOURCES/'exercises'),SOURCES/'competitions.csv')
 join_second_profiles(db)
 save_world_cup_titles(db)
 save_represented(db)
@@ -154,6 +159,7 @@ _all['date']=_all['date'].fillna(_all.year.astype(int).astype(str)+'-05-01')   #
 _all['olympic_cycle']=_all['date'].map(_cycle)
 _all.to_sql('major_routines',db,index=False)
 save_average_by_period(db)
+save_performances(db)
 # One average only inside one year: a cycle or a career mixes scores under different rules (see average_by_period)
 _AVG='ROUND(AVG(CASE WHEN completed=1 AND compulsory=0 THEN total END),3)'
 _EFM="SELECT '{pt}' AS period_type,{pv} AS period,discipline,wg_id,COUNT(*) AS routines,SUM(completed) AS completed_routines,ROUND(100.0*SUM(completed)/COUNT(*),1) AS hit_rate_pct,{av} AS avg_total_completed,SUM(phase='final') AS finals,SUM(phase='semifinal') AS semifinals,SUM(phase='qualification') AS qualification_routines FROM major_routines GROUP BY {pv},discipline,wg_id"

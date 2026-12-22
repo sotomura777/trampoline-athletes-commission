@@ -16,7 +16,8 @@ Changing a shape means changing this page, the writer, the reader and the test i
 | File | Written by | Read by |
 |---|---|---|
 | `site/data/athletes.js` | `generator/build_site.py`, through `tools/split_site.py` | `site/assets/js/site.js` |
-| `site/data/share_cards.json`, `site/data/share_cards/<wg_id>.json` | `stats/share_cards.py` | `site/assets/js/share-cards/window.js` |
+| `site/data/bests/<wg_id>.json`, `site/data/national_records/<country>.json` | `stats/personal_bests.py` | `site/assets/js/bests/` |
+| `site/data/share_cards.json`, `site/data/share_card_bests/<gender>.json`, `site/data/share_cards/<wg_id>.json` | `stats/share_cards.py` | `site/assets/js/share-cards/window.js` |
 | `site/data/previews/<event_id>.json` | `stats/competition_preview.py` | `/preview` and the posts of the commission |
 | `site/data/country_medals.json` | `stats/country_medals.py` | `site/assets/js/country-medals.js` (`/countries`) |
 | `site/data/represented.json` | `stats/country_medals.py` | `site/assets/js/result-notes.js` (`/athlete`) |
@@ -44,9 +45,6 @@ It sets `window.TAC_DATA`. Lists are read by position; the order is written here
 | `CN` | Country names, by code | text |
 | `EF` | Completed routines (estimate), by `wg_id` | `["y", "c" or "a" (year, cycle, all time), period, routines, completed, % completed, average of the completed (years only)]`, or `["p", period with the same rules, completed routines, average]` |
 | `WS` | World Cup series titles, by `wg_id` | `[season, category]`, and `1` at the end when only one source gives it |
-| `PB` | Personal bests by period of the rules, by `wg_id` | `[discipline, period, 1 if the compulsory routine, mark, value, index in EVN, year, first letter of the phase]` |
-| `NR` | National records by period of the rules, by country | `[discipline, gender, period, 1 if the compulsory routine, mark, value, wg_id, index in EVN, year]` |
-| `EVN` | Short competition names used by `PB` and `NR` | text |
 | `QT` | Times left out by the limit per country, by `wg_id` | `[year, competition, category, phase missed, place]` |
 | `RF` | Last five individual competitions, by `wg_id` | `[date, competition, city, place, phase, score]` |
 | `PK` | Power ranking, by year and category | `[wg_id, name, country, points]` first; the rest is defined in `site_home.py` of the generator |
@@ -54,7 +52,6 @@ It sets `window.TAC_DATA`. Lists are read by position; the order is written here
 | `OQ` | Road to Paris 2024 | `{cats, rounds}`, defined in `site_olympic.py` |
 | `PD` | Predictions: contests, categories and candidates | `{season, contests, cats, cands, candsEU, picks}`, defined in `site_predict.py` |
 
-`mark` in `PB` and `NR`: 0 total, 1 execution, 2 difficulty, 3 time of flight, 4 horizontal displacement.
 `period` is `2017-2024`, or `2025-` while the rule is in use. Each mark has its own: `database/rules/record_periods.csv`.
 
 ### `site/data/country_medals.json`
@@ -106,7 +103,7 @@ An object with one entry per athlete. The key is the World Gymnastics id (`wg_id
 Only photos with a free licence (Creative Commons BY or BY-SA, or public domain) or sent by the athlete enter the list.
 The edited versions of BY-SA photos keep that licence, and the credit is shown next to the photo.
 
-### `site/data/share_cards.json` and `site/data/share_cards/<wg_id>.json`
+### `site/data/share_cards.json`, `site/data/share_card_bests/female.json`, `site/data/share_card_bests/male.json` and `site/data/share_cards/<wg_id>.json`
 
 Written by `stats/share_cards.py`, read by `site/assets/js/share-cards/`. Rules: `database/rules/share_cards.json`,
 `world_records.csv` (only confirmed ones, each with its source) and `european_federations.csv`. The first file is the list used to
@@ -121,7 +118,8 @@ choose a rival; the small one is loaded when the card of that athlete is opened.
 
 An athlete has `first`, `last`, `country`, `country_name`, `gender` (`male`, `female`), `discipline` (`TRA`, `DMT`, `TUM`) and:
 
-- `bests[discipline]`: `era[metric]`, the years with the same rules for that measure, and the best `score`, `difficulty`, `execution` and `time_of_flight`, ready to show.
+- `also_trampoline` (optional): the main discipline is another one, but the athlete has trampoline bests, so can be the partner of a pair.
+- `bests[discipline]`, in the file of the gender (`{wg_id: bests}`), loaded with the window: `era[metric]`, the years with the same rules for that measure, and the best `score`, `difficulty`, `execution` and `time_of_flight`, ready to show.
   Compare a measure only when its `era` is the same.
 - `series_points` (optional): points in the latest World Cup series, only for the top three of an individual event.
 
@@ -135,9 +133,27 @@ when the official profile shows an earlier one. The small file also has:
   teams) and, when there is one, `best_score` and `best_result` (`value`, `event`).
 - `highlight` (or `null`): the `moment` (its `id`) of the last weeks to share now, and the words of the `button`.
 
-What the bests cover: scores from every semifinal, final and (trampoline, since 2022) qualification we hold; difficulty, execution and
-time of flight only from qualifications of the World Championships and European Championships. Double mini and tumbling components
-come only from the European Championships. The compulsory routine used until 2021 is left out.
+What the bests cover: the table `performances` of the database, the same as the personal bests and national records below. The compulsory
+routine used until 2021 is left out.
+
+### `site/data/bests/<wg_id>.json` and `site/data/national_records/<country>.json`
+
+Written by `stats/personal_bests.py`, read by `site/assets/js/bests/`. One small file per athlete (`bests`) and per federation
+(`records`), European federations only, loaded when the athlete or the country is opened. Each entry is the best mark of one period of the
+rules (`database/rules/record_periods.csv`):
+
+| Key | What it is |
+|---|---|
+| `discipline` | `TRA`, `DMT`, `TUM` |
+| `mark` | `total`, `execution`, `difficulty`, `time_of_flight`, `horizontal_displacement` |
+| `period` | Years with the same rules for that mark: `2017-2024`, or `2025-` while they are in use. Different periods are never compared |
+| `compulsory` | What the compulsory routine asked for, or `null` for the voluntary one |
+| `value`, `event`, `year` | The mark and the competition where it was first reached |
+| `phase` | `qualification`, `semifinal`, `final`, `team final`, `team all-around final`, or `null` when the competition had one list |
+| `gender`, `wg_id`, `name` | Only in the records: who did it, for the country represented on that day |
+
+Seniors since 2009. Competitions that are not major count here and in no other statistic. Not used: exercises that the book does not let us
+verify, and interrupted trampoline exercises (estimated, `database/rules/completed_routine.json`).
 "National best" is the highest value of that federation in these results, in one period of the rules.
 
 ### `site/data/previews/index.json`
