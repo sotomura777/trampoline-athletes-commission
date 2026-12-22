@@ -1,4 +1,4 @@
-"""What the commission could not find out and asks the community, for the page /questions.
+"""What the group could not find out and asks the community, for the page /questions.
 
 The questions are chosen in database/rules/open_questions.json. The missing sheets are not written there: they come from the lists of
 competitions, so a competition leaves the page by itself when its results are found.

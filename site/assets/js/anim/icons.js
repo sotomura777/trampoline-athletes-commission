@@ -11,7 +11,7 @@ const PAGE_ICON = {
   athlete: 'commission', countries: 'results', stats: 'ideas', rules: 'proposals', data: 'search',
   awards: 'results', champions: 'race', hof: 'hallOfFame', legends: 'legends',
   votes: 'votes', proposals: 'proposals', guide: 'guide', submit: 'proposals',
-  commission: 'commission', roadmap: 'guide', why: 'ideas',
+  about: 'commission', roadmap: 'guide', why: 'ideas',
   calendar: 'calendar', predict: 'predictions', live: 'live', news: 'ideas',
 };
 const TITLED = ['ranking', 'race', 'preview', 'leaders', 'records', 'athlete', 'countries', 'rules', 'data', 'awards', 'champions', 'hof',

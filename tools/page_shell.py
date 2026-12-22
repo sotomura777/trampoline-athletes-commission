@@ -35,7 +35,7 @@ def head(route):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{address}">
-<meta property="og:image" content="{seo.CONFIG['site_url']}/assets/img/share.png">
+<meta property="og:image" content="{seo.CONFIG['site_url']}/assets/img/share-group.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f23a0">{robots}
 <link rel="icon" type="image/svg+xml" href="/assets/logo/symbol.svg">

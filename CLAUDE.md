@@ -1,6 +1,6 @@
 # Working rules for this repository
 
-Website of the Trampoline Athletes' Commission (trampoline, synchronised, double mini and tumbling).
+Website of the European Trampoline Athletes' Group (trampoline, synchronised, double mini and tumbling).
 Static site on Cloudflare Workers static assets: every push to `main` publishes the `site/` folder.
 Live at https://trampoline-athletes-commission.pedro-r-f.workers.dev
 
@@ -28,7 +28,7 @@ adding a page, a statistic or a data source.
 | `database/sources/` | Raw data exactly as collected (CSV), one file per source, plus the script that collected it | Anything computed or edited by hand |
 | `database/sources/entries/` | Official entry lists, starting orders and new results, collected once a day, and every hour during a competition, by `.github/workflows/collect.yml`. Each competition arrives in a pull request of its own that the owner approves: never merge one without his yes | Edits by hand |
 | `database/corrections.csv` | One line per fix to a wrong source value, with date and reason | Rule changes |
-| `database/rules/` | The commission's decisions as data: points per competition and place, competition levels, Olympic cycle dates, European federations, completion thresholds | Code |
+| `database/rules/` | The decisions of the group as data: points per competition and place, competition levels, Olympic cycle dates, European federations, completion thresholds | Code |
 | `database/build/` | One module per table. `build_db.py` only calls them in order | Statistics, HTML |
 | `stats/` | One module per statistic (`power_ranking.py`, `efficiency.py`, `personal_bests.py`, `country_limit.py`, `champions.py`, `calendar.py`, ...). Each reads the database and the rules, and writes one JSON file | SQL schema changes, page markup |
 | `site/data/` | Generated JSON, one file per statistic. Never edited by hand | Logic |
@@ -51,7 +51,7 @@ adding a page, a statistic or a data source.
 | `site/assets/js/anim/`, `site/assets/css/anim.css`, `icons.css` | Animations and icons approved by the owner, written by hand: the gymnast that follows the scroll on computers (`floor-line.js`) and waits at the end of the page on phones (`page-end.js`), movements in `passes.js`, apparatus in `apparatus.js`, medals, page change, icons | Statistics, rules |
 | `site/assets/css/mobile.css`, `mobile-tables.css`, `site/assets/js/mobile.js` | The phone version of every page: only rules for narrow screens, loaded last. Check 320, 360 and 390 px | Anything that changes the desktop |
 | `tools/site_menu.json` | The menu: the groups, the pages of each, the tabs of the phone bar and the links of the footer, approved by the owner (22 Dec 2026). Drawn by `site_menu.py`. A page with example content has `"hidden": true` in `site_pages.json`: its address works, but it is in no menu and in no search engine | |
-| `generator/art/`, `site/assets/css/springs.css` | The drawings of the equipment, made by scripts: `springs.py` (the ends of the springs used as bars) and `apparatus.py` (the apparatus under the athlete) write `site/assets/img/springs/` and `apparatus/`. Run them by hand after a change | Statistics, page layout |
+| `generator/art/`, `assets/logo/`, `site/assets/css/springs.css` | The logo and the sharing picture (`logo.py`, `share_picture.cjs`, written to `assets/logo/`). The drawings of the equipment, made by scripts: `springs.py` (the ends of the springs used as bars) and `apparatus.py` (the apparatus under the athlete) write `site/assets/img/springs/` and `apparatus/`. Run them by hand after a change | Statistics, page layout |
 | `generator/` | `build_site.py`, the one command that builds the site, and `prototype/`, the older scripts, which only get smaller | New features |
 | `tests/` | One test file per statistic and per parser | |
 | `docs/data-contract.md` | The shape of every file in `site/data/` | |

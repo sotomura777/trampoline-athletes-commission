@@ -1,6 +1,6 @@
-# Trampoline Athletes' Commission
+# European Trampoline Athletes' Group
 
-Website of the Trampoline Athletes' Commission (trampoline, double mini-trampoline and tumbling).
+Website of the European Trampoline Athletes' Group (trampoline, double mini-trampoline and tumbling).
 An independent project by the athletes, for the athletes.
 
 ## What is here

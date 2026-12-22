@@ -43,7 +43,7 @@ function route(first) {
     });
     mode.textContent = 'Back to the story';
     mode.href = '/eras?era=' + e.id;
-    document.title = `${e.name} in numbers · Trampoline Athletes' Commission`;
+    document.title = `${e.name} in numbers · European Trampoline Athletes' Group`;
     scrollTo({ top: 0, behavior: 'instant' });
     paint();
   } else {
@@ -51,7 +51,7 @@ function route(first) {
     page.innerHTML = '';
     mode.textContent = 'See the data';
     mode.href = dataAddress('pioneer');
-    document.title = "Eras of trampoline · Trampoline Athletes' Commission";
+    document.title = "Eras of trampoline · European Trampoline Athletes' Group";
     size();
     const s = S.find(x => x.e.id === asked('era'));
     if (s) jump(s);

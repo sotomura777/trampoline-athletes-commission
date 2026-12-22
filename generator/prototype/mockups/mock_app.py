@@ -60,12 +60,12 @@ ns.forEach((n,j)=>n.onclick=()=>go(j));v.querySelectorAll('.ta').forEach(b=>b.on
 sv();
 '''
 html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Apparatus pages · Athletes' Commission</title>
+<title>Apparatus pages · European Trampoline Athletes' Group</title>
 <meta name="claude:search" content="Interactive mockups of the three apparatus pages of an athletes' commission website: trampoline, double mini-trampoline and tumbling. Each page shows the apparatus seen from above as a clickable menu that opens history, records, reference athletes, statistics and news, with a sliding history timeline and scoreboard-style records.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}{XCSS}{TCSS}{ACSS}</style></head><body>
 {HEADER}<main>{TRA}{DMT}{TUM}</main>
-<footer><div class="fin"><div><b>Athletes' Commission</b><br>An independent project by the athletes, for the athletes.</div><div>Trampoline · Double mini-trampoline · Tumbling</div><div>Mockup · content to be confirmed</div></div></footer>
+<footer><div class="fin"><div><b>Athletes' Group</b><br>An independent project by the athletes, for the athletes.</div><div>Trampoline · Double mini-trampoline · Tumbling</div><div>Mockup · content to be confirmed</div></div></footer>
 <nav class="switch" aria-label="Apparatus"><span class="sl">Apparatus</span><a href="#tra" data-v="tra">Trampoline</a><a href="#dmt" data-v="dmt">Double mini</a><a href="#tum" data-v="tum">Tumbling</a></nav>
 <script>{JS}</script></body></html>'''
 os.makedirs(paths.WORK+'app',exist_ok=True); open(paths.WORK+'app/index.html','w').write(html); print('app',len(html))

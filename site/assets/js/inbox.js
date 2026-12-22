@@ -1,4 +1,4 @@
-// The inbox of the commission. The key stays on this device.
+// The inbox of the group. The key stays on this device.
 // Everything people wrote is shown as plain text (textContent), never as HTML.
 (() => {
   const STORAGE = 'tac-inbox-key';

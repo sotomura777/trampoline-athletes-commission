@@ -94,7 +94,7 @@ def build(wrap,phero,NOTE,flag,lead_spring=None,lead_track=None):
     HOME=HOME.replace('</section>',PKH+'</section>')
     return dict(HOME=HOME,PAGE=PAGE+PKP)
 # ---------- POWER RANKING of the year (Pedro 20/12): points per place, by discipline and gender, individual events (synchro = pairs), Europeans only
-# the values are decisions of the commission: database/rules/power_ranking.json and competition_names.csv
+# the values are decisions of the group: database/rules/power_ranking.json and competition_names.csv
 _PR=read_rules.rule_json('power_ranking.json')
 PR_YEAR=_PR['season']
 PR_YEARS=_PR['seasons_shown']   # results by event with semifinals are reliable from 2022
@@ -137,7 +137,7 @@ def power(wrap,phero,NOTE,flag,lead_spring,lead_track,known):
          '<p class="hm-src">Each competition has a value and each place takes a share of it: finalists first to eighth, then a step down for semifinalists (9th to 24th) and another for places 25 to 30. '
          +COUNTED+' Winning is worth more: the champion takes the value of the winner, in the table below. Individual events only; in synchronised a pair is ranked as a pair. The country ranking adds up the points of all the athletes of each federation in that event. An athlete who earned the next phase but was left out by the limit per country takes the points of the last place of that phase.</p>'+pt+'</section>')
     PAGE=wrap('pk',False,phero('hpk','Power ranking','Who had the best season','The best results of the season, weighed by how much each competition matters.'),
-              'Season by season','Power ranking','',tabs+panels+how+NOTE('Every federation of the world. Results from the official World Gymnastics event pages and, where they have none, from the result books; points and values set by the commission and open to tuning. The African Championships of 2022 are still missing. The South American, Central American and Pacific Rim competitions give no points.'))
+              'Season by season','Power ranking','',tabs+panels+how+NOTE('Every federation of the world. Results from the official World Gymnastics event pages and, where they have none, from the result books; points and values set by us and open to tuning. The African Championships of 2022 are still missing. The South American, Central American and Pacific Rim competitions give no points.'))
     def top1(cat):
         r=R.get(cat,[]); 
         return f'{flag(r[0][2])}{_h.escape(" & ".join(_name(n.strip()) for n in r[0][1].split(" / ")))}<i>{r[0][3]}</i>' if r else '—'
