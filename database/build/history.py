@@ -16,6 +16,7 @@ The second and the third have World Cup medals (decided by the owner on 22 Decem
 """
 import re
 import unicodedata
+from collections import defaultdict
 
 import pandas as pd
 
@@ -123,6 +124,23 @@ def add_to_results(db):
         for wg_id, discipline, gender, is_team, *place in places_with_athlete(db, history_id):
             if family != 'World Cup Final' or place[0] != 1:
                 save_result(db, wg_id, competition_id, discipline, gender, is_team, place)
+        clear_reserves(db, history_id, competition_id)
+
+
+def clear_reserves(db, history_id, competition_id):
+    """In the final of the team all-around only the athletes who competed have the place and the medal (decided by the owner on 22 December
+    2026). Some profiles also give it to reserves, who are not in the team printed in the result book."""
+    teams = defaultdict(set)
+    for rank, wg_id in db.execute('''SELECT p.rank, m.wg_id FROM history_places p JOIN history_members m USING(place_id)
+            WHERE p.history_id = ? AND p.discipline = 'ALL' ''', (history_id,)):
+        teams[rank].add(wg_id)
+    for rank, team in teams.items():
+        key = (competition_id, ALL_AROUND, rank)
+        named = db.execute('SELECT wg_id FROM results WHERE competition_id = ? AND category = ? AND rank_final = ?', key).fetchall()
+        reserves = [(wg_id, *key) for wg_id, in named if wg_id not in team]
+        where = 'WHERE wg_id = ? AND competition_id = ? AND category = ? AND rank_final = ?'
+        db.executemany(f'DELETE FROM results {where} AND rank_qualif IS NULL', reserves)
+        db.executemany(f'UPDATE results SET rank_final = NULL, score_final = NULL {where}', reserves)
 
 
 def places_with_athlete(db, history_id):
