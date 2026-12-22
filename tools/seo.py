@@ -71,8 +71,8 @@ def head_tags():
          'logo': url + '/assets/logo/icon-512.png', 'sport': ['Trampoline', 'Double mini-trampoline', 'Tumbling']},
         {'@type': 'WebSite', '@id': url + '/#website', 'name': name, 'url': url + '/', 'inLanguage': 'en',
          'publisher': {'@id': url + '/#organization'}}]}
-    tags = [f'<link rel="canonical" href="{url}/">',
-            f'<meta property="og:site_name" content="{name}">', f'<meta property="og:url" content="{url}/">',
+    # no canonical link here: index.html is served at every address and router.js writes the right one
+    tags = [f'<meta property="og:site_name" content="{name}">', f'<meta property="og:url" content="{url}/">',
             f'<meta property="og:image" content="{image}">', '<meta property="og:image:width" content="1200">',
             '<meta property="og:image:height" content="630">', '<meta property="og:locale" content="en_GB">',
             '<meta name="twitter:card" content="summary_large_image">', f'<meta name="twitter:title" content="{name}">',

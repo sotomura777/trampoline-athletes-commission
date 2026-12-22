@@ -41,3 +41,16 @@ def test_hidden_pages_stay_out_of_search_engines():
 
 def test_the_phone_sheet_has_every_page():
     assert re.findall('data-r="([a-z]+)"', site_menu.phone_sheet()) == IN_MENU
+
+
+def test_no_page_claims_to_be_the_home_page():
+    """index.html is served at every address: a canonical link written in it would send all of them to the home page."""
+    page = (ROOT / 'site/index.html').read_text(encoding='utf-8')
+    assert 'rel="canonical"' not in page
+    assert "canonical.href=TAC_URL+path" in (ROOT / 'site/assets/js/site.js').read_text(encoding='utf-8')
+
+
+def test_titles_and_descriptions_are_unique():
+    shown = [page for route, page in seo.PAGES.items() if route not in HIDDEN]
+    for key in ('title', 'description'):
+        assert len({page[key] for page in shown}) == len(shown)
