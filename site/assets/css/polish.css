@@ -13,8 +13,7 @@
 
 /* ---- the length of a spring always follows its number: the room for the number is kept apart,
    so the longest springs are no longer squeezed to the same size */
-.lead .sline { padding-right: 135px; }
-.lead .sline .sp { flex: none; }
+.lead .sline { padding-right: 172px; }
 .a-mid .sline .sp { width: calc(var(--p) * 1.6); }
 
 /* ---- a spring is only as long as it still looks like a spring */
