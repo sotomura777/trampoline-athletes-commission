@@ -1,0 +1,12 @@
+{
+ "kinds": [
+  {"name": "Worlds", "event_types": ["World Championships"]},
+  {"name": "Europeans", "event_types": ["European Championships"]},
+  {"name": "World Cups", "event_types": ["World Cup"]},
+  {"name": "Olympic Games and tests", "event_types": ["Olympic Games", "Olympic test event"]},
+  {"name": "World Games", "event_types": ["World Games"]},
+  {"name": "Other continental", "event_types": ["Other continental championships", "Multi-sport games"]},
+  {"name": "Juniors and age groups", "event_types": ["European Youth Championships", "Junior World Championships", "World Age Group Competitions", "Youth Olympic Games"]},
+  {"name": "Smaller competitions", "event_types": ["Other international competition"]}
+ ]
+}

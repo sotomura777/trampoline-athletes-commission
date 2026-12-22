@@ -121,8 +121,8 @@ const CHANGES = {
         after: '+1.0 from the second skill worth 2.0 or more in the same pass. A double tucked is worth exactly 2.0.',
         notes: ['The best difficulty of a women’s pass went from 7.9 to 9.8 in one year.'],
         examples: [
-          ['Anna Korobeynikova, Europeans 2016', { D: 7.9, E: 27.3 }, 35.2],
-          ['Anna Korobeynikova, Worlds 2017', { D: 9.8, E: 27 }, 36.8],
+          ['Anna Korobeinikova, Europeans 2016', { D: 7.9, E: 27.3 }, 35.2],
+          ['Anna Korobeinikova, Worlds 2017', { D: 9.8, E: 27 }, 36.8],
         ],
         sources: ['code2017', 'europeans', 'worlds'],
       },

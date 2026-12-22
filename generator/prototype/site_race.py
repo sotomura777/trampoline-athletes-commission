@@ -114,7 +114,7 @@ def build(wrap,phero,NOTE,flag):
         '<p>When the first qualifying World Cup is over, this page will show the live ranking with the <b>cut line</b>: who is in, who is out, and the duel between the last athlete inside and the first one outside, with what each one needs at the next World Cup.</p></div></div>'
         '<div class="wr-st">'+''.join(f'<div><i>{n}</i><h3>{t}</h3><p>{d}</p></div>' for n,t,d in steps)+'</div>'
         '<section class="block"><div class="sh"><div><div class="kick">On the calendar</div><h2 style="margin-top:8px">Qualifying World Cups announced so far</h2></div></div><ul class="wr-ev">'+li+'</ul></section>'
-        +NOTE('Summary of the Olympic qualification system for Los Angeles 2028 published by World Gymnastics. The official document decides in case of doubt. The 2028 World Cups are not on the calendar yet.')+'</div>')
+        +NOTE('Summary of the Olympic qualification system for Los Angeles 2028 published by World Gymnastics. The official document decides in case of doubt. The calendar does not say yet which World Cups of 2028 count for it.')+'</div>')
     return wrap('wr',False,phero('hwr','World Cup race','Who is ahead, who is chasing','The World Cup series after every round, the duels for the title and the podium, and the road to Los Angeles 2028.'),
                 'Round by round','The race','',view+wc+'<!--OQPANE-->'+la)
 

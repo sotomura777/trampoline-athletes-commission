@@ -48,6 +48,7 @@ def candidates():
 
 def contests():
     evs = sorted(json.load(open(CALF))['data'], key=lambda e: e['startevent'])
+    evs = [e for e in evs if e['startevent'].startswith(str(SEASON))]
     wcs = [e for e in evs if 'World Cup' in e['title']]
     out = [{'id': 'wcs%d' % SEASON, 'kind': 'series', 'name': 'World Cup series %d' % SEASON, 'city': '', 'cc': '',
             'start': wcs[0]['startevent'], 'lock': max(e['startevent'] for e in wcs) + 'T00:00:00Z',
