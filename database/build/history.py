@@ -1,6 +1,7 @@
 """Places from before the official results database: World Championships 1964-2007, World Cup Finals 1993-2008, World Games 1981-2025.
 
-The Europeans of 1981 to 2014 and of 2022 are here only with their teams and the tumbling medals that no book has.
+The Europeans of 1981 to 2024 are here only with their teams and the tumbling medals that no book has. The team all-around of the
+World Championships since 2018 (discipline ALL) is one team for every discipline: it belongs to none of them.
 
 Three tables: history_competitions, history_places (one row per athlete, pair or team that got a place) and history_members (one row per
 athlete of that place). history_competitions.in_results = 1 marks the competitions that the official profiles already have.
@@ -26,6 +27,7 @@ SETTLED = {row['printed_name']: int(row['wg_id']) for row in rule_rows('history_
 COUNTS_AS = {'World Championships': 'World Championships', 'The World Games': 'The World Games', 'World Cup Final': 'World Cup'}
 TEAMS = {'TRA': 'Team Trampoline', 'DMT': 'Team Double-Mini', 'TUM': 'Team Tumbling'}
 EVENTS = {'TRA': 'Individual', 'SYN': 'Synchro', 'DMT': 'Double-Mini', 'TUM': 'Tumbling'}   # names of the official categories
+ALL_AROUND = 'Team All-Around'
 YOUNGEST, OLDEST = 10, 55   # a namesake outside these ages in the year of the competition is another person
 
 
@@ -57,6 +59,7 @@ def official_id(name, gender, country, year, known, later_countries):
 def read_places(folder):
     files = [pd.read_csv(path, dtype=str, keep_default_na=False) for path in sorted(folder.glob('*.csv'))]
     places = pd.concat(files, ignore_index=True).fillna('')
+    places = places[places.level != 'junior'].reset_index(drop=True)   # seniors apart from juniors: these places are for the senior results
     places['year'] = places.year.astype(int)
     places['family'] = places.event.map(FAMILIES)
     assert places.family.notna().all(), 'a competition of database/sources/history/ has no family'
@@ -129,8 +132,11 @@ def places_with_athlete(db, history_id):
 
 
 def competition_of(db, family, year):
-    return db.execute("SELECT competition_id FROM competitions WHERE family = ? AND year = ? AND level = 'senior'",
-                      (family, year)).fetchone()[0]
+    """The profiles also have the World Championships of acrobatic gymnastics, without any of our disciplines."""
+    found = db.execute("""SELECT competition_id FROM competitions c WHERE family = ? AND year = ? AND level = 'senior' AND EXISTS
+        (SELECT 1 FROM results r WHERE r.competition_id = c.competition_id AND r.discipline IS NOT NULL)""", (family, year)).fetchall()
+    assert len(found) == 1, f'{len(found)} competitions of the profiles for {family} {year}'
+    return found[0][0]
 
 
 def create_competition(db, family, year, city):
@@ -142,7 +148,10 @@ def create_competition(db, family, year, city):
 
 def save_result(db, wg_id, competition_id, discipline, gender, is_team, place):
     """A result of the official profile is completed only where it has no final place."""
-    category = f'{gender} {TEAMS[discipline] if is_team else EVENTS[discipline]}'
+    if discipline == 'ALL':
+        category, discipline, gender = ALL_AROUND, None, None   # as in the official profiles
+    else:
+        category = f'{gender} {TEAMS[discipline] if is_team else EVENTS[discipline]}'
     key = (wg_id, competition_id, category)
     official = db.execute('SELECT rank_final FROM results WHERE wg_id = ? AND competition_id = ? AND category = ?', key).fetchone()
     if official is None:

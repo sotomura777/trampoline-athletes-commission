@@ -1,6 +1,7 @@
 """Places from before the official results database (database/sources/history/)."""
 
 MOSKALENKO, KARAVAEVA, GANCHINHO = 22284, 697, 18104
+PEDRO_FERREIRA, RUBEN_TAVARES, DIOGO_CABRAL = 30376, 40522, 56028
 
 
 def value(db, sql, *parameters):
@@ -15,7 +16,7 @@ def world_titles(db, wg_id):
 
 
 def test_every_source_line_is_in_the_database(db):
-    assert value(db, 'SELECT COUNT(*) FROM history_places') == 1660 + 264 + 366 + 504
+    assert value(db, 'SELECT COUNT(*) FROM history_places') == 1660 + 264 + 366 + 504 + 33 + 35   # the junior teams of 2024 are left out
 
 
 def test_a_pair_is_one_row_per_athlete(db):
@@ -99,3 +100,23 @@ def test_a_disputed_place_is_not_in_the_results(db):
     assert [name for name, in db.execute(disputed)] == ['Malgorzata Poplawska', 'Muriel Boudsocq',
                                                         'Daisuke Nakata', 'Yosuke Kataoka', 'Nuno Lico', 'Joao Marques', 'Markus Kubicka']
     assert value(db, "SELECT COUNT(*) FROM results WHERE status = 'disputed'") == 0
+
+
+def team_places(db, wg_id, competition, category):
+    return [place for place, in db.execute("""SELECT rank_final FROM results JOIN competitions USING(competition_id)
+        WHERE wg_id = ? AND name LIKE '%' || ? || '%' AND category = ? AND level = 'senior'""", (wg_id, competition, category))]
+
+
+def test_every_athlete_of_a_medal_team_has_the_medal(db):
+    """Medallists pages of the result books: Nanjing 2026 (page 250), Rimini 2022 (page 151) and Sochi 2021 (page 63)."""
+    assert team_places(db, PEDRO_FERREIRA, 'NANJING', 'Team All-Around') == [3]
+    assert team_places(db, RUBEN_TAVARES, 'RIMINI', 'Men Team Trampoline') == [2]
+    assert team_places(db, DIOGO_CABRAL, 'SOCHI', 'Men Team Double-Mini') == [2]
+
+
+def test_the_team_all_around_belongs_to_the_trampoline_world_championships(db):
+    """In 2021 and 2022 the profiles also have World Championships of acrobatic gymnastics."""
+    found = db.execute("""SELECT year, COUNT(DISTINCT competition_id) FROM results JOIN competitions USING(competition_id)
+        WHERE category = 'Team All-Around' GROUP BY year""").fetchall()
+    assert found == [(year, 1) for year in (2018, 2019, 2021, 2022, 2023, 2025, 2026)]
+    assert team_places(db, DIOGO_CABRAL, 'BAKU', 'Team All-Around') == [4]
