@@ -1,0 +1,5 @@
+{
+ "families_left_out": ["Test Events Olympic Games"],
+ "event_types_left_out": ["Olympic test event", "Other international competition"],
+ "decided": "Owner, 22 December 2026: only the years with a major senior competition count as seasons. The years between them without one do not count."
+}
