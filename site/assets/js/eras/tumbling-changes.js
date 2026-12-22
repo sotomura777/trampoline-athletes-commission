@@ -45,8 +45,11 @@ const CHANGES = {
       detail: {
         before: 'Five passes added up: three in qualification and two in the final.',
         after: 'Two passes in qualification and one in the final.',
-        notes: ['The first pass had no difficulty mark until 1991. The final started from zero only in 1993 and 1994.'],
-        sources: ['europeans', 'worlds'],
+        notes: [
+          'In 1994 each pass had eight skills, on a sprung track 26 m long.',
+          'The first pass had no difficulty mark until 1991. The final started from zero only in 1993 and 1994.',
+        ],
+        sources: ['europeans', 'worlds', 'fit1994'],
       },
     },
   ],
