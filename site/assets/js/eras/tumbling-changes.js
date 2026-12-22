@@ -97,25 +97,43 @@ const CHANGES = {
     {
       year: 2017,
       easy: 'The skills that link a pass are worth less. The big somersaults have to make the difference.',
-      why: { none: true },
+      why: {
+        text: 'Women’s passes had become alike, full of flics and whipbacks, because the code paid well for playing it safe.'
+          + ' Coaches and judges discussed in 2014 how to change that: new values, or a bonus.',
+        source: 'roundtable2014',
+      },
       detail: {
         before: 'Flic and round-off 0.2 each, whipback 0.3.',
         after: 'Flic and round-off 0.1 each, whipback 0.2.',
-        sources: ['code2013', 'code2017'],
+        sources: ['code2013', 'code2017', 'roundtable2014'],
       },
     },
     {
       year: 2017,
       easy: 'Women win a bonus for a second double somersault.',
-      why: { none: 'The effect was clear: the best difficulty of a women’s pass went from 7.9 to 9.8 in one year.' },
+      why: {
+        text: 'To see more variety and bigger skills. On a 25 m track, tumbling should be more spectacular than the floor of artistic'
+          + ' gymnastics. Most of the coaches and judges who met in 2014 wanted this bonus.',
+        source: 'roundtable2014',
+      },
       detail: {
         before: 'No bonus.',
         after: '+1.0 from the second skill worth 2.0 or more in the same pass. A double tucked is worth exactly 2.0.',
+        notes: ['The best difficulty of a women’s pass went from 7.9 to 9.8 in one year.'],
         examples: [
           ['Anna Korobeynikova, Europeans 2016', { D: 7.9, E: 27.3 }, 35.2],
           ['Anna Korobeynikova, Worlds 2017', { D: 9.8, E: 27 }, 36.8],
         ],
         sources: ['code2017', 'europeans', 'worlds'],
+      },
+    },
+    {
+      year: 2018,
+      easy: 'A new team event at the World Championships joins trampoline, synchronised, double mini and tumbling.',
+      why: { text: 'The athletes asked for it, at the World Championships of 2017.', source: 'athletes2018' },
+      detail: {
+        notes: ['One team competition across all eight events. It was used for the first time in Saint Petersburg.'],
+        sources: ['athletes2018', 'worlds'],
       },
     },
   ],

@@ -108,6 +108,15 @@ const CHANGES = {
         sources: ['kunze2014', 'code2017', 'worlds'],
       },
     },
+    {
+      year: 2018,
+      easy: 'A new team event at the World Championships joins trampoline, synchronised, double mini and tumbling.',
+      why: { text: 'The athletes asked for it, at the World Championships of 2017.', source: 'athletes2018' },
+      detail: {
+        notes: ['One team competition across all eight events. It was used for the first time in Saint Petersburg.'],
+        sources: ['athletes2018', 'worlds'],
+      },
+    },
   ],
   'dmt-showdown': [
     {
