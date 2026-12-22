@@ -8,13 +8,21 @@ import site_menu
 ROOT = Path(__file__).resolve().parent.parent
 IN_MENU = [page['route'] for group in site_menu.MENU['groups'] for page in group['pages']]
 HIDDEN = {route for route, page in seo.PAGES.items() if page.get('hidden')}
+# reached from the links of another page, which is the one in the menu
+INSIDE = {route: page['inside'] for route, page in seo.PAGES.items() if 'inside' in page}
 
 
 def test_every_page_has_one_place():
     footer_only = {page['route'] for page in site_menu.MENU['footer']} - set(IN_MENU)
     assert len(IN_MENU) == len(set(IN_MENU))
-    assert set(IN_MENU) | footer_only | HIDDEN | {'home'} == set(seo.PAGES)
+    assert set(IN_MENU) | footer_only | HIDDEN | set(INSIDE) | {'home'} == set(seo.PAGES)
     assert not HIDDEN & (set(IN_MENU) | footer_only)
+
+
+def test_a_page_inside_another_is_linked_from_it():
+    for route, home in INSIDE.items():
+        assert home in IN_MENU and route not in IN_MENU
+        assert f'href="{seo.path_of(route)}"' in (ROOT / f'site/{home}.html').read_text(encoding='utf-8')
 
 
 def test_the_site_shows_that_menu():

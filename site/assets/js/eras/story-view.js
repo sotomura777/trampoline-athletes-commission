@@ -1,5 +1,4 @@
 // The page: one tall section per era with a pinned stage. Scrolling moves the athletes; every beat is one jump.
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const photos = {};
 [

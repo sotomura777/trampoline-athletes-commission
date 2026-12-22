@@ -1,18 +1,6 @@
 // What changed in each era of trampoline, told twice: `easy` is one sentence anyone understands,
 // `detail` is for people inside the sport: what it was, what it became, how it works and where that was read.
 // Marks with a name are real routines: they add up, and the test checks that they do.
-const FIG_FILES = 'https://www.gymnastics.sport/publicdir/rules/files/';
-const SOURCE = {
-  code2013: ['FIG Code of Points 2013-2016', 'https://nsv-trampolin.de/images/infos/cop_2013-2016_endg_fassung_engl_stand_feb_2013.pdf'],
-  code2017: ['FIG Code of Points 2017-2020', 'https://agf.az/ups/files/rules/en_tra_cop_2017_2020.pdf'],
-  code2022: ['FIG Code of Points 2022-2024', FIG_FILES + 'en_TRA%20CoP%202022-2024.pdf'],
-  code2025: ['FIG Code of Points 2025-2028', FIG_FILES + 'en_1.1%20-%20TRA%20Code%20of%20Points%202025-2028.pdf'],
-  beds: ['Eurotramp, company history', 'https://www.eurotramp.com/en/company/history/'],
-  history: ['World Gymnastics, history of trampoline', 'https://www.gymnastics.sport/site/pages/disciplines/tra-history.php'],
-  europeans: ['Results of the European Championships'],
-  worlds: ['Results of the World Championships'],
-  games: ['Results of the Olympic Games'],
-};
 const CHANGES = {
   pioneer: [
     {
@@ -146,7 +134,25 @@ const CHANGES = {
     },
     {
       year: 2013,
+      easy: 'One judge who gets it wrong can no longer change the result so easily.',
+      why: {
+        text: 'To find judging mistakes and cheating, and to make one mistake weigh much less.',
+        source: 'kunze2014',
+      },
+      detail: {
+        before: 'Five judges: the highest and the lowest mark out, the other three added.',
+        after: 'For each skill, the middle one of the five deductions counts, three times.',
+        notes: ['Execution stays out of 30. The results show it: from 2013 to 2016 every execution mark divides by three.'],
+        sources: ['kunze2014', 'worlds', 'europeans'],
+      },
+    },
+    {
+      year: 2013,
       easy: 'The World Championships get a semifinal.',
+      why: {
+        text: 'To take pressure off and give strong countries, with more than two good athletes, another chance to reach the final.',
+        source: 'kunze2014',
+      },
       detail: {
         before: 'The best eight of qualification went straight to the final.',
         after: 'The best 24 jump one more routine, and the best eight of those go to the final.',
@@ -162,6 +168,10 @@ const CHANGES = {
     {
       year: 2017,
       easy: 'Where you land now counts. The closer to the cross, the more points.',
+      why: {
+        text: 'Drifting to the side is the most dangerous mistake for the athlete, and the hardest one for a judge to see.',
+        source: 'kunze2014',
+      },
       detail: {
         before: 'Score = difficulty + execution + time of flight.',
         after: 'Score = difficulty + execution + time of flight + horizontal displacement.',
@@ -176,7 +186,7 @@ const CHANGES = {
       year: 2017,
       easy: 'Clean jumping weighs less than before, because landing in the middle has its own mark.',
       detail: {
-        before: 'Execution out of 30: five judges, the three middle marks added.',
+        before: 'Execution out of 30: five judges, the middle mark of each skill times three.',
         after: 'Execution out of 20: six judges, the two middle marks added.',
         examples: [
           ['Dmitrii Ushakov, World final 2015', { D: 17.1, E: 25.8, T: 18.325 }, 61.225],
@@ -229,6 +239,10 @@ const CHANGES = {
     {
       year: 2025,
       easy: 'Harder jumps earn a bonus, above all quadruple somersaults and triples with many twists.',
+      why: {
+        text: 'Almost everyone was jumping the same routine. Skills that were worth too little are worth more, so there is more variety.',
+        source: 'news2025',
+      },
       detail: {
         before: 'Double 1.0, triple 1.6, quadruple 2.2, and 0.1 for every half twist.',
         after: 'The same values, plus a bonus for going backwards and for extra twists.',

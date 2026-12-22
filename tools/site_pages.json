@@ -120,6 +120,18 @@
     "description": "The story of trampoline from 1964 to today, era by era: the feats, the rules, the records and every European champion.",
     "standalone": true
   },
+  "eras-double-mini": {
+    "title": "Eras of double mini",
+    "description": "Double mini from 1976 to today, era by era: the rules, why they changed, and the champions.",
+    "standalone": true,
+    "inside": "eras"
+  },
+  "eras-tumbling": {
+    "title": "Eras of tumbling",
+    "description": "Tumbling from 1965 to today, era by era: the rules, why they changed, and the champions.",
+    "standalone": true,
+    "inside": "eras"
+  },
   "why": {
     "title": "Why we built this",
     "description": "Why athletes are building one place for the records, the history and the heroes of trampoline, and how you can help complete it.",
