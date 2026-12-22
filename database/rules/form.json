@@ -7,6 +7,7 @@
   "favourites": 5,
   "finalists": 8,
   "finalists_per_country": {"individual": 2, "pair": 1},
+  "competition_names": {"World Cup": "World Cup", "World Championships": "World Championships", "European": "European Championships"},
   "duels": 2,
   "duel_meetings": 2
 }

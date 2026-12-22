@@ -19,7 +19,7 @@ Changing a rule is editing one of these files and running `python3 generator/bui
 | `history_names.csv` | Which athlete is behind another spelling of a name in the old lists, read one by one |
 | `same_athlete.csv` | Athletes with two official profiles: the results of the second one go to the main one |
 | `former_countries.csv` | Countries that took the place of a former one (URS, GDR, YUG...), only to find an athlete in the register |
-| `preview.json`, `predictions.json` | Competition previewed, form window, season and candidates of the predictions |
+| `predictions.json` | Season and candidates of the predictions |
 | `share_cards.json`, `world_records.csv` | Choices of the share cards and confirmed world records |
 
 Codes of the competitions: `OG` Olympic Games, `WG` World Games, `W` World Championships, `OQ` Olympic-qualifying World Cup,

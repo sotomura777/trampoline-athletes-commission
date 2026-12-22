@@ -29,7 +29,8 @@
   },
   "preview": {
     "title": "Trampoline competition preview",
-    "description": "Who arrives in form at the big trampoline competitions: last results, completed routines, scores and contenders."
+    "description": "Before a trampoline competition: the favourites, who jumps with whom, the closest duels and, afterwards, what happened.",
+    "standalone": true
   },
   "leaders": {
     "title": "Trampoline stat leaders",

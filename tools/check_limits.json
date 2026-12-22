@@ -17,6 +17,7 @@
     "site/index.html",
     "site/404.html",
     "site/why.html",
+    "site/preview.html",
     "site/assets/css/site.css",
     "site/assets/css/fonts.css",
     "site/assets/js/site.js",
@@ -71,7 +72,6 @@
     "generator/prototype/site_more.py": { "lines": 300, "long_lines": 78 },
     "generator/prototype/site_olympic.py": { "lines": 300, "long_lines": 29 },
     "generator/prototype/site_predict.py": { "lines": 300, "long_lines": 38 },
-    "generator/prototype/site_preview.py": { "lines": 300, "long_lines": 35 },
     "generator/prototype/site_race.py": { "lines": 300, "long_lines": 71 },
     "generator/prototype/site_select.py": { "lines": 300, "long_lines": 113 }
   }
