@@ -15,6 +15,11 @@ def rule_json(name):
     return json.loads((RULES / name).read_text(encoding='utf-8'))
 
 
+def is_regional(event):
+    """Only part of a continent competes: the results are shown, the medals do not count."""
+    return any(words in event for words in rule_json('regional_competitions.json')['words_in_the_name'])
+
+
 def european_federations():
     return {row['country_code'] for row in rule_rows('european_federations.csv')}
 

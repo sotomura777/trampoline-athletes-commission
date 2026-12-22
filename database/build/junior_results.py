@@ -5,7 +5,8 @@ The junior rows move to a competition of their own, in the junior family of the 
 """
 import pandas as pd
 
-JUNIOR_FAMILY = {'Continental Championships': 'Junior Continental Championships', 'World Championships': 'Junior World Championships'}
+JUNIOR_FAMILY = {'Continental Championships': 'Junior Continental Championships', 'World Championships': 'Junior World Championships',
+                 'Other Regional Championships / Games': 'Junior Continental Championships'}
 SCORES = ['score_qualif', 'score_final']
 
 
@@ -21,7 +22,7 @@ def results_by_member(event_results):
 
 def event_of_each_competition(results, competitions, members):
     """The event that shares most results with the competition: same athlete, year, category and score."""
-    seniors = competitions.loc[competitions['level'] == 'senior', ['competition_id', 'year']]
+    seniors = competitions.loc[competitions['level'].isin(['senior', 'regional']), ['competition_id', 'year']]
     known = results[['competition_id', 'category', 'wg_id', *SCORES]].dropna(subset=SCORES, how='all')
     known = known.merge(seniors, on='competition_id')
     shared = known.merge(members, on=['year', 'category', 'wg_id', *SCORES])

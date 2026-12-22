@@ -17,7 +17,8 @@ def represented(db, wg_id, family, year, category):
 @pytest.fixture(scope='module')
 def countries(db):
     db.row_factory = sqlite3.Row
-    yield country_medals.collect(db, common.rule_json('country_medals.json'), common.european_federations())
+    shown = {*common.european_federations(), *country_medals.former_countries()}
+    yield country_medals.collect(db, common.rule_json('country_medals.json'), shown)
     db.row_factory = None
 
 

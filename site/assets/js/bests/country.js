@@ -12,33 +12,32 @@ const NOTE = 'Best completed routine or pass of an athlete who represented this 
   + ' competitions approved by the federation, team finals included.';
 
 const body = document.getElementById('cobody');
-const withPage = () => new Set(window.TAC_DATA.A.map(([wgId]) => wgId));
 
-function athleteName(record, pages) {
-  if (!pages.has(record.wg_id)) return record.name;
+function athleteName(record) {
+  if (!record.wg_id) return record.name;
   const link = make('a', '', record.name);
   link.href = `/athlete?id=${record.wg_id}`;
   return link;
 }
 
-function cell(record, pages) {
+function cell(record) {
   if (!record) return make('td', 'n', '—');
   const place = [record.event, record.year, record.phase].filter(Boolean).join(' · ');
   return make('td', 'n', make('b', '', inNumbers(record.mark, record.value)),
-    make('small', '', athleteName(record, pages), make('br'), place, make('br'), make('i', '', inWords(record.period))));
+    make('small', '', athleteName(record), make('br'), place, make('br'), make('i', '', inWords(record.period))));
 }
 
-function rowsOf(group, marks, pages) {
+function rowsOf(group, marks) {
   const columns = marks.map((mark) => group.bests.filter((record) => record.mark === mark).sort(newestFirst));
   const height = Math.max(...columns.map((column) => column.length));
   return Array.from({ length: height }, (_, line) => make('tr', group.compulsory ? 'xsp' : '',
-    make('td', '', group.title), ...columns.map((column) => cell(column[line], pages))));
+    make('td', '', group.title), ...columns.map((column) => cell(column[line]))));
 }
 
-function oneTable(discipline, gender, records, pages) {
+function oneTable(discipline, gender, records) {
   const marks = Object.keys(MARKS).filter((mark) => records.some((record) => record.mark === mark));
   const heading = make('tr', '', make('th', '', 'Rules'), ...marks.map((mark) => make('th', 'n', MARKS[mark])));
-  const lines = rules(discipline, records).flatMap((group) => rowsOf(group, marks, pages));
+  const lines = rules(discipline, records).flatMap((group) => rowsOf(group, marks));
   const name = discipline === 'TRA' ? 'Trampoline individual' : DISCIPLINES[discipline];
   return [
     make('h4', 'nrh', make('span', `tg ${discipline.toLowerCase()}`, discipline), ` ${name} · ${gender}`),
@@ -52,10 +51,9 @@ async function fill() {
   place.dataset.filled = '';
   const found = await read('national_records', place.dataset.country);
   if (!found) return;
-  const pages = withPage();
   const tables = Object.keys(DISCIPLINES).flatMap((discipline) => ['Women', 'Men'].flatMap((gender) => {
     const records = found.records.filter((record) => record.discipline === discipline && record.gender === gender);
-    return records.length ? oneTable(discipline, gender, records, pages) : [];
+    return records.length ? oneTable(discipline, gender, records) : [];
   }));
   place.replaceWith(make('div', 'axtb', make('h3', '', 'National records ', make('small', '', 'by rules')), ...tables,
     make('p', 'axnone', NOTE)));

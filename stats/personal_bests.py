@@ -57,22 +57,20 @@ def order(best):
     return (DISCIPLINES.index(best['discipline']), MARKS.index(best['mark']), bool(best['compulsory']), -int(best['period'][:4]))
 
 
-def athletes(rows, europe, db):
-    shown = {row['wg_id'] for row in db.execute('SELECT * FROM athletes') if row['country_code'] in europe}
+def athletes(rows):
     found = defaultdict(list)
     for key, row in best_marks(rows, 'wg_id').items():
-        if key[0] in shown:
-            found[key[0]].append(entry(key, row))
+        found[key[0]].append(entry(key, row))
     return {wg_id: sorted(bests, key=order) for wg_id, bests in found.items()}
 
 
-def countries(rows, europe, db):
+def countries(rows, db):
     names = {row['wg_id']: common.display_name(row) for row in db.execute('SELECT * FROM athletes')}
+    pages = common.athletes_with_page(db)
     found = defaultdict(list)
     for key, row in best_marks(rows, 'country').items():
-        if key[0] in europe:
-            athlete = {'gender': key[2], 'wg_id': row['wg_id'], 'name': names[row['wg_id']]}
-            found[key[0]].append(entry(key, row) | athlete)
+        athlete = {'gender': key[2], 'wg_id': row['wg_id'] if row['wg_id'] in pages else None, 'name': names[row['wg_id']]}
+        found[key[0]].append(entry(key, row) | athlete)
     return {country: sorted(records, key=lambda record: (*order(record), record['gender'])) for country, records in sorted(found.items())}
 
 
@@ -87,9 +85,8 @@ def write_folder(folder, contents):
 
 def build():
     db = common.database()
-    europe = common.european_federations()
     rows = performances(db)
-    own = {wg_id: {'bests': bests} for wg_id, bests in athletes(rows, europe, db).items()}
-    national = {country: {'records': records} for country, records in countries(rows, europe, db).items()}
+    own = {wg_id: {'bests': bests} for wg_id, bests in athletes(rows).items()}
+    national = {country: {'records': records} for country, records in countries(rows, db).items()}
     db.close()
     return write_folder(FOLDER, own), write_folder(COUNTRY_FOLDER, national)
