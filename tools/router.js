@@ -12,7 +12,14 @@ function TAC_HEAD(title,description,path){
   set('meta[property="og:title"]','content',title);
   set('meta[property="og:description"]','content',description);
   set('meta[property="og:url"]','content',TAC_URL+path);
-  set('link[rel="canonical"]','href',TAC_URL+path);
+  // not in the file, because every address is served the same file and would claim to be the home page
+  let canonical=document.querySelector('link[rel="canonical"]');
+  if(!canonical){
+    canonical=document.createElement('link');
+    canonical.rel='canonical';
+    document.head.append(canonical);
+  }
+  canonical.href=TAC_URL+path;
 }
 function TAC_META(){
   const r=TAC_ROUTE(),m=TAC_PAGES[r];

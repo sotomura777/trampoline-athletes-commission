@@ -24,7 +24,6 @@ def page(pre,code,name,intro,facts,bigsvg,MS,title,charts,on=False):
     rec=''.join(f'<div class="rec"><span class="rl">{a}</span><b>—</b><span class="rs">{c}</span></div>' for a,c in [('Highest difficulty (D)','Senior men · Europeans'),('Highest execution (E)','Senior women · Europeans'),('Highest total','Senior men · Europeans'),('Most European titles','Athlete · country')])
     sil=SIL.replace('id="sg"',f'id="sg{pre}"').replace('url(#sg)',f'url(#sg{pre})')
     refs=''.join(f'<div class="ref"><div class="rph">{sil}</div><b>Reference athlete</b><span>Country · main titles</span></div>' for _ in range(4))
-    news=''.join(f'<a class="nrow" href="#"><span class="nd">Date</span>{tag(code)}<span class="nt">{name} news headline</span><span class="ns">Short summary line.</span><span class="arr">→</span></a>' for _ in range(3))
     return f'''<div class="var{" on" if on else ""}" id="v-{pre}"><div class="hero heroT">{suf(HERO_PLAIN,'_h'+pre)}
 <div class="hero-in tin"><div class="htxt"><div class="lab">Apparatus · {code}</div><h1 class="h{pre}">{name}</h1><p>{intro}</p><div class="facts">{f}</div></div>
 <div class="bedwrap">{bigsvg}{HINT("Every zone opens a section")}</div></div></div>
@@ -33,20 +32,20 @@ def page(pre,code,name,intro,facts,bigsvg,MS,title,charts,on=False):
 <div id="{pre}-rec">{sec('Records','On the scoreboard',f'<div class="recs">{rec}</div>')}</div>
 <div id="{pre}-ref">{sec('Reference athletes',f'The athletes who shaped {name.lower()}',f'<div class="refs">{refs}</div>')}</div>
 <div id="{pre}-stat">{sec('Statistics',f'{name} in numbers',f'<div class="chart on">{charts}</div>','<a class="more" href="#">All statistics →</a>')}</div>
-<div id="{pre}-news">{sec('News',f'{name} news',f'<div class="nlist">{news}</div>','<a class="more" href="#">All news →</a>')}</div>{NOTE}</div></div>'''
+{NOTE}</div></div>'''
 PH=[('Year','European milestone','Placeholder for a European record or historic moment.'),('Year','Code of Points change','Placeholder for a rule change that shaped the sport.')]
 TRA=page('tra','TRA','Trampoline','Ten skills, one after the other, as high and as clean as possible. The history, the records, the reference athletes and the numbers of our sport.',
  [('101','seniors at the 2026 Europeans'),('20','nations'),('2000','Olympic since')],
- big(TRA_SVG,'',[('History','hist',113,52.5,94,45),('Records','rec',66,52.5,47,45),('Athletes','ref',207,52.5,47,45),('Statistics','stat',113,30,94,22.5),('News','news',113,97.5,94,22.5)],'tra','Trampoline seen from above. Each marked zone of the bed opens a section'),
+ big(TRA_SVG,'',[('History','hist',113,52.5,94,45),('Records','rec',66,52.5,47,45),('Athletes','ref',207,52.5,47,45),('Statistics','stat',113,30,94,22.5)],'tra','Trampoline seen from above. Each marked zone of the bed opens a section'),
  T['MS'],'From a frame in Iowa to the Olympic Games',SC[0]+SC[3],on=True)
 DMT=page('dmt','DMT','Double mini','A sprint, a mount, a spotter or a dismount, and a landing that has to stick. Two skills, no second chance.',
  [('52','seniors at the 2026 Europeans'),('12','nations'),('1976','first World Championships')],
- big(DMT_SVG,'',[('History','hist',0,58,152,34),('Records','rec',160,56,42,38),('Athletes','ref',202,56,70,38),('Statistics','stat',292,10,68,65),('News','news',292,75,68,65)],'dmt','Double mini-trampoline seen from above. The run-up, the bed and the landing mat open the sections'),
+ big(DMT_SVG,'',[('History','hist',0,58,152,34),('Records','rec',160,56,42,38),('Athletes','ref',202,56,70,38),('Statistics','stat',292,10,68,65)],'dmt','Double mini-trampoline seen from above. The run-up, the bed and the landing mat open the sections'),
  [('1976','First World Championships','Double mini-trampoline joins the World Championships programme.'),('1999','Part of the FIG','Trampoline gymnastics, with double mini, joins the International Gymnastics Federation.')]+PH+PH[:1],
  'Run-up, mount, spotter, landing',EV[0]+SC[1])
 TUM=page('tum','TUM','Tumbling','Twenty-five metres of track, eight skills in a row, and all the speed and power you can carry to the landing.',
  [('59','seniors at the 2026 Europeans'),('10','nations'),('1976','first World Championships')],
- big(TUM_SVG,'',[('History','hist',0,26,73,58),('Records','rec',73,26,73,58),('Athletes','ref',146,26,73,58),('Statistics','stat',219,26,73,58),('News','news',292,6,68,98)],'tum','Tumbling track seen from above. Each part of the track opens a section'),
+ big(TUM_SVG,'',[('History','hist',0,26,73,58),('Records','rec',73,26,73,58),('Athletes','ref',146,26,73,58),('Statistics','stat',219,26,73,58)],'tum','Tumbling track seen from above. Each part of the track opens a section'),
  [('1932','Olympic tumbling','Tumbling is contested at the Olympic Games in Los Angeles.'),('1976','First World Championships','Tumbling joins the World Championships programme.'),('1999','Part of the FIG','Trampoline gymnastics, with tumbling, joins the International Gymnastics Federation.')]+PH,
  'Speed and power down the red track',EV[0]+SC[2])
 ACSS=r'''

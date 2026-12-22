@@ -9,7 +9,7 @@ DB=paths.DATABASE+'trampoline.sqlite'
 CALF=paths.DATA+'wg_events/calendar.json'
 WG_EV='https://www.gymnastics.sport/site/events/detail.php?id='
 # votes that are open right now: (title, is_example). Empty list = no notice on the Home.
-VOTES_OPEN=[('Votes are open', True)]
+VOTES_OPEN=[]
 WORLD='39th Trampoline & Tumbling World Championships'; EURO='2026 Senior European Championships'
 MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
 def _dates(a,b):

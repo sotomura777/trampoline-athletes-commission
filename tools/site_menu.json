@@ -1,0 +1,48 @@
+{
+  "groups": [
+    { "name": "Competitions", "tab": "calendar", "live_dot": true, "pages": [
+      { "route": "calendar", "name": "Calendar" },
+      { "route": "preview", "name": "Preview" },
+      { "route": "live", "name": "Live streams" },
+      { "route": "predict", "name": "Predictions" },
+      { "route": "race", "name": "World Cup race" }
+    ] },
+    { "name": "Athletes", "tab": "athlete", "pages": [
+      { "route": "athlete", "name": "Find an athlete" },
+      { "route": "ranking", "name": "Power ranking" },
+      { "route": "leaders", "name": "Stat leaders" },
+      { "route": "countries", "name": "Countries" }
+    ] },
+    { "name": "History", "tab": "records", "pages": [
+      { "route": "eras", "name": "Eras" },
+      { "route": "records", "name": "Record book" },
+      { "route": "champions", "name": "Champions" },
+      { "route": "legends", "name": "Legends" }
+    ] },
+    { "name": "The sport", "pages": [
+      { "route": "tra", "name": "Trampoline" },
+      { "route": "dmt", "name": "Double mini" },
+      { "route": "tum", "name": "Tumbling" },
+      { "route": "guide", "name": "Athlete guide" },
+      { "route": "rules", "name": "Rule changes" },
+      { "route": "stats", "name": "The sport in numbers" }
+    ] },
+    { "name": "Commission", "pages": [
+      { "route": "why", "name": "Why we built this" },
+      { "route": "commission", "name": "Who we are" },
+      { "route": "roadmap", "name": "Roadmap" },
+      { "route": "submit", "name": "Submit a proposal" },
+      { "route": "proposals", "name": "Proposal status" }
+    ] }
+  ],
+  "phone_tabs": [
+    { "route": "home", "name": "Home", "icon": "Home" },
+    { "route": "calendar", "name": "Competitions", "icon": "Calendar" },
+    { "route": "athlete", "name": "Athletes", "icon": "Commission" },
+    { "route": "records", "name": "History", "icon": "Results" }
+  ],
+  "footer": [
+    { "route": "why", "name": "Why we built this" },
+    { "route": "data", "name": "About the data" }
+  ]
+}
