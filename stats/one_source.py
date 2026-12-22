@@ -1,4 +1,6 @@
-"""Old results that only one source gives. They are shown with a warning (decided by the owner on 22 December 2026)."""
+"""Old results that only one source gives. They are shown with a warning (decided by the owner on 22 December 2026).
+
+Only the athletes of European federations: the files of the others say it in each result (world_athletes.py)."""
 from collections import defaultdict
 
 from stats import common
@@ -17,7 +19,8 @@ def collect(db, europe):
 
 def build():
     db = common.database()
-    content = {'coverage': 'World Championships from 1964 to 2007, World Cup Finals from 1993 to 2008 and World Games.',
+    content = {'coverage': 'World Championships from 1964 to 2007, World Cups from 1993 to 2013, World Games, and games and '
+               'continental championships from 2004 to 2023.',
                'estimated': False, 'athletes': collect(db, common.european_federations())}
     db.close()
     return common.write_site_data('one_source.json', content)

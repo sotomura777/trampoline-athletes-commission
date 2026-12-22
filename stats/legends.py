@@ -13,7 +13,7 @@ MEDALS = ('gold', 'silver', 'bronze')
 DISCIPLINES = ('TRA', 'SYN', 'DMT', 'TUM')
 GENDERS = {'female': 'Women', 'male': 'Men'}
 COVERAGE = ('Senior medals in the results we hold: Olympic Games since 2000, World Championships since 1964, World Games since 1981, '
-            'European Championships since 1969, World Cups since 2014 and World Cup Finals from 1993 to 2008.')
+            'European Championships since 1969, World Cups since 1993.')
 
 
 def count_medals(rows):

@@ -84,7 +84,8 @@ A former country with a name in `database/rules/represented_country.csv` (`URS`)
 
 ### `site/data/one_source.json`
 
-`athletes` → `wg_id` → `[{"competition_id", "category"}]`: old results that only one source gives, shown with a warning.
+`athletes` → `wg_id` → `[{"competition_id", "category"}]`: results from before the official service that only one source gives, shown with a warning.
+Only European federations; the files of `world_athletes/` say it in each result.
 `competition_id` as in `represented.json`.
 
 ### `site/data/photos.json`
@@ -158,6 +159,7 @@ rules (`database/rules/record_periods.csv`):
 | `value`, `event`, `year` | The mark and the competition where it was first reached |
 | `phase` | `qualification`, `semifinal`, `final`, `team final`, `team all-around final`, or `null` when the competition had one list |
 | `small` | `true` when it was a smaller competition, not one of the major ones (`database/rules/small_competitions.json`): the page always says so. Otherwise absent |
+| `one_source` | `true` when no official sheet confirms the mark: the page always says so. Otherwise absent |
 | `gender`, `wg_id`, `name` | Only in the records: who did it, for the country represented on that day. `wg_id` is `null` when the athlete has no page |
 
 Seniors since 2009. Competitions that are not major count here and in no other statistic. Not used: exercises that the book does not let us
@@ -176,7 +178,8 @@ world, Europe included, in the order of `database/rules/medal_order.json`.
 
 The small file has:
 
-- `results`: `competition_id` (as in `represented.json`), `category`, `final`, `final_score`, `qualification`, `qualification_score`.
+- `results`: `competition_id` (as in `represented.json`), `category`, `final`, `final_score`, `qualification`, `qualification_score`, and
+  `one_source` (`true`) when only one source gives it.
 - `best_results`: up to five senior finals, medals first: `place`, `event`, `year`, `competition`.
 - `form`, `left_out`, `completed_routines`, `series_titles` (each only when there is something): the same rows as `RF`, `QT`, `EF` and `WS`
   of `athletes.js`, from `stats/athlete_extras.py`. They are lists read by position while the athlete page is in the prototype.
@@ -240,7 +243,7 @@ The table of `/records`. Written by `stats/record_book.py`. `competitions` → `
 Each is a list, the latest first, of `discipline`, `gender`, `year`, `rules` (years with the same rules for the total, in words), `compulsory`
 (only in the line of the compulsory routine: what it asked for) and `marks` → `total`, `difficulty`, `execution`, `time_of_flight`,
 `horizontal_displacement` → `value`, `holders` (at most two, `{"wg_id" or null, "name", "country"}` and, in `all` and
-`world_cups`, `place`: the competition and the city) and `more` (how many others have it).
+`world_cups`, `place`: the competition and the city; `one_source` (`true`) when no official sheet confirms it) and `more` (how many others have it).
 
 ### `site/data/previews/index.json`
 

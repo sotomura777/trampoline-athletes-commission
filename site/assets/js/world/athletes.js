@@ -44,6 +44,7 @@ export async function addResults(data, at) {
   const own = await read(`/data/world_athletes/${athlete[0]}.json`);
   data.R[at] = own.results.map((result) => [result.competition_id - 1, categoryNumber(data, result.category), result.final,
     result.final_score, result.qualification, result.qualification_score]);
+  data.oneSource = { ...data.oneSource, [athlete[0]]: own.results.filter((result) => result.one_source) };
   Object.entries({ EF: 'completed_routines', WS: 'series_titles', QT: 'left_out', RF: 'form' }).forEach(([list, name]) => {
     if (own[name]) data[list][athlete[0]] = own[name];
   });

@@ -10,9 +10,10 @@ from build.represented import Countries
 from read_rules import rule_json
 
 MARKS = ['total', 'execution', 'difficulty', 'time_of_flight', 'horizontal_displacement']
-COLUMNS = ['wg_id', 'discipline', 'gender', 'country', 'year', 'date', 'event', 'city', 'phase', 'compulsory', *MARKS]
+COLUMNS = ['wg_id', 'discipline', 'gender', 'country', 'year', 'date', 'event', 'city', 'phase', 'compulsory', *MARKS, 'one_source']
 NOT_SURE = ('interrupted', 'not verified', 'printed total differs')   # beginnings of `check` in the result books
 SPECIAL = 'first exercise'                                            # beginning of `exercise_type` of the compulsory routine
+ONE_SOURCE = 'one source: '                                             # in `check`: no official sheet was found
 SAME_PHASE = {'qualification 2': 'semifinal', 'final 1': 'final', 'final 2': 'final'}
 DISCIPLINES = {'Individual': 'TRA', 'Double-Mini': 'DMT', 'Tumbling': 'TUM'}
 
@@ -38,6 +39,7 @@ def from_books(db):
     rows = rows[~rows['check'].str.startswith(NOT_SURE)].copy()
     rows['compulsory'] = rows.exercise_type.str.startswith(SPECIAL).astype(int)
     rows['phase'] = rows.phase.replace(SAME_PHASE)
+    rows['one_source'] = rows['check'].str.contains(ONE_SOURCE, regex=False).astype(int)
     # Coimbra, Riccione, Santarém, Loulé and Cascais print the bonus of the exercise in a column of its own: it is part of the difficulty
     rows['difficulty'] = (rows.difficulty + rows.bonus.fillna(0)).round(3)
     parts = [part for _, part in rows.groupby(['discipline', 'compulsory'])]
@@ -104,6 +106,7 @@ def save_performances(db):
     rows = pd.concat([part.reindex(columns=COLUMNS).astype(object) for part in parts], ignore_index=True)
     rows['wg_id'] = rows.wg_id.astype(int)
     rows['compulsory'] = rows.compulsory.fillna(0).astype(int)
+    rows['one_source'] = rows.one_source.fillna(0).astype(int)
     rows['date'] = [whole_date(date, year) for date, year in zip(rows.date, rows.year)]
     rows = without_impossible_marks(with_country_of_the_day(rows, db), rules)
     rows.to_sql('performances', db, index=False)

@@ -1,5 +1,6 @@
 """Places of the result books that the official profiles do not have: most European Championships until 2014 and in 2022, the World Cups
 of Coimbra and Arosa in 2022 and single athletes missing elsewhere. The same goes for the places missing in `event_results`.
+The published lists of World Cup stages and games (place_lists.py) are added the same way, before the books.
 
 A place that the profile already has is never changed here. Only senior competitions that count for medals
 (`counts_for_medals` in database/sources/competitions.csv), and only athletes whose official profile was collected.
@@ -13,6 +14,7 @@ import pandas as pd
 
 from build.book_lists import final_places, places_of, team_places
 from build.history import EUROPEANS, places_with_athlete, save_result
+from build.place_lists import COLUMNS, EVENTS, TEAMS, places_in_list, read_place_lists
 from read_rules import is_regional, rule_json
 
 REGIONAL_FAMILIES = ('Other Regional Championships / Games', 'Pacific Rim Championships')
@@ -22,8 +24,6 @@ FAMILIES = {   # kind of competition in the research -> family of the official p
     'World Cup': ('World Cup', 'World / Challenge Cup', 'World Cup qualifying for OG'),
     'Multi-sport games': ('Multisport Events / Games', 'Continental Games'), 'Olympic test event': ('Test Events Olympic Games',),
 }
-EVENTS = {'TRA': 'Individual', 'SYN': 'Synchro', 'DMT': 'Double-Mini', 'TUM': 'Tumbling'}
-TEAMS = {'TRA': 'Team Trampoline', 'DMT': 'Team Double-Mini', 'TUM': 'Team Tumbling'}
 QUALIFICATION = rule_json('qualification_score.json')
 CIRCUIT_FINAL = 'World Cup Final'   # its winner is not a medallist: see history.py
 
@@ -77,7 +77,8 @@ class Competitions:
     def __init__(self, db):
         self.db = db
 
-    def find(self, book):
+    def find(self, book, category=None):
+        """category: tells apart the two halves of a World Cup of 2019 (Baku, Minsk), one for the Olympic event and one for the others."""
         families = FAMILIES[book.event_type]
         level = 'regional' if is_regional(book.event) else 'senior'
         if level == 'regional':
@@ -87,6 +88,9 @@ class Competitions:
             (SELECT 1 FROM results r WHERE r.competition_id = c.competition_id AND r.discipline IS NOT NULL)""",
                                (level, int(book.year), *families)).fetchall()
         here = [number for number, name in rows if capitals(book.city)[:8] in capitals(name)]
+        if len(here) > 1 and category:
+            here = [number for number in here if self.db.execute('SELECT 1 FROM results WHERE competition_id = ? AND category = ?',
+                                                                 (number, category)).fetchone()]
         assert len(here) <= 1, f'two competitions of the profiles for {book.event_id}: {here}'
         return here[0] if here else self.create(book, families[0], level)
 
@@ -100,7 +104,7 @@ class Competitions:
         return number
 
 
-def add_missing(db, exercises, competitions_file):
+def add_missing(db, exercises, competitions_file, lists_folder):
     """Fills `book_places`, and `results` where the profile has nothing."""
     profiles = {wg_id for wg_id, in db.execute('SELECT wg_id FROM athletes WHERE profile_downloaded = 1')}
     counted = pd.read_csv(competitions_file, dtype=str, keep_default_na=False)
@@ -111,6 +115,7 @@ def add_missing(db, exercises, competitions_file):
     db.execute('CREATE INDEX i_result ON results(wg_id, competition_id, category)')
     competitions = Competitions(db)
     add_europeans(db, known, competitions)
+    listed = add_lists(db, known, competitions, read_place_lists(lists_folder), profiles)
     seniors = exercises[(exercises.level == 'senior') & exercises.gender.isin(['Men', 'Women', 'Mixed'])]
     events = defaultdict(lambda: defaultdict(list))
     for row in seniors.itertuples():
@@ -121,12 +126,26 @@ def add_missing(db, exercises, competitions_file):
             continue
         for (discipline, gender), rows in lists.items():
             complete_event_results(db, event_id, f'{gender} {EVENTS[discipline]}', by_phase(rows), discipline)
+        if event_id in listed:
+            continue
         places = [place for (discipline, gender), rows in lists.items()
                   for place in places_of_event(rows, discipline, gender) if place[2] in profiles]
-        if places:
-            competition_id = competitions.find(book._replace(event_id=event_id))
-            for place in places:
-                save_place(db, event_id, competition_id, *place)
+        book = book._replace(event_id=event_id)
+        found = {category: competitions.find(book, category) for category in dict.fromkeys(place[0] for place in places)}
+        for place in places:
+            save_place(db, event_id, found[place[0]], 'official', *place)
+
+
+def add_lists(db, known, competitions, lists, profiles):
+    """The places of database/sources/places/. Returns the competitions that were there, with places or not."""
+    lists[COLUMNS].to_sql('listed_places', db, index=False)
+    for event_id, rows in lists.groupby('event_id', sort=False):
+        first = rows.iloc[0]
+        found = [(place, status) for place, status in places_in_list(list(rows.itertuples())) if place[2] in profiles]
+        competition_id = competitions.find(known[first.event_type, first.year, capitals(first.city)]._replace(event_id=event_id))
+        for place, status in found:
+            save_place(db, event_id, competition_id, status, *place)
+    return set(lists.event_id)
 
 
 def add_europeans(db, known, competitions):
@@ -140,7 +159,7 @@ def add_europeans(db, known, competitions):
                 save_result(db, wg_id, competition_id, discipline, gender, is_team, place)
 
 
-def save_place(db, event_id, competition_id, category, is_team, wg_id, country, *places):
+def save_place(db, event_id, competition_id, status, category, is_team, wg_id, country, *places):
     db.execute('INSERT OR IGNORE INTO book_places VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
                (event_id, competition_id, wg_id, category, country, *places))
     result = db.execute('SELECT rank_final, rank_qualif FROM results WHERE wg_id = ? AND competition_id = ? AND category = ?',
@@ -150,12 +169,13 @@ def save_place(db, event_id, competition_id, category, is_team, wg_id, country, 
         gender, event = category.split(' ', 1)
         discipline = next(code for code in EVENTS if event in (EVENTS[code], TEAMS.get(code)))
         db.execute("""INSERT INTO results(wg_id, competition_id, category, discipline, gender, is_team, is_olympic_event,
-            rank_final, score_final, rank_qualif, score_qualif, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'official')""",
-                   (*key, discipline, gender, is_team, int(category in ('Men Individual', 'Women Individual')), *places))
+            rank_final, score_final, rank_qualif, score_qualif, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                   (*key, discipline, gender, is_team, int(category in ('Men Individual', 'Women Individual')), *places, status))
         return
     if result[0] is None and places[0] is not None:
-        db.execute('UPDATE results SET rank_final = ?, score_final = ? WHERE wg_id = ? AND competition_id = ? AND category = ?',
-                   (*places[:2], *key))
+        db.execute('UPDATE results SET rank_final = ?, score_final = ?, status = COALESCE(?, status) '
+                   'WHERE wg_id = ? AND competition_id = ? AND category = ?',
+                   (*places[:2], status if status == 'one_source' else None, *key))
     if result[1] is None and places[2] is not None:
         db.execute('UPDATE results SET rank_qualif = ?, score_qualif = ? WHERE wg_id = ? AND competition_id = ? AND category = ?',
                    (*places[2:], *key))
