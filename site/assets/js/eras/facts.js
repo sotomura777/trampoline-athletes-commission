@@ -27,6 +27,12 @@ const SOURCE = {
   final2022: ['World Gymnastics, the first Worlds with two finals, 2022', NEWS + '3640697'],
   news2025: ['World Gymnastics, what changes in the code of 2025', NEWS + '4402168'],
   dmt2005: ['Double mini rules 2005-2006, British technical committee', 'https://www.bounce.tc/DMT%20Difficulty%2005-06.pdf'],
+  fit1995: ['FIT News, December 1995', 'https://www.acrobaticsports.com/_files/ugd/626666_28b2c2e6652346299fc3159242d81115.pdf'],
+  tables2005: ['British guide to the code of 2005', 'http://www.trampoline.f9.co.uk/Code%20of%20Points.htm'],
+  timeline: ['Tramplanet, history of trampoline', 'https://tramplanet.de/index.php/Geschichte.html'],
+  study2005: ['Alto Rendimiento, how the code changed', 'https://altorendimiento.com/'
+    + 'analisis-y-evolucion-del-codigo-de-puntuacion-del-trampolin-gimnastico-como-deporte-olimpico/'],
+  code2010: ['FIG Code of Points, 2010 edition', 'https://www.readkong.com/page/2010-code-of-points-trampoline-gymnastics-3083151'],
   fit1994: ['Press information of the World Championships 1994, copied by a British club', 'https://brentwoodtc.org/trampoline_faqs.htm'],
   norms: ['FIG Apparatus Norms', 'https://www.gymnastics.sport/site/rules/'],
   worldGames: ['Results of the World Games'],

@@ -1,6 +1,6 @@
 // The fixed page of an era, the same for every discipline: draws DATA and CHANGES of the discipline whose files are loaded.
 const STAT = {
-  score: 'Best final score',
+  score: 'Best score',
   D: 'Highest difficulty',
   E: 'Best execution',
   T: 'Time of flight',
@@ -77,7 +77,8 @@ function recordsHTML(data) {
     `<div class="row"><p><b>${women}</b>${esc(womenWho)}</p><h3>${mark(measure)}${STAT[measure]}</h3>
       <p><b>${men}</b>${esc(menWho)}</p></div>`);
   const list = rows.length ? SIDES + rows.join('') : '<p class="none">Scores from before 2000 are not in our database yet.</p>';
-  return `<section class="mirror"><h2>The records</h2>${list}</section>`;
+  const note = data.recordsNote ? `<p class="none">${esc(data.recordsNote)}</p>` : '';
+  return `<section class="mirror"><h2>The records</h2>${list}${note}</section>`;
 }
 
 function mostHTML(id) {
