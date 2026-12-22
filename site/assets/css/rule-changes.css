@@ -1,0 +1,120 @@
+/* The timeline of /rules. Prefix: rl- */
+.rl-kinds {
+  margin-top: 10px;
+}
+#rlbody {
+  max-width: 900px;
+  min-height: 60vh;
+  margin-top: 26px;
+}
+.rl-period {
+  border-top: 1px solid #d5dcf2;
+}
+.rl-period:last-child {
+  border-bottom: 1px solid #d5dcf2;
+}
+.rl-period > summary {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 18px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.rl-period > summary::-webkit-details-marker {
+  display: none;
+}
+.rl-period > summary::after {
+  content: "+";
+  margin-left: auto;
+  font: 600 26px/1 'Inter Tight';
+  color: #0f23a0;
+}
+.rl-period[open] > summary::after {
+  content: "\2212";
+}
+.rl-period > summary h3 {
+  margin: 0;
+  font-size: 28px;
+}
+.rl-period > summary span {
+  font: 600 13px 'Inter Tight';
+  color: #5a6490;
+}
+.rl-period ol {
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+.rl-row {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 22px;
+  padding: 16px 20px;
+  background: #fff;
+}
+.rl-row:first-child {
+  border-radius: 18px 18px 0 0;
+}
+.rl-row:last-child {
+  border-radius: 0 0 18px 18px;
+}
+.rl-row:only-child {
+  border-radius: 18px;
+}
+.rl-row + .rl-row {
+  border-top: 1px solid #e3e7f5;
+}
+.rl-year {
+  font: italic 900 24px/1.05 'Barlow Condensed';
+  color: #000f3c;
+}
+.rl-kind {
+  font: 700 12px 'Inter Tight';
+  color: #5a6490;
+}
+.rl-text h4 {
+  margin: 3px 0 2px;
+  font: 700 17px/1.35 'Inter Tight';
+  letter-spacing: 0;
+  text-transform: none;
+  color: #000f3c;
+}
+.rl-detail > summary {
+  display: inline-block;
+  padding: 6px 0;
+  font: 700 13px 'Inter Tight';
+  color: #0f23a0;
+  cursor: pointer;
+}
+.rl-detail p {
+  margin: 4px 0 10px;
+  font: 500 14.5px/1.55 'Inter Tight';
+  color: #27325e;
+}
+.rl-note b {
+  display: block;
+  color: #000f3c;
+}
+.rl-detail .rl-source,
+.rl-note small {
+  font-size: 13px;
+  color: #5a6490;
+}
+.rl-detail a {
+  color: #0f23a0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 560px) {
+  .rl-period > summary h3 {
+    font-size: 24px;
+  }
+  .rl-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 14px 16px;
+  }
+  .rl-detail > summary {
+    padding: 11px 0;
+  }
+}
