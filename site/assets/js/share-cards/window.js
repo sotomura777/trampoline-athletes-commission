@@ -2,6 +2,7 @@
 import { CARDS } from './cards.js';
 import { MARKUP } from './markup.js';
 import { EXPORT_SCALE, HEIGHT, WIDTH, loadFonts } from './kit.js';
+import { canShareImages, dragPhoto, saveImage, shareImage } from './hand-over.js';
 import { printPhoto } from './person.js';
 import {
   OWN_RESULT, closestRival, fileName, fullName, headlineStats, ownResult, partnersOf, rivalsOf, sharedMeasures,
@@ -22,6 +23,7 @@ const state = { id: null, photo: null, frame: { zoom: 1, x: 0, y: 0 }, rivals: [
 const find = (selector) => dialog.querySelector(selector);
 const field = (name) => find('form').elements[name];
 const card = () => data.athletes[state.id];
+const canvas = () => find('canvas');
 
 async function readJson(address) {
   const answer = await fetch(address);
@@ -142,9 +144,8 @@ async function redraw() {
     return;
   }
   if (turn !== drawing) return;
-  const canvas = find('canvas');
-  canvas.getContext('2d').drawImage(sheet, 0, 0);
-  canvas.setAttribute('aria-label', `${CARDS[kind].name}: ${fullName(card())}`);
+  canvas().getContext('2d').drawImage(sheet, 0, 0);
+  canvas().setAttribute('aria-label', `${CARDS[kind].name}: ${fullName(card())}`);
   // the image is ready before the button is pressed: phones only open the share sheet right after a touch
   const image = await new Promise((resolve) => { sheet.toBlob(resolve, 'image/png'); });
   if (turn !== drawing) return;
@@ -157,22 +158,6 @@ function setReady(ready) {
 }
 
 const imageFile = () => new File([blob], fileName(card(), field('card').value), { type: 'image/png' });
-
-async function share() {
-  try {
-    await navigator.share({ files: [imageFile()] });
-  } catch (problem) {
-    if (problem.name !== 'AbortError') save();
-  }
-}
-
-function save() {
-  const link = document.createElement('a');
-  link.href = URL.createObjectURL(blob);
-  link.download = fileName(card(), field('card').value);
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 10000);
-}
 
 function resetFrame() {
   state.frame = { zoom: 1, x: 0, y: 0 };
@@ -190,37 +175,16 @@ async function choosePhoto(file) {
   }
 }
 
-function dragPhoto() {
-  const canvas = find('canvas');
-  let last = null;
-  canvas.addEventListener('pointerdown', (event) => {
-    if (!find('.sk-view').classList.contains('sk-drag')) return;
-    last = [event.clientX, event.clientY];
-    canvas.setPointerCapture(event.pointerId);
-  });
-  canvas.addEventListener('pointermove', (event) => {
-    if (!last) return;
-    const scale = WIDTH / canvas.clientWidth;
-    state.frame.x += (event.clientX - last[0]) * scale;
-    state.frame.y += (event.clientY - last[1]) * scale;
-    last = [event.clientX, event.clientY];
-    redraw();
-  });
-  const stop = () => { last = null; };
-  canvas.addEventListener('pointerup', stop);
-  canvas.addEventListener('pointercancel', stop);
-}
-
 function create() {
   dialog = document.createElement('dialog');
   dialog.className = 'sk-window';
   dialog.innerHTML = MARKUP;
   document.body.append(dialog);
-  const canShare = navigator.canShare?.({ files: [new File([''], 'card.png', { type: 'image/png' })] });
+  const canShare = canShareImages();
   find('[data-do="share"]').hidden = !canShare;
   find('[data-do="save"]').classList.toggle('sk-second', Boolean(canShare));
-  find('[data-do="share"]').addEventListener('click', share);
-  find('[data-do="save"]').addEventListener('click', save);
+  find('[data-do="share"]').addEventListener('click', () => shareImage(imageFile()));
+  find('[data-do="save"]').addEventListener('click', () => saveImage(imageFile()));
   find('[data-do="remove"]').addEventListener('click', () => {
     state.photo = null;
     field('photo').value = '';
@@ -238,7 +202,7 @@ function create() {
     if (event.key === 'Enter' && event.target.matches('input')) event.preventDefault();
   });
   dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
-  dragPhoto();
+  dragPhoto(canvas(), () => find('.sk-view').classList.contains('sk-drag'), state, redraw);
 }
 
 function fillList(selector, people) {

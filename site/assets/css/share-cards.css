@@ -120,11 +120,25 @@
 .sk-main:hover { background: #000f3c; }
 .sk-main:disabled { background: #6d7597; cursor: default; }
 
+.sk-two { grid-template-columns: 1fr 1fr; }
+.sk-post canvas { width: min(400px, 42vw); height: auto; max-height: calc(100dvh - 80px); aspect-ratio: auto; object-fit: contain; }
+.sk-field textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1.5px solid #b9c1dc;
+  border-radius: 12px;
+  color: #000f3c;
+  font: 400 16px/1.4 'Inter Tight', system-ui, sans-serif;
+  resize: vertical;
+}
+.sk-copy { justify-self: start; height: 34px; margin-top: -8px; padding: 0; }
+
 @media (max-width: 760px) {
   .sk-window { width: 100%; max-height: 100dvh; height: 100dvh; margin: 0; border-radius: 0; }
   .sk-form { grid-template-columns: minmax(0, 1fr); }
   .sk-view { position: static; padding: 14px; border-radius: 0; }
   .sk-view canvas { height: min(52dvh, 480px); margin: 0 auto; }
+  .sk-post canvas { width: auto; height: min(48dvh, 440px); }
   .sk-close { position: fixed; z-index: 1; background: #fff; }
   .sk-side { padding: 18px 16px 0; }
   .sk-actions { position: sticky; bottom: 0; order: 9; margin: 0 -16px; padding: 12px 16px; background: #fff; }

@@ -5,5 +5,7 @@
   },
   "days_ahead": 300,
   "days_after": 14,
+  "days_of_hourly_results_after": 1,
+  "finalists": 8,
   "calendar": { "years_ahead": 2, "most_lost_in_a_day": 3 }
 }

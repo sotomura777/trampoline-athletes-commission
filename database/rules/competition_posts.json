@@ -1,0 +1,8 @@
+{
+  "labels": { "final": "Finalist", "semifinal": "Semifinalist", "qualif": "Qualification" },
+  "score_captions": { "final": "points in the final", "semifinal": "points in the semifinal", "qualif": "points in qualification" },
+  "place_first": ["final", "semifinal"],
+  "invitation": "All the results, records and statistics of our sport:",
+  "message": "Congratulations, {first}! {event}: your result is ready to share, as an Instagram post or a story. {link}",
+  "hashtags": ["#trampoline", "#gymnastics"]
+}
