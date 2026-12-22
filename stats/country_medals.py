@@ -8,7 +8,7 @@ from collections import defaultdict
 from stats import common
 
 MEDALS = {1: 'gold', 2: 'silver', 3: 'bronze'}
-RESULTS = '''SELECT r.wg_id, r.competition_id, r.category, r.discipline, r.gender, r.is_team, r.rank_final, c.family, c.level,
+RESULTS = '''SELECT r.wg_id, r.competition_id, r.category, r.discipline, r.gender, r.is_team, r.rank_final, r.status, c.family, c.level,
         p.country, a.firstname, a.lastname, a.gender AS sex, a.year_of_birth, a.country_code AS today
     FROM results r JOIN represented p USING(wg_id, competition_id, category) JOIN competitions c USING(competition_id)
     JOIN athletes a USING(wg_id) WHERE r.discipline IS NOT NULL ORDER BY r.wg_id'''
@@ -28,6 +28,7 @@ class Country:
         self.finals = 0
         self.medals = defaultdict(lambda: defaultdict(no_medals))
         self.athletes = {}
+        self.one_source = 0   # medals that only one source gives
         self.counted = set()   # medals of a pair or a team already counted
 
     def athlete(self, row, has_page):
@@ -53,12 +54,14 @@ class Country:
         key = (row['competition_id'], row['category'], medal)
         if key not in self.counted:
             self.counted.add(key)
+            self.one_source += row['status'] == 'one_source'
             self.medals['TEAM' if row['is_team'] else row['discipline']][row['gender']][medal] += 1
 
     def summary(self, athletes_shown):
         best = sorted(self.athletes.values(), key=lambda athlete: [-athlete[key] for key in (*MEDALS.values(), 'finals')])
         total = {medal: sum(genders[gender][medal] for genders in self.medals.values() for gender in genders) for medal in MEDALS.values()}
-        return {'athletes': len(self.athletes), 'finals': self.finals, 'total': total, 'medals': self.medals, 'best': best[:athletes_shown]}
+        return {'athletes': len(self.athletes), 'finals': self.finals, 'total': total, 'one_source': self.one_source,
+                'medals': self.medals, 'best': best[:athletes_shown]}
 
 
 def collect(db, rules, europe):

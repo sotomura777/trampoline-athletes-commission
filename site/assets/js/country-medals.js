@@ -44,7 +44,7 @@ function badge(country, name, found) {
     make('div', 'bdgs', ...medals));
 }
 
-function byDiscipline(medals) {
+function byDiscipline(medals, oneSource) {
   const rows = Object.entries(DISCIPLINES).map(([code, name]) => {
     const label = make('td', '', tag(code), ` ${name}`);
     if (code === 'TRA') label.append(' ', make('em', '', 'Olympic event'));
@@ -58,6 +58,7 @@ function byDiscipline(medals) {
     const text = `Mixed synchronised: ${mixed.gold} / ${mixed.silver} / ${mixed.bronze} (gold / silver / bronze).`;
     box.append(make('p', 'axnone', text));
   }
+  if (oneSource) box.append(make('p', 'axnone', `Medals from old results known from one source only: ${oneSource}.`));
   return box;
 }
 
@@ -101,8 +102,9 @@ async function draw() {
   if (!place.isConnected || place.childElementCount || !countries[country]) return;
   listEveryCountry(countries);
   document.getElementById('cosel').value = country;
-  place.append(make('div', 'cogrid', badge(country, countries[country].name, countries[country]), byDiscipline(countries[country].medals)));
-  document.getElementById('coathletes').append(athletes(countries[country]));
+  const found = countries[country];
+  place.append(make('div', 'cogrid', badge(country, found.name, found), byDiscipline(found.medals, found.one_source)));
+  document.getElementById('coathletes').append(athletes(found));
 }
 
 if (body) {

@@ -1,6 +1,6 @@
 """Places from before the official results database (database/sources/history/)."""
 
-MOSKALENKO, KARAVAEVA = 22284, 697
+MOSKALENKO, KARAVAEVA, GANCHINHO = 22284, 697, 18104
 
 
 def value(db, sql, *parameters):
@@ -15,7 +15,7 @@ def world_titles(db, wg_id):
 
 
 def test_every_source_line_is_in_the_database(db):
-    assert value(db, 'SELECT COUNT(*) FROM history_places') == 1487 + 142 + 366
+    assert value(db, 'SELECT COUNT(*) FROM history_places') == 1487 + 264 + 366
 
 
 def test_a_pair_is_one_row_per_athlete(db):
@@ -75,5 +75,26 @@ def test_two_profiles_of_one_athlete_are_one(db):
     """Nikolai and Mikalai Kazak are the same athlete, written in Russian and in Belarusian."""
     assert value(db, 'SELECT COUNT(*) FROM results WHERE wg_id = 64201') == 0
     medals = db.execute("""SELECT year FROM v_medals_senior WHERE wg_id = 62587 AND category = 'Men Individual' AND year < 2005
-        ORDER BY year""").fetchall()
+        AND family <> 'World Cup' ORDER BY year""").fetchall()
     assert medals == [(1994,), (1997,), (1998,), (1999,)]
+
+
+def test_the_winner_of_a_world_cup_final_is_the_champion_of_the_circuit(db):
+    """Decided by the owner on 22 December 2026: a title of its own, not a medal. The five titles of Irina Karavaeva."""
+    titles = "SELECT year FROM world_cup_titles WHERE wg_id = ? AND category = 'Women Individual' ORDER BY year"
+    assert [year for year, in db.execute(titles, (KARAVAEVA,))] == [1997, 1999, 2000, 2002, 2004]
+    assert value(db, """SELECT COUNT(*) FROM results JOIN competitions USING(competition_id)
+        WHERE name LIKE 'World Cup Final%' AND rank_final = 1""") == 0
+
+
+def test_second_and_third_of_a_world_cup_final_have_world_cup_medals(db):
+    """Togliatti 2008, official sheet: bronze of Diogo Ganchinho and Nuno Merino in synchronised."""
+    found = db.execute("""SELECT rank_final, family, results.status FROM results JOIN competitions USING(competition_id)
+        WHERE wg_id = ? AND name LIKE 'World Cup Final 2008%' AND category = 'Men Synchro'""", (GANCHINHO,)).fetchall()
+    assert found == [(3, 'World Cup', 'official')]
+
+
+def test_a_disputed_place_is_not_in_the_results(db):
+    disputed = "SELECT m.name FROM history_members m JOIN history_places USING(place_id) WHERE status = 'disputed'"
+    assert [name for name, in db.execute(disputed)] == ['Markus Kubicka']
+    assert value(db, "SELECT COUNT(*) FROM results WHERE status = 'disputed'") == 0

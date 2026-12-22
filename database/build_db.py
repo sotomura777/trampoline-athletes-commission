@@ -4,7 +4,7 @@ import sqlite3, re, os, shutil, unicodedata, pandas as pd
 from pathlib import Path
 from build.average_by_period import save_average_by_period
 from build.entries import save_entries, with_new_results
-from build.history import save_history
+from build.history import save_history, save_world_cup_titles
 from build.junior_results import separate_juniors
 from build.represented import save_represented
 from build.retired import mark_retired
@@ -82,6 +82,7 @@ save_entries(db,SOURCES)
 use_second_finals(db,SOURCES)
 save_history(db,SOURCES/'history',ath,comp)
 join_second_profiles(db)
+save_world_cup_titles(db)
 save_represented(db)
 mark_retired(db)
 db.executescript('''
