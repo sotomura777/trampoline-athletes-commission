@@ -67,7 +67,7 @@ function scene(s) {
   L.r = small ? Math.min(W * 0.4, H * 0.205) : Math.min(W * 0.25, H * 0.37);
   L.cy = small ? H * 0.29 : H * 0.45;
   const done = Math.min(1, q / (n - 1));
-  L.time = 18.04 * Math.min(1, q / 2.5);
+  L.time = 18.4 * Math.min(1, q / 2.5);
   BG[e.id](c, W, H, q, n, L);
   const night = e.id === 'quad' || e.id === 'bullseye',
     ghost = {
@@ -160,17 +160,17 @@ function scene(s) {
     if (w.name && f > 0.16 && f < 0.9) label(c, L, w, L.cx + side, Math.min(centreY - 14, y + h * 0.5 + (small ? 14 : 26)), night);
   });
   if (e.id === 'hangtime') {
-    c.font = `italic 900 ${L.r * 0.3}px BC`;
+    c.font = `italic 900 ${L.r * (small ? 0.22 : 0.3)}px BC`;
     c.textAlign = 'center';
     c.textBaseline = 'middle';
     const t = L.time.toFixed(2),
-      x = small ? L.r * 0.36 : L.cx - L.r * 1.18,
-      y = small ? H * 0.07 : H * 0.1;
+      x = small ? L.r * 0.26 : L.cx - L.r * 1.18,
+      y = small ? 70 : H * 0.1;
     c.fillStyle = RED;
     c.fillText(t, x, y);
     c.font = `600 ${small ? 12 : 15}px IT`;
     c.fillStyle = INK;
-    c.fillText(small ? 'seconds' : 'seconds in the air', x, y + L.r * 0.2 + 4);
+    c.fillText(small ? 'seconds' : 'seconds in the air', x, y + L.r * (small ? 0.13 : 0.2) + 4);
   }
   if (e.id === 'quad') {
     const k = Math.min(4, Math.max(1, Math.ceil(4 * ease(Math.min(1, f * 1.5)) - 0.02)));

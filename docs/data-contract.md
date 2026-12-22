@@ -22,6 +22,7 @@ Changing a shape means changing this page, the writer, the reader and the test i
 | `site/data/country_medals.json` | `stats/country_medals.py` | `site/assets/js/country-medals.js` (`/countries`) |
 | `site/data/represented.json` | `stats/country_medals.py` | `site/assets/js/result-notes.js` (`/athlete`) |
 | `site/data/one_source.json` | `stats/one_source.py` | `site/assets/js/result-notes.js` (`/athlete`) |
+| `site/data/feats.json` | `stats/feats.py` | `site/assets/js/feats.js` (`/feats`) |
 | `site/data/photos.json` | `tools/photos/build.py` | `site/assets/js/photos.js`, `site/assets/js/eras/people.js` |
 
 ### `site/data/athletes.js` (to be retired)
@@ -209,3 +210,14 @@ In each block of `events`:
   `expected_who_made_it`.
 
 `form` is the average of the World Cup points of the last five places (`database/rules/form.json`). A competition missing counts zero.
+
+### `site/data/feats.json`
+
+Feats that are not scores, for `/feats`: `{"coverage", "estimated", "facts", "groups", "drawn", "jumps"}`.
+
+- `facts`: `{"id", "group", "disciplines", "gender", "title", "text", "detail", "source": {"name", "url"}}`. `disciplines` holds `TRA`, `SYN`,
+  `DMT`, `TUM` or `all`; `gender` is `Women`, `Men`, `both`, `Mixed` or empty; `url` is missing when we counted it in our database;
+  `estimated` is only there when it is `true`.
+- `groups`: the questions of the complete list, in order.
+- `drawn`: the feats with a drawing, in order. `drawing` says which one, and the numbers it needs come with it.
+- `jumps`: discipline → `[{"id", "big"}]`, the feats shown one jump at a time, with the number written large.
