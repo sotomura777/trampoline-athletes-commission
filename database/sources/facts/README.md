@@ -11,3 +11,10 @@ with its source. Read by `stats/feats.py` for the page `/feats`.
   and other careers go beyond names, countries and results, and are not in this file.
 - What is missing: nobody publishes the skills of each routine, so the counts of triples come from the news of each competition, and a
   routine that no news mentioned may be missing. The federation says "first ever" without looking at the years before 1999.
+
+`history_timeline.csv`: 131 changes of the sport between 1886 and 2026 (equipment, format, difficulty, execution, competitions,
+organisation), from the same research, each with its reason, its source and how sure we are (`confidence`). Read by `stats/apparatus.py`.
+Rules printed in a code or norm are `printed rule`, the rest is `reported` or `seen in the scores`. Years that the sources do not give are said so.
+
+`european_champions_without_book.csv`: the four European tumbling titles (1987 women and men, 1995 and 1997 men) that no result list in the
+database has, so that the count of titles is complete. One source each. Read by `stats/apparatus.py`.

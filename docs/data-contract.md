@@ -22,6 +22,7 @@ Changing a shape means changing this page, the writer, the reader and the test i
 | `site/data/country_medals.json` | `stats/country_medals.py` | `site/assets/js/country-medals.js` (`/countries`) |
 | `site/data/world/country_medals.json` | `stats/country_medals.py` | `site/assets/js/country-medals.js` (`/countries`, outside Europe) |
 | `site/data/legends.json` | `stats/legends.py` | `site/assets/js/legends.js` (`/legends`) |
+| `site/data/apparatus.json` | `stats/apparatus.py` | `generator/apparatus/sections.py`, when the site is built (`/tra`, `/dmt`, `/tum`) |
 | `site/data/record_book.json` | `stats/record_book.py` | `site/assets/js/record-book.js` (`/records`) |
 | `site/data/represented.json` | `stats/country_medals.py` | `site/assets/js/result-notes.js` (`/athlete`) |
 | `site/data/one_source.json` | `stats/one_source.py` | `site/assets/js/result-notes.js` (`/athlete`) |
@@ -190,6 +191,15 @@ The golden cards of `/legends`: retired athletes with a senior medal. Written by
 `europe` and `world` (Europe included) → discipline (`TRA`, `SYN`, `DMT`, `TUM`) → `Women`, `Men` or `Mixed` → cards, the first is the best.
 A card: `athletes` (`{"wg_id", "first", "last"}`, two for a pair), `country`, `from`, `to` (years with finals), `finals`, `gold`, `silver`,
 `bronze` and, in trampoline, `teams` (the medals of the team events, only when there are some). Trampoline counts the individual event only.
+
+### `site/data/apparatus.json`
+
+The history, records and reference athletes of `/tra`, `/dmt` and `/tum`. Written by `stats/apparatus.py`, read by the build, not by the browser.
+
+`lowest_difficulty`: discipline → difficulty below which a routine is not a record. `TRA`, `DMT`, `TUM` → `milestones` (`year`, `title`,
+`text`), `records` and `athletes` (`wg_id`, `name`, `country`, `from`, `to`). A record: `name`, `Women` and `Men` → `value`, `holders`
+(`wg_id` or null, `name`, `country`, the first to reach it comes first) and, for a mark, `rules` (in words) and in each holder `event` and `year`.
+The record of titles has `first`, the year of the first European Championships of the discipline.
 
 ### `site/data/record_book.json`
 
