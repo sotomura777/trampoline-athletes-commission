@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>2 + 3 · more blue</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800;1,900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#eef2fd}
+.c{font-family:'Barlow Condensed',sans-serif}
+.lab{font-family:'Barlow Condensed',sans-serif;font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+.gl{background:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.06));backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 20px 50px rgba(0,8,40,.35)}
+.glw{background:rgba(255,255,255,.94);backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);border:1px solid #fff;box-shadow:inset 0 1px 0 #fff,0 14px 34px rgba(0,15,60,.14)}
+.bed{background:repeating-linear-gradient(0deg,rgba(120,140,210,.22) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(120,140,210,.22) 0 1px,transparent 1px 4px),#121833;box-shadow:0 0 0 3px #1f3fd8,0 0 0 5px #c9ceda}
+</style>
+</helmet>
+<div style="position:relative;width:1440px;height:1020px;overflow:hidden;font-family:Barlow,sans-serif;color:#000f3c;background:#eef2fd">
+
+<svg aria-hidden="true" width="1440" height="640" viewBox="0 0 1440 640" style="position:absolute;left:0;top:0">
+<defs>
+<pattern id="mesh" width="14" height="14" patternUnits="userSpaceOnUse">
+<rect width="14" height="14" fill="#4a5a92"></rect>
+<rect x="0" y="0.6" width="7" height="5.8" fill="#0d1330"></rect><rect x="0.6" y="0" width="5.8" height="7" fill="#161e44"></rect><rect x="2" y="0.6" width="1.4" height="5.8" fill="#2a3566"></rect>
+<rect x="7.6" y="0" width="5.8" height="7" fill="#0d1330"></rect><rect x="7" y="0.6" width="7" height="5.8" fill="#161e44"></rect><rect x="7" y="2" width="7" height="1.4" fill="#2a3566"></rect>
+<rect x="0.6" y="7" width="5.8" height="7" fill="#0d1330"></rect><rect x="0" y="7.6" width="7" height="5.8" fill="#161e44"></rect><rect x="0" y="9" width="7" height="1.4" fill="#2a3566"></rect>
+<rect x="7" y="7.6" width="7" height="5.8" fill="#0d1330"></rect><rect x="7.6" y="7" width="5.8" height="7" fill="#161e44"></rect><rect x="9" y="7.6" width="1.4" height="5.8" fill="#2a3566"></rect>
+</pattern>
+<pattern id="meshM" href="#mesh" patternTransform="scale(1.1)"></pattern>
+<linearGradient id="steelX" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5b6170"></stop><stop offset=".3" stop-color="#e9edf5"></stop><stop offset=".5" stop-color="#ffffff"></stop><stop offset=".75" stop-color="#9aa1b2"></stop><stop offset="1" stop-color="#4a4f5c"></stop></linearGradient>
+<linearGradient id="steelY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6170"></stop><stop offset=".4" stop-color="#ffffff"></stop><stop offset="1" stop-color="#4a4f5c"></stop></linearGradient>
+<pattern id="coilV" width="18" height="4" patternUnits="userSpaceOnUse"><path d="M-1 .6 L19 3" stroke="#3a3f4b" stroke-width="1.3" stroke-opacity=".75"></path></pattern>
+<linearGradient id="blueL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f23a0"></stop><stop offset=".42" stop-color="#0f23a0" stop-opacity=".96"></stop><stop offset=".62" stop-color="#0f23a0" stop-opacity=".35"></stop><stop offset="1" stop-color="#1f3fd8" stop-opacity=".15"></stop></linearGradient>
+<linearGradient id="pad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a5cf0"></stop><stop offset=".2" stop-color="#1f3fd8"></stop><stop offset="1" stop-color="#1a36c4"></stop></linearGradient>
+<radialGradient id="glow" cx=".7" cy=".45" r=".5"><stop offset="0" stop-color="#3a5cf0" stop-opacity=".55"></stop><stop offset="1" stop-color="#3a5cf0" stop-opacity="0"></stop></radialGradient>
+</defs>
+<rect width="1440" height="540" fill="url(#meshM)"></rect>
+<rect width="1440" height="540" fill="url(#glow)"></rect>
+<rect width="1440" height="540" fill="url(#blueL)"></rect>
+<rect x="780" y="150" width="520" height="262" fill="none" stroke="#e60046" stroke-width="5" opacity=".95"></rect>
+<path d="M1040 0 V540 M600 281 H1440" stroke="#e60046" stroke-width="2" opacity=".55"></path>
+<path d="M1010 281 H1070 M1040 251 V311" stroke="#e60046" stroke-width="6"></path>
+<rect y="520" width="1440" height="26" fill="#070b1e"></rect>
+<path d="M0 526 H1440 M0 540 H1440" stroke="#3b4675" stroke-width="1.2" stroke-dasharray="5 4"></path>
+<rect y="546" width="1440" height="60" fill="#141a36"></rect>
+<sc-for list="{{springs}}" as="s" hint-placeholder-count="36">
+<ellipse cx="{{s.x}}" cy="551" rx="7" ry="5" fill="none" stroke="url(#steelX)" stroke-width="2.6"></ellipse>
+<rect x="{{s.x0}}" y="555" width="16" height="56" rx="6" fill="url(#steelX)"></rect>
+<rect x="{{s.x0}}" y="555" width="16" height="56" rx="6" fill="url(#coilV)"></rect>
+</sc-for>
+<rect y="596" width="1440" height="44" fill="url(#pad)"></rect>
+<path d="M0 596 H1440" stroke="#6f8bff" stroke-width="2.5"></path>
+</svg>
+
+<div style="position:absolute;left:64px;right:64px;top:34px;display:flex;align-items:center;justify-content:space-between;color:#fff">
+<div style="display:flex;align-items:center;gap:14px">
+<div style="width:46px;height:46px;background:#e60046;display:grid;place-items:center;transform:skewX(-10deg)">
+<svg role="img" aria-label="Athletes' Commission logo" width="32" height="32" viewBox="0 0 120 120" style="transform:skewX(10deg)"><path d="M27 90 A44 44 0 1 1 93 90" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"></path><circle cx="60" cy="40" r="11" fill="#fff"></circle><path d="M31 96 H89" stroke="#fff" stroke-width="11" stroke-linecap="round"></path></svg>
+</div>
+<div class="c" style="font-size:24px;font-weight:900;font-style:italic;letter-spacing:.02em;text-transform:uppercase">Athletes' Commission</div>
+</div>
+<div class="gl" style="display:flex;gap:2px;padding:6px;border-radius:14px">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="5"><span class="c" style="padding:8px 18px;border-radius:9px;font-size:18px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;background:{{n.bg}};color:{{n.fg}}">{{n.t}}</span></sc-for>
+</div>
+</div>
+
+<div style="position:absolute;left:64px;top:118px;width:640px;color:#fff">
+<div class="lab" style="color:#9fb2ff">Directions 2 + 3 · more blue</div>
+<h1 class="c" style="margin:12px 0 0;font-size:96px;line-height:.86;font-weight:900;font-style:italic;text-transform:uppercase">The athletes'<br>voice, <span style="color:#ff3d73">on the</span><br>bed.</h1>
+<p style="margin:22px 0 0;font-size:18px;line-height:1.55;color:#d7defc;max-width:520px">The hero is the real bed: black 4 mm strings and red markings, closed by the springs and the blue pad.</p>
+</div>
+
+<div class="gl" style="position:absolute;left:1088px;top:170px;width:288px;border-radius:20px;padding:20px 22px;color:#fff">
+<div class="lab" style="color:#c5d0ff;font-size:13px">Proposal 03 · with the TC</div>
+<div style="font-size:20px;font-weight:700;line-height:1.3;margin-top:8px">An athlete voice in every Trampoline Committee meeting</div>
+<div style="height:8px;border-radius:4px;background:rgba(255,255,255,.18);margin-top:16px;overflow:hidden"><div style="width:62%;height:100%;background:#ff3d73"></div></div>
+<div style="display:flex;justify-content:space-between;font-size:12px;color:#c5d0ff;margin-top:6px;font-weight:600"><span>Drafted</span><span>With TC</span><span>Executive</span></div>
+</div>
+
+<div style="position:absolute;left:64px;right:64px;top:676px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px">
+<div class="lab" style="color:#0f23a0">Search · the tumbling track</div>
+<div style="font-size:14px;color:#2c3766">Red track, white centre line, blue landing mat as the button.</div>
+</div>
+<div style="display:flex;height:96px">
+<div style="flex:1;position:relative;background:#d81e3a;box-shadow:inset 0 7px 0 #a8142c,inset 0 -7px 0 #a8142c;display:flex;align-items:center;padding:0 30px">
+<div style="position:absolute;left:0;right:0;top:calc(50% - 3px);height:6px;background:#fff"></div>
+<div style="position:absolute;left:0;right:0;top:20px;height:2px;background:rgba(255,255,255,.7)"></div>
+<div style="position:absolute;left:0;right:0;bottom:20px;height:2px;background:rgba(255,255,255,.7)"></div>
+<div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(0,0,0,.10) 118px 120px)"></div>
+<span class="glw" style="position:relative;display:flex;align-items:center;gap:12px;padding:14px 22px;border-radius:14px;width:440px">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="#0f23a0" fill-rule="evenodd" d="M10 1.5a8.5 8.5 0 0 1 6.8 13.6l5.2 5.2-2 2-5.2-5.2A8.5 8.5 0 1 1 10 1.5Zm0 3.5a5 5 0 1 0 0 10a5 5 0 1 0 0-10Z"></path></svg>
+<span style="font-size:17px;color:#5a6490">Search athletes, nations, proposals</span>
+</span>
+</div>
+<div style="width:230px;background:linear-gradient(180deg,#3a5cf0,#1a36c4);position:relative;display:flex;align-items:center;justify-content:center;color:#fff">
+<div style="position:absolute;inset:14px 20px;border:3px solid #fff"></div>
+<span class="c" style="position:relative;font-size:28px;font-weight:900;font-style:italic;text-transform:uppercase">Search</span>
+</div>
+</div>
+</div>
+
+<div style="position:absolute;left:64px;right:64px;top:850px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 1.25fr;gap:18px">
+<sc-for list="{{nums}}" as="k" hint-placeholder-count="3">
+<div style="background:#fff;border-radius:20px;padding:20px 22px;box-shadow:0 12px 30px rgba(0,15,60,.08);border-top:5px solid {{k.col}}">
+<div class="c" style="font-size:76px;line-height:.9;font-weight:900;font-style:italic">{{k.v}}</div>
+<div style="font-size:14px;line-height:1.4;color:#2c3766;margin-top:8px;font-weight:500">{{k.l}}</div>
+</div>
+</sc-for>
+<div style="background:linear-gradient(130deg,#0f23a0,#1f3fd8);border-radius:20px;padding:20px 22px;color:#fff">
+<div class="lab" style="color:#c5d0ff;font-size:13px">Icons · bed and pad</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px">
+<sc-for list="{{icons}}" as="i" hint-placeholder-count="4">
+<div style="height:72px;border-radius:14px;background:linear-gradient(160deg,#3a5cf0,#0f23a0);box-shadow:0 8px 18px rgba(0,8,40,.35),inset 0 1px 0 rgba(255,255,255,.3);position:relative;display:grid;place-items:center">
+<div class="bed" style="position:absolute;inset:11px;border-radius:5px"></div>
+<svg role="img" aria-label="{{i.n}}" width="30" height="30" viewBox="0 0 24 24" style="position:relative"><path d="{{i.d}}" fill="#fff" fill-rule="{{i.fr}}"></path><circle cx="{{i.cx}}" cy="{{i.cy}}" r="{{i.r}}" fill="#e60046"></circle></svg>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1020}}'>
+const ICONS = [
+  { n: 'Home', d: 'M12 2.5 21.5 10V21a1 1 0 0 1-1 1H15v-6.5H9V22H3.5a1 1 0 0 1-1-1V10Z', cx: 12, cy: 10.5, r: 1.8, fr: 'nonzero' },
+  { n: 'Statistics', d: 'M2.5 21v-6.5a1 1 0 0 1 1-1h3.5V22h-3.5a1 1 0 0 1-1-1Zm7.5 1V9a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v13Zm7 0V3.5a1 1 0 0 1 1-1h2.5a1 1 0 0 1 1 1V21a1 1 0 0 1-1 1Z', cx: 5, cy: 9.5, r: 2, fr: 'nonzero' },
+  { n: 'Proposals', d: 'M4.5 2h2.2v20H4.5Zm2.2 1H20l-3.4 5 3.4 5H6.7Z', cx: 12.5, cy: 8, r: 1.8, fr: 'nonzero' },
+  { n: 'Results', d: 'M6 1.5h4.2l2.6 6.5H8.6ZM18 1.5h-4.2L11.2 8h4.2ZM12 8.5a6.75 6.75 0 1 1 0 13.5a6.75 6.75 0 1 1 0-13.5Z', cx: 12, cy: 15.25, r: 2.6, fr: 'nonzero' }
+];
+class Component extends DCLogic {
+  renderVals() {
+    const springs = [];
+    for (let x = 14; x < 1440; x += 40) springs.push({ x, x0: x - 8 });
+    return {
+      springs,
+      nav: ['Home', 'Statistics', 'Proposals', 'Commission', 'Ideas'].map((t, i) => ({ t, bg: i === 0 ? '#fff' : 'transparent', fg: i === 0 ? '#0f23a0' : '#fff' })),
+      nums: [
+        { v: '211', l: 'senior athletes at the 2026 Europeans', col: '#e60046' },
+        { v: '25', l: 'of 50 member nations took part', col: '#0f23a0' },
+        { v: '7', l: 'nations won senior gold in 2024', col: '#1f3fd8' }
+      ],
+      icons: ICONS
+    };
+  }
+}
+</script>
+</body>
+</html>

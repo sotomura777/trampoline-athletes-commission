@@ -91,7 +91,7 @@ html = re.sub(r'<meta name="claude:search"[^>]*>', '', html)
 DESC = "The Trampoline Athletes' Commission: the voice of European trampoline, double mini-trampoline and tumbling athletes. Proposals, statistics, results and news."
 html = html.replace('</head>', f'<meta name="description" content="{DESC}"><meta property="og:title" content="Trampoline Athletes\' Commission"><meta property="og:description" content="{DESC}"><meta property="og:type" content="website"><meta name="theme-color" content="#0f23a0"><link rel="icon" type="image/svg+xml" href="assets/logo/symbol.svg"><link rel="apple-touch-icon" href="assets/logo/icon-180.png"></head>', 1)
 html = seo.rewrite_html(html).replace('</head>', seo.head_tags() + '</head>')
-write('index.html', html)
+write('index.html', html.strip() + '\n')
 write('sitemap.xml', seo.sitemap(data['A']))
 for f in ('share.png', 'icon-512.png'):
     shutil.copy(os.path.join(ROOT, 'assets/logo', f), os.path.join(SITE, 'assets/img' if f == 'share.png' else 'assets/logo', f))
@@ -110,7 +110,8 @@ FONTS = [('BarlowCondensed-SemiBold', 'Barlow Condensed', '600', 'normal'), ('Ba
 face = ''
 for f, fam, w, st in FONTS:
     out = os.path.join(SITE, 'assets/fonts', f + '.woff2')
-    subset.main([os.path.join(ROOT, 'tools/fonts-src', f + '.ttf'), '--unicodes=' + UNI, '--flavor=woff2', '--layout-features=*', '--output-file=' + out])
+    if not os.path.exists(out):   # delete a .woff2 to make it again: each version of fonttools writes different bytes
+        subset.main([os.path.join(ROOT, 'tools/fonts-src', f + '.ttf'), '--unicodes=' + UNI, '--flavor=woff2', '--layout-features=*', '--output-file=' + out])
     face += f"@font-face{{font-family:'{fam}';font-style:{st};font-weight:{w};font-display:swap;src:url(../fonts/{f}.woff2) format('woff2')}}\n"
 write('assets/css/fonts.css', face)
 for lic in ('OFL-BarlowCondensed.txt', 'OFL-InterTight.txt'):

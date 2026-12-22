@@ -17,11 +17,9 @@ Phone figures: Playwright, Pixel 7 profile, 1.6 Mbit/s, 150 ms latency, processo
 
 What holds growth back, most serious first:
 
-1. **The generator of the site is not in this repository.** It is 20 scripts in the project folder (`prototype/`), chained with
-   `exec` and joined by replacing text. It also read files from `/tmp`: `stats/rows.json` was already gone (rebuilt on 21/12 from the
-   Europeans CSV into `prototype/tmp-deps/stats/`) and the lighter photo of the member card existed only inside the published page
-   (saved as `prototype/tmp-deps/site/duo-light.webp`). With those two back, the full chain runs in 6 seconds and gives the published
-   page, except for the fixes of pull request 1, which were not published yet.
+1. **The generator is old code.** Since 21/12 it lives in `generator/prototype/` and one command, `python3 generator/build_site.py`,
+   makes the published site again, byte for byte, in about 13 seconds. It is still scripts chained with `exec` and joined by replacing
+   text, so it only shrinks: each statistic or page that moves to the new structure is deleted from it.
 2. **One page and one data file for everything.** The result books being collected have about 17 MB of exercises. Through
    `athletes.js` they would make every page unusable on a phone.
 3. **Rules written inside code, some twice.** Points and importance of competitions are in `site_home.py`, `site_race.py` and
@@ -33,10 +31,6 @@ What holds growth back, most serious first:
 5. **Styles and scripts keep the same name after a change** and browsers hold them for 10 minutes, so a visitor can get the new page
    with the old style. Images are held for a year: a changed image needs a new name.
 6. **An address that does not exist answers with the home page** and "200 ok", so search engines may index wrong addresses.
-7. **The generator reads its own copy of the database.** The medals of juniors at the Europeans of 2018 and 2021 and the African
-   Championships of 2018 were counted as senior. `database/build/junior_results.py` separates them, but the pages only change when
-   the site is generated again.
-
 ## How many visitors it takes
 
 Limits of the free plan of Cloudflare, read on 21/12/2026:
@@ -67,7 +61,7 @@ Each step leaves the site looking the same, compared by screenshots on a desktop
 
 | Step | What changes | Shared with other work |
 |---|---|---|
-| 1. Bring the generator here | `generator/` in the repository, no `/tmp`, one command, same page as today. The folder `prototype/` stops being edited | Everyone who edits the prototype: agree on the moment |
+| 1. Bring the generator here (done) | `generator/` in the repository, no `/tmp`, one command, same page as before. The shared folder `prototype/` is no longer edited | None |
 | 2. Rules into `database/rules/` | Points, importance, eras, European federations, completion thresholds. Same numbers before and after | Needs the owner's answer about the eras |
 | 3. Database in modules | `build/`, `event_id` everywhere, table of members of a pair or team, sources split by year | The research on history and marks, before its data comes in |
 | 4. Data by statistic and by athlete | `stats/` and small JSON files; the athlete page first | Athlete photos |
