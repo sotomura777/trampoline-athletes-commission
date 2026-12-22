@@ -66,6 +66,15 @@ test('a change without an official reason says so', () => {
   assert.match(pages.tumbling.changesHTML('tum-double'), /We found no official reason/);
 });
 
+test('the records of trampoline are the highest official marks of full routines', () => {
+  const { DATA, dataHTML, ERAS } = pages.trampoline;
+  const record = (era, measure) => DATA[era].records.find(([key]) => key === measure).slice(1);
+  assert.deepEqual([...record('allout', 'score')], ['57.21', 'Bryony Page, Birmingham 2023', '63.42', 'Ivan Litvinovich, Paris 2024']);
+  assert.equal(record('allout', 'D')[2], '18.5');
+  assert.equal(record('hangtime', 'T')[2], '18.405');
+  assert.match(dataHTML(ERAS.find((era) => era.id === 'hangtime'), 2), /Full routines only/);
+});
+
 test('time of flight is explained in one easy sentence and in detail', () => {
   const html = pages.trampoline.changesHTML('hangtime');
   assert.match(html, /Time of flight now counts/);
@@ -75,7 +84,7 @@ test('time of flight is explained in one easy sentence and in detail', () => {
 test('the athletes with most titles are the known ones', () => {
   const top = (page, era, side) => pages[page].tally(era, side).top.map((a) => `${a.name} ${a.sum}`);
   assert.deepEqual([...top('double mini', 'dmt-bigbang', 'men')], ['Mikhail Zalomin 8']);
-  assert.deepEqual([...top('tumbling', 'tum-thirty', 'women')], ['Anna Korobeynikova 8']);
+  assert.deepEqual([...top('tumbling', 'tum-thirty', 'women')], ['Anna Korobeinikova 8']);
 });
 
 test('the European champions of 2012 are the ones in the official result book, and none is missing', () => {
@@ -85,7 +94,7 @@ test('the European champions of 2012 are the ones in the official result book, a
   assert.deepEqual([...doubleMini.women, ...doubleMini.men], ['Svetlana Balandina, RUS', 'André Pocinho, POR']);
   const tumbling = europeans2012('tumbling');
   assert.deepEqual([...tumbling.women, ...tumbling.men],
-    ['Rachael Letsche, GBR', 'Anna Korobeynikova, RUS', 'Andrey Krylov, RUS']);
+    ['Rachael Letsche, GBR', 'Anna Korobeinikova, RUS', 'Andrey Krylov, RUS']);
   for (const page of ['double mini', 'tumbling']) {
     assert.ok(titles(page).every((title) => title.women && title.men), page);
   }

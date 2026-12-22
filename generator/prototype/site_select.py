@@ -64,7 +64,7 @@ const SXF=document.getElementById('sxfig').innerHTML,SXS={TRA:document.getElemen
 const SXORDER=__MEDAL_ORDER__;
 function SXCODE(competition,rank,olympic){const family=D.F[competition[1]];
 if(family==='Olympic Games')return 'OG';if(family==='The World Games')return 'WG';if(family==='World Championships')return 'W';
-if(family==='Multisport Events / Games')return 'G';
+if(family==='Multisport Events / Games'||family==='Continental Games')return 'G';
 if(family==='Continental Championships')return !/Europe/i.test(competition[2])?'C':olympic&&rank===1?'E1':'E';
 if(family==='World Cup qualifying for OG')return olympic?'OQ':'WC';
 return /World.*Cup/.test(family)?'WC':''}
@@ -72,7 +72,7 @@ function SXT(r,olympic){const order=olympic?SXORDER.olympic_event:SXORDER.other_
 return at<0?order.length:at}
 const SXN0=()=>new Array(3*(SXORDER.olympic_event.length+1)).fill(0),SXA=(v,r,ol)=>{if(r[2]&&r[2]<4)v[SXT(r,ol)*3+r[2]-1]++},SXK=(x,y)=>{for(let k=0;k<x.length;k++)if(x[k]!==y[k])return y[k]-x[k];return 0};
 function SXP(i){const n={TRA:0,DMT:0,TUM:0};D.R[i].forEach(r=>{let d=DISC(r[1]);if(d==='SYN')d='TRA';if(d)n[d]+=isSen(r)?3:1});return Object.keys(n).sort((x,y)=>n[y]-n[x])[0]}
-function SXR(p,g,ret){const k=p+g+ret;if(!SXC[k]){const o=[];for(let j=0;j<A.length;j++){if(A[j][3]!==g||(A[j][5]||0)!==ret)continue;const m=SXN0();let f=0;D.R[j].forEach(r=>{if(!isSen(r)||!r[2])return;const d=DISC(r[1]);if(d!==p||(p==='TRA'&&!isOly(r)))return;f++;SXA(m,r,p==='TRA')});if(f)o.push([j,m,f])}SXC[k]=o.sort((x,y)=>SXK(x[1],y[1])||y[2]-x[2]).slice(0,8).map(x=>x[0])}return SXC[k]}
+function SXR(p,g,ret){const k=p+g+ret;if(!SXC[k]){const o=[];for(let j=0;j<A.length;j++){if(isW(j)||A[j][3]!==g||(A[j][5]||0)!==ret)continue;const m=SXN0();let f=0;D.R[j].forEach(r=>{if(!isSen(r)||!r[2])return;const d=DISC(r[1]);if(d!==p||(p==='TRA'&&!isOly(r)))return;f++;SXA(m,r,p==='TRA')});if(f)o.push([j,m,f])}SXC[k]=o.sort((x,y)=>SXK(x[1],y[1])||y[2]-x[2]).slice(0,8).map(x=>x[0])}return SXC[k]}
 const SXO=n=>n+(['th','st','nd','rd'][(n%100>10&&n%100<14)?0:n%10]||'th');
 const SXH=t=>`<details class="sx-how"><summary>Learn more</summary><p>${t}</p></details>`;
 function SXE(a){const ef=(D.EF||{})[a[0]],ws=(D.WS||{})[a[0]],qt=(D.QT||{})[a[0]],rf=(D.RF||{})[a[0]];const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -87,7 +87,7 @@ function SXV(o){const a=o.a,i=o.i,p=SXP(i),lg=!!a[5],fn=a[1].slice(0,a[6]||0).tr
 /* best place at a competition = the INDIVIDUAL event of the athlete's own discipline only (Pedro, 20/12): never teams or synchronised.
    The place is the FINAL rank; an athlete who never reached that final gets the best qualification rank, labelled as such. */
 const IC={TRA:/^(Men|Women) Individual$/,DMT:/^(Men|Women) Double-Mini$/,TUM:/^(Men|Women) Tumbling$/}[p],ib=(f,eu)=>{const v=o.rs.filter(r=>D.F[D.C[r[0]][1]]===f&&IC.test(D.K[r[1]])&&(!eu||/Europe/i.test(D.C[r[0]][2])));const fi=v.map(r=>r[2]).filter(Boolean),q=v.map(r=>r[4]).filter(Boolean);return fi.length?o.ord(Math.min(...fi)):q.length?o.ord(Math.min(...q))+'<i>qualif.</i>':'—'};
-let ro=SXR(p,a[3],a[5]||0).slice();if(!ro.includes(i)){ro=[i].concat(ro).slice(0,8)}
+const wo=isW(i);let ro=(wo?WJS.leadersOf(D,p,a[3],a[5]):SXR(p,a[3],a[5]||0)).slice();if(!ro.includes(i)){ro=[i].concat(ro).slice(0,8)}
 const figst=SXF+SXS[p],ctr=lg?`<div class="sx-gc"><div class="t"><span>Legend</span><span>${era}</span></div><div class="in">${figst}</div><div class="n"><span>${esc(ln)}</span><small>${fl(a[2])}${cc}</small></div><div class="sh"></div></div>`:figst;
 const md=o.med.some(Boolean)?`<div class="sx-md"><span class="g">${o.med[0]}</span><span class="s">${o.med[1]}</span><span class="b">${o.med[2]}</span><em>Senior medals</em></div>`:'';
 return `<div class="sx sx-${p.toLowerCase()}${lg?' lgd':''}"><div class="sx-hd"><span>${lg?'Legends of the sport':'Choose your athlete'}</span><span>${SXN[p]} · ${a[3]==='W'?'Women':'Men'}</span></div>
@@ -96,9 +96,9 @@ return `<div class="sx sx-${p.toLowerCase()}${lg?' lgd':''}"><div class="sx-hd">
 ${o.oly.some(r=>r[2])?`<p class="sx-ln oly"><b>Individual trampoline · Olympic event</b>${o.omed[0]} gold · ${o.omed[1]} silver · ${o.omed[2]} bronze · ${o.oly.filter(r=>r[2]).length} finals</p>`:''}${o.ag.length?`<p class="sx-ln"><b>Juniors and age groups</b>${o.amed[0]} gold · ${o.amed[1]} silver · ${o.amed[2]} bronze · ${o.ag.filter(r=>r[2]).length} finals</p>`:''}
 <a class="axlink" href="https://www.gymnastics.sport/site/athletes/bio_detail.php?id=${a[0]}" target="_blank" rel="noopener">Official World Gymnastics profile →</a></div>
 <div class="sx-ctr">${ctr}</div>
-<div class="sx-side"><div class="a-mid poll voted lead"><div class="kick">European Championships · best scores</div>${o.e?`<div class="axy">${o.es.map((x,k)=>`<button type="button" data-e="${k}" class="${x===o.e?'on':''}">${x[0]} · ${x[1]}</button>`).join('')}</div><div class="opts">${o.euro(a,o.e)}</div>`:'<p class="axnone">No component scores for this athlete yet. Difficulty, execution, time of flight and horizontal displacement are only loaded for the senior European Championships 2016 to 2026.</p>'}</div></div></div>
-<div class="sx-car">${[['Senior seasons',era||'—'],['Competitions',new Set(o.rs.map(r=>r[0])).size],['Finals reached',o.rs.filter(r=>r[2]).length],p==='TRA'?['Olympic Games · individual',ib('Olympic Games')]:[SXN[p]+' · World Games',ib('The World Games')],['World Championships · individual',ib('World Championships')],['European Championships · individual',ib('Continental Championships',1)]].map(x=>`<div><b>${x[1]}</b><small>${x[0]}</small></div>`).join('')}</div>
-${SXE(a)}<div class="sx-rl">${lg?'Legends':'Top active athletes'} · ${SXN[p]} · ${a[3]==='W'?'Women':'Men'}</div><div class="sx-ros">${ro.map(j=>`<button type="button" class="sx-rt${j===i?' on':''}" data-sx="${j}">${SXF}<b>${esc(A[j][1].slice(A[j][6]||0).trim()||A[j][1])}</b><small>${fl(A[j][2])}${esc(A[j][2])}</small></button>`).join('')}</div></div>`}
+<div class="sx-side"><div class="a-mid poll voted lead">${wo?`<div class="kick">Best results</div>${D.best[a[0]].length?`<ol class="sx-br">${D.best[a[0]].map(x=>`<li><b>${SXO(x.place)}</b><span>${esc(x.competition)}<small>${esc(x.event)} · ${x.year}</small></span></li>`).join('')}</ol>`:'<p class="axnone">No senior final yet.</p>'}`:`<div class="kick">European Championships · best scores</div>`}${wo?'':o.e?`<div class="axy">${o.es.map((x,k)=>`<button type="button" data-e="${k}" class="${x===o.e?'on':''}">${x[0]} · ${x[1]}</button>`).join('')}</div><div class="opts">${o.euro(a,o.e)}</div>`:'<p class="axnone">No component scores for this athlete yet. Difficulty, execution, time of flight and horizontal displacement are only loaded for the senior European Championships 2016 to 2026.</p>'}</div></div></div>
+<div class="sx-car">${[['Senior seasons',era||'—'],['Competitions',new Set(o.rs.map(r=>r[0])).size],['Finals reached',o.rs.filter(r=>r[2]).length],p==='TRA'?['Olympic Games · individual',ib('Olympic Games')]:[SXN[p]+' · World Games',ib('The World Games')],['World Championships · individual',ib('World Championships')],wo?['Continental championships · individual',ib('Continental Championships')]:['European Championships · individual',ib('Continental Championships',1)]].map(x=>`<div><b>${x[1]}</b><small>${x[0]}</small></div>`).join('')}</div>
+${SXE(a)}<div class="sx-rl">${lg?'Legends':'Top active athletes'}${wo?' of the world':''} · ${SXN[p]} · ${a[3]==='W'?'Women':'Men'}</div><div class="sx-ros">${ro.map(j=>`<button type="button" class="sx-rt${j===i?' on':''}" data-sx="${j}">${SXF}<b>${esc(A[j][1].slice(A[j][6]||0).trim()||A[j][1])}</b><small>${fl(A[j][2])}${esc(A[j][2])}</small></button>`).join('')}</div></div>`}
 card.addEventListener('click',e=>{const t=e.target.closest('[data-sx]');if(t&&!t.classList.contains('on')){show(+t.dataset.sx)}});
 card.addEventListener('mousemove',e=>{const c=card.querySelector('.sx-gc');if(!c||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/r.width,y=(e.clientY-r.top-r.height/2)/r.height;if(Math.abs(x)>1.2||Math.abs(y)>1.2)return;c.style.setProperty('--ry',(x*16)+'deg');c.style.setProperty('--rx',(-y*10)+'deg');c.style.setProperty('--sx',(x*60)+'%')});
 '''
@@ -116,78 +116,20 @@ LCSS="""
 .sx-lc .m{display:flex;gap:5px;margin-top:7px;font:italic 900 15px 'Barlow Condensed'}.sx-lc .m i{font-style:inherit;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;color:#000f3c;box-shadow:0 0 0 1px rgba(58,39,3,.35)}.sx-lc .m .g{background:#ffe08a}.sx-lc .m .s{background:#eef0f6}.sx-lc .m .b{background:#f0bf94}.sx-lc .m em{margin-left:auto;align-self:center;font:800 11px 'Inter Tight';font-style:normal}
 .sx-le{font:500 14px 'Inter Tight';color:#5a6490}
 .sx-lc.pr{cursor:default}.sx-lc.pr .in{display:flex;padding:12px 2px 0}.sx-lc.pr .in>span{flex:1;min-width:0}.sx-lc.pr .sx-fig{height:128px}.sx-lc.pr .sx-stage{margin-top:22px}
-.sx-lc.pr b{white-space:normal;font-size:19px}.sx-lc.pr b button{border:0;background:none;padding:0;font:inherit;color:inherit;text-transform:inherit;cursor:pointer;display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:underline;text-decoration-color:rgba(58,39,3,.35);text-underline-offset:3px}.sx-lc.pr b button:hover{text-decoration-color:#3a2703}
+.sx-lc.pr b{white-space:normal;font-size:19px}.sx-lc.pr b a{border:0;background:none;padding:0;font:inherit;color:inherit;text-transform:inherit;cursor:pointer;display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:underline;text-decoration-color:rgba(58,39,3,.35);text-underline-offset:3px}.sx-lc.pr b a:hover{text-decoration-color:#3a2703}
 @media(max-width:1100px){.sx-lw{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.sx-lw{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
-"""
-LJS=r"""
-/* legends page: retired athletes with senior medals, by discipline and then women / men */
-{const LN={TRA:'Trampoline',SYN:'Synchronised',DMT:'Double mini',TUM:'Tumbling'},LB={},lb=document.getElementById('sxlbody');
-for(let j=0;j<A.length;j++){if(!A[j][5])continue;const t={};D.R[j].forEach(r=>{if(!isSen(r)||!r[2])return;const d=DISC(r[1]);if(!d)return;const x=t[d]||(t[d]={m:[0,0,0],f:0,y:[],v:SXN0(),tm:[0,0,0]});if(d==='TRA'&&!isOly(r)){if(r[2]<4)x.tm[r[2]-1]++;return}x.f++;x.y.push(D.C[r[0]][0]);if(r[2]<4)x.m[r[2]-1]++;SXA(x.v,r,d==='TRA')});
-for(const d in t){if(t[d].m.some(Boolean))(LB[d+A[j][3]]||(LB[d+A[j][3]]=[])).push([j,t[d]])}}
-for(const k in LB)LB[k].sort((x,y)=>SXK(x[1].v,y[1].v)||y[1].f-x[1].f);
-function lrow(d,g){const L=(LB[d+g]||[]).slice(0,6);return `<div class="sx-lh">${d==='TRA'?'Individual trampoline · Olympic event':LN[d]} · ${g==='W'?'Women':'Men'}</div>`+(L.length?`<div class="sx-lw">${L.map((x,n)=>{const a=A[x[0]],t=x[1];return `<button type="button" class="sx-lc" data-lg="${x[0]}"><span class="rk">${n+1}</span><span class="in">${SXF}${SXS[d==='SYN'?'TRA':d]}</span><b>${esc(a[1].slice(a[6]||0).trim()||a[1])}</b><small>${fl(a[2])}${esc(a[1].slice(0,a[6]||0).trim())} · ${Math.min(...t.y)}–${Math.max(...t.y)}</small><span class="m"><i class="g">${t.m[0]}</i><i class="s">${t.m[1]}</i><i class="b">${t.m[2]}</i><em>${t.f} final${t.f===1?"":"s"}</em></span>${t.tm.some(Boolean)?`<small>Trampoline teams ${t.tm.join(' · ')}</small>`:''}</button>`}).join('')}</div>`:'<p class="sx-le">No retired medallist in our records yet.</p>')}
-/* synchronised: a legend is the PAIR (Pedro, 20/12). Partners are matched by competition, event, country, final rank and score; both retired. */
-const PK={},LP={W:[],M:[],X:[]};for(let j=0;j<A.length;j++)D.R[j].forEach(r=>{if(!isSen(r)||!r[2]||DISC(r[1])!=='SYN')return;const k=r[0]+'|'+r[1]+'|'+A[j][2]+'|'+r[2]+'|'+r[3];(PK[k]||(PK[k]=[])).push(j)});
-{const P={};for(const k in PK){const v=PK[k];if(v.length!==2||!A[v[0]][5]||!A[v[1]][5])continue;const q=k.split('|'),id=Math.min(...v)+'-'+Math.max(...v),c=D.K[+q[1]],x=P[id]||(P[id]={a:Math.min(...v),b:Math.max(...v),g:/Mixed/.test(c)?'X':/Women/.test(c)?'W':'M',m:[0,0,0],f:0,y:[],v:SXN0()});x.f++;x.y.push(D.C[+q[0]][0]);if(+q[3]<4)x.m[+q[3]-1]++;SXA(x.v,[+q[0],+q[1],+q[3]],false)}
-for(const id in P){const x=P[id];if(x.m.some(Boolean))LP[x.g].push(x)}for(const g in LP)LP[g].sort((x,y)=>SXK(x.v,y.v)||y.f-x.f)}
-const sn=j=>esc(A[j][1].slice(A[j][6]||0).trim()||A[j][1]);
-function prow(g){const L=LP[g].slice(0,6),gn={W:'Women',M:'Men',X:'Mixed'}[g];if(g==='X'&&!L.length)return '';return `<div class="sx-lh">Synchronised pairs · ${gn}</div>`+(L.length?`<div class="sx-lw">${L.map((x,n)=>`<div class="sx-lc pr"><span class="rk">${n+1}</span><span class="in"><span>${SXF}${SXS.TRA}</span><span>${SXF}${SXS.TRA}</span></span><b><button type="button" data-lg="${x.a}">${sn(x.a)}</button><button type="button" data-lg="${x.b}">${sn(x.b)}</button></b><small>${fl(A[x.a][2])}${esc(A[x.a][2])} · ${Math.min(...x.y)}–${Math.max(...x.y)}</small><span class="m"><i class="g">${x.m[0]}</i><i class="s">${x.m[1]}</i><i class="b">${x.m[2]}</i><em>${x.f} final${x.f===1?'':'s'}</em></span></div>`).join('')}</div>`:'<p class="sx-le">No retired pair with a medal in our records yet.</p>')}
-function ldraw(d){if(d==='SYN'){document.querySelectorAll('#sxlch button').forEach(b=>b.classList.toggle('on',b.dataset.d===d));lb.innerHTML=prow('W')+prow('M')+prow('X');return}document.querySelectorAll('#sxlch button').forEach(b=>b.classList.toggle('on',b.dataset.d===d));lb.innerHTML=lrow(d,'W')+lrow(d,'M')}
-document.querySelectorAll('#sxlch button').forEach(b=>b.onclick=()=>ldraw(b.dataset.d));lb.addEventListener('click',e=>{const t=e.target.closest('[data-lg]');if(t){show(+t.dataset.lg);location.hash='#athlete';scrollTo(0,0)}});
-ldraw(/[?&]ld=(\w+)/.exec(location.search)?.[1]||'TRA')}
 """
 def page(wrap,phero,NOTE):
     return wrap('lg',False,phero('hlg','Legends','The legends<br>of the sport','Retired athletes who left their mark, on golden cards. Pick a discipline and open a card.'),'Legends','The golden cards','',
      '<div class="sx-lch" id="sxlch">'+''.join(f'<button type="button" data-d="{k}">{n}</button>' for k,n in (('TRA','Trampoline'),('SYN','Synchronised pairs'),('DMT','Double mini'),('TUM','Tumbling')))+'</div><div id="sxlbody"></div>'
-     +NOTE('a legend here is an athlete marked as retired in the official World Gymnastics profiles, or with no senior competition in the last 8 years, and with at least one senior medal in that discipline (individual and team events) in the results we hold: Olympic Games since 2000, World Championships since 1988 and World Games since 1989 (up to the first eight places until 2007), European Championships since 1987, World Cups since 2014 and World Cup Finals from 1993 to 2008 (second and third places). In synchronised, the legend is the pair: two retired athletes matched in the same final. The six highest are shown, ordered by the importance of the competition first (Olympic Games, World Championships, European title, and so on) and only then by the number of medals. The trampoline tab counts the individual event, which is Olympic; trampoline team medals are shown on the card. Other World Cups before 2014 are still missing, so some careers are incomplete, and the commission still has to decide its own criteria.'))
+     +NOTE('a legend here is an athlete marked as retired in the official World Gymnastics profiles, or with no senior competition in the last 4 years, and with at least one senior medal in that discipline (individual and team events) in the results we hold: Olympic Games since 2000, World Championships since 1964 and World Games since 1981 (up to the first eight places until 2007), European Championships since 1969, World Cups since 2014 and World Cup Finals from 1993 to 2008 (second and third places). In synchronised, the legend is the pair: two retired athletes matched in the same final. Athletes from before the official profiles have a card but no page of their own. Athletes of the whole world, up to 48 in each list, ordered by the importance of the competition first (Olympic Games, World Championships, European title, and so on) and only then by the number of medals. The trampoline tab counts the individual event, which is Olympic; trampoline team medals are shown on the card. Other World Cups before 2014 are still missing, so some careers are incomplete, and the commission still has to decide its own criteria.'))
 def extra():
-    # efficiency (trampoline, estimated) and World Cup series champions, keyed by wg_id
-    import sqlite3,unicodedata,re
-    db=sqlite3.connect(paths.DATABASE+'trampoline.sqlite')
-    EF={}
-    for w,pt,pv,n,c,h,av in db.execute("select wg_id,period_type,period,routines,completed_routines,hit_rate_pct,avg_total_completed from v_efficiency_major where wg_id is not null and discipline='TRA' order by period"):
-        EF.setdefault(int(w),[]).append([{'year':'y','cycle':'c','all time':'a'}[pt],pv,n,c,h,av])
-    for w,period,n,average in db.execute("select wg_id,period,completed_routines,average from average_by_period where discipline='TRA' order by period"):
-        EF[w].append(['p',in_words(period),n,average])
-    key=lambda t:re.sub(r'[^a-z]','',unicodedata.normalize('NFD',t).encode('ascii','ignore').decode().lower())
-    look={}
-    for w,f,l in db.execute("select wg_id,firstname,lastname from athletes"):
-        look.setdefault(key(l)+'|'+key(f),[]).append(w)
-    # names the automatic match cannot resolve: Pedro Ferreira (born 1997, the synchro partner of Diogo Abreu in 2022; another Pedro Ferreira born 2004 exists) and a spelling variant
-    ALIAS={'FERREIRA Pedro':[30376],'BLADTCEVA Anzhela':[60210]}
-    WS={}; miss=[]
-    for season,cat,name in db.execute("select season,category,gymnast from world_cup_series_top3 where rank=1 and season not like '%as of%'"):
-        for nm in name.split(' / '):
-            p=nm.split(' '); k=key(''.join(x for x in p if x.isupper()))+'|'+key(''.join(x for x in p if not x.isupper()))
-            ws=look.get(k,[])
-            ws=ALIAS.get(nm,ws)
-            if len(ws)==1: WS.setdefault(int(ws[0]),[]).append([season,cat])
-            else: miss.append(nm)
-    for w,year,cat,status in db.execute('select wg_id,year,category,status from world_cup_titles order by year desc'):
-        WS.setdefault(w,[]).append([f'{year} Final',cat]+([1] if status=='one_source' else []))   # until 2008 the final gave the title
-    print('series champions linked:',sum(len(v) for v in WS.values()),'not linked:',sorted(set(miss)))
-    import pandas as pd
-    short=lambda e:re.sub(r'^\d+(st|nd|rd|th) |FIG |Trampoline Gymnastics |Trampoline & Tumbling |Senior ','',e).strip()
-    QT={}
-    for y,ev,cat,ph,ids,rk in db.execute("select year,event,category,phase_missed,wg_ids,rank_before from left_out_by_country_limit order by date"):
-        for w in str(ids).split('|'): QT.setdefault(int(w),[]).append([y,short(ev),cat,ph,rk])
-    # recent form: last 5 senior individual competitions of each athlete (pairs for synchro are left out), newest first
-    er=pd.read_sql("select wg_ids,start,event,city,category,rank_qualif,rank_semifinal,rank_final,score_qualif,score_semifinal,score_final from event_results where level='senior' and category not like '%Team%' and category not like '%Synchro%' and wg_ids not like '%|%' order by start desc",db)
-    RF={}
-    for r in er.itertuples():
-        L=RF.setdefault(int(r.wg_ids),[])
-        if len(L)>=5: continue
-        if r.rank_final==r.rank_final: pl,ph,sc=int(r.rank_final),'final',r.score_final
-        elif r.rank_semifinal==r.rank_semifinal: pl,ph,sc=int(r.rank_semifinal),'semifinal',r.score_semifinal
-        elif r.rank_qualif==r.rank_qualif: pl,ph,sc=int(r.rank_qualif),'qualification',r.score_qualif
-        else: continue
-        L.append([r.start,short(r.event),r.city.title(),pl,ph,None if sc!=sc else round(float(sc),2)])
-    # keep only the athletes the site shows (European federations for now)
-    import json as _j
-    _eu=sorted(read_rules.european_federations())
-    keep={w for (w,) in db.execute('select wg_id from athletes where country_code in (%s)'%','.join('?'*len(_eu)),_eu)}
-    EF,QT,RF=[{k:v for k,v in d.items() if k in keep} for d in (EF,QT,RF)]
-    return EF,WS,QT,RF
+    """Only the athletes of European federations: the others have a file of their own (stats/world_athletes.py)."""
+    import sqlite3
+    from stats import athlete_extras
+    db=sqlite3.connect(paths.DATABASE+'trampoline.sqlite'); europe=read_rules.european_federations()
+    keep={w for w,country in db.execute('select wg_id,country_code from athletes') if country in europe}
+    return [{w:rows for w,rows in found.items() if w in keep} for found in athlete_extras.collect(db).values()]
 def apply(SD):
     import json
     EF,WS,QT,RF=extra(); parts=''.join(',"%s":%s'%(k,json.dumps(v,separators=(',',':'))) for k,v in (('EF',EF),('WS',WS),('QT',QT),('RF',RF)))
@@ -196,5 +138,5 @@ def apply(SD):
     js=js[:a]+'card.innerHTML=`${SXV({a,i,ds,med,omed,oly,rs,ag,amed,es,e,yrs,best,ord,euro,DN})}\n'+js[b:]
     k='function find(q){'; assert js.count(k)==1
     medal_order=json.dumps(read_rules.rule_json('medal_order.json'))
-    SD['JS']=js.replace(k,JS.replace('__MEDAL_ORDER__',medal_order)+LJS+k); SD['CSS']+=CSS+LCSS
+    SD['JS']=js.replace(k,JS.replace('__MEDAL_ORDER__',medal_order)+k); SD['CSS']+=CSS+LCSS
     SD['DATA']+='</script>'+COIL_SYMBOL+f'<template id="sxfig">{FIG}</template><template id="sxtra">{TRA}</template><template id="sxdmt">{DMT}</template><template id="sxtum">{TUM}</template><script type="application/json" id="sxnone">{{}}'

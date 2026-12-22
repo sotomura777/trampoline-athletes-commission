@@ -1,0 +1,30 @@
+name: calendar
+
+# Once a day: the official calendar of the coming competitions. Asked for by the owner (22 December 2026) to go straight to the site.
+# It is the only robot that writes to main, and only the calendar and the files built from it, after every check has passed.
+on:
+  schedule:
+    - cron: '41 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: calendar
+
+jobs:
+  calendar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Update the calendar
+        run: tools/update_calendar.sh

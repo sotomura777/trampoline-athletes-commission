@@ -170,6 +170,9 @@
   .row {
     grid-template-columns: minmax(0, 1fr) 70px minmax(0, 1fr);
   }
+  .row > p > b {
+    font-size: 12vw;
+  }
   .most h4 {
     font-size: 5.6vw;
   }

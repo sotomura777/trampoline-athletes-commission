@@ -12,15 +12,18 @@ export const keyOf = (wgIds) => [...wgIds].sort((a, b) => a - b).join('-');
 const WITHOUT_FLAG = ['URS'];
 export const hasFlag = (country) => !WITHOUT_FLAG.includes(country);
 
-export function flag(country) {
-  const holder = make('span', 'cp-flag');
-  if (!hasFlag(country)) {
-    holder.append(country);
-    return holder;
-  }
+// the drawing alone, or nothing for a country without one
+export function flagIcon(country) {
+  if (!hasFlag(country)) return null;
+  const holder = make('span');
   holder.innerHTML = '<svg class="flg" aria-hidden="true"><use></use></svg>';
   holder.querySelector('use').setAttribute('href', `/assets/img/flags.svg#fl-${country}`);
-  holder.append(country);
+  return holder.firstChild;
+}
+
+export function flag(country) {
+  const holder = make('span', 'cp-flag');
+  holder.append(...[flagIcon(country), country].filter(Boolean));
   return holder;
 }
 

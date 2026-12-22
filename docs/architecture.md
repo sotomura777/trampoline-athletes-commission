@@ -26,8 +26,9 @@ What holds growth back, most serious first:
    of the athlete page is still worked out in the browser (`SXT` in `site_select.py`).
 4. **Two lists of competitions.** `competitions` has no `event_id` and `event_results` has one, so they are joined by name.
    A pair is stored as `"123|456"` in one cell, which cannot be joined or indexed.
-5. **Styles and scripts keep the same name after a change** and browsers hold them for 10 minutes, so a visitor can get the new page
-   with the old style. Images are held for a year: a changed image needs a new name.
+5. **Styles, scripts and data keep the same name after a change**, so the browser asks the server each time whether its copy is still
+   good (`_headers`, written by `tools/split_site.py`). Never let it hold them, even for minutes: a new script joined to an old one
+   leaves a page empty. Images are held for a year: a changed image needs a new name.
 6. **An address that does not exist answers with the home page** and "200 ok", so search engines may index wrong addresses.
 ## How many visitors it takes
 

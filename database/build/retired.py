@@ -12,11 +12,15 @@ def mark_retired(db):
                    [(wg_id,) for wg_id in stopped])
 
 
+SENIOR_YEARS = """SELECT wg_ids, year FROM event_results WHERE level = 'senior' AND wg_ids IS NOT NULL
+    UNION SELECT wg_id, year FROM exercises WHERE level = 'senior' AND wg_id IS NOT NULL"""
+
+
 def last_senior_year(db):
-    """{wg_id: year}, from the athlete profiles and from the results of each competition."""
+    """{wg_id: year}, from the athlete profiles, the results of each competition and the result books, small competitions included."""
     last = dict(db.execute('''SELECT wg_id, MAX(year) FROM results JOIN competitions USING (competition_id)
         WHERE level = 'senior' GROUP BY wg_id'''))
-    for members, year in db.execute("SELECT wg_ids, year FROM event_results WHERE level = 'senior' AND wg_ids IS NOT NULL"):
+    for members, year in db.execute(SENIOR_YEARS):
         for member in str(members).split('|'):
             if member.isdigit() and year > last.get(int(member), 0):
                 last[int(member)] = year

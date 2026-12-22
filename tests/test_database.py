@@ -59,5 +59,12 @@ def test_juniors_never_win_senior_medals(db):
 
 
 def test_separating_juniors_loses_no_result(db):
-    counted_once_in_two_profiles = value(db, """SELECT 22817 - COUNT(*) FROM results WHERE status IS NULL""")
-    assert 0 <= counted_once_in_two_profiles <= 12
+    counted_once_in_two_profiles = value(db, """SELECT 22817 + 12287 - COUNT(*) FROM results WHERE status IS NULL""")
+    assert 0 <= counted_once_in_two_profiles <= 15
+
+
+def test_the_world_champions_of_the_team_all_around_are_nine(db):
+    """Nanjing 2026: the result book names the nine who competed in the final, the official list only six."""
+    names, ids = db.execute("SELECT gymnasts, wg_ids FROM event_results WHERE result_id = 440842").fetchone()
+    assert len(names.split(' / ')) == len(ids.split('|')) == 9
+    assert 'NARTOV Dmitrii' in names

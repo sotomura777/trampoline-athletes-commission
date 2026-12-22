@@ -56,14 +56,14 @@ const DATA = {
     records: [
       ['score', '31.6', 'Ilse Despriet, 2002', '32.4', 'Nico Gartner, 2003'],
       ['D', '2.9', 'Ilse Despriet, 2004', '3.5', 'Bruno Nobre, 2004'],
-      ['E', '29.1', 'Ilse Despriet, 2002, and Galina Gontcharenko, 2004', '29.5', 'Nico Gartner, 2003'],
+      ['E', '29.1', 'Ilse Despriet, 2002, and Galina Goncharenko, 2004', '29.5', 'Nico Gartner, 2003'],
     ],
     titles: [
       T(2001, 'W', 'Marina Mourinova, RUS', 'Nuno Lico, POR'),
       T(2001, 'G', 'Teodora Sinilkova, BUL', 'Radostin Rachev, BUL'),
       T(2002, 'E', 'Ilse Despriet, BEL', 'Alex Cuenca, ESP'),
       T(2003, 'W', '', 'Alexei Ilichev, RUS'),
-      T(2004, 'E', 'Galina Gontcharenko, RUS', 'Radostin Rachev, BUL'),
+      T(2004, 'E', 'Galina Goncharenko, RUS', 'Radostin Rachev, BUL'),
     ],
   },
   'dmt-bigbang': {
@@ -121,7 +121,7 @@ const DATA = {
       T(2024, 'E', 'Melania Rodriguez, ESP', 'Tiago Sampaio Romão, POR'),
       T(2025, 'G', 'Diana Gago, POR', 'Brent Deklerck, BEL'),
       T(2025, 'W', 'Melania Rodriguez, ESP', ''),
-      T(2026, 'E', 'Alena Kalashnikova, AIN', 'Omo Aikeremiokha, GBR'),
+      T(2026, 'E', 'Alena Kalashnikova, RUS', 'Omo Aikeremiokha, GBR'),
       T(2026, 'W', 'Galina Begim, RUS', ''),
     ],
     note: 'Nobody from Europe won the World Championships of 2022.',

@@ -48,7 +48,7 @@ css = m.group(1).replace('@@IMG@@', '../img/')
 # the two fonts of the first screen are asked for at once, so the text does not jump when they arrive
 PRELOAD = ''.join(f'<link rel="preload" href="/assets/fonts/{name}.woff2" as="font" type="font/woff2" crossorigin>'
                   for name in ('BarlowCondensed-BlackItalic', 'InterTight'))
-html = html[:m.start()] + PRELOAD + '<link rel="stylesheet" href="assets/css/fonts.css"><link rel="stylesheet" href="assets/css/site.css"><link rel="stylesheet" href="assets/css/contribute.css"><link rel="stylesheet" href="assets/css/photos.css"><link rel="stylesheet" href="assets/css/polish.css"><link rel="stylesheet" href="assets/css/anim.css"><link rel="stylesheet" href="assets/css/icons.css"><link rel="stylesheet" href="assets/css/springs.css"><link rel="stylesheet" href="assets/css/mobile.css"><link rel="stylesheet" href="assets/css/mobile-tables.css">' + html[m.end():]
+html = html[:m.start()] + PRELOAD + '<link rel="stylesheet" href="assets/css/fonts.css"><link rel="stylesheet" href="assets/css/site.css"><link rel="stylesheet" href="assets/css/contribute.css"><link rel="stylesheet" href="assets/css/photos.css"><link rel="stylesheet" href="assets/css/polish.css"><link rel="stylesheet" href="assets/css/world.css"><link rel="stylesheet" href="assets/css/anim.css"><link rel="stylesheet" href="assets/css/icons.css"><link rel="stylesheet" href="assets/css/springs.css"><link rel="stylesheet" href="assets/css/apparatus.css"><link rel="stylesheet" href="assets/css/leaders.css"><link rel="stylesheet" href="assets/css/rule-changes.css"><link rel="stylesheet" href="assets/css/sport-numbers.css"><link rel="stylesheet" href="assets/css/calendar.css"><link rel="stylesheet" href="assets/css/bests.css"><link rel="stylesheet" href="assets/css/mobile.css"><link rel="stylesheet" href="assets/css/mobile-tables.css">' + html[m.end():]
 html = html.replace('@@IMG@@', 'assets/img/')
 write('assets/css/site.css', css.strip() + '\n')
 
@@ -76,7 +76,7 @@ assert 'Not sent yet' in html
 js = seo.rewrite_js(js)
 write('assets/js/site.js', js.strip() + '\n')
 m = re.search(r'<script>(.*?)</script>\s*</body>', html, flags=re.S)
-html = html[:m.start()] + '<script src="data/athletes.js"></script><script src="assets/js/site.js"></script><script src="assets/js/photos.js"></script><script type="module" src="assets/js/country-medals.js"></script><script type="module" src="assets/js/result-notes.js"></script><script type="module" src="assets/js/bests/athlete.js"></script><script type="module" src="assets/js/bests/country.js"></script><script type="module" src="assets/js/bests/compare.js"></script><script src="assets/js/contribute.js"></script><script src="assets/js/motion.js"></script><script src="assets/js/eras/draw.js"></script><script src="assets/js/eras/bed.js"></script><script src="assets/js/mobile.js"></script><script type="module" src="assets/js/anim/floor-line.js"></script><script type="module" src="assets/js/anim/page-end.js"></script><script type="module" src="assets/js/anim/athlete-page.js"></script><script type="module" src="assets/js/anim/page-change.js"></script><script type="module" src="assets/js/anim/icons.js"></script>' + seo.body_tags() + '</body>' + html[m.end():]
+html = html[:m.start()] + '<script src="data/athletes.js"></script><script src="assets/js/site.js"></script><script src="assets/js/photos.js"></script><script type="module" src="assets/js/country-medals.js"></script><script type="module" src="assets/js/legends.js"></script><script type="module" src="assets/js/record-book.js"></script><script type="module" src="assets/js/leaders.js"></script><script type="module" src="assets/js/rule-changes.js"></script><script type="module" src="assets/js/numbers/page.js"></script><script type="module" src="assets/js/calendar.js"></script><script type="module" src="assets/js/result-notes.js"></script><script type="module" src="assets/js/bests/athlete.js"></script><script type="module" src="assets/js/bests/country.js"></script><script type="module" src="assets/js/bests/compare.js"></script><script src="assets/js/contribute.js"></script><script src="assets/js/motion.js"></script><script src="assets/js/eras/draw.js"></script><script src="assets/js/eras/bed.js"></script><script src="assets/js/mobile.js"></script><script type="module" src="assets/js/anim/floor-line.js"></script><script type="module" src="assets/js/anim/page-end.js"></script><script type="module" src="assets/js/anim/athlete-page.js"></script><script type="module" src="assets/js/anim/page-change.js"></script><script type="module" src="assets/js/anim/icons.js"></script>' + seo.body_tags() + '</body>' + html[m.end():]
 assert '<script>' not in html
 
 # ---- share cards: a module, so its place in the page does not matter
@@ -123,6 +123,8 @@ for lic in ('OFL-BarlowCondensed.txt', 'OFL-InterTight.txt'):
     shutil.copy(os.path.join(ROOT, 'tools/fonts-src', lic), os.path.join(SITE, 'assets/fonts', lic))
 
 # ---- hosting rules (Cloudflare Pages)
+# Styles, scripts and data keep their names after a change, so the browser asks each time whether its copy is still good.
+# Holding them, even for minutes, mixes old and new scripts after a publication and whole parts of a page stay empty.
 SCRIPT_SRC, CONNECT_SRC = seo.csp_extra()
 write('_headers', """/*
   Content-Security-Policy: default-src 'self'; script-src 'self'""" + SCRIPT_SRC + """; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'""" + CONNECT_SRC + """; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
@@ -139,13 +141,13 @@ write('_headers', """/*
   Cache-Control: public, max-age=31536000, immutable
 
 /assets/css/*
-  Cache-Control: public, max-age=600
+  Cache-Control: public, max-age=0, must-revalidate
 
 /assets/js/*
-  Cache-Control: public, max-age=600
+  Cache-Control: public, max-age=0, must-revalidate
 
 /data/*
-  Cache-Control: public, max-age=600
+  Cache-Control: public, max-age=0, must-revalidate
 """)
 write('robots.txt', seo.robots_txt())
 write('404.html', '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found · Trampoline Athletes\' Commission</title><link rel="stylesheet" href="/assets/css/fonts.css"><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#0f23a0;color:#fff;font-family:\'Inter Tight\',system-ui,sans-serif;text-align:center"><div><img src="/assets/logo/symbol.svg" alt="" width="96" height="96"><h1 style="font:italic 900 64px/1 \'Barlow Condensed\',sans-serif;text-transform:uppercase;margin:18px 0 8px">Out of bounds</h1><p>This page does not exist.</p><p><a href="/" style="color:#fff;font-weight:700">Back to the home page</a></p></div></body></html>\n')

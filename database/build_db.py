@@ -13,7 +13,7 @@ from build.represented import save_represented
 from build.retired import mark_retired
 from build.second_finals import use_second_finals
 from build.same_athlete import join_second_profiles
-from read_rules import rule_json, rule_rows
+from read_rules import european_federations, is_regional, rule_json, rule_rows
 B=os.path.dirname(os.path.abspath(__file__))+'/'; OUT=B+'trampoline.sqlite'; TMP=OUT+'.tmp'
 if os.path.exists(TMP): os.remove(TMP)
 db=sqlite3.connect(TMP)
@@ -27,18 +27,22 @@ def disc(c):
 def gen(c): return 'Women' if c.startswith('Women') else 'Men' if c.startswith('Men') else 'Mixed' if c.startswith('Mixed') else None
 key=lambda s: re.sub(r'[^a-z]','',unicodedata.normalize('NFKD',str(s)).encode('ascii','ignore').decode().lower())
 # athletes
-idx=pd.read_csv(B+'data/worldgymnastics_tra_athletes_index.csv'); pro=pd.read_csv(B+'data/worldgymnastics_tra_athletes_profiles.csv')
+idx=pd.read_csv(B+'data/worldgymnastics_tra_athletes_index.csv'); EU=european_federations()
+# profiles and results of the athletes: the European federations and the retired in one file, everyone else in another
+def both(name,**how): return pd.concat([pd.read_csv(f'{B}data/{name}{end}.csv',**how) for end in ('','_outside_europe')],ignore_index=True)
+pro=both('worldgymnastics_tra_athletes_profiles')
 ath=idx.rename(columns={'country':'country_code'}).merge(pro[['wg_id','country','year_of_birth']].rename(columns={'country':'country_name'}),on='wg_id',how='left')
 ath['profile_downloaded']=ath.wg_id.isin(pro.wg_id).astype(int)
 for row in rule_rows('represented_career.csv'): ath.loc[ath.wg_id==int(row['wg_id']),['country_code','profile_downloaded']]=row['country_code'],1
 ath.to_sql('athletes',db,index=False)
 # competitions + results
-r=pd.read_csv(B+'data/worldgymnastics_tra_results.csv',dtype=str); r['year']=r.year.astype(int); r['wg_id']=r.wg_id.astype(int)
+r=both('worldgymnastics_tra_results',dtype=str); r['year']=r.year.astype(int); r['wg_id']=r.wg_id.astype(int)
 comp=r[['competition_family','year','event']].drop_duplicates().sort_values(['year','event']).reset_index(drop=True)
 comp.insert(0,'competition_id',comp.index+1); comp['host_country_code']=comp.event.str.extract(r'\(([A-Z]{3})\)\s*$')[0]
 comp=comp.rename(columns={'competition_family':'family','event':'name'})
 LEVEL={row['family']:row['level'] for row in rule_rows('competition_levels.csv')}
-comp['level']=comp.family.map(LEVEL).fillna('senior')
+comp['level']=comp.family.map(LEVEL).fillna('senior').where(~comp.name.str.contains('^Junior '),'junior')
+comp.loc[(comp.level=='senior')&comp.name.map(is_regional),'level']='regional'
 r=r.merge(comp.rename(columns={'family':'competition_family','name':'event'})[['competition_id','competition_family','year','event']],on=['competition_family','year','event'])
 dg=r.category.map(disc); r['discipline']=[d for d,_ in dg]; r['is_team']=[int(t) for _,t in dg]; r['gender']=r.category.map(gen)
 for c in ('rank_final','score_final','rank_qualif','score_qualif'): r[c]=na(r[c])
@@ -52,7 +56,7 @@ r['is_olympic_event']=r.category.isin(['Men Individual','Women Individual']).ast
 r[['wg_id','competition_id','category','discipline','gender','is_team','is_olympic_event','rank_final','score_final','rank_qualif','score_qualif']].to_sql('results',db,index=False)
 # European Championships: every qualification routine with its score components
 e=pd.read_csv(B+'stats/europeans_seniors_qualification_2016-2026.csv')
-a=ath[ath.profile_downloaded==1].copy(); a['k']=(a.lastname.map(key)+a.firstname.map(key)); a['g']=a.gender.map({'male':'Men','female':'Women'})
+a=ath[ath.country_code.isin(EU)|(ath.status=='retired')].copy(); a['k']=(a.lastname.map(key)+a.firstname.map(key)); a['g']=a.gender.map({'male':'Men','female':'Women'})
 look=a.drop_duplicates(['k','g'],keep=False).set_index(['k','g']).wg_id
 def match(row):
     p=row.athlete.split(' '); k=key(' '.join(w for w in p if w.isupper()))+key(' '.join(w for w in p if not w.isupper()))
@@ -106,13 +110,11 @@ CREATE VIEW v_europeans_best_special AS SELECT year,discipline,gender,athlete_na
   FROM europeans_qualification_routines WHERE compulsory=1 GROUP BY year,discipline,gender,athlete_name,country_code;
 CREATE TABLE sources(table_name TEXT,source TEXT,coverage TEXT,notes TEXT);
 INSERT INTO sources VALUES
- ('athletes','World Gymnastics athlete search and profiles (gymnastics.sport)','All 9,420 trampoline gymnastics athletes; year of birth only where profile_downloaded=1 (European federations and all retired)','Personal biography text not stored; see profile_url'),
+ ('athletes','World Gymnastics athlete search and profiles (gymnastics.sport)','All 9,420 trampoline gymnastics athletes; year of birth where the profile has it (European federations and all retired)','Personal biography text not stored; see profile_url'),
  ('results, competitions','World Gymnastics athlete profiles, Results tab','2000-2026, athletes with profile_downloaded=1 only','Rank and total score only. European Championships 2016 and 2022 are almost absent; World Championships 2024 nearly empty'),
  ('europeans_qualification_routines','Official result PDFs, European Gymnastics','Seniors, qualification, 2016-2026, individual TRA/DMT/TUM','2021 has counts only. No synchro, no finals. Execution scale of DMT/TUM changed after 2018'),
  ('acrobaticsports_champions_partial','acrobaticsports.com','First 12 rows of each table only','Not verified');
 ''')
-# context: changes in the code, apparatus, competition format and calendar that affect how results are read (edit context_changes.csv)
-pd.read_csv(B+'context_changes.csv').to_sql('context_changes',db,index=False)
 # Efficiency and average score (trampoline, Europeans qualification): hit rate = completed routines / routines performed;
 # the average counts completed routines only. period_type = year | cycle | all time.
 _EFF="SELECT '{pt}' AS period_type,{pv} AS period,discipline,gender,athlete_name,country_code,wg_id,COUNT(*) AS routines,SUM(completed) AS completed_routines,ROUND(100.0*SUM(completed)/COUNT(*),1) AS hit_rate_pct,ROUND(AVG(CASE WHEN completed=1 THEN total END),3) AS avg_total_completed,MAX(completed_source) AS completed_source FROM europeans_qualification_routines WHERE completed IS NOT NULL GROUP BY {pv},discipline,gender,athlete_name,country_code"

@@ -1,6 +1,7 @@
 # NBA-style pages: season awards (All-Europe teams, MVP...), stat leaders, athlete card, live streams
 # Rule (Pedro, 19/12): bars are steel springs for trampoline, DMT and general data; the tumbling track for tumbling.
 import paths
+import scope
 import io, contextlib, os
 V={}
 with contextlib.redirect_stdout(io.StringIO()):
@@ -25,49 +26,19 @@ AW=''.join([awc('MVP · Women','Athletes\' vote','tra','Athlete of the Year'),aw
 AWARDS=wrap('aw',True,phero('haw','Season awards','The best<br>of the season','Voted by the athletes or decided by the numbers. One 1st Team, one MVP, one season to remember.'),'Season awards','The All-Europe teams','Pick a season',
  bibs(['2026','2025','2024'])+TEAM+f'<div class="sh" style="margin-top:54px"><div><div class="kick">Individual awards</div><h2 style="margin-top:8px">The trophies of the season</h2></div></div><div class="awgrid">{AW}</div>'+NOTE('awards, names and criteria to be decided by the commission.'))
 # ---- leaders
-# REAL DATA (20/12): leaders from the European Championships 2026, seniors, qualification (official result PDFs).
-import pandas as _pd
-_Q=_pd.read_csv(paths.DATABASE+'stats/europeans_seniors_qualification_2016-2026.csv'); _Q=_Q[_Q.year==2026]
-def _nm(a):
-    p=a.split(' '); sur=[w for w in p if w.isupper()]; giv=[w for w in p if not w.isupper()]
-    return (' '.join(giv)+' '+' '.join(w.title() for w in sur)).strip()
-def leaders(app,gen,col,n=5):
-    d=_Q[(_Q.apparatus==app)&(_Q.gender==gen)].dropna(subset=[col])
-    d=d.sort_values([col,'routine_total'],ascending=False).drop_duplicates('athlete')
-    top=d.head(n); mx=top[col].max(); out=[]
-    for _,r in top.iterrows():
-        rank=int((d[col]>r[col]).sum())+1
-        out.append((r[col],round(r[col]/mx*88,1),_nm(r.athlete),r.noc[:3],rank))
-    more=int((d[col]==top[col].min()).sum()-(top[col]==top[col].min()).sum())
-    return out,more
 _FL=set(__import__('json').load(open(paths.PROTO+'flags/codes.json')))
 def flag(c): return f'<svg class="flg" aria-hidden="true"><use href="#fl-{c}"/></svg>' if c in _FL else ''
 def lead_spring(rows,unit,fmt):
     return ''.join(f'<div class="spo{" win" if rk==1 else ""}" style="--p:{p}%"><span class="sl"><i class="rk">{rk}</i>{nm} <small>{flag(noc)}{noc}</small></span><span class="sline"><i class="spad"></i><span class="sp">{spring()}</span><i class="knob"></i><em>{fmt%v}<small>{unit}</small></em></span></div>' for v,p,nm,noc,rk in rows)
 def lead_track(rows,unit,fmt):
     return ''.join(f'<div class="lane{" win" if rk==1 else ""}" style="--n:{p}"><i class="fill"></i><span class="lb"><i class="rk">{rk}</i>{nm} <small>{flag(noc)}{noc}</small></span><em><b>{fmt%v}</b>{unit}</em></div>' for v,p,nm,noc,rk in rows)
-STATS={'Total score':('routine_total','%.2f','','Best single routine'),'Difficulty':('D','%.1f','','Highest difficulty in one routine'),'Execution':('E','%.1f','','Best execution in one routine'),
- 'Time of flight':('ToF','%.2f',' s','Longest time of flight in one routine'),'Horizontal displacement':('HD','%.1f','','Best horizontal displacement score')}
-DISC=[('tra','Trampoline','TRA','routine',['Total score','Difficulty','Execution','Time of flight','Horizontal displacement']),
- ('syn','Synchronised',None,'routine',[]),
- ('dmt','Double mini','DMT','pass',['Total score','Difficulty','Execution']),
- ('tum','Tumbling','TUM','pass',['Total score','Difficulty','Execution'])]
-def sboard(k,name,app,unitword,gen,stat):
-    col,fmt,u,sub=STATS[stat]; rows,more=leaders(app,gen,col)
-    if k!='tra': fmt='%.1f'
-    inner=lead_track(rows,u,fmt) if k=='tum' else lead_spring(rows,u,fmt)
-    tie=f'<div class="tie">+{more} more tied on {fmt%rows[-1][0]}</div>' if more>0 else ''
-    return f'<article class="poll voted lead"><div class="phd"><span class="tg {k}">{k.upper()}</span><span class="stt">{gen} · Europeans 2026</span></div><h3>{stat}</h3><div class="psub">{sub.replace("routine",unitword)} · qualification</div><div class="opts">{inner}</div>{tie}</article>'
-def soon(k,title,why): return f'<article class="poll lead soonb"><div class="phd"><span class="tg {k}">{k.upper()}</span><span class="stt">Data to come</span></div><h3>{title}</h3><div class="psub">{why}</div></article>'
-dchips=''.join(f'<button class="chip2 dsel{" on" if i==0 else ""}" data-d="{k}"><i class="c{k}"></i>{n}</button>' for i,(k,n,*_) in enumerate(DISC))
-gsel='<div class="tabs2 gsel"><button class="on" data-g="Women">Women</button><button data-g="Men">Men</button></div>'
-def grid(i,k,n,app,uw,sts,gen):
-    if app is None: body=soon(k,'Synchronised leaders','Synchronised results are not extracted yet. They are in the official result books.')
-    else: body=''.join(sboard(k,n,app,uw,gen,st) for st in sts)+soon(k,('Routines' if uw=='routine' else 'Passes')+' completed','Needs the element-by-element results of every competition of the season.')
-    return f'<div class="pgrid dgrid{" on" if i==0 and gen=="Women" else ""}" data-d="{k}" data-g="{gen}">{body}</div>'
-grids=''.join(grid(i,k,n,app,uw,sts,g) for i,(k,n,app,uw,sts) in enumerate(DISC) for g in ('Women','Men'))
+DISC=[('TRA','Trampoline'),('SYN','Synchronised'),('DMT','Double mini'),('TUM','Tumbling')]
+dchips=''.join(f'<button class="chip2{" on" if i==0 else ""}" data-ldd="{k}"><i class="c{k.lower()}"></i>{n}</button>' for i,(k,n) in enumerate(DISC))
+gsel=('<div class="tabs2 gsel"><button class="on" data-ldg="Women">Women</button><button data-ldg="Men">Men</button>'
+ '<button data-ldg="Mixed" hidden>Mixed</button></div>')
 LEAD=wrap('ld',False,phero('hld','Stat leaders','Who leads<br>the season','The leaders in every part of the score. Always by discipline, women and men apart.'),'Stat leaders','Pick a discipline, then women or men','Four disciplines, never mixed',
- f'<div class="lsel"><div class="filt" style="margin:0">{dchips}</div>{gsel}</div>{grids}'+NOTE('real numbers from the official qualification results of the European Championships 2026 (seniors), one best routine or pass per athlete. Finals and the other competitions of the season are not included yet. To be confirmed by the commission before going live.'))
+ scope.CHOICE+f'<div class="lsel"><div class="filt" style="margin:0">{dchips}</div>{gsel}</div><div id="ldbody"></div>'
+ +NOTE('seniors, every phase of the major competitions of the season: World Championships, continental championships and games, and World Cups. One best routine or pass per athlete or pair. In trampoline and synchronised, execution, time of flight, synchronisation and horizontal displacement come from full routines only, with a difficulty of 10 or more. In double mini and tumbling, execution counts from a difficulty of 4 for women and 6 for men.'))
 def stat(lbl,p,v): return f'<div class="spo" style="--p:{p}%"><span class="sl">{lbl}</span><span class="sline"><i class="spad"></i><span class="sp">{spring()}</span><i class="knob"></i><em>{v}</em></span></div>'
 badges=''.join(f'<span class="bdg"><b>{n}</b>{t}</span>' for n,t in [('2×','All-Europe 1st Team'),('1×','MVP'),('1×','Difficulty Leader'),('’27','Hall of Fame nominee')])
 highs=''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in [('Highest total','to be added'),('Highest difficulty','to be added'),('Longest time of flight','to be added'),('European medals','to be added'),('Finals reached','to be added')])
@@ -150,11 +121,8 @@ ACSS=r'''
 .livebar,.evrow{flex-wrap:wrap;gap:12px}.l-t,.ev-t{flex:1 1 60%}.livebar .btn,.evrow .btn{width:100%}.soonl{width:100%}}
 '''
 JS=V['JS']+r'''
-let LD='tra',LG='Women';const lshow=()=>{document.querySelectorAll('.dsel').forEach(x=>x.classList.toggle('on',x.dataset.d===LD));document.querySelectorAll('.gsel button').forEach(x=>x.classList.toggle('on',x.dataset.g===LG));document.querySelectorAll('.dgrid').forEach(g=>g.classList.toggle('on',g.dataset.d===LD&&g.dataset.g===LG))};document.querySelectorAll('.dsel').forEach(c=>c.onclick=()=>{LD=c.dataset.d;lshow()});document.querySelectorAll('.gsel button').forEach(b=>b.onclick=()=>{LG=b.dataset.g;lshow()});const gq=/[?&]g=(\w+)/.exec(location.search);if(gq){LG=gq[1];lshow()}
-const dq=/[?&]d=(\w+)/.exec(location.search);if(dq)document.querySelector('.dsel[data-d="'+dq[1]+'"]').click();
-
 document.querySelectorAll('.tabs2').forEach(t=>t.querySelectorAll('button').forEach(b=>b.onclick=()=>{t.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));t.closest('.team').querySelector('h3 em').textContent=b.textContent}));
-document.querySelectorAll('.var').forEach(v=>{v.querySelectorAll('.ytabs .ybib:not([data-y])').forEach(b=>b.onclick=()=>v.querySelectorAll('.ybib').forEach(x=>x.classList.toggle('on',x===b)));v.querySelectorAll('.filt .chip2:not([data-t]):not(.dsel)').forEach(c=>c.onclick=()=>v.querySelectorAll('.filt .chip2').forEach(x=>x.classList.toggle('on',x===c)))});
+document.querySelectorAll('.var').forEach(v=>{v.querySelectorAll('.ytabs .ybib:not([data-y])').forEach(b=>b.onclick=()=>v.querySelectorAll('.ybib').forEach(x=>x.classList.toggle('on',x===b)));v.querySelectorAll('.filt .chip2:not([data-t])').forEach(c=>c.onclick=()=>v.querySelectorAll('.filt .chip2').forEach(x=>x.classList.toggle('on',x===c)))});
 '''
 html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Awards, stat leaders, athlete card and live · visual</title>

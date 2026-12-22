@@ -38,6 +38,8 @@ def from_books(db):
     rows = rows[~rows['check'].str.startswith(NOT_SURE)].copy()
     rows['compulsory'] = rows.exercise_type.str.startswith(SPECIAL).astype(int)
     rows['phase'] = rows.phase.replace(SAME_PHASE)
+    # Coimbra, Riccione, Santarém, Loulé and Cascais print the bonus of the exercise in a column of its own: it is part of the difficulty
+    rows['difficulty'] = (rows.difficulty + rows.bonus.fillna(0)).round(3)
     parts = [part for _, part in rows.groupby(['discipline', 'compulsory'])]
     rule = rule_json('completed_routine.json')
     return pd.concat([part[completed(part, rule)] for part in parts])

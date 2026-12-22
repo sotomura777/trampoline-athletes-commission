@@ -1,0 +1,266 @@
+{
+ "athletes_shown_per_gender": 2,
+ "marks": {
+  "total": "Highest score",
+  "difficulty": "Highest difficulty",
+  "execution": "Highest execution"
+ },
+ "milestones": {
+  "TRA": [
+   {
+    "year": "1936",
+    "title": "The first modern trampoline",
+    "text": "George Nissen and Larry Griswold build it in the United States: an iron frame, canvas and springs.",
+    "timeline": {
+     "date": "1936",
+     "topic": "equipment",
+     "discipline": "TRA"
+    }
+   },
+   {
+    "year": "1964",
+    "title": "First World Championships",
+    "text": "London, 41 athletes from 12 countries. Two jump at a time and seven judges choose the better one.",
+    "timeline": {
+     "date": "1964-03-21",
+     "topic": "competitions",
+     "discipline": "TRA"
+    }
+   },
+   {
+    "year": "1969",
+    "title": "First European Championships",
+    "text": "Paris. Paul Luxon of Great Britain and Ute Czech of Germany are the first champions.",
+    "timeline": {
+     "date": "1969-06-14",
+     "topic": "competitions",
+     "discipline": "TRA;SYN"
+    }
+   },
+   {
+    "year": "1999",
+    "title": "One federation",
+    "text": "The trampoline federation closes and the sport joins the International Gymnastics Federation.",
+    "timeline": {
+     "date": "1999-01-01",
+     "topic": "organisation",
+     "discipline": "all"
+    }
+   },
+   {
+    "year": "2000",
+    "title": "Olympic debut",
+    "text": "Sydney, 12 women and 12 men. Irina Karavaeva and Alexander Moskalenko win the first gold medals.",
+    "timeline": {
+     "date": "2000-09-22",
+     "topic": "competitions",
+     "discipline": "TRA"
+    }
+   },
+   {
+    "year": "2011",
+    "title": "Time in the air counts",
+    "text": "Every second of flight is worth one point. Jumping higher now adds to the score.",
+    "timeline": {
+     "date": "2011-01-01",
+     "topic": "time of flight",
+     "discipline": "TRA"
+    }
+   },
+   {
+    "year": "2017",
+    "title": "Landing in the middle counts",
+    "text": "A new mark out of 10 for staying close to the centre of the bed.",
+    "timeline": {
+     "date": "2017-01-01",
+     "topic": "horizontal displacement",
+     "discipline": "TRA"
+    }
+   },
+   {
+    "year": "2022",
+    "title": "Two free routines",
+    "text": "Seniors no longer do a first routine with set requirements. Two free ones, and only the better one counts.",
+    "timeline": {
+     "date": "2022-01-01",
+     "topic": "format",
+     "discipline": "TRA;SYN"
+    }
+   },
+   {
+    "year": "2025",
+    "title": "Triples are worth more",
+    "text": "A new difficulty table rewards backward doubles, triples and quadruples. The number of triples shoots up.",
+    "timeline": {
+     "date": "2025-01-01",
+     "topic": "difficulty",
+     "discipline": "TRA;SYN"
+    }
+   }
+  ],
+  "DMT": [
+   {
+    "year": "1970",
+    "title": "The first double mini",
+    "text": "Bob Bollinger and George Nissen join two mini-trampolines with a small table covered by a mat.",
+    "timeline": {
+     "date": "1970",
+     "topic": "equipment",
+     "discipline": "DMT"
+    }
+   },
+   {
+    "year": "1976",
+    "title": "First World Championships",
+    "text": "Double mini becomes an official event at the Worlds in Tulsa, in the United States.",
+    "timeline": {
+     "date": "1976",
+     "topic": "competitions",
+     "discipline": "DMT;TUM"
+    }
+   },
+   {
+    "year": "1981",
+    "title": "At the World Games",
+    "text": "Double mini is in the first World Games, in California.",
+    "timeline": {
+     "date": "1981-07-29",
+     "topic": "competitions",
+     "discipline": "DMT;TUM"
+    }
+   },
+   {
+    "year": "1999",
+    "title": "One federation",
+    "text": "The trampoline federation closes and double mini joins the International Gymnastics Federation.",
+    "timeline": {
+     "date": "1999-01-01",
+     "topic": "organisation",
+     "discipline": "all"
+    }
+   },
+   {
+    "year": "2005",
+    "title": "Bigger skills pay off",
+    "text": "Doubles are worth twice as much as before and triples three times as much.",
+    "timeline": {
+     "date": "2005",
+     "topic": "difficulty",
+     "discipline": "DMT"
+    }
+   },
+   {
+    "year": "2019",
+    "title": "World Cup debut",
+    "text": "Double mini is in a World Cup for the first time, in Khabarovsk.",
+    "timeline": {
+     "date": "2019-09-21",
+     "topic": "competitions",
+     "discipline": "DMT"
+    }
+   },
+   {
+    "year": "2022",
+    "title": "Eight, then four",
+    "text": "The best eight do one pass from zero. The best four do one more, and that one decides the medals.",
+    "timeline": {
+     "date": "2022-01-01",
+     "topic": "format",
+     "discipline": "DMT;TUM"
+    }
+   },
+   {
+    "year": "2026",
+    "title": "A longer run-up",
+    "text": "The run-up grows from 20 to 25 metres.",
+    "timeline": {
+     "date": "2026-04-01",
+     "topic": "equipment",
+     "discipline": "DMT"
+    }
+   }
+  ],
+  "TUM": [
+   {
+    "year": "1932",
+    "title": "Olympic for one day",
+    "text": "Tumbling is an Olympic event for the only time, in Los Angeles. Rowland Wolfe of the United States wins.",
+    "timeline": {
+     "date": "1932",
+     "topic": "competitions",
+     "discipline": "TUM"
+    }
+   },
+   {
+    "year": "1965",
+    "title": "First medals at the Worlds",
+    "text": "London, and again in 1966. Then tumbling leaves the Worlds for ten years.",
+    "timeline": {
+     "date": "1965-01-30",
+     "topic": "competitions",
+     "discipline": "TUM"
+    }
+   },
+   {
+    "year": "1973",
+    "title": "Two families",
+    "text": "A federation of acrobatic sports is founded. It holds tumbling World Championships of its own until 1998.",
+    "timeline": {
+     "date": "1973-11-23",
+     "topic": "organisation",
+     "discipline": "TUM"
+    }
+   },
+   {
+    "year": "1976",
+    "title": "Back at the Worlds",
+    "text": "Tumbling becomes an official event of the Trampoline World Championships, in Tulsa.",
+    "timeline": {
+     "date": "1976",
+     "topic": "competitions",
+     "discipline": "DMT;TUM"
+    }
+   },
+   {
+    "year": "1999",
+    "title": "One world champion again",
+    "text": "Tumbling has one federation again, the International Gymnastics Federation.",
+    "timeline": {
+     "date": "1998",
+     "topic": "organisation",
+     "discipline": "TUM"
+    }
+   },
+   {
+    "year": "2017",
+    "title": "A bonus for women",
+    "text": "A second big skill in the same pass brings one extra point.",
+    "timeline": {
+     "date": "2017-01-01",
+     "topic": "difficulty",
+     "discipline": "TUM"
+    }
+   },
+   {
+    "year": "2022",
+    "title": "Eight, then four",
+    "text": "The best eight do one pass from zero. The best four do one more, and that one decides the medals.",
+    "timeline": {
+     "date": "2022-01-01",
+     "topic": "format",
+     "discipline": "DMT;TUM"
+    }
+   },
+   {
+    "year": "2025",
+    "title": "A bonus for men",
+    "text": "Every big skill after the first one in the same pass brings one extra point.",
+    "timeline": {
+     "date": "2025-01-01",
+     "topic": "difficulty",
+     "discipline": "TUM"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+/* Athlete page of an athlete from outside Europe: the best results, in the place of the scores of the European Championships. */
+.sx-br { margin: 10px 0 0; padding: 0; list-style: none; }
+.sx-br li { display: flex; align-items: center; gap: 14px; padding: 9px 0; border-bottom: 1px solid #e3e7f5; }
+.sx-br li:last-child { border-bottom: 0; }
+.sx-br b { flex: 0 0 52px; font: italic 900 30px/1 'Barlow Condensed'; color: #0f23a0; }
+.sx-br span { font: 700 14px/1.35 'Inter Tight'; color: #000f3c; }
+.sx-br small { display: block; font: 600 12px/1.4 'Inter Tight'; color: #5a6490; }
+
+/* Europe or the whole world, above the list */
+.scope { margin: 0 0 12px; }
+
+/* The golden cards of the legends are links to the athletes. */
+a.sx-lc { display: block; text-decoration: none; }
+
+/* The record book: who has the mark, one per line. */
+.rc-who { display: block; }
+
+/* where a mark was made, when the list has several competitions in a year */
+.rc-at { display: block; color: #5b6b8f; font-size: 0.92em; font-weight: 500; }
+.rc-none,
+.sn-none { padding: 24px 0; color: #5a6490; font: 600 15px 'Inter Tight'; }
+.scope .chip2[hidden] { display: none; }
+
+/* legends: a champion from before the official profiles has a card without a page */
+span.sx-lc { display: block; cursor: default; }
+.lg-more { margin-top: 16px; }

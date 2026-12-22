@@ -38,7 +38,7 @@
   },
   "records": {
     "title": "Trampoline record book",
-    "description": "Best scores, difficulty, execution and time of flight at the European Championships in trampoline, double mini-trampoline and tumbling."
+    "description": "Best scores, difficulty, execution and time of flight of each year, at the Worlds, Olympic Games, Europeans and World Cups, in trampoline, double mini-trampoline and tumbling."
   },
   "athlete": {
     "title": "Trampoline athletes: results and medals",
@@ -50,7 +50,7 @@
   },
   "stats": {
     "title": "Trampoline in numbers",
-    "description": "How trampoline gymnastics has evolved: athletes and countries per apparatus and scores at the European Championships."
+    "description": "How trampoline gymnastics has evolved: athletes, countries and scores at the World Championships, Europeans, Olympic Games and World Cups."
   },
   "rules": {
     "title": "Trampoline rule changes",
@@ -72,7 +72,7 @@
   },
   "legends": {
     "title": "Trampoline legends",
-    "description": "The legends of European trampoline, synchronised trampoline, double mini-trampoline and tumbling, ranked by their medals."
+    "description": "The legends of trampoline, synchronised trampoline, double mini-trampoline and tumbling, ranked by their medals."
   },
   "champions": {
     "title": "Reigning trampoline champions",
@@ -132,6 +132,11 @@
     "description": "Tumbling from 1965 to today, era by era: the rules, why they changed, and the champions.",
     "standalone": true,
     "inside": "eras"
+  },
+  "feats": {
+    "title": "Trampoline feats and firsts",
+    "description": "The first triple, five world titles in a row, a final decided by one hundredth: the feats of trampoline, double mini and tumbling that are not scores.",
+    "standalone": true
   },
   "why": {
     "title": "Why we built this",

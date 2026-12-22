@@ -105,16 +105,19 @@ def build(wrap,phero,NOTE,flag):
         +NOTE(f'Season {WR_SEASON}. Places from the official World Gymnastics event pages; points added up by us with the rule of the World Cup regulations 2025–2028. '
               'Checked against the official ranking: 26 of the 28 top-three totals are identical and two differ by one point, where athletes tied for a place. All federations are shown here, because the series is a world ranking.')+'</div>')
     evs=sorted((e for e in json.load(open(CALF))['data'] if 'Qualifying OG' in e['title']),key=lambda e:e['startevent'])
+    worlds=next(e for e in json.load(open(CALF))['data'] if 'World Championships' in e['title'] and 'Junior' not in e['title'])
+    first=evs[0]
     li=''.join(f'<li data-s="{e["startevent"]}"><b>{_dates(e["startevent"],e["endevent"])}</b><span>{flag(e["city"]["country"]["code"])}{_h.escape(e["city"]["name"].title())}</span><em>Qualifying World Cup</em></li>' for e in evs)
-    steps=[('1','World Championships 2027','Sofia, 10–13 November 2027. The eight finalists earn a place for their country, one per country.'),
+    steps=[('1',f'World Championships {worlds["startevent"][:4]}',f'{worlds["city"]["name"].title()}, {_dates(worlds["startevent"],worlds["endevent"])}. The eight finalists earn a place for their country, one per country.'),
            ('2','Six qualifying World Cups','Three in 2027 and three in 2028. Each athlete keeps the best three results, at most two of them from 2027, with the World Cup points. One place per country, and the top three of the ranking can earn a second place for a country.'),
            ('3','Continental championships 2028','The last places are decided at the continental championships of 2028.')]
-    la=('<div class="wr-pane" data-p="la"><div class="wr-la"><div class="wr-cnt"><small>The race starts in</small><b id="wrcd">—</b><span>Baku, 28 May 2027</span></div>'
+    la=('<div class="wr-pane" data-p="la"><div class="wr-la"><div class="wr-cnt"><small>The race starts in</small>'
+        f'<b id="wrcd" data-day="{first["startevent"]}">—</b><span>{first["city"]["name"].title()}, {_dates(first["startevent"],first["endevent"])}</span></div>'
         '<div class="wr-fa"><p><b>16 women and 16 men</b> will jump in Los Angeles, at most two per country.</p>'
         '<p>When the first qualifying World Cup is over, this page will show the live ranking with the <b>cut line</b>: who is in, who is out, and the duel between the last athlete inside and the first one outside, with what each one needs at the next World Cup.</p></div></div>'
         '<div class="wr-st">'+''.join(f'<div><i>{n}</i><h3>{t}</h3><p>{d}</p></div>' for n,t,d in steps)+'</div>'
         '<section class="block"><div class="sh"><div><div class="kick">On the calendar</div><h2 style="margin-top:8px">Qualifying World Cups announced so far</h2></div></div><ul class="wr-ev">'+li+'</ul></section>'
-        +NOTE('Summary of the Olympic qualification system for Los Angeles 2028 published by World Gymnastics. The official document decides in case of doubt. The 2028 World Cups are not on the calendar yet.')+'</div>')
+        +NOTE('Summary of the Olympic qualification system for Los Angeles 2028 published by World Gymnastics. The official document decides in case of doubt. The calendar does not say yet which World Cups of 2028 count for it.')+'</div>')
     return wrap('wr',False,phero('hwr','World Cup race','Who is ahead, who is chasing','The World Cup series after every round, the duels for the title and the podium, and the road to Los Angeles 2028.'),
                 'Round by round','The race','',view+wc+'<!--OQPANE-->'+la)
 
@@ -183,7 +186,7 @@ CSS=r'''
 
 JS=r"""
 /* world cup race: standings and duels drawn from D.WR (all numbers arrive computed) */
-{const W=D.WR||{cats:{}},box=document.getElementById('wrbox'),TABS="""+json.dumps([[k,g] for k,_,g in WR_TABS])+r""",ix=new Map(A.map((a,i)=>[String(a[0]),i]));
+{const W=D.WR||{cats:{}},box=document.getElementById('wrbox'),TABS="""+json.dumps([[k,g] for k,_,g in WR_TABS])+r""",ix={has:id=>/^\d+$/.test(id)};
 let T='tra',G=0,R=-1;
 const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
 const nm=r=>{const ids=r[0].split('|'),ns=r[1].split(' & ');return ns.map((n,k)=>ix.has(ids[k])?`<button type="button" class="hm-n" data-wg="${ids[k]}">${esc(n)}</button>`:esc(n)).join(' <i class="amp">&amp;</i> ')};
@@ -215,7 +218,7 @@ if(b=e.target.closest('.wr-vw .chip2')){pg.querySelectorAll('.wr-vw .chip2').for
 if(b=e.target.closest('.wr-dt .chip2')){T=b.dataset.t;G=0;R=-1;pg.querySelectorAll('.wr-dt .chip2').forEach(x=>x.classList.toggle('on',x===b));draw();return}
 if(b=e.target.closest('.wr-gt .chip2')){G=+b.dataset.g;R=-1;draw();return}
 if(b=e.target.closest('.wr-rd button')){R=+b.dataset.r;draw()}});
-const cd=document.getElementById('wrcd');if(cd){const n=Math.ceil((new Date('2027-05-28T00:00:00')-new Date())/864e5);cd.textContent=n>1?n+' days':n===1?'1 day':'Under way'}
+const cd=document.getElementById('wrcd');if(cd){const n=Math.ceil((new Date(cd.dataset.day+'T00:00:00')-new Date())/864e5);cd.textContent=n>1?n+' days':n===1?'1 day':'Under way'}
 draw()}
 """
 

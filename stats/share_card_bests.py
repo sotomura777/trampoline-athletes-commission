@@ -2,6 +2,7 @@
 from collections import defaultdict
 
 from database.record_periods import in_words, period_of
+from stats import common
 from stats.share_card_results import competition_title, city_title
 
 TEAM_FINAL = 'team final'
@@ -16,6 +17,7 @@ METRIC_COLUMNS = {
 def performances(db, rules):
     """One entry per number of the table `performances`: who, what, how much, where. The compulsory routine is left out."""
     found = []
+    small = common.small_competitions(db)
     for row in db.execute('SELECT * FROM performances WHERE compulsory = 0 ORDER BY date, rowid'):
         for metric, column in METRIC_COLUMNS.items():
             period = period_of(row['discipline'], row['gender'], column, row['year'])
@@ -23,7 +25,8 @@ def performances(db, rules):
                 continue
             found.append({'wg_id': row['wg_id'], 'country': row['country'], 'gender': row['gender'], 'discipline': row['discipline'],
                           'metric': metric, 'value': round(row[column], 3), 'year': row['year'], 'era': period, 'event': row['event'],
-                          'phase': row['phase'], 'city': row['city'], 'date': row['date']})
+                          'phase': row['phase'], 'city': row['city'], 'date': row['date'],
+                          'small': (row['event'], row['city']) in small})
     return found
 
 
@@ -70,6 +73,7 @@ def moments(wg_id, top, national, rules, taken):
             item = own[metric]
             is_national = national[national_key(item)] == item['value']
             event = city_title(competition_title(item['event'], rules), item['year'], item['city'])
+            notes = ['team final'] * (item['phase'] == TEAM_FINAL) + [common.SMALL['words']] * item['small']
             out.append({
                 'id': f'{discipline}-{metric}'.lower(),
                 'kind': 'national_best' if is_national else 'personal_best',
@@ -78,7 +82,7 @@ def moments(wg_id, top, national, rules, taken):
                 'label': 'National best' if is_national else 'Personal best',
                 'value': show(item['value'], meta['decimals']),
                 'caption': meta['caption'],
-                'event': f'{event}, team final' if item['phase'] == TEAM_FINAL else event,
+                'event': ', '.join([event, *notes]),
                 'era': in_words(item['era']),
                 'date': item['date'],
             })
@@ -93,4 +97,7 @@ def for_duel(wg_id, top, rules):
             metric: show(item['value'], rules['metrics'][discipline][metric]['decimals']) for metric, item in own.items()
         }
         out[discipline]['era'] = {metric: in_words(item['era']) for metric, item in own.items()}
+        small = [metric for metric, item in own.items() if item['small']]
+        if small:
+            out[discipline]['small'] = small
     return out

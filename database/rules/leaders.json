@@ -1,0 +1,11 @@
+{
+  "shown": 5,
+  "left_out": ["Other international competition", "Olympic test event"],
+  "marks": {
+    "TRA": ["total", "difficulty", "execution", "time_of_flight", "horizontal_displacement"],
+    "SYN": ["total", "difficulty", "execution", "synchronisation", "horizontal_displacement"],
+    "DMT": ["total", "difficulty", "execution"],
+    "TUM": ["total", "difficulty", "execution"]
+  },
+  "decided": "Major competitions only (owner, 22 December 2026). The season is the one of power_ranking.json."
+}

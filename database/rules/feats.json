@@ -1,0 +1,120 @@
+{
+  "scope": "world",
+  "scope_choices": "world: every fact. europe: only the facts with an athlete of a European federation",
+  "statuses": ["official", "counted", "two_sources"],
+  "estimates": ["never-interrupted", "completed-in-a-row", "por-rente-streak"],
+  "groups": [
+    {"name": "Who did it first?", "topics": ["first_times"]},
+    {"name": "How hard can it get?", "topics": ["triples", "twists", "difficulty", "perfect_ten"]},
+    {"name": "Who won the most?", "topics": ["most_titles", "titles_in_a_row"]},
+    {"name": "Who won it all at once?", "topics": ["same_year", "one_competition", "several_apparatus"]},
+    {"name": "The closest finals and the comebacks", "topics": ["finals", "comebacks"]},
+    {"name": "At the Olympic Games", "topics": ["olympics"]},
+    {"name": "Who lasted the longest?", "topics": ["streaks", "careers"]},
+    {"name": "Brothers and sisters", "topics": ["families"]},
+    {"name": "Country by country", "topics": ["countries", "portugal"]},
+    {"name": "Strange but true", "topics": ["curiosities"]}
+  ],
+  "drawn": [
+    {
+      "id": "triples-ladder-men",
+      "drawing": "ladder",
+      "steps": [
+        {"year": 1959, "triples": 1, "name": "Ron Munn"},
+        {"year": 1986, "triples": 5, "name": "Igor Gelimbatovsky"},
+        {"year": 2015, "triples": 6, "name": "Gao Lei"},
+        {"year": 2021, "triples": 7, "name": "Ryusei Nishioka"},
+        {"year": 2025, "triples": 8, "name": "Yan Langyu"},
+        {"year": 2026, "triples": 10, "name": "Hayato Miyano"}
+      ]
+    },
+    {
+      "id": "closest-final",
+      "drawing": "ruler",
+      "places": [
+        {"name": "Yan Langyu", "score": 60.69},
+        {"name": "Wang Zisai", "score": 60.68},
+        {"name": "Ryusei Nishioka", "score": 60.64}
+      ]
+    },
+    {"id": "cur-duels-1964", "drawing": "duel", "judges": 7},
+    {
+      "id": "most-individual-world-titles",
+      "drawing": "titles",
+      "people": [
+        {"name": "Judy Wills", "event": "Trampoline, women", "years": [1964, 1965, 1966, 1967, 1968]},
+        {"name": "Irina Karavaeva", "event": "Trampoline, women", "years": [1994, 1998, 1999, 2005, 2007]},
+        {"name": "Alexander Moskalenko", "event": "Trampoline, men", "years": [1990, 1992, 1994, 1999, 2001]},
+        {"name": "Mikhail Zalomin", "event": "Double mini, men", "years": [2013, 2014, 2017, 2018, 2019]},
+        {"name": "Jia Fangfang", "event": "Tumbling, women", "years": [2011, 2013, 2015, 2017, 2018]}
+      ]
+    },
+    {
+      "id": "comeback-ganchinho",
+      "drawing": "climb",
+      "rounds": [{"round": "Qualification", "place": 23}, {"round": "Semifinal", "place": 4}, {"round": "Final", "place": 1}]
+    },
+    {
+      "id": "world-and-european",
+      "drawing": "years",
+      "people": [
+        {"year": 1998, "name": "German Khnytchev", "event": "Trampoline, men"},
+        {"year": 2010, "name": "Anna Korobeinikova", "event": "Tumbling, women"},
+        {"year": 2010, "name": "Viktor Kyforenko", "event": "Tumbling, men"},
+        {"year": 2014, "name": "Mikhail Zalomin", "event": "Double mini, men"},
+        {"year": 2026, "name": "Ivan Litvinovich", "event": "Trampoline, men"},
+        {"year": 2026, "name": "Vasco Peso", "event": "Tumbling, men"}
+      ]
+    },
+    {"id": "never-interrupted", "drawing": "hops", "routines": 52}
+  ],
+  "jumps": {
+    "TRA": [
+      {"id": "three-titles-at-once", "big": "3 in 1"},
+      {"id": "china-eleven-in-a-row", "big": "11"},
+      {"id": "ten-list", "big": "10.0"},
+      {"id": "row-women-trampoline", "big": "5"},
+      {"id": "comeback-page", "big": "9th"},
+      {"id": "flight-decides", "big": "0.215"},
+      {"id": "olympic-most-medals", "big": "4"},
+      {"id": "difficulty-21-years", "big": "21"},
+      {"id": "most-worlds", "big": "15"},
+      {"id": "olympic-youngest-champions", "big": "19"},
+      {"id": "difficulty-men-since-2025", "big": "24.3"},
+      {"id": "seven-world-cups", "big": "7"},
+      {"id": "usa-fourteen-of-sixteen", "big": "14"},
+      {"id": "win-at-37", "big": "37"},
+      {"id": "youngest-at-worlds", "big": "12"},
+      {"id": "row-europeans-individual", "big": "6"}
+    ],
+    "SYN": [
+      {"id": "row-synchro", "big": "3"},
+      {"id": "comeback-pair", "big": "10th"},
+      {"id": "world-and-european-pairs", "big": "2 in 1"},
+      {"id": "three-golds-world-cup", "big": "50.33"},
+      {"id": "ussr-european-synchro", "big": "8"},
+      {"id": "eighteen-years-younger", "big": "18"},
+      {"id": "cur-mori-uyama", "big": "1st"}
+    ],
+    "DMT": [
+      {"id": "dmt-first-quadruple", "big": "×4"},
+      {"id": "comeback-padilla", "big": "22nd"},
+      {"id": "dmt-first-woman-triple-back", "big": "×3"},
+      {"id": "sjoberg-fourteen-podiums", "big": "14"},
+      {"id": "australia-dmt", "big": "5"},
+      {"id": "difficulty-dmt-men", "big": "14.0"},
+      {"id": "nzl-walker", "big": "3"},
+      {"id": "por-one-two", "big": "0.2"}
+    ],
+    "TUM": [
+      {"id": "always-first", "big": "14"},
+      {"id": "tum-triple-triple", "big": "3+3"},
+      {"id": "cur-spectator", "big": "20 min"},
+      {"id": "difficulty-tum-women", "big": "9.8"},
+      {"id": "tum-double-straight-four-twists", "big": "×4"},
+      {"id": "finals-without-title", "big": "7"},
+      {"id": "row-women-tumbling", "big": "4"},
+      {"id": "usa-tumbling", "big": "9"}
+    ]
+  }
+}

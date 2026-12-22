@@ -12,6 +12,16 @@ Changing a rule is editing one of these files and running `python3 generator/bui
 | `record_periods.csv` | For each mark (score, execution, difficulty, time of flight, HD), the years with the same rules. Records are never compared across them |
 | `medal_order.json` | Order of the competitions when medals are compared (athlete page, Legends, share cards). `E1` is the European champion of the Olympic event |
 | `eras.csv` | Names, years and changes of the eras |
+| `apparatus_pages.json` | The history shown on `/tra`, `/dmt` and `/tum` (each moment tied to a line of `sources/facts/history_timeline.csv`), the records and how many athletes |
+| `rule_changes.json` | What `/rules` shows of the researched timeline, in which easy words, the periods and the kinds of change |
+| `sport_numbers.json` | Competitions, years and marks of the charts of `/stats`, the years of the codes and where a scale changed |
+| `small_competitions.json` | Which competitions are not major: only for personal bests, national records and facts, and always marked |
+| `leaders.json` | Marks and number of athletes on `/leaders`, and the kinds of competition left out |
+| `city_names.csv` | Cities that the official results print without accents |
+| `about_data.json` | The groups of competitions in the chart of `/data` |
+| `major_competitions.json` | The kinds of major competition with a button of their own, the words that tell them and the first year of each in the record book |
+| `old_names.csv` | Other spellings of champions without an official profile, in the old lists and books |
+| `full_routine.json` | The lowest difficulty of a routine or pass that can be a record, women and men apart. Personal bests count every routine |
 | `completed_routine.json` | When a routine counts as completed (an estimate) |
 | `country_limit.json` | How many per country go through to a semifinal and a final |
 | `competition_levels.csv` | Competitions that are junior or age group. All others are senior |
