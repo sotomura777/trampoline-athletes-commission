@@ -23,6 +23,7 @@ Changing a shape means changing this page, the writer, the reader and the test i
 | `site/data/world/country_medals.json` | `stats/country_medals.py` | `site/assets/js/country-medals.js` (`/countries`, outside Europe) |
 | `site/data/legends.json` | `stats/legends.py` | `site/assets/js/legends.js` (`/legends`) |
 | `site/data/apparatus.json` | `stats/apparatus.py` | `generator/apparatus/sections.py`, when the site is built (`/tra`, `/dmt`, `/tum`) |
+| `site/data/leaders.json` | `stats/leaders.py` | `site/assets/js/leaders.js` (`/leaders`) |
 | `site/data/record_book.json` | `stats/record_book.py` | `site/assets/js/record-book.js` (`/records`) |
 | `site/data/represented.json` | `stats/country_medals.py` | `site/assets/js/result-notes.js` (`/athlete`) |
 | `site/data/one_source.json` | `stats/one_source.py` | `site/assets/js/result-notes.js` (`/athlete`) |
@@ -201,6 +202,14 @@ The history, records and reference athletes of `/tra`, `/dmt` and `/tum`. Writte
 `text`), `records` and `athletes` (`wg_id`, `name`, `country`, `from`, `to`). A record: `name`, `Women` and `Men` → `value`, `holders`
 (`wg_id` or null, `name`, `country`, the first to reach it comes first) and, for a mark, `rules` (in words) and in each holder `event` and `year`.
 The record of titles has `first`, the year of the first European Championships of the discipline.
+
+### `site/data/leaders.json`
+
+The boards of `/leaders`: the best marks of the season, every phase of the major senior competitions. Written by `stats/leaders.py`; what is shown:
+`database/rules/leaders.json`. `season`; `europe` and `world` (Europe included) → `TRA`, `SYN`, `DMT`, `TUM` → `Women`, `Men` or `Mixed`
+(synchronised only) → boards in the order of the page. A board: `mark`, `lines` (the best first) and `tied` (how many more have the last value).
+A line: `place` (equal marks share it), `athletes` (`wg_id` or null, `name`; two for a pair), `country`, `value`, `bar` (length of the bar,
+percent), `event` and `city` (may be empty).
 
 ### `site/data/record_book.json`
 
