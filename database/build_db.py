@@ -8,6 +8,7 @@ from build.entries import save_entries, with_new_results
 from build.exercises import save_exercises
 from build.history import save_history, save_world_cup_titles
 from build.junior_results import separate_juniors
+from build.performances import save_performances
 from build.represented import save_represented
 from build.retired import mark_retired
 from build.second_finals import use_second_finals
@@ -158,6 +159,7 @@ _all['date']=_all['date'].fillna(_all.year.astype(int).astype(str)+'-05-01')   #
 _all['olympic_cycle']=_all['date'].map(_cycle)
 _all.to_sql('major_routines',db,index=False)
 save_average_by_period(db)
+save_performances(db)
 # One average only inside one year: a cycle or a career mixes scores under different rules (see average_by_period)
 _AVG='ROUND(AVG(CASE WHEN completed=1 AND compulsory=0 THEN total END),3)'
 _EFM="SELECT '{pt}' AS period_type,{pv} AS period,discipline,wg_id,COUNT(*) AS routines,SUM(completed) AS completed_routines,ROUND(100.0*SUM(completed)/COUNT(*),1) AS hit_rate_pct,{av} AS avg_total_completed,SUM(phase='final') AS finals,SUM(phase='semifinal') AS semifinals,SUM(phase='qualification') AS qualification_routines FROM major_routines GROUP BY {pv},discipline,wg_id"

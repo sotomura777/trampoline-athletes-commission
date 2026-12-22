@@ -14,6 +14,7 @@
 | `history_competitions`, `history_places`, `history_members` | World Championships 1964-2007, World Cup Finals 1993-2008 and World Games 1981-2025: one competition, one place, one athlete of that place (a pair is two). The World Championships and World Games that `results` did not have are added to it; the winners of the World Cup Finals have a title in `world_cup_titles` | 46, 2,290, 3,612 |
 | `exercises` | One exercise of a result book, 1969-2026, with its marks | 81,447 |
 | `book_places` | One place of an athlete worked out from the exercises | 10,699 |
+| `performances` | One completed exercise that can be a personal best or a national record, from every source, seniors only | 40,273 |
 | `context_changes` | One change in the Code of Points, the apparatus, the competition format or the calendar, with the years it applies to and what it means for analysis | 16 |
 | `sources` | Where each table comes from, what it covers and its limits | 4 |
 | `corrections` | Log of every manual correction applied | 0 |

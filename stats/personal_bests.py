@@ -1,0 +1,95 @@
+"""Personal bests of each athlete and national records of each federation, in each period of the rules.
+
+Writes site/data/bests/<wg_id>.json and site/data/national_records/<country>.json. Each mark is divided only by the changes of the code that
+affect it, and the compulsory routine of trampoline has bests of its own (decided by the owner on 22 December 2026).
+Competitions that are not major count here, and so do team finals, always with the name of the competition.
+"""
+import re
+from collections import defaultdict
+
+from database.record_periods import compulsory_names, period_of
+from stats import common
+
+FOLDER = 'bests'
+COUNTRY_FOLDER = 'national_records'
+MARKS = ('total', 'execution', 'difficulty', 'time_of_flight', 'horizontal_displacement')
+DISCIPLINES = ('TRA', 'DMT', 'TUM')
+WORDS_LEFT_OUT = re.compile(r'^\d+(st|nd|rd|th) (?=.*Championships)|FIG |Trampoline Gymnastics |Trampoline & Tumbling |Senior ')
+COMPULSORY = compulsory_names()       # what the compulsory routine asked for in each period
+ONE_LIST = 'all exercises'            # the competition had no phases
+
+
+def short_name(event, year):
+    """The year is shown next to the name, so it is not repeated in it."""
+    name = WORDS_LEFT_OUT.sub('', event).replace(str(year), '', 1)
+    return ' '.join(name.split()).strip(' -')
+
+
+def performances(db):
+    """The oldest first, so the first time that a mark was reached is the one that is kept."""
+    return db.execute('SELECT * FROM performances ORDER BY date, rowid').fetchall()
+
+
+def best_marks(rows, owner):
+    """{(owner, discipline, gender, mark, compulsory, period): row with the highest value}. owner: the column of whom the best is."""
+    best = {}
+    for row in rows:
+        for mark in MARKS:
+            if row[mark] is None:
+                continue
+            period = period_of(row['discipline'], row['gender'], mark, row['year'], bool(row['compulsory']))
+            key = row[owner], row['discipline'], row['gender'], mark, row['compulsory'], period
+            if period and (key not in best or row[mark] > best[key][mark]):
+                best[key] = row
+    return best
+
+
+def entry(key, row):
+    _, discipline, _, mark, compulsory, period = key
+    return {'discipline': discipline, 'mark': mark, 'period': period, 
+            'compulsory': COMPULSORY[period] if compulsory else None, 'value': round(row[mark], 3),
+            'event': short_name(row['event'], row['year']), 'year': row['year'],
+            'phase': None if row['phase'] == ONE_LIST else row['phase']}
+
+
+def order(best):
+    """Discipline, then the mark, then the latest rules first."""
+    return (DISCIPLINES.index(best['discipline']), MARKS.index(best['mark']), bool(best['compulsory']), -int(best['period'][:4]))
+
+
+def athletes(rows, europe, db):
+    shown = {row['wg_id'] for row in db.execute('SELECT * FROM athletes') if row['country_code'] in europe}
+    found = defaultdict(list)
+    for key, row in best_marks(rows, 'wg_id').items():
+        if key[0] in shown:
+            found[key[0]].append(entry(key, row))
+    return {wg_id: sorted(bests, key=order) for wg_id, bests in found.items()}
+
+
+def countries(rows, europe, db):
+    names = {row['wg_id']: common.display_name(row) for row in db.execute('SELECT * FROM athletes')}
+    found = defaultdict(list)
+    for key, row in best_marks(rows, 'country').items():
+        if key[0] in europe:
+            athlete = {'gender': key[2], 'wg_id': row['wg_id'], 'name': names[row['wg_id']]}
+            found[key[0]].append(entry(key, row) | athlete)
+    return {country: sorted(records, key=lambda record: (*order(record), record['gender'])) for country, records in sorted(found.items())}
+
+
+def write_folder(folder, contents):
+    """One small file for each athlete or country. The files of the last build go first."""
+    for old in (common.SITE_DATA / folder).glob('*.json'):
+        old.unlink()
+    for name, content in contents.items():
+        common.write_site_data(f'{folder}/{name}.json', content)
+    return f'site/data/{folder}/ {len(contents)} files'
+
+
+def build():
+    db = common.database()
+    europe = common.european_federations()
+    rows = performances(db)
+    own = {wg_id: {'bests': bests} for wg_id, bests in athletes(rows, europe, db).items()}
+    national = {country: {'records': records} for country, records in countries(rows, europe, db).items()}
+    db.close()
+    return write_folder(FOLDER, own), write_folder(COUNTRY_FOLDER, national)

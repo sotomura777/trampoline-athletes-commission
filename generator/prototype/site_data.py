@@ -129,13 +129,11 @@ card.querySelectorAll('.axy button[data-e]').forEach(b=>b.onclick=()=>show(i,+b.
 let cur=0;
 function facts(i){const a=A[i],rs=D.R[i].filter(isSen),yrs=rs.map(r=>D.C[r[0]][0]),best=f=>{const v=rs.filter(r=>D.F[D.C[r[0]][1]]===f&&/^(Men|Women) (Individual|Double-Mini|Tumbling)$/.test(D.K[r[1]])).map(r=>r[2]||r[4]).filter(Boolean);return v.length?Math.min(...v):null};
 return {a,seasons:yrs.length?Math.max(...yrs)-Math.min(...yrs)+1:0,comps:new Set(rs.map(r=>r[0])).size,finals:rs.filter(r=>r[2]).length,g:rs.filter(r=>r[2]===1).length,s:rs.filter(r=>r[2]===2).length,b:rs.filter(r=>r[2]===3).length,om:rs.filter(r=>isOly(r)&&r[2]&&r[2]<4).length,og:best('Olympic Games'),wc:best('World Championships'),ec:best('Continental Championships'),es:(D.E[a[0]]||[])}}
-let cmpG=new Set(['career','medals','best','pb','routines','form','euro']);
+let cmpNow='',cmpG=new Set(['career','medals','best','pb','routines','form','euro']);
 const CMPG=[['career','Career'],['medals','Medals'],['best','Best results'],['pb','Personal bests'],['routines','Completed routines'],['form','Recent form'],['euro','Europeans in common']];
 function cmp(i,j){const x=facts(i),y=facts(j),rows=[['Senior seasons','seasons',1,'career'],['Competitions','comps',1,'career'],['Finals reached','finals',1,'career'],['Gold','g',1,'medals'],['Silver','s',1,'medals'],['Bronze','b',1,'medals'],['Olympic event medals','om',1,'medals'],['Best at the Olympic Games · individual','og',-1,'best'],['Best at World Championships · individual','wc',-1,'best'],['Best at European Championships · individual','ec',-1,'best']].map(r=>[r[0],x[r[1]],y[r[1]],r[2],r[3]]);
-{const px=(D.PB||{})[x.a[0]]||[],py=(D.PB||{})[y.a[0]]||[],free=(p,d,e)=>p.filter(q=>q[0]===d&&q[2]===0&&(e==null||q[1]===e));
-['TRA','DMT','TUM'].forEach(d=>SXSK.forEach((l,li)=>{const px1=free(px,d).filter(q=>q[3]===li),py1=free(py,d).filter(q=>q[3]===li);
-const e=px1.map(q=>q[1]).filter(k=>py1.some(q=>q[1]===k)).sort().pop();if(!e)return;const a=px1.find(q=>q[1]===e),b=py1.find(q=>q[1]===e);
-rows.push([SXSL[l]+' · '+(d==='TRA'?'trampoline':d==='DMT'?'double mini':'tumbling')+' · '+sxPer(e),+sxFv(l,a[4]),+sxFv(l,b[4]),1,'pb'])}))}
+{const now=cmpNow=i+'|'+j,found=window.TACBests?TACBests.compare(x.a[0],y.a[0],()=>{if(cmpNow===now&&card.querySelector('#cmpout'))cmp(i,j)}):[];
+found.forEach(r=>rows.push([r.label,r.first,r.second,1,'pb']))}
 {const fx=((D.EF||{})[x.a[0]]||[]).find(q=>q[0]==='a'),fy=((D.EF||{})[y.a[0]]||[]).find(q=>q[0]==='a');if(fx&&fy){rows.push(['Completed routines, % · trampoline, estimate',fx[4],fy[4],1,'routines'],['Completed routines · trampoline',fx[3],fy[3],1,'routines']);D.EF[x.a[0]].filter(q=>q[0]==='p').forEach(q=>{const r=D.EF[y.a[0]].find(z=>z[0]==='p'&&z[1]===q[1]);if(r)rows.push(['Average score of completed routines, '+q[1],+q[3].toFixed(2),+r[3].toFixed(2),1,'routines'])})}}
 {const av=w=>{const r=((D.RF||{})[w]||[]).filter(q=>q[3]);return r.length?+(r.reduce((t,q)=>t+q[3],0)/r.length).toFixed(1):null},ax=av(x.a[0]),ay=av(y.a[0]);if(ax!=null&&ay!=null)rows.push(['Average place · last 5 competitions',ax,ay,-2,'form'])}
 const com=x.es.filter(e=>y.es.some(f=>f[0]===e[0]&&f[1]===e[1])).sort((p,q)=>q[0]-p[0])[0];if(com){const f=y.es.find(f=>f[0]===com[0]&&f[1]===com[1]);[['Total score',2],['Difficulty',3],['Execution',4],['Time of flight',5],['Horizontal displacement',6]].forEach(t=>{if(com[t[1]]!=null&&f[t[1]]!=null)rows.push([t[0]+' · Europeans '+com[0]+' '+com[1],com[t[1]],f[t[1]],1,'euro'])})}
@@ -175,7 +173,7 @@ const sel=`<select id="cosel" aria-label="All countries">${Object.keys(byC).sort
 document.getElementById('cochips').innerHTML=top.slice(0,10).map(c=>`<button class="chip2" data-cc="${c}">${fl(c)}${c}</button>`).join('')+sel;
 function country(cc){document.querySelectorAll('#cochips .chip2').forEach(x=>x.classList.toggle('on',x.dataset.cc===cc));document.getElementById('cosel').value=cc;
 /* the medals and the athletes are drawn by assets/js/country-medals.js from data/country_medals.json */
-document.getElementById('cobody').innerHTML=`<div id="comedals" data-country="${cc}"></div><!--records--><div id="coathletes"></div>`;
+document.getElementById('cobody').innerHTML=`<div id="comedals" data-country="${cc}"></div><div id="corecords" data-country="${cc}"></div><div id="coathletes"></div>`;
 document.querySelectorAll('#cobody a[data-i]').forEach(a=>a.onclick=()=>show(+a.dataset.i))}
 document.querySelectorAll('#cochips .chip2').forEach(c=>c.onclick=()=>country(c.dataset.cc));document.getElementById('cosel').onchange=e=>country(e.target.value);
 country(/[?&]cc=(\w+)/.exec(location.search)?.[1]||'POR')}

@@ -9,6 +9,7 @@ import {
 } from './choices.js';
 
 const DATA_FILE = '/data/share_cards.json';
+const bestsFile = (gender) => `/data/share_card_bests/${gender}.json`;
 const PHOTO_FILE = '/data/photos.json';
 const momentsFile = (id) => `/data/share_cards/${id}.json`;
 let dataPromise = null;
@@ -34,6 +35,14 @@ function loadData() {
     throw problem;
   });
   return dataPromise;
+}
+
+// the numbers to compare with a rival: one file for women and one for men
+async function loadBests(gender) {
+  if (data.with_bests?.includes(gender)) return;
+  const bests = await readJson(bestsFile(gender));
+  Object.entries(bests).forEach(([wgId, own]) => { data.athletes[wgId].bests = own; });
+  data.with_bests = [...(data.with_bests || []), gender];
 }
 
 function fillSelect(name, options) {
@@ -264,7 +273,9 @@ function fillChoices(id) {
 
 export async function openWindow(id) {
   data = await loadData();
-  const [own, photos] = await Promise.all([readJson(momentsFile(id)), readJson(PHOTO_FILE).catch(() => ({}))]);
+  const [own, photos] = await Promise.all([
+    readJson(momentsFile(id)), readJson(PHOTO_FILE).catch(() => ({})), loadBests(data.athletes[id].gender),
+  ]);
   Object.assign(data.athletes[id], own, { photos: photos[id] });
   if (!dialog) create();
   if (state.id !== id) {

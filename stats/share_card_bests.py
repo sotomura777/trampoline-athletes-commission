@@ -4,7 +4,7 @@ from collections import defaultdict
 from database.record_periods import in_words, period_of
 from stats.share_card_results import competition_title, city_title
 
-DISCIPLINE_OF = {'Individual': 'TRA', 'Double-Mini': 'DMT', 'Tumbling': 'TUM'}
+TEAM_FINAL = 'team final'
 METRIC_COLUMNS = {
     'score': 'total',
     'difficulty': 'difficulty',
@@ -13,59 +13,17 @@ METRIC_COLUMNS = {
 }
 
 
-def european_events(db):
-    rows = db.execute("SELECT DISTINCT year, city, start FROM event_results WHERE level = 'senior' "
-                      "AND event LIKE '%European Championships%'")
-    return {row['year']: (row['city'], row['start']) for row in rows}
-
-
-def routine_rows(db):
-    """Routines and passes with components: free ones only, completed ones only."""
-    yield from db.execute("SELECT m.*, m.date AS start, "
-                          '(SELECT city FROM event_results e WHERE e.event_id = m.event_id LIMIT 1) AS city '
-                          'FROM major_routines m WHERE completed = 1 AND compulsory = 0 AND wg_id IS NOT NULL')
-    yield from db.execute("SELECT *, 'European Championships' AS event, NULL AS city, NULL AS start FROM europeans_qualification_routines "
-                          "WHERE discipline IN ('DMT', 'TUM') AND wg_id IS NOT NULL AND total > 0")
-
-
 def performances(db, rules):
-    """One entry per number: who, what, how much, where."""
-    limits = rules['plausible_maximum']
-    left_out = {(row['wg_id'], row['year'], row['metric']) for row in rules['left_out']}
-    gender_of = {row['wg_id']: 'Men' if row['gender'] == 'male' else 'Women' for row in db.execute('SELECT * FROM athletes')}
-    europeans = european_events(db)
+    """One entry per number of the table `performances`: who, what, how much, where. The compulsory routine is left out."""
     found = []
-
-    def add(wg_id, discipline, metric, value, row, place):
-        if value is None or value <= 0 or value > limits[discipline].get(metric, 0):
-            return
-        year = row['year']
-        if (wg_id, year, metric) in left_out:
-            return
-        period = period_of(discipline, gender_of.get(wg_id), METRIC_COLUMNS[metric], year)
-        if not period:
-            return
-        found.append({'wg_id': wg_id, 'discipline': discipline, 'metric': metric, 'value': round(value, 3),
-                      'year': year, 'era': period, 'event': row['event'],
-                      'city': place[0], 'date': place[1]})
-
-    for row in routine_rows(db):
-        place = row['city'], row['start']
-        if not row['city'] and 'European Championships' in row['event']:
-            place = europeans.get(row['year'], (None, None))
+    for row in db.execute('SELECT * FROM performances WHERE compulsory = 0 ORDER BY date, rowid'):
         for metric, column in METRIC_COLUMNS.items():
-            if metric in rules['metrics'][row['discipline']] and column in row.keys():
-                add(int(row['wg_id']), row['discipline'], metric, row[column], row, place)
-
-    # since this year the score of a phase is the score of one routine, so World Cup qualifications count too
-    for row in db.execute("SELECT * FROM event_results WHERE level = 'senior' AND year >= ? AND wg_ids NOT LIKE '%|%'",
-                          (rules['single_routine_scores_from'],)):
-        discipline = DISCIPLINE_OF.get(row['category'].partition(' ')[2])
-        if not discipline:
-            continue
-        phases = ['score_semifinal', 'score_final'] + (['score_qualif'] if discipline == 'TRA' else [])
-        for phase in phases:
-            add(int(row['wg_ids']), discipline, 'score', row[phase], row, (row['city'], row['start']))
+            period = period_of(row['discipline'], row['gender'], column, row['year'])
+            if row[column] is None or not period or metric not in rules['metrics'][row['discipline']]:
+                continue
+            found.append({'wg_id': row['wg_id'], 'country': row['country'], 'gender': row['gender'], 'discipline': row['discipline'],
+                          'metric': metric, 'value': round(row[column], 3), 'year': row['year'], 'era': period, 'event': row['event'],
+                          'phase': row['phase'], 'city': row['city'], 'date': row['date']})
     return found
 
 
@@ -85,16 +43,16 @@ def tops(found):
     return top
 
 
-def national_tops(found, db):
-    """Highest value of each federation, by discipline, gender, era and metric."""
-    who = {row['wg_id']: (row['country_code'], row['gender'][:1]) for row in db.execute('SELECT * FROM athletes')}
+def national_key(item):
+    return item['country'], item['gender'], item['discipline'], item['era'], item['metric']
+
+
+def national_tops(found):
+    """Highest value of each federation, by gender, discipline, era and metric, for the country represented on that day."""
     best = {}
     for item in found:
-        if item['wg_id'] not in who:
-            continue
-        key = (*who[item['wg_id']], item['discipline'], item['era'], item['metric'])
-        best[key] = max(best.get(key, 0), item['value'])
-    return {'who': who, 'best': best}
+        best[national_key(item)] = max(best.get(national_key(item), 0), item['value'])
+    return best
 
 
 def show(value, decimals):
@@ -110,8 +68,8 @@ def moments(wg_id, top, national, rules, taken):
             if metric not in own or (discipline, metric) in taken:
                 continue
             item = own[metric]
-            key = (*national['who'].get(wg_id, (None, None)), discipline, item['era'], metric)
-            is_national = national['best'].get(key) == item['value']
+            is_national = national[national_key(item)] == item['value']
+            event = city_title(competition_title(item['event'], rules), item['year'], item['city'])
             out.append({
                 'id': f'{discipline}-{metric}'.lower(),
                 'kind': 'national_best' if is_national else 'personal_best',
@@ -120,7 +78,7 @@ def moments(wg_id, top, national, rules, taken):
                 'label': 'National best' if is_national else 'Personal best',
                 'value': show(item['value'], meta['decimals']),
                 'caption': meta['caption'],
-                'event': city_title(competition_title(item['event'], rules), item['year'], item['city']),
+                'event': f'{event}, team final' if item['phase'] == TEAM_FINAL else event,
                 'era': in_words(item['era']),
                 'date': item['date'],
             })
