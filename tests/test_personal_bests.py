@@ -81,3 +81,12 @@ def test_the_same_periods_as_the_rules(athletes):
     """Execution of trampoline is out of 20 since 2017."""
     marks = [best for bests in athletes.values() for best in bests if best['discipline'] == 'TRA' and best['mark'] == 'execution']
     assert all(best['value'] <= 20 for best in marks if int(best['period'][:4]) >= 2017)
+
+
+def test_the_bonus_printed_apart_is_part_of_the_difficulty(rows, countries):
+    """Seljan Mahsudova, World Cup of Coimbra 2025, page 10: 16.0 + bonus 0.3, and 16.3 is what adds up to 55.92."""
+    record = only(countries['AZE'], gender='Women', discipline='TRA', mark='difficulty', period='2025-')
+    assert (record['value'], record['wg_id'], record['year']) == (16.3, 62718, 2025)
+    routine = next(row for row in rows if row['wg_id'] == 62718 and row['total'] == 55.92)
+    marks = ('difficulty', 'execution', 'time_of_flight', 'horizontal_displacement')
+    assert sum(routine[mark] for mark in marks) == pytest.approx(routine['total'])
