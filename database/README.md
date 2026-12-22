@@ -45,8 +45,8 @@ The build stops if a correction matches no rows, and every correction stays list
 
 ## Finals of double mini and tumbling
 
-Since 2022 there are two finals and the medals are decided in Final 2. For four competitions (Europeans 2024 and 2026, World Cups of Coimbra
-and Riccione 2025) the official results service gives the places of Final 1. `sources/second_finals.csv` has the places and scores of Final 2,
+Since 2022 there are two finals and the medals are decided in Final 2. For five competitions (Europeans 2024 and 2026, World Cups of Coimbra
+and Riccione 2025, men's tumbling at the junior World Championships 2025) the official results service gives the places of Final 1. `sources/second_finals.csv` has the places and scores of Final 2,
 read in the result books, with the link and the page of each one. The build writes them over the ones of the service.
 
 ## Example questions

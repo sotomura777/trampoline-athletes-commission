@@ -36,7 +36,8 @@ def test_podiums_of_the_europeans_of_2024(db):
 
 
 def test_each_corrected_final_has_one_athlete_in_each_place(db):
-    corrected = [(17273, 'Men Double-Mini'), (17897, 'Men Tumbling'), (17906, 'Women Double-Mini'), (18347, 'Women Tumbling')]
+    corrected = [(17273, 'Men Double-Mini'), (17897, 'Men Tumbling'), (17906, 'Women Double-Mini'), (18347, 'Women Tumbling'),
+                 (18465, 'Men Tumbling')]
     for event_id, category in corrected:
         rows = db.execute('SELECT rank_final FROM event_results WHERE event_id = ? AND category = ? AND rank_final <= 4 ORDER BY 1',
                           (event_id, category)).fetchall()
