@@ -37,11 +37,8 @@ TG={'hof':'#e60046','comp':'#0f23a0','media':'#1f4fd8','ath':'#000f3c'}
 def phead(t,tl,q,sub,st,foot):
     lab={'voted':'You voted','open':'Open','closed':'Closed'}[st]
     return f'<div class="phd"><span class="tg" style="background:{TG[t]}">{tl}</span><span class="stt {st}">{lab}</span></div><h3>{q}</h3><div class="psub">{sub}</div>'
-def spring(n=13):
-    a0,a1=30,985; st=(a1-a0)/n; rx=st*.5; back=front=''
-    for i in range(n+1):
-        c=a0+st*i; back+=f'M{c-rx:.1f} 20 A{rx:.1f} 15 0 0 1 {c+rx:.1f} 20 '; front+=f'M{c+rx:.1f} 20 A{rx:.1f} 15 0 0 1 {c-rx:.1f} 20 '
-    return f'<svg viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="{back}" fill="none" stroke="#5b6170" stroke-width="2.6" vector-effect="non-scaling-stroke"/><path d="{front}" fill="none" stroke="#c9ced9" stroke-width="3.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="{front}" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>'
+from spring_art import BAR as SPRING_BAR
+def spring(): return SPRING_BAR
 def opt(style,l,p,mine,win):
     c=(' mine' if mine else '')+(' win' if win else '')
     if style=='t': return f'<button class="lane{c}" style="--p:{p}%;--n:{p}"><i class="fill"></i><span class="lb">{l}</span><em><b>{p}</b>%</em></button>'

@@ -1,0 +1,36 @@
+/* The springs used as bars: real trampoline springs. Frame pad and hook, steel coil, hook and triangle on the edge of the bed.
+   The coil is in the page (generator/prototype/spring_art.py); the two ends are in assets/img/springs/. */
+.sline .spad {
+  width: 28px;
+  height: 40px;
+  border-radius: 0;
+  background: url('../img/springs/frame.svg') 0 50% / 28px 40px no-repeat;
+}
+/* the room kept on the right is for the two ends and the number, so the length of the coil always follows the number */
+.sline { padding-right: 150px; }
+.sline .sp { position: relative; flex: none; }
+.sline .sp svg { position: absolute; inset: 0; overflow: hidden; }
+/* light from above: the coil is round */
+.sline .sp::after {
+  content: '';
+  position: absolute;
+  inset: 7px 0;
+  background: linear-gradient(rgba(20, 30, 70, 0.3), rgba(255, 255, 255, 0.25) 32%, rgba(20, 30, 70, 0) 55%, rgba(20, 30, 70, 0.45));
+}
+.sline .knob {
+  width: 48px;
+  height: 40px;
+  margin-left: 0;
+  border: 0;
+  border-radius: 0;
+  background: url('../img/springs/bed.svg') 0 50% / 48px 40px no-repeat;
+  box-shadow: none;
+}
+.spo.mine .knob,
+.spo.win .knob { background: url('../img/springs/bed-red.svg') 0 50% / 48px 40px no-repeat; }
+
+/* the apparatus under the athlete (generator/art/apparatus.py) */
+.sx-stage { height: auto; }
+
+/* a card never grows with its springs: the spring takes what is left */
+.poll, .spo, .sline { min-width: 0; }

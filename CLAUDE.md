@@ -43,6 +43,7 @@ adding a page, a statistic or a data source.
 | `site/assets/js/anim/`, `site/assets/css/anim.css`, `icons.css` | Animations and icons approved by the owner, written by hand: the gymnast that follows the scroll on computers (`floor-line.js`) and waits at the end of the page on phones (`page-end.js`), movements in `passes.js`, apparatus in `apparatus.js`, time of flight, medals, page change, icons | Statistics, rules |
 | `site/assets/css/mobile.css`, `mobile-tables.css`, `site/assets/js/mobile.js` | The phone version of every page: only rules for narrow screens, loaded last. Check 320, 360 and 390 px | Anything that changes the desktop |
 | `tools/site_menu.json` | The menu: the groups, the pages of each, the tabs of the phone bar and the links of the footer, approved by the owner (22 Dec 2026). Drawn by `site_menu.py`. A page with example content has `"hidden": true` in `site_pages.json`: its address works, but it is in no menu and in no search engine | |
+| `generator/art/`, `site/assets/css/springs.css` | The drawings of the equipment, made by scripts: `springs.py` (the ends of the springs used as bars) and `apparatus.py` (the apparatus under the athlete) write `site/assets/img/springs/` and `apparatus/`. Run them by hand after a change | Statistics, page layout |
 | `generator/` | `build_site.py`, the one command that builds the site, and `prototype/`, the older scripts, which only get smaller | New features |
 | `tests/` | One test file per statistic and per parser | |
 | `docs/data-contract.md` | The shape of every file in `site/data/` | |
