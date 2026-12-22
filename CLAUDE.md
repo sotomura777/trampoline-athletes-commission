@@ -136,7 +136,7 @@ These were decided by the owner. Do not change them without asking him.
 - Individual trampoline is the Olympic event and is shown apart. Trampoline team medals rank above the other non-Olympic medals. In synchronised, a pair is one entry.
 - "Best result" at a competition is the individual event, never teams or synchro.
 - A cycle is the Olympic cycle and ends on the closing day of the Games.
-- Importance of competitions. Olympic event: Olympic Games, World Championships, World Games (until 1997), European champion, medal at an Olympic-qualifying World Cup, silver or bronze at the Europeans, European and Asian Games, other World Cups, other continental championships. Other events: World Games, World Championships, Europeans, European and Asian Games, World Cups, other continental championships. The World Cup series title is shown apart.
+- Importance of competitions. Olympic event: Olympic Games, World Championships, World Games (until 1997), European champion, medal at an Olympic-qualifying World Cup, silver or bronze at the Europeans, European, Asian and Pan American Games, other World Cups, other continental championships. Other events: World Games, World Championships, Europeans, European, Asian and Pan American Games, World Cups, other continental championships. The World Cup series title is shown apart.
 - Reaching a final also counts as a semifinal when the format had one.
 - Athletes of the whole world are shown (owner, 22 December 2026). The statistics, records, leaders, rankings and
   legends are of the whole world, with every major competition together and a choice of one kind (`major_competitions.json`); only the
