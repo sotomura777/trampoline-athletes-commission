@@ -1,6 +1,37 @@
-last_year,period
-2012,2009-2012
-2016,2013-2016
-2021,2017-2021
-2024,2022-2024
-2028,2025-2028
+discipline,gender,mark,routine,from_year,to_year,what_changes,source
+TRA,both,total,free,2009,2010,Difficulty + execution,Results books 2009 and 2010
+TRA,both,total,free,2011,2016,Time of flight enters the score,Results books of the World Championships 2010 and 2011
+TRA,both,total,free,2017,2024,Horizontal displacement enters the score and execution is out of 20,FIG Code of Points 2017-2020 (agf.az/ups/files/rules/en_tra_cop_2017_2020.pdf)
+TRA,both,total,free,2025,,New difficulty bonuses,"FIG Code of Points 2025-2028 (gymnastics.sport, en_1.1 TRA Code of Points 2025-2028)"
+TRA,both,execution,free,2013,2016,Out of 30,"FIG Code of Points 2013-2016 (nsv-trampolin.de, cop_2013-2016)"
+TRA,both,execution,free,2017,,Out of 20,FIG Code of Points 2017-2020 (agf.az/ups/files/rules/en_tra_cop_2017_2020.pdf)
+TRA,both,difficulty,free,2013,2024,"Same values in the codes of 2013, 2017 and 2022",FIG Code of Points 2022-2024 (gymbc.org/media/0ulf4xvg/2022-2024-tra-cop.pdf)
+TRA,both,difficulty,free,2025,,"Bonuses for backward and twisting multiple somersaults, and per exercise","FIG Code of Points 2025-2028 (gymnastics.sport, en_1.1 TRA Code of Points 2025-2028)"
+TRA,both,time_of_flight,free,2011,,Measured the same way since it entered the score,FIG Code of Points 2017-2020 (agf.az/ups/files/rules/en_tra_cop_2017_2020.pdf)
+TRA,both,horizontal_displacement,free,2017,,"Enters the score, out of 10",FIG Code of Points 2017-2020 (agf.az/ups/files/rules/en_tra_cop_2017_2020.pdf)
+TRA,both,total,special,2011,2016,"The simple first routine: 2 elements count for difficulty until 2016, 4 until 2021. Never compared with the free routines",Results books of the World Championships 2011 to 2021
+TRA,both,total,special,2017,2021,"The simple first routine: 2 elements count for difficulty until 2016, 4 until 2021. Never compared with the free routines",Results books of the World Championships 2011 to 2021
+TRA,both,execution,special,2011,2016,"The simple first routine: 2 elements count for difficulty until 2016, 4 until 2021. Never compared with the free routines",Results books of the World Championships 2011 to 2021
+TRA,both,execution,special,2017,2021,"The simple first routine: 2 elements count for difficulty until 2016, 4 until 2021. Never compared with the free routines",Results books of the World Championships 2011 to 2021
+TRA,both,time_of_flight,special,2011,2016,"The simple first routine: 2 elements count for difficulty until 2016, 4 until 2021. Never compared with the free routines",Results books of the World Championships 2011 to 2021
+TRA,both,time_of_flight,special,2017,2021,"The simple first routine: 2 elements count for difficulty until 2016, 4 until 2021. Never compared with the free routines",Results books of the World Championships 2011 to 2021
+TRA,both,horizontal_displacement,special,2017,2021,"The simple first routine: 2 elements count for difficulty until 2016, 4 until 2021. Never compared with the free routines",Results books of the World Championships 2011 to 2021
+DMT,both,total,free,2013,2021,Execution out of 30,FIG Code of Points 2017-2020 (agf.az/ups/files/rules/en_tra_cop_2017_2020.pdf)
+DMT,both,total,free,2022,,Execution out of 20,FIG Code of Points 2022-2024 (gymbc.org/media/0ulf4xvg/2022-2024-tra-cop.pdf)
+DMT,both,execution,free,2013,2021,Out of 30,FIG Code of Points 2017-2020 (agf.az/ups/files/rules/en_tra_cop_2017_2020.pdf)
+DMT,both,execution,free,2022,,Out of 20,FIG Code of Points 2022-2024 (gymbc.org/media/0ulf4xvg/2022-2024-tra-cop.pdf)
+DMT,both,difficulty,free,2013,,"Same values in the codes of 2013, 2017, 2022 and 2025","FIG Code of Points 2025-2028 (gymnastics.sport, en_1.1 TRA Code of Points 2025-2028)"
+TUM,Women,total,free,2013,2016,Execution out of 30,"FIG Code of Points 2013-2016 (nsv-trampolin.de, cop_2013-2016)"
+TUM,Women,total,free,2017,2021,Flic-flacs and round-offs go from 0.2 to 0.1 and whipbacks from 0.3 to 0.2. Women: 1.0 bonus from the second element of 2.0,FIG Code of Points 2017-2020 (agf.az/ups/files/rules/en_tra_cop_2017_2020.pdf)
+TUM,Women,total,free,2022,,Execution out of 20,FIG Code of Points 2022-2024 (gymbc.org/media/0ulf4xvg/2022-2024-tra-cop.pdf)
+TUM,Men,total,free,2013,2016,Execution out of 30,"FIG Code of Points 2013-2016 (nsv-trampolin.de, cop_2013-2016)"
+TUM,Men,total,free,2017,2021,Flic-flacs and round-offs go from 0.2 to 0.1 and whipbacks from 0.3 to 0.2. Women: 1.0 bonus from the second element of 2.0,FIG Code of Points 2017-2020 (agf.az/ups/files/rules/en_tra_cop_2017_2020.pdf)
+TUM,Men,total,free,2022,2024,Execution out of 20,FIG Code of Points 2022-2024 (gymbc.org/media/0ulf4xvg/2022-2024-tra-cop.pdf)
+TUM,Men,total,free,2025,,Men: 1.0 bonus from the second element of 4.4,"FIG Code of Points 2025-2028 (gymnastics.sport, en_1.1 TRA Code of Points 2025-2028)"
+TUM,both,execution,free,2013,2021,Out of 30,FIG Code of Points 2017-2020 (agf.az/ups/files/rules/en_tra_cop_2017_2020.pdf)
+TUM,both,execution,free,2022,,Out of 20,FIG Code of Points 2022-2024 (gymbc.org/media/0ulf4xvg/2022-2024-tra-cop.pdf)
+TUM,Women,difficulty,free,2013,2016,Flic-flacs 0.2 and whipbacks 0.3,"FIG Code of Points 2013-2016 (nsv-trampolin.de, cop_2013-2016)"
+TUM,Women,difficulty,free,2017,,Flic-flacs and round-offs go from 0.2 to 0.1 and whipbacks from 0.3 to 0.2. Women: 1.0 bonus from the second element of 2.0,FIG Code of Points 2017-2020 (agf.az/ups/files/rules/en_tra_cop_2017_2020.pdf)
+TUM,Men,difficulty,free,2013,2016,Flic-flacs 0.2 and whipbacks 0.3,"FIG Code of Points 2013-2016 (nsv-trampolin.de, cop_2013-2016)"
+TUM,Men,difficulty,free,2017,2024,Flic-flacs and round-offs go from 0.2 to 0.1 and whipbacks from 0.3 to 0.2. Women: 1.0 bonus from the second element of 2.0,FIG Code of Points 2017-2020 (agf.az/ups/files/rules/en_tra_cop_2017_2020.pdf)
+TUM,Men,difficulty,free,2025,,Men: 1.0 bonus from the second element of 4.4,"FIG Code of Points 2025-2028 (gymnastics.sport, en_1.1 TRA Code of Points 2025-2028)"

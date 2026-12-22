@@ -59,14 +59,6 @@ e=e.join(_med,on=['year','gender']); e['completed']=(((e.time_of_flight>=MEDIAN_
 CYCLES=rule_rows('olympic_cycles.csv')
 def cycle_of_year(year): return next(f"{c['first_full_year']}-{c['last_year']}" for c in CYCLES if year<=int(c['last_year']))
 e['olympic_cycle']=e.year.map(cycle_of_year)
-# CODE OF POINTS ERAS (Pedro, 21/12): records and personal bests are kept per era of the rules, never across eras
-# (execution out of 30 until 2016 in trampoline and until 2018 in double mini and tumbling, horizontal displacement from 2017, new difficulty values from 2025).
-CODE_ERAS=[(int(row['last_year']),row['period']) for row in rule_rows('record_periods.csv')]
-def code_era(y):
-    for last,lab in CODE_ERAS:
-        if y<=last: return lab
-    return 'after 2028'
-e['code_era']=e.year.map(code_era)
 # Until 2021 the FIRST trampoline qualification routine had special requirements (only some elements counted for difficulty): a simpler routine,
 # with more time of flight, execution and HD. Flagged (compulsory=1) so it is kept apart from the free routines in averages, bests and records.
 e['compulsory']=((e.discipline=='TRA')&(e.year<=COMPLETED['special_first_routine_until'])&(e.routine_no==1)).astype(int)
@@ -86,10 +78,10 @@ CREATE VIEW v_results AS SELECT a.lastname,a.firstname,a.country_code,a.year_of_
 CREATE VIEW v_medals AS SELECT * FROM v_results WHERE rank_final BETWEEN 1 AND 3;
 CREATE VIEW v_medals_senior AS SELECT * FROM v_medals WHERE level='senior';
 CREATE VIEW v_europeans_best AS SELECT year,discipline,gender,athlete_name,country_code,wg_id,MAX(total) AS best_total,MAX(difficulty) AS best_difficulty,
-  MAX(execution) AS best_execution,MAX(time_of_flight) AS best_time_of_flight,MAX(horizontal_displacement) AS best_horizontal_displacement,COUNT(*) AS routines,MAX(code_era) AS code_era
+  MAX(execution) AS best_execution,MAX(time_of_flight) AS best_time_of_flight,MAX(horizontal_displacement) AS best_horizontal_displacement,COUNT(*) AS routines
   FROM europeans_qualification_routines WHERE compulsory=0 GROUP BY year,discipline,gender,athlete_name,country_code;
 CREATE VIEW v_europeans_best_special AS SELECT year,discipline,gender,athlete_name,country_code,wg_id,MAX(total) AS best_total,MAX(difficulty) AS best_difficulty,
-  MAX(execution) AS best_execution,MAX(time_of_flight) AS best_time_of_flight,MAX(horizontal_displacement) AS best_horizontal_displacement,COUNT(*) AS routines,MAX(code_era) AS code_era
+  MAX(execution) AS best_execution,MAX(time_of_flight) AS best_time_of_flight,MAX(horizontal_displacement) AS best_horizontal_displacement,COUNT(*) AS routines
   FROM europeans_qualification_routines WHERE compulsory=1 GROUP BY year,discipline,gender,athlete_name,country_code;
 CREATE TABLE sources(table_name TEXT,source TEXT,coverage TEXT,notes TEXT);
 INSERT INTO sources VALUES
@@ -144,7 +136,6 @@ _st=dict(db.execute("select event_id,min(start) from event_results group by 1").
 _all['date']=[_st.get(i) if i==i and i is not None else None for i in _all.event_id]
 _all['date']=_all['date'].fillna(_all.year.astype(int).astype(str)+'-05-01')   # Europeans qualification rows have no event id: the Europeans are always held in spring, before the Games
 _all['olympic_cycle']=_all['date'].map(_cycle)
-_all['code_era']=_all.year.astype(int).map(code_era)
 _all.to_sql('major_routines',db,index=False)
 _EFM="SELECT '{pt}' AS period_type,{pv} AS period,discipline,wg_id,COUNT(*) AS routines,SUM(completed) AS completed_routines,ROUND(100.0*SUM(completed)/COUNT(*),1) AS hit_rate_pct,ROUND(AVG(CASE WHEN completed=1 AND compulsory=0 THEN total END),3) AS avg_total_completed,SUM(phase='final') AS finals,SUM(phase='semifinal') AS semifinals,SUM(phase='qualification') AS qualification_routines FROM major_routines GROUP BY {pv},discipline,wg_id"
 db.executescript('CREATE VIEW v_efficiency_major AS '+' UNION ALL '.join(_EFM.format(pt=a,pv=b) for a,b in (('year','CAST(year AS TEXT)'),('cycle','olympic_cycle'),('all time',"'all time'")))+';')

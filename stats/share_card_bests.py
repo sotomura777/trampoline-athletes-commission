@@ -1,6 +1,7 @@
-"""Best numbers of each athlete in the latest era of the rules in which they competed. Eras are never compared."""
+"""Best numbers of each athlete under the latest rules in which they competed. Each number has its own periods of the rules."""
 from collections import defaultdict
 
+from database.record_periods import in_words, period_of
 from stats.share_card_results import competition_title, city_title
 
 DISCIPLINE_OF = {'Individual': 'TRA', 'Double-Mini': 'DMT', 'Tumbling': 'TUM'}
@@ -10,11 +11,6 @@ METRIC_COLUMNS = {
     'execution': 'execution',
     'time_of_flight': 'time_of_flight',
 }
-
-
-def era_of_year(db):
-    return dict(db.execute('SELECT DISTINCT year, code_era FROM major_routines '
-                           'UNION SELECT DISTINCT year, code_era FROM europeans_qualification_routines'))
 
 
 def european_events(db):
@@ -36,7 +32,7 @@ def performances(db, rules):
     """One entry per number: who, what, how much, where."""
     limits = rules['plausible_maximum']
     left_out = {(row['wg_id'], row['year'], row['metric']) for row in rules['left_out']}
-    eras = era_of_year(db)
+    gender_of = {row['wg_id']: 'Men' if row['gender'] == 'male' else 'Women' for row in db.execute('SELECT * FROM athletes')}
     europeans = european_events(db)
     found = []
 
@@ -46,8 +42,11 @@ def performances(db, rules):
         year = row['year']
         if (wg_id, year, metric) in left_out:
             return
+        period = period_of(discipline, gender_of.get(wg_id), METRIC_COLUMNS[metric], year)
+        if not period:
+            return
         found.append({'wg_id': wg_id, 'discipline': discipline, 'metric': metric, 'value': round(value, 3),
-                      'year': year, 'era': eras[year], 'event': row['event'],
+                      'year': year, 'era': period, 'event': row['event'],
                       'city': place[0], 'date': place[1]})
 
     for row in routine_rows(db):
@@ -71,14 +70,14 @@ def performances(db, rules):
 
 
 def tops(found):
-    """{wg_id: {discipline: {metric: best}}} in the latest era of that athlete and discipline."""
+    """{wg_id: {discipline: {metric: best}}} in the latest period of the rules of each metric."""
     latest = {}
     for item in found:
-        key = item['wg_id'], item['discipline']
+        key = item['wg_id'], item['discipline'], item['metric']
         latest[key] = max(latest.get(key, ''), item['era'])
     top = defaultdict(lambda: defaultdict(dict))
     for item in found:
-        if item['era'] != latest[item['wg_id'], item['discipline']]:
+        if item['era'] != latest[item['wg_id'], item['discipline'], item['metric']]:
             continue
         own = top[item['wg_id']][item['discipline']]
         if item['metric'] not in own or item['value'] > own[item['metric']]['value']:
@@ -122,18 +121,18 @@ def moments(wg_id, top, national, rules, taken):
                 'value': show(item['value'], meta['decimals']),
                 'caption': meta['caption'],
                 'event': city_title(competition_title(item['event'], rules), item['year'], item['city']),
-                'era': item['era'].replace('-', '–'),
+                'era': in_words(item['era']),
                 'date': item['date'],
             })
     return sorted(out, key=lambda moment: moment['kind'] != 'national_best')
 
 
 def for_duel(wg_id, top, rules):
-    """The numbers two athletes can be compared on: same discipline, same era."""
+    """The numbers two athletes can be compared on: same discipline, same period of the rules."""
     out = {}
     for discipline, own in top.get(wg_id, {}).items():
         out[discipline] = {
             metric: show(item['value'], rules['metrics'][discipline][metric]['decimals']) for metric, item in own.items()
         }
-        out[discipline]['era'] = next(iter(own.values()))['era']
+        out[discipline]['era'] = {metric: in_words(item['era']) for metric, item in own.items()}
     return out
