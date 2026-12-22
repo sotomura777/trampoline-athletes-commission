@@ -23,7 +23,10 @@ def test_medals_of_the_world_cup_stages(db):
 
 
 def test_no_medal_where_only_the_sum_of_two_phases_is_known(db):
-    assert result(db, 'COCKBURN', 'World Cup 2011 ODENSE', 'Women Individual') == [(None, 'official')]
+    individual = """SELECT COUNT(*) FROM results JOIN competitions USING(competition_id)
+        WHERE name LIKE 'World Cup 2011 ODENSE%' AND discipline = 'TRA' AND rank_final IS NOT NULL"""
+    assert db.execute(individual).fetchone()[0] == 0
+    assert result(db, 'GANCHINHO', 'World Cup 2011 ODENSE', 'Men Synchro') == [(2, 'official')]
 
 
 def test_double_mini_beside_a_world_cup_is_not_in_the_series(db):
