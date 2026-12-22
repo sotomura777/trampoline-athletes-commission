@@ -8,8 +8,8 @@ try:
 except ModuleNotFoundError:      # used as part of the package, by stats/
     from database.read_rules import rule_rows
 
-FREE = 'free'
-SPECIAL = 'special'      # the simple first routine of trampoline, until 2021
+VOLUNTARY = 'voluntary'
+COMPULSORY = 'compulsory'      # the first qualification routine of trampoline, until 2021
 
 
 def load_periods():
@@ -24,12 +24,18 @@ def load_periods():
     return periods
 
 
+def compulsory_names():
+    """{'2011-2016': '2 difficulty elements', ...}: what the compulsory routine asked for in each period."""
+    return {f"{row['from_year']}-{row['to_year']}": row['what_changes']
+            for row in rule_rows('record_periods.csv') if row['routine'] == COMPULSORY}
+
+
 PERIODS = load_periods()
 
 
-def period_of(discipline, gender, mark, year, special=False):
+def period_of(discipline, gender, mark, year, compulsory=False):
     """'2017-2024', '2025-' while the rule is still in use, or None when that mark did not count that year."""
-    for first, last, name in PERIODS.get((discipline, gender, mark, SPECIAL if special else FREE), []):
+    for first, last, name in PERIODS.get((discipline, gender, mark, COMPULSORY if compulsory else VOLUNTARY), []):
         if first <= year and (last is None or year <= last):
             return name
     return None

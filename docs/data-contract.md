@@ -36,12 +36,12 @@ It sets `window.TAC_DATA`. Lists are read by position; the order is written here
 | `R` | Results, by athlete index | `[index in C, index in K, final place, final score, qualification place, qualification score]` |
 | `E` | Best marks at each Europeans, by `wg_id` | `[year, discipline, total, difficulty, execution, time of flight, horizontal displacement]` |
 | `M` | Best marks of each Europeans, by year + discipline + gender (`2016DMTM`) | `[total, difficulty, execution, time of flight, horizontal displacement]` |
-| `EB` | Best marks at the Europeans, all athletes | `[year, discipline, gender, name, country, total, difficulty, execution, time of flight, horizontal displacement, wg_id, 1 if the simple first routine, years with the same rules for the total]` |
+| `EB` | Best marks at the Europeans, all athletes | `[year, discipline, gender, name, country, total, difficulty, execution, time of flight, horizontal displacement, wg_id, 0 or, for the compulsory routine, what it asked for (`2 difficulty elements`), years with the same rules for the total]` |
 | `CN` | Country names, by code | text |
 | `EF` | Completed routines (estimate), by `wg_id` | `["y", "c" or "a" (year, cycle, all time), period, routines, completed, % completed, average of the completed]` |
 | `WS` | World Cup series titles, by `wg_id` | `[season, category]` |
-| `PB` | Personal bests by period of the rules, by `wg_id` | `[discipline, period, 1 if the simple first routine, mark, value, index in EVN, year, first letter of the phase]` |
-| `NR` | National records by period of the rules, by country | `[discipline, gender, period, 1 if the simple first routine, mark, value, wg_id, index in EVN, year]` |
+| `PB` | Personal bests by period of the rules, by `wg_id` | `[discipline, period, 1 if the compulsory routine, mark, value, index in EVN, year, first letter of the phase]` |
+| `NR` | National records by period of the rules, by country | `[discipline, gender, period, 1 if the compulsory routine, mark, value, wg_id, index in EVN, year]` |
 | `EVN` | Short competition names used by `PB` and `NR` | text |
 | `QT` | Times left out by the limit per country, by `wg_id` | `[year, competition, category, phase missed, place]` |
 | `RF` | Last five individual competitions, by `wg_id` | `[date, competition, city, place, phase, score]` |
@@ -108,5 +108,5 @@ when the official profile shows an earlier one. The small file also has:
 
 What the bests cover: scores from every semifinal, final and (trampoline, since 2022) qualification we hold; difficulty, execution and
 time of flight only from qualifications of the World Championships and European Championships. Double mini and tumbling components
-come only from the European Championships. The simple first routine used until 2021 is left out.
+come only from the European Championships. The compulsory routine used until 2021 is left out.
 "National best" is the highest value of that federation in these results, in one period of the rules.

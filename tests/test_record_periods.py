@@ -1,6 +1,6 @@
 """Records are divided only by the code changes that affect each mark (owner, 22/12/2026)."""
 from database.read_rules import rule_json, rule_rows
-from database.record_periods import PERIODS, in_words, period_of
+from database.record_periods import PERIODS, compulsory_names, in_words, period_of
 
 
 def test_time_of_flight_is_not_divided_by_changes_of_other_marks():
@@ -17,9 +17,12 @@ def test_new_bonus_of_tumbling_is_only_for_men():
     assert period_of('TUM', 'Women', 'difficulty', 2026) == '2017-'
 
 
-def test_simple_first_routine_is_apart():
-    assert period_of('TRA', 'Men', 'time_of_flight', 2018, special=True) == '2017-2021'
-    assert period_of('TRA', 'Men', 'time_of_flight', 2022, special=True) is None
+def test_compulsory_routine_is_apart_and_divided_by_its_difficulty_elements():
+    assert compulsory_names() == {'2011-2016': '2 difficulty elements', '2017-2021': '4 difficulty elements'}
+    for mark in ('total', 'execution', 'difficulty', 'time_of_flight'):
+        assert period_of('TRA', 'Women', mark, 2016, compulsory=True) == '2011-2016'
+    assert period_of('TRA', 'Men', 'time_of_flight', 2018, compulsory=True) == '2017-2021'
+    assert period_of('TRA', 'Men', 'time_of_flight', 2022, compulsory=True) is None
 
 
 def test_periods_do_not_overlap():
