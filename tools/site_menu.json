@@ -15,6 +15,7 @@
     ] },
     { "name": "History", "tab": "records", "pages": [
       { "route": "eras", "name": "Eras" },
+      { "route": "feats", "name": "Feats and firsts" },
       { "route": "records", "name": "Record book" },
       { "route": "champions", "name": "Champions" },
       { "route": "legends", "name": "Legends" }
