@@ -5,15 +5,16 @@
 # - Road to Los Angeles 2028: how the qualification works and the qualifying World Cups already on the calendar.
 # Executed by site_full.py: WR['apply'](SD) adds data D.WR and the JS; WR['build'](wrap,phero,NOTE,flag) -> PAGE; WR['CSS'].
 import paths
+import read_rules
 import sqlite3, json, html as _h
 DB=paths.DATABASE+'trampoline.sqlite'
 CALF=paths.DATA+'wg_events/calendar.json'
-WR_SEASON=2026
-WR_EVENTS=[18289,18224,18300,18257,18302,18306]     # World Cups of the season, by event id (several share the same title)
-WR_POINTS={1:60,2:55,3:50,4:44,5:38,6:32,7:28,8:25}  # then 9th = 22 down to 30th = 1
-for _p in range(9,31): WR_POINTS[_p]=31-_p
-WR_BEST={'tra':4,'syn':4,'dmt':2,'tum':2}            # results that count for the series
-WR_TOP=10
+_SERIES=read_rules.rule_json('world_cup.json')['series']
+WR_SEASON=_SERIES['season']
+WR_EVENTS=_SERIES['event_ids']     # World Cups of the season, by event id (several share the same title)
+WR_POINTS=read_rules.world_cup_points()
+WR_BEST=_SERIES['results_that_count']            # results that count for the series
+WR_TOP=_SERIES['athletes_shown']
 WR_TABS=[('tra','Trampoline',[('Women','Women Individual'),('Men','Men Individual')]),
          ('syn','Synchronised',[('Women','Women Synchro'),('Men','Men Synchro'),('Mixed','Mixed Synchro')]),
          ('dmt','Double mini',[('Women','Women Double-Mini'),('Men','Men Double-Mini')]),

@@ -22,10 +22,10 @@ What holds growth back, most serious first:
    text, so it only shrinks: each statistic or page that moves to the new structure is deleted from it.
 2. **One page and one data file for everything.** The result books being collected have about 17 MB of exercises. Through
    `athletes.js` they would make every page unusable on a phone.
-3. **Rules written inside code, some twice.** Points and importance of competitions are in `site_home.py`, `site_race.py` and
-   `site_olympic.py`. The periods used by the records are written in `build_db.py` (trampoline 2009-2012 / 2013-2016) and those of the
-   Eras page in `database/rules/eras.csv` (2000-2010 / 2011-2016), so a visitor finds two divisions of the same years. The owner has to
-   say whether the records follow the named eras.
+3. **Two divisions of the same years, and an order written in the page.** The rules are now data in `database/rules/`, with two things
+   left. Records use `record_periods.csv` (trampoline 2009-2012 / 2013-2016) and the Eras page `eras.csv` (2000-2010 / 2011-2016): the
+   owner has to say whether records follow the named eras. The order of medals on the athlete page and in Legends is still computed in the
+   browser (`SXT` in `site_select.py`).
 4. **Two lists of competitions.** `competitions` has no `event_id` and `event_results` has one, so they are joined by name.
    A pair is stored as `"123|456"` in one cell, which cannot be joined or indexed.
 5. **Styles and scripts keep the same name after a change** and browsers hold them for 10 minutes, so a visitor can get the new page
@@ -62,7 +62,7 @@ Each step leaves the site looking the same, compared by screenshots on a desktop
 | Step | What changes | Shared with other work |
 |---|---|---|
 | 1. Bring the generator here (done) | `generator/` in the repository, no `/tmp`, one command, same page as before. The shared folder `prototype/` is no longer edited | None |
-| 2. Rules into `database/rules/` | Points, importance, eras, European federations, completion thresholds. Same numbers before and after | Needs the owner's answer about the eras |
+| 2. Rules into `database/rules/` (done, except the eras of the records) | Points, importance, cycles, European federations, completed routines, country limit. Same numbers before and after | Needs the owner's answer about the eras |
 | 3. Database in modules | `build/`, `event_id` everywhere, table of members of a pair or team, sources split by year | The research on history and marks, before its data comes in |
 | 4. Data by statistic and by athlete | `stats/` and small JSON files; the athlete page first | Athlete photos |
 | 5. One page per address | Out of `index.html` one at a time, the heaviest first | Phone and visual work, page by page |

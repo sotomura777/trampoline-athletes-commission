@@ -3,6 +3,7 @@
 # - #champions (v-ch): current world, European and World Cup series champions, by discipline and gender, read from the database
 # Executed by site_full.py: HM['build'](wrap,phero,NOTE,flag) -> dict(HOME, PAGE); HM['CSS']; HM['apply'](SD) adds the JS next to the athlete code.
 import paths
+import read_rules
 import sqlite3, json, re, html as _h, datetime as _dt
 DB=paths.DATABASE+'trampoline.sqlite'
 CALF=paths.DATA+'wg_events/calendar.json'
@@ -22,7 +23,7 @@ def _name(s):
     return ' '.join(t[k:]+[w.title() if len(w)>2 or w.isalpha() else w for w in t[:k]]).strip()
 def build(wrap,phero,NOTE,flag,lead_spring=None,lead_track=None):
     c=sqlite3.connect(DB); q=lambda s,*a: c.execute(s,a).fetchall()
-    EU=json.load(open(paths.PROTO+'europe.json'))['codes']
+    EU=sorted(read_rules.european_federations())
     known={w for (w,) in q('select distinct r.wg_id from results r join athletes a on a.wg_id=r.wg_id where a.country_code in (%s)'%','.join('?'*len(EU)),*EU)}
     # ---------- calendar
     evs=sorted(json.load(open(CALF))['data'],key=lambda e:e['startevent'])
@@ -93,19 +94,21 @@ def build(wrap,phero,NOTE,flag,lead_spring=None,lead_track=None):
     HOME=HOME.replace('</section>',PKH+'</section>')
     return dict(HOME=HOME,PAGE=PAGE+PKP)
 # ---------- POWER RANKING of the year (Pedro 20/12): points per place, by discipline and gender, individual events (synchro = pairs), Europeans only
-PR_YEAR=2026
-PR_YEARS=[2022,2023,2024,2025,2026]   # seasons shown on the page (results by event with semifinals are reliable from 2022)
+# the values are decisions of the commission: database/rules/power_ranking.json and competition_names.csv
+_PR=read_rules.rule_json('power_ranking.json')
+PR_YEAR=_PR['season']
+PR_YEARS=_PR['seasons_shown']   # results by event with semifinals are reliable from 2022
 # base value of each competition. Olympic discipline (individual trampoline) and the others have their own ladder.
-PR_BASE_OLY={'OG':1500,'W':1000,'OQ':600,'E':500,'G':400,'WC':300,'C':150}
-PR_BASE_NON={'WG':1200,'W':1000,'E':600,'G':400,'WC':300,'C':150}
-PR_EURO_CHAMPION=650      # individual trampoline: European champion sits above gold at an Olympic-qualifying World Cup
-PR_FINAL={1:100,2:80,3:70,4:60,5:55,6:50,7:45,8:40}   # % of the base, final
-PR_SEMI=(25,10)           # % for places 9 and 24 (step down between them): a jump below the final
-PR_QUAL=(5,2)             # % for places 25 and 30: a jump below the semifinal
+PR_BASE_OLY=_PR['value_of_competition']['olympic_event']
+PR_BASE_NON=_PR['value_of_competition']['other_events']
+PR_EURO_CHAMPION=_PR['european_champion_olympic_event']      # above gold at an Olympic-qualifying World Cup
+PR_FINAL=dict(enumerate(_PR['percent_by_final_place'],start=1))   # % of the base, final
+PR_SEMI=tuple(_PR['percent_in_semifinal'][k] for k in ('9','24'))   # step down between the two places: a jump below the final
+PR_QUAL=tuple(_PR['percent_in_qualification'][k] for k in ('25','30'))   # a jump below the semifinal
 # athletes who earned the next phase but were left out by the country quota (3 per country in the semifinal, 2 in the final, 1 pair in synchro):
 # 'last' = points of the last place of the phase they earned (24th / 8th); 'phase' = best place of the phase they stayed in (25th / 9th); 'merit' = the place they earned
-PR_QUOTA='last'
-PR_LEVELS=[('Olympic Games','OG'),('World Games','WG'),('World Championships','W'),('Olympic-qualifying World Cup','OQ'),('European Championships','E'),('European Games and Asian Games','G'),('Other World Cups','WC'),('Other continental championships','C')]
+PR_QUOTA=_PR['left_out_by_country_limit']
+PR_LEVELS=[(r['name'],r['code']) for r in read_rules.rule_rows('competition_names.csv')]
 def _lvl(e):
     if 'World Championships' in e: return 'W'
     if 'European Championships' in e: return 'E'
@@ -121,7 +124,7 @@ def _pct(place):
     return 0
 def power_rows(year=None):
     import pandas as pd
-    c=sqlite3.connect(DB); EU=set(json.load(open(paths.PROTO+'europe.json'))['codes'])
+    c=sqlite3.connect(DB); EU=read_rules.european_federations()
     d=pd.read_sql("select * from event_results where level='senior' and year=?",c,params=(year or PR_YEAR,))
     d['lv']=d.event.map(_lvl); d=d[d.lv.notna()&~d.category.str.contains('Team')&d.wg_ids.notna()].copy()
     out=[]

@@ -1,12 +1,13 @@
 # Real-data pages for the full site: athlete search + athlete card (from database/trampoline.sqlite) and the rule-changes timeline
 # (from database/context_changes.csv). Exec'd by site_full.py, which provides `spring` (svg markup) and `phero`, `wrap`, `NOTE`.
 import paths
+import read_rules
 import sqlite3, json, re, html as _h, pandas as pd
 _DB=sqlite3.connect(paths.DATABASE+'trampoline.sqlite'); _q=lambda s: pd.read_sql(s,_DB)
 def _name(f,l): return (str(f)+' '+' '.join(w.capitalize() if w.isupper() else w for w in re.split(r'(?<=[ \-])',str(l)))).replace('  ',' ').strip()
 def _n(x,d=2): return None if pd.isna(x) else (int(x) if d==0 else round(float(x),d))
 _a=_q("select * from athletes where wg_id in (select wg_id from results)").sort_values('wg_id').reset_index(drop=True)
-_EU=set(json.load(open(paths.PROTO+'europe.json'))['codes'])  # only athletes of European federations for now (Pedro 20/12)
+_EU=read_rules.european_federations()  # only athletes of European federations for now (Pedro 20/12)
 _a=_a[_a.country_code.isin(_EU)].reset_index(drop=True)
 _c=_q("select * from competitions order by competition_id"); _fam=sorted(_c.family.unique()); _r=_q("select * from results"); _r=_r[_r.wg_id.isin(set(_a.wg_id))]; _cat=sorted(_r.category.unique())
 _ai={w:i for i,w in enumerate(_a.wg_id)}

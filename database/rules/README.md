@@ -1,0 +1,22 @@
+# The decisions of the commission, as data
+
+Changing a rule is editing one of these files and running `python3 generator/build_site.py`. No code changes.
+
+| File | What it decides |
+|---|---|
+| `power_ranking.json` | Value of each competition, percent of it for each place, what an athlete left out by the country limit receives, seasons shown |
+| `competition_names.csv` | Code, name and order of the competitions in the table of the power ranking |
+| `world_cup.json` | Official World Cup points per place (World Cup Rules 2025-2028, art. 16), rounds of the season and how many results count |
+| `olympic_qualification_2024.json` | Rounds and places of the road to Paris 2024 |
+| `olympic_cycles.csv` | Closing day of each Games. The cycle ends there |
+| `record_periods.csv` | Periods in which records and personal bests are kept apart |
+| `eras.csv` | Names, years and changes of the eras |
+| `completed_routine.json` | When a routine counts as completed (an estimate) |
+| `country_limit.json` | How many per country go through to a semifinal and a final |
+| `competition_levels.csv` | Competitions that are junior or age group. All others are senior |
+| `european_federations.csv` | Federations whose athletes are shown |
+| `preview.json`, `predictions.json` | Competition previewed, form window, season and candidates of the predictions |
+| `share_cards.json`, `world_records.csv` | Choices of the share cards and confirmed world records |
+
+Codes of the competitions: `OG` Olympic Games, `WG` World Games, `W` World Championships, `OQ` Olympic-qualifying World Cup,
+`E` European Championships, `G` European Games and Asian Games, `WC` other World Cups, `C` other continental championships.

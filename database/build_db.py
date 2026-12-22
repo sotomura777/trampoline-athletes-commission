@@ -4,6 +4,7 @@ import sqlite3, re, os, shutil, unicodedata, pandas as pd
 from pathlib import Path
 from build.entries import save_entries, with_new_results
 from build.junior_results import separate_juniors
+from read_rules import rule_json, rule_rows
 B=os.path.dirname(os.path.abspath(__file__))+'/'; OUT=B+'trampoline.sqlite'; TMP=OUT+'.tmp'
 if os.path.exists(TMP): os.remove(TMP)
 db=sqlite3.connect(TMP)
@@ -26,7 +27,7 @@ r=pd.read_csv(B+'data/worldgymnastics_tra_results.csv',dtype=str); r['year']=r.y
 comp=r[['competition_family','year','event']].drop_duplicates().sort_values(['year','event']).reset_index(drop=True)
 comp.insert(0,'competition_id',comp.index+1); comp['host_country_code']=comp.event.str.extract(r'\(([A-Z]{3})\)\s*$')[0]
 comp=comp.rename(columns={'competition_family':'family','event':'name'})
-LEVEL={'World Age Group Competitions':'age_group','Junior Continental Championships':'junior','Junior World Championships':'junior','Youth Olympic Games':'junior'}
+LEVEL={row['family']:row['level'] for row in rule_rows('competition_levels.csv')}
 comp['level']=comp.family.map(LEVEL).fillna('senior')
 r=r.merge(comp.rename(columns={'family':'competition_family','name':'event'})[['competition_id','competition_family','year','event']],on=['competition_family','year','event'])
 dg=r.category.map(disc); r['discipline']=[d for d,_ in dg]; r['is_team']=[int(t) for _,t in dg]; r['gender']=r.category.map(gen)
@@ -55,12 +56,15 @@ e=e.rename(columns={'apparatus':'discipline','athlete':'athlete_name','noc':'cou
 # complete when ToF >= 85% of the median ToF of the full routines (ToF > 10 s) of that championships and gender AND horizontal displacement > 8.0
 # (HD cannot exceed the number of elements; no HD in 2016). Rule tightened 20/12 after Pedro spotted an 8-element routine counted as complete. Still an estimate: a 9-element routine can pass.
 # Double mini and tumbling stay NULL until the result books give the elements of each pass.
-_t=e.discipline=='TRA'; _med=e[_t&(e.time_of_flight>10)].groupby(['year','gender']).time_of_flight.median().rename('_m')
-e=e.join(_med,on=['year','gender']); e['completed']=(((e.time_of_flight>=0.85*e._m)&~(e.horizontal_displacement<=8.0)).astype('Int64')).where(_t); e['completed_source']=pd.Series('estimated from time of flight and horizontal displacement',index=e.index).where(_t); e=e.drop(columns='_m')
-e['olympic_cycle']=pd.cut(e.year,[0,2016,2021,2024,2028],labels=['2013-2016','2017-2021','2022-2024','2025-2028']).astype(str)
+COMPLETED=rule_json('completed_routine.json'); FULL_TOF,MEDIAN_TOF,MIN_HD=(COMPLETED[k] for k in ('time_of_flight_of_a_full_routine_above','share_of_median_time_of_flight','horizontal_displacement_above'))
+_t=e.discipline=='TRA'; _med=e[_t&(e.time_of_flight>FULL_TOF)].groupby(['year','gender']).time_of_flight.median().rename('_m')
+e=e.join(_med,on=['year','gender']); e['completed']=(((e.time_of_flight>=MEDIAN_TOF*e._m)&~(e.horizontal_displacement<=MIN_HD)).astype('Int64')).where(_t); e['completed_source']=pd.Series('estimated from time of flight and horizontal displacement',index=e.index).where(_t); e=e.drop(columns='_m')
+CYCLES=rule_rows('olympic_cycles.csv')
+def cycle_of_year(year): return next(f"{c['first_full_year']}-{c['last_year']}" for c in CYCLES if year<=int(c['last_year']))
+e['olympic_cycle']=e.year.map(cycle_of_year)
 # CODE OF POINTS ERAS (Pedro, 21/12): records and personal bests are kept per era of the rules, never across eras
 # (execution out of 30 until 2016 in trampoline and until 2018 in double mini and tumbling, horizontal displacement from 2017, new difficulty values from 2025).
-CODE_ERAS=[(2012,'2009-2012'),(2016,'2013-2016'),(2021,'2017-2021'),(2024,'2022-2024'),(2028,'2025-2028')]
+CODE_ERAS=[(int(row['last_year']),row['period']) for row in rule_rows('record_periods.csv')]
 def code_era(y):
     for last,lab in CODE_ERAS:
         if y<=last: return lab
@@ -68,7 +72,7 @@ def code_era(y):
 e['code_era']=e.year.map(code_era)
 # Until 2021 the FIRST trampoline qualification routine had special requirements (only some elements counted for difficulty): a simpler routine,
 # with more time of flight, execution and HD. Flagged (compulsory=1) so it is kept apart from the free routines in averages, bests and records.
-e['compulsory']=((e.discipline=='TRA')&(e.year<=2021)&(e.routine_no==1)).astype(int)
+e['compulsory']=((e.discipline=='TRA')&(e.year<=COMPLETED['special_first_routine_until'])&(e.routine_no==1)).astype(int)
 e.to_sql('europeans_qualification_routines',db,index=False)
 # champions tables from acrobaticsports.com (first page of each table only)
 pd.read_csv(B+'data/acrobaticsports_champions_PARTIAL.csv').to_sql('acrobaticsports_champions_partial',db,index=False)
@@ -113,7 +117,7 @@ _mr=_mr[_mr.event.str.contains('Olympiad|World Championships|World Cup|World Gam
 _ph=[]
 for _p in ('semifinal','final'):
     _x=_mr[_mr['score_'+_p]>0].rename(columns={'score_'+_p:'total'})[['event_id','year','event','category','wg_ids','gymnasts','country','total']].copy(); _x['phase']=_p
-    _x['_m']=_x.groupby(['event_id','category']).total.transform(lambda v:v[v>=v.median()].median()); _x['completed']=(_x.total>=0.88*_x._m).astype(int); _x['completed_source']='estimated from the score of the phase'
+    _x['_m']=_x.groupby(['event_id','category']).total.transform(lambda v:v[v>=v.median()].median()); _x['completed']=(_x.total>=COMPLETED['share_of_median_score']*_x._m).astype(int); _x['completed_source']='estimated from the score of the phase'
     _ph.append(_x.drop(columns='_m'))
 _x=pd.concat(_ph); _x['wg_id']=_x.wg_ids.astype(int); _x['gender']=_x.category.str.split().str[0]; _x=_x.rename(columns={'gymnasts':'athlete_name','country':'country_code'})
 _q=pd.read_sql("select year,athlete_name,country_code,gender,wg_id,total,completed,completed_source,compulsory,difficulty,execution,time_of_flight,horizontal_displacement from europeans_qualification_routines where discipline='TRA' and completed is not null and wg_id is not null",db)
@@ -124,18 +128,18 @@ _K=['wg_id','athlete_name','country_code','gender','year','event_id','event','ph
 # Compulsory first exercises (until 2021) count for the hit rate but not for the average score (different scale).
 _b=pd.read_csv(B+'data/worldgymnastics_qualification_exercises.csv'); _b=_b[(_b.performed==1)&(_b.n_values>=5)].copy()
 _v=_b['values'].str.split(' ',expand=True).astype(float); _b['T']=_v[2]; _b['H']=_v[3]; _b['difficulty']=_v[0]; _b['execution']=_v[1]; _b['time_of_flight']=_v[2]; _b['horizontal_displacement']=_v[3]; _b['total']=_b.exercise_score
-_b['_m']=_b[_b['T']>10].groupby(['event_id','gender'])['T'].median().reindex(pd.MultiIndex.from_frame(_b[['event_id','gender']])).values
-_b['completed']=((_b['T']>=0.85*_b._m)&(_b['H']>8.0)).astype(int); _b['completed_source']='estimated from time of flight and horizontal displacement'
+_b['_m']=_b[_b['T']>FULL_TOF].groupby(['event_id','gender'])['T'].median().reindex(pd.MultiIndex.from_frame(_b[['event_id','gender']])).values
+_b['completed']=((_b['T']>=MEDIAN_TOF*_b._m)&(_b['H']>MIN_HD)).astype(int); _b['completed_source']='estimated from time of flight and horizontal displacement'
 _ids=pd.read_sql("select event_id,upper(gymnasts) k,wg_ids from event_results where level='senior' and category in ('Men Individual','Women Individual')",db).drop_duplicates(['event_id','k'])
 _b['k']=_b.athlete.str.upper(); _b=_b.merge(_ids,on=['event_id','k'],how='left'); _b=_b[_b.wg_ids.notna()].copy(); _b['wg_id']=_b.wg_ids.astype(int)
-_b['phase']='qualification'; _b=_b.rename(columns={'athlete':'athlete_name','noc':'country_code'}); _b['compulsory']=((_b.year<=2021)&(_b.exercise==1)).astype(int)
+_b['phase']='qualification'; _b=_b.rename(columns={'athlete':'athlete_name','noc':'country_code'}); _b['compulsory']=((_b.year<=COMPLETED['special_first_routine_until'])&(_b.exercise==1)).astype(int)
 _x['compulsory']=0; _K=_K+['compulsory','difficulty','execution','time_of_flight','horizontal_displacement']
 for _c in _K[-4:]: _x[_c]=None
 _q=pd.concat([_q[_K],_b[_K]])
 _all=pd.concat([_x[_K],_q[_K]]); _all['discipline']='TRA'
 # OLYMPIC CYCLE (Pedro, 20/12): a cycle ends with its Olympic Games. In an Olympic year, everything up to the closing day of the Games belongs to the
 # cycle that ends there; everything after it already belongs to the next cycle (e.g. the World Championships of November 2021 are in the Paris cycle).
-OLYMPIC_GAMES_END=[('2012-08-12','2008-2012'),('2016-08-21','2012-2016'),('2021-08-08','2016-2021'),('2024-08-11','2021-2024'),('2028-07-30','2024-2028')]  # Los Angeles 2028: planned closing day
+OLYMPIC_GAMES_END=[(c['last_day'],c['cycle']) for c in CYCLES]  # Los Angeles 2028: planned closing day
 def _cycle(d):
     for end,lab in OLYMPIC_GAMES_END:
         if d<=end: return lab
@@ -150,11 +154,12 @@ _EFM="SELECT '{pt}' AS period_type,{pv} AS period,discipline,wg_id,COUNT(*) AS r
 db.executescript('CREATE VIEW v_efficiency_major AS '+' UNION ALL '.join(_EFM.format(pt=a,pv=b) for a,b in (('year','CAST(year AS TEXT)'),('cycle','olympic_cycle'),('all time',"'all time'")))+';')
 # Left out by the limit per country (Code of Points 1.2.6 and 1.2.9: 3 gymnasts / 2 pairs per federation in Q2, 2 gymnasts / 1 pair in the final).
 # Detected in the results: the entry ranked better than the last one who went through, did not go through itself, and its federation already filled its places.
+LIMIT=rule_json('country_limit.json')
 _er2=pd.read_sql("select event_id,year,start,event,category,wg_ids,gymnasts,country,rank_qualif,rank_semifinal,rank_final from event_results where level='senior' and category not like '%Team%'",db)
 _lo=[]
 for (_e,_c),_g in _er2.groupby(['event_id','category']):
-    _pair='Synchro' in _c
-    for _from,_to,_lim,_name in (('rank_qualif','rank_semifinal',2 if _pair else 3,'semifinal'),('rank_semifinal','rank_final',1 if _pair else 2,'final'),('rank_qualif','rank_final',1 if _pair else 2,'final')):
+    _limit=LIMIT['pairs' if 'Synchro' in _c else 'individual']
+    for _from,_to,_lim,_name in (('rank_qualif','rank_semifinal',_limit['semifinal'],'semifinal'),('rank_semifinal','rank_final',_limit['final'],'final'),('rank_qualif','rank_final',_limit['final'],'final')):
         if _name=='final' and _from=='rank_qualif' and _g.rank_semifinal.notna().any(): continue
         _in=_g[_g[_to].notna()&_g[_from].notna()]
         if len(_in)<4: continue
