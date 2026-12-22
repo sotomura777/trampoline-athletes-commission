@@ -1,5 +1,5 @@
 /* Animations and icons approved by the owner (21 December 2026). Written by hand, loaded after the prototype's files.
-   Prefixes: fl (gymnast that follows the page), ft (time of flight), md (medals), pc (page change), mi (icons). */
+   Prefixes: fl (gymnast that follows the page), md (medals), pc (page change), mi (icons). */
 
 /* ---- the gymnast that follows the scroll: only while the page moves, only on computers */
 .fl-line { position: fixed; bottom: 0; z-index: 48; pointer-events: none; opacity: 0; transition: opacity 0.6s; }
@@ -17,49 +17,6 @@
   .fl-line { display: none; }
   .fl-end { display: block; margin: 24px 20px 0; }
   .fl-on .cb-open { bottom: 90px; }
-}
-
-/* ---- athlete page: time of flight */
-.ft-panel {
-  position: relative;
-  margin-top: 22px;
-  border-radius: 24px;
-  overflow: hidden;
-  color: #fff;
-  background: radial-gradient(circle at 66% 40%, #2347d6, #0f23a0 55%, #081463);
-}
-.ft-panel canvas { display: block; width: 100%; height: 500px; }
-.ft-text { position: absolute; left: 30px; top: 26px; z-index: 1; max-width: 300px; }
-.ft-text h4 { margin: 0; font: 800 26px/1.1 'Barlow Condensed', sans-serif; }
-.ft-text h4 small { display: block; font: 500 14px/1.4 'Inter Tight', sans-serif; color: #cdd8ff; }
-.ft-clock { margin-top: 12px; font: italic 900 104px/1 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums; }
-.ft-clock b { font-weight: inherit; }
-.ft-clock i { margin-left: 6px; font-size: 0.36em; }
-.ft-jumps { display: flex; gap: 5px; margin-top: 8px; }
-.ft-jumps i { width: 20px; height: 9px; border-radius: 2px; background: rgba(255, 255, 255, 0.22); transform: skewX(-14deg); }
-.ft-jumps i.on { background: #fff; }
-.ft-where { margin: 12px 0 16px; font-size: 14px; line-height: 1.45; color: #cdd8ff; }
-.ft-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
-.ft-buttons button {
-  min-height: 44px;
-  padding: 0 16px;
-  border: 0;
-  border-radius: 12px;
-  background: #fff;
-  color: #0f23a0;
-  font: 700 15px 'Inter Tight', sans-serif;
-  cursor: pointer;
-}
-.ft-buttons button + button { background: rgba(255, 255, 255, 0.14); color: #fff; }
-.ft-buttons button[aria-pressed='true'] { background: #e60046; }
-.ft-buttons button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-.ft-note { margin: 0; padding: 14px 30px 20px; font-size: 13px; line-height: 1.5; color: #cdd8ff; }
-
-@media (max-width: 760px) {
-  .ft-text { position: static; max-width: none; padding: 22px 20px 0; }
-  .ft-clock { font-size: 84px; }
-  .ft-panel canvas { height: 380px; }
-  .ft-note { padding: 12px 20px 18px; }
 }
 
 /* ---- athlete page: medals */
