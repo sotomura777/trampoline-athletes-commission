@@ -90,3 +90,9 @@ test('the European champions of 2012 are the ones in the official result book, a
     assert.ok(titles(page).every((title) => title.women && title.men), page);
   }
 });
+
+test('every link to the news of World Gymnastics has the full number, because the short one opens an empty page', () => {
+  const links = Object.values(pages.tumbling.SOURCE).map((source) => source[1]).filter((link) => link?.includes('urlNews='));
+  assert.ok(links.length);
+  for (const link of links) assert.match(link, /urlNews=\d{6,}$/);
+});
