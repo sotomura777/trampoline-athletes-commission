@@ -17,6 +17,11 @@ NOTES.TUM = NOTES.DMT;
 
 const card = document.getElementById('axcard');
 
+// the explanation stays closed until the visitor asks for it
+function learnMore(text) {
+  return make('details', 'sx-how', make('summary', '', 'Learn more'), make('p', '', text));
+}
+
 function oneBest(best) {
   const place = [best.event, best.year, best.phase].filter(Boolean).join(' · ');
   return make('div', '', make('b', '', inNumbers(best.mark, best.value)),
@@ -32,7 +37,7 @@ function oneGroup(group) {
 function oneDiscipline(discipline, bests) {
   const title = make('h4', '', `${DISCIPLINES[discipline]} · personal bests `, make('i', '', 'by rules'));
   return make('div', 'sx-ef', title, make('div', 'sx-efr sx-pbe', ...rules(discipline, bests).map(oneGroup)),
-    make('small', '', NOTES[discipline]));
+    learnMore(NOTES[discipline]));
 }
 
 async function fill() {
