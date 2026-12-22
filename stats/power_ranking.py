@@ -57,7 +57,9 @@ def place_of(row, finalists, semifinalists):
         if qualification <= semifinalists:
             return left_out(semifinalists, max(int(qualification), finalists + 1))
         return int(qualification)
-    return max(int(qualification), finalists + 1) if finalists else int(qualification)
+    if finalists and qualification <= finalists:   # straight from the qualification to the final
+        return left_out(finalists, int(qualification))
+    return int(qualification)
 
 
 def points_of(entry, code, place):

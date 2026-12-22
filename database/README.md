@@ -25,7 +25,7 @@ Every statistic is split by `discipline` (TRA, SYN, DMT, TUM) and `gender` (Wome
 - `v_results`: results joined with athlete and competition names.
 - `v_medals`: the same, only ranks 1 to 3 in finals. `v_medals_senior`: senior competitions only.
 - `competitions.level` separates `senior`, `junior` and `age_group` (World Age Group Competitions). Always filter by it: senior and age-group results are never mixed.
-- `v_europeans_best`: best total, difficulty, execution, time of flight and horizontal displacement per athlete and year.
+- `v_europeans_best`: best total, difficulty, execution, time of flight and horizontal displacement per athlete and year, in the qualification since 2012, from the result books.
 
 - `v_season_calendar`: number of competitions per year and family (from the competitions found in the downloaded profiles).
 - `v_season_size`: competitions and athletes per year, discipline and gender.
@@ -58,6 +58,11 @@ each one. The build writes them over the ones of the service.
 do not have the European Championships until 2014 and of 2022, the World Cups of Coimbra and Arosa 2022, nor some single results.
 `build/book_places.py` works out those places from the exercises, keeps them in `book_places` and adds to `results` only what is missing: a place that
 the profile already has is never changed. `sources/competitions.csv` says which competitions count for medals.
+
+The table `event_results` (the official results of each competition, read by the ranking, the recent form, the previews and the share cards) gets the
+same treatment in `build/complete_events.py`: missing competitions, events and athletes are added from the books and the lists, with the column
+`source` saying where a row comes from, and the first final of double mini and tumbling counts as a final. `build/missing_numbers.py` ties to a
+profile the names of a book that can only be one athlete.
 
 ## Athletes with two official profiles
 

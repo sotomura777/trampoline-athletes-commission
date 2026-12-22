@@ -57,15 +57,29 @@ def from_qualification_lists(db):
     return pd.concat([routines, passes.assign(gender=passes.gender.str.title())])
 
 
+def from_published_lists(db):
+    """Trampoline finals of competitions without a result book: the final starts from zero and is one exercise."""
+    rows = pd.read_sql("""SELECT wg_ids AS wg_id, category, country, year, start AS date, event, city, score_final AS total,
+            source = 'one_source' AS one_source FROM event_results
+            WHERE level = 'senior' AND category IN ('Men Individual', 'Women Individual')
+            AND source NOT IN ('official results', 'result book') AND wg_ids IS NOT NULL AND score_final > 0""", db)
+    rows['full'] = rows.groupby([rows.event, rows.city, rows.year, rows.category]).total.transform(better_half_median)
+    rows = rows[rows.total >= rule_json('completed_routine.json')['share_of_median_score'] * rows.full]
+    return rows.assign(discipline='TRA', phase='final', gender=rows.category.str.split().str[0])
+
+
 def from_official_scores(db, rules):
     """Since the score of a phase is the score of one exercise, the official results are enough for the score."""
-    results = pd.read_sql("SELECT * FROM event_results WHERE level = 'senior' AND year >= ? AND wg_ids NOT LIKE '%|%'", db,
+    results = pd.read_sql("SELECT * FROM event_results WHERE level = 'senior' AND year >= ? AND wg_ids NOT LIKE '%|%' "
+                          "AND source = 'official results'", db,   # the exercises of the books are read one by one
                           params=(rules['single_routine_scores_from'],))
     results[['gender', 'kind']] = results.category.str.split(n=1, expand=True)
     results['discipline'] = results.kind.map(DISCIPLINES)
     results = results[results.discipline.notna()].rename(columns={'wg_ids': 'wg_id', 'start': 'date'})
     phases = {'qualification': 'score_qualif', 'semifinal': 'score_semifinal', 'final': 'score_final'}
     found = pd.concat([results.assign(phase=phase, total=results[column]) for phase, column in phases.items()])
+    first_final = (found.phase == 'semifinal') & found.rank_semifinal.isna()   # Final 1, in a competition without a semifinal
+    found.loc[first_final, 'phase'] = 'final'
     found = found[(found.phase != 'qualification') | (found.discipline == 'TRA')]   # the other two still add up two passes
     return found[found.total >= found.discipline.map(rules['smallest_score_shown'])]
 
@@ -102,7 +116,7 @@ def without_impossible_marks(rows, rules):
 
 def save_performances(db):
     rules = rule_json('share_cards.json')
-    parts = [from_books(db), from_qualification_lists(db), from_official_scores(db, rules)]
+    parts = [from_books(db), from_qualification_lists(db), from_published_lists(db), from_official_scores(db, rules)]
     rows = pd.concat([part.reindex(columns=COLUMNS).astype(object) for part in parts], ignore_index=True)
     rows['wg_id'] = rows.wg_id.astype(int)
     rows['compulsory'] = rows.compulsory.fillna(0).astype(int)

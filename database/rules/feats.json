@@ -77,7 +77,6 @@
       {"id": "comeback-page", "big": "9th"},
       {"id": "flight-decides", "big": "0.215"},
       {"id": "olympic-most-medals", "big": "4"},
-      {"id": "difficulty-21-years", "big": "21"},
       {"id": "most-worlds", "big": "15"},
       {"id": "olympic-youngest-champions", "big": "19"},
       {"id": "difficulty-men-since-2025", "big": "24.3"},
@@ -107,7 +106,7 @@
       {"id": "por-one-two", "big": "0.2"}
     ],
     "TUM": [
-      {"id": "always-first", "big": "14"},
+      {"id": "always-first", "big": "16"},
       {"id": "tum-triple-triple", "big": "3+3"},
       {"id": "cur-spectator", "big": "20 min"},
       {"id": "difficulty-tum-women", "big": "9.8"},

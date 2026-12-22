@@ -23,7 +23,7 @@ const DATA = {
       effect: 'About two thirds of his score came from clean tumbling and one third from difficulty.',
     },
     records: [
-      ['score', '27.8', 'Elena Bluzhina, 2000', '30.26', 'Alexei Bantienko, 2000'],
+      ['score', '28.2', 'Elena Bluzhina, 1998', '30.4', 'Alexey Kryzhanovskiy, 1999'],
       ['D', '9.8', 'Elena Bluzhina, 2000', '12.0', 'Alexei Bantienko, 2000'],
       ['E', '19.2', 'Chrystel Robert, 1993', '18.8', 'Franck Salcines, 1991'],
     ],
@@ -94,7 +94,7 @@ const DATA = {
   'tum-heavy': {
     score: [['D', 'Difficulty, with new values', 1], ['E', 'Execution, out of 30']],
     records: [
-      ['score', '36.8', 'Anna Korobeinikova, 2017', '40.3', 'Vadim Afanasev, 2018'],
+      ['score', '36.8', 'Anna Korobeinikova, 2017', '40.8', 'Vadim Afanasev, 2019'],
       ['D', '9.8', 'Anna Korobeinikova, 2017', '13.6', 'Vadim Afanasev, 2019'],
       ['E', '28.6', 'Lucie Colebeck, 2017', '28.9', 'Vadim Afanasev, 2021'],
     ],

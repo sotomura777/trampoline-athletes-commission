@@ -10,9 +10,9 @@ const DATA = {
       ['E', 'Execution, out of 30'],
     ],
     records: [
-      ['score', '39.8', 'Irina Karavaeva, Porto 1994', '41.0', 'Alexander Moskalenko, Porto 1994'],
+      ['score', '40.0', 'Oxana Tsyhuleva, Sun City 1999', '41.7', 'Emmanuel Durand, Vancouver 1996'],
     ],
-    recordsNote: 'Final of the World Championships of 1994, which started from zero. The results of the older years are not all complete.',
+    recordsNote: 'Free routines of the World and European Championships. The results of the older years are not all complete.',
     titles: [
       T(1969, 'E', 'Ute Czech, FRG', 'Paul Luxon, GBR'),
       T(1971, 'E', 'Margarete Duell, FRG', 'Paul Luxon, GBR'),
@@ -79,7 +79,7 @@ const DATA = {
     ],
     records: [
       ['score', '56.675', 'Tatsiana Piatrenia, Odense 2015', '61.9', 'Dmitrii Ushakov, London 2012'],
-      ['D', '15.2', 'Pamela Clark, Odense 2015', '17.8', 'Dmitrii Ushakov, Valladolid 2016'],
+      ['D', '15.2', 'Pamela Clark, Odense 2015', '18.4', 'Uladzislau Hancharou, Baku 2016'],
       ['E', '25.8', 'Tatsiana Piatrenia, Odense 2015', '26.7', 'Uladzislau Hancharou, Odense 2015'],
       ['T', '16.875', 'Susana Kochesok, Valladolid 2016', '18.405', 'Andrey Yudin, Odense 2015'],
     ],
@@ -102,7 +102,7 @@ const DATA = {
     records: [
       ['score', '57.635', 'Yana Pavlova, Loulé 2017', '62.945', 'Ivan Litvinovich, Sochi 2021'],
       ['D', '15.4', 'Yana Pavlova, Baku 2018', '18.2', 'Andrey Yudin, St Petersburg 2018, and Ivan Litvinovich, Tokyo 2021'],
-      ['E', '17.1', 'Maryia Makharynskaya, Baku 2018', '17.4', 'Dmitrii Ushakov, Sofia 2017'],
+      ['E', '17.1', 'Maryia Makharynskaya, Baku 2018', '17.5', 'Uladzislau Hancharou, Loulé 2018'],
       ['T', '16.57', 'Anhelina Khatsian, Sofia 2017', '18.285', 'Ivan Litvinovich, Sochi 2021'],
       ['H', '9.9', 'Anna Kornetskaia, Brescia 2021, and Luba Golovina, Baku 2021', '9.9', 'Allan Morante, St Petersburg 2018'],
     ],
@@ -126,9 +126,9 @@ const DATA = {
     records: [
       ['score', '57.21', 'Bryony Page, Birmingham 2023', '63.42', 'Ivan Litvinovich, Paris 2024'],
       ['D', '15.8', 'Bryony Page, Birmingham 2023', '18.5', 'Zak Perzamanos, Paris 2024'],
-      ['E', '17.4', 'Iana Lebedeva, Coimbra 2024', '17.0', 'Mihael Mitev, Arosa 2022'],
+      ['E', '17.4', 'Iana Lebedeva, Coimbra 2024', '17.1', 'Ivan Litvinovich, Baku 2024'],
       ['T', '16.56', 'Viyaleta Bardzilouskaya, Paris 2024', '18.64', 'Stanislau Yaskevich, Arosa 2024, and Ivan Litvinovich, Coimbra 2024'],
-      ['H', '10.0', 'Bryony Page, Sofia 2022', '9.8', 'Andrew Stamp, Sofia 2022, and eight more'],
+      ['H', '10.0', 'Bryony Page, Sofia 2022', '9.9', 'Benjamin Kjaer, Cottbus 2024'],
     ],
     recordsNote: 'Full routines only. In a much easier one, with a difficulty of 8.1, Luba Golovina had 18.0 for execution'
       + ' in Rimini 2022.',

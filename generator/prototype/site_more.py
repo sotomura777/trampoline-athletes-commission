@@ -10,7 +10,7 @@ def build(wrap,phero,NOTE,spring,flag):
 <p class="cal-links"><a class="more" href="#live">Where to watch →</a><a class="more" href="{WG_CAL}" target="_blank" rel="noopener">World Gymnastics calendar →</a></p>
 <div class="sh" style="margin-top:54px"><div><div class="kick">Past seasons</div><h2 style="margin-top:8px">Pick a season</h2></div></div>
 <div id="cal-years"></div><div id="cal-season"></div>'''
-     +NOTE('the coming competitions are from the official World Gymnastics calendar. The past seasons are the competitions whose results we hold, not every competition that took place: most World Cups before 2014 are missing.'))
+     +NOTE('the coming competitions are from the official World Gymnastics calendar. The past seasons are the competitions whose results we hold, not every competition that took place: some World Cups before 2014 are missing.'))
     # ---------- proposal status
     ST=[('Received','Run-up','Your proposal arrives and gets a reference. Name and email are optional.'),
         ('Commission review','Mount','The six athletes of the Commission read it and look at the data behind it.'),

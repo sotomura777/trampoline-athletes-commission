@@ -23,7 +23,7 @@ const DATA = {
     records: [
       ['score', '5.9', 'Maria Oliveira, 1993', '6.9', 'Pencho Penchev, 1993'],
       ['D', '2.5', 'Antonia Ivanova, 1997', '3.7', 'Pencho Penchev, 1993'],
-      ['E', '3.8', 'Bettina Lehmann, 1983', '3.73', 'Nuno Merino, 2000'],
+      ['E', '3.8', 'Gabi Dreier, 1982, and Bettina Lehmann, 1983', '3.8', 'Manfred Schwedler, 1982, and Jorge Pereira, 1994'],
     ],
     titles: [
       T(1983, 'E', 'Gabi Dreier, FRG', 'Manfred Schwedler, FRG'),
@@ -54,7 +54,7 @@ const DATA = {
       effect: 'Execution went from half of his score to 90% of it. A harder pass brought almost nothing.',
     },
     records: [
-      ['score', '31.6', 'Ilse Despriet, 2002', '32.4', 'Nico Gartner, 2003'],
+      ['score', '31.6', 'Ilse Despriet, 2002, and Svetlana Balandina, 2004', '32.5', 'Alexei Ilichev, 2004'],
       ['D', '2.9', 'Ilse Despriet, 2004', '3.5', 'Bruno Nobre, 2004'],
       ['E', '29.1', 'Ilse Despriet, 2002, and Galina Goncharenko, 2004', '29.5', 'Nico Gartner, 2003'],
     ],

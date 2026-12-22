@@ -15,7 +15,7 @@ def test_every_result_belongs_to_a_known_athlete_and_competition(db):
 def test_no_result_is_counted_twice(db):
     repeated = 'SELECT COUNT(*) FROM (SELECT 1 FROM {} GROUP BY {} HAVING COUNT(*) > 1)'
     assert value(db, repeated.format('results', 'wg_id, competition_id, category')) == 0
-    assert value(db, repeated.format('event_results', 'event_id, category, wg_ids, result_id')) == 0
+    assert value(db, repeated.format('event_results', 'event_id, category, wg_ids, gymnasts, result_id')) == 0
 
 
 def test_a_final_also_counts_as_a_semifinal(db):
