@@ -197,7 +197,7 @@ if(family==='World Cup qualifying for OG')return olympic?'OQ':'WC';
 return /World.*Cup/.test(family)?'WC':''}
 function SXT(r,olympic){const order=olympic?SXORDER.olympic_event:SXORDER.other_events,at=order.indexOf(SXCODE(D.C[r[0]],r[2],olympic));
 return at<0?order.length:at}
-const SXN0=()=>new Array(27).fill(0),SXA=(v,r,ol)=>{if(r[2]&&r[2]<4)v[SXT(r,ol)*3+r[2]-1]++},SXK=(x,y)=>{for(let k=0;k<27;k++)if(x[k]!==y[k])return y[k]-x[k];return 0};
+const SXN0=()=>new Array(3*(SXORDER.olympic_event.length+1)).fill(0),SXA=(v,r,ol)=>{if(r[2]&&r[2]<4)v[SXT(r,ol)*3+r[2]-1]++},SXK=(x,y)=>{for(let k=0;k<x.length;k++)if(x[k]!==y[k])return y[k]-x[k];return 0};
 function SXP(i){const n={TRA:0,DMT:0,TUM:0};D.R[i].forEach(r=>{let d=DISC(r[1]);if(d==='SYN')d='TRA';if(d)n[d]+=isSen(r)?3:1});return Object.keys(n).sort((x,y)=>n[y]-n[x])[0]}
 function SXR(p,g,ret){const k=p+g+ret;if(!SXC[k]){const o=[];for(let j=0;j<A.length;j++){if(A[j][3]!==g||(A[j][5]||0)!==ret)continue;const m=SXN0();let f=0;D.R[j].forEach(r=>{if(!isSen(r)||!r[2])return;const d=DISC(r[1]);if(d!==p||(p==='TRA'&&!isOly(r)))return;f++;SXA(m,r,p==='TRA')});if(f)o.push([j,m,f])}SXC[k]=o.sort((x,y)=>SXK(x[1],y[1])||y[2]-x[2]).slice(0,8).map(x=>x[0])}return SXC[k]}
 const SXO=n=>n+(['th','st','nd','rd'][(n%100>10&&n%100<14)?0:n%10]||'th');

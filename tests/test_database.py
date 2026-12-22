@@ -58,4 +58,5 @@ def test_juniors_never_win_senior_medals(db):
 
 
 def test_separating_juniors_loses_no_result(db):
-    assert value(db, 'SELECT COUNT(*) FROM results') == 22817
+    from_the_profiles, from_the_old_lists = 22817, 499
+    assert value(db, 'SELECT COUNT(*) FROM results') == from_the_profiles + from_the_old_lists
