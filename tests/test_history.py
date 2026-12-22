@@ -120,3 +120,14 @@ def test_the_team_all_around_belongs_to_the_trampoline_world_championships(db):
         WHERE category = 'Team All-Around' GROUP BY year""").fetchall()
     assert found == [(year, 1) for year in (2018, 2019, 2021, 2022, 2023, 2025, 2026)]
     assert team_places(db, DIOGO_CABRAL, 'BAKU', 'Team All-Around') == [4]
+
+
+def test_a_reserve_has_no_medal_of_the_team_all_around(db):
+    """Confirmed by the owner on 22 December 2026: only the athletes who compete receive the medal."""
+    francisca_pinto, comfort_yeates, jaydon_paddock, jake_taddei = 68388, 60999, 39935, 90204
+    for reserve in (francisca_pinto, comfort_yeates, jaydon_paddock, jake_taddei):
+        assert db.execute("""SELECT COUNT(*) FROM results WHERE wg_id = ? AND category = 'Team All-Around' AND rank_final <= 3""",
+                          (reserve,)).fetchone() == (0,)
+    medallists = db.execute("""SELECT COUNT(*) FROM v_medals_senior WHERE category = 'Team All-Around' AND year = 2026
+        AND rank_final = 3""").fetchone()
+    assert medallists == (9,)
