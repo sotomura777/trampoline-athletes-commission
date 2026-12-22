@@ -1,4 +1,4 @@
-"""Builds the whole site: database, then the prototype pages, then site/.
+"""Builds the whole site: database, statistics, the prototype pages, then site/.
 
     python3 generator/build_site.py
 
@@ -42,6 +42,7 @@ def main():
     with QUALIFICATION.open(encoding='utf-8', newline='') as file:
         (WORK / 'rows.json').write_text(json.dumps(qualification_by_athlete(csv.DictReader(file))), encoding='utf-8')
     run(REPO / 'database/build_db.py')
+    subprocess.run([sys.executable, '-m', 'stats'], cwd=REPO, check=True)
     run(PROTOTYPE / 'site_full.py')
     run(REPO / 'tools/split_site.py', WORK / 'index-v4.html')
 

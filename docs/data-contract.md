@@ -16,6 +16,7 @@ Changing a shape means changing this page, the writer, the reader and the test i
 | File | Written by | Read by |
 |---|---|---|
 | `site/data/athletes.js` | `generator/build_site.py`, through `tools/split_site.py` | `site/assets/js/site.js` |
+| `site/data/share_cards.json`, `site/data/share_cards/<wg_id>.json` | `stats/share_cards.py` | `site/assets/js/share-cards/window.js` |
 | `site/data/photos.json` | `tools/photos/build.py` | `site/assets/js/photos.js`, `site/assets/js/eras/people.js` |
 
 ### `site/data/athletes.js` (to be retired)
@@ -74,3 +75,37 @@ An object with one entry per athlete. The key is the World Gymnastics id (`wg_id
 
 Only photos with a free licence (Creative Commons BY or BY-SA, or public domain) or sent by the athlete enter the list.
 The edited versions of BY-SA photos keep that licence, and the credit is shown next to the photo.
+
+### `site/data/share_cards.json` and `site/data/share_cards/<wg_id>.json`
+
+Written by `stats/share_cards.py`, read by `site/assets/js/share-cards/`. Rules: `database/rules/share_cards.json`,
+`world_records.csv` (only confirmed ones, each with its source) and `european_federations.csv`. The first file is the list used to
+choose a rival; the small one is loaded when the card of that athlete is opened. Photos come from `site/data/photos.json`.
+
+| Key | What it is |
+|---|---|
+| `season` | Year of the latest World Cup series |
+| `final_places` | Places in a final |
+| `metrics[discipline][metric]` | `name`, `caption` and `decimals` of each measure |
+| `athletes[wg_id]` | One athlete, European federations only |
+
+An athlete has `first`, `last`, `country`, `country_name`, `gender` (`male`, `female`), `discipline` (`TRA`, `DMT`, `TUM`) and:
+
+- `bests[discipline]`: `era` and the best `score`, `difficulty`, `execution` and `time_of_flight`, ready to show.
+  Never compare different eras.
+- `series_points` (optional): points in the latest World Cup series, only for the top three of an individual event.
+
+The small file has `moments`: what can go on a card, the most important first. Each has `id`, `kind` (`world_record`, `national_best`,
+`personal_best`, `medal`, `result`), `discipline`, `label`, `value` (ready to show), `caption` and `event`.
+Bests also have `metric` and `era`. `first_final` and `first_medal` are the first individual ones in our results since 2018, left out
+when the official profile shows an earlier one. The small file also has:
+
+- `pairs`: the latest synchronised results, shaped like a moment, with `partner` (`id`, `first`, `last`, `country`).
+- `season` (or `null`): the individual event in the latest year: `year`, `competitions`, `finals`, `medals`, `other_medals` (synchro and
+  teams) and, when there is one, `best_score` and `best_result` (`value`, `event`).
+- `highlight` (or `null`): the `moment` (its `id`) of the last weeks to share now, and the words of the `button`.
+
+What the bests cover: scores from every semifinal, final and (trampoline, since 2022) qualification we hold; difficulty, execution and
+time of flight only from qualifications of the World Championships and European Championships. Double mini and tumbling components
+come only from the European Championships. The simple first routine used until 2021 is left out.
+"National best" is the highest value of that federation in these results, in one era of the rules.
