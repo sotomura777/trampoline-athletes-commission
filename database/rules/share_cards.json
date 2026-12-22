@@ -44,13 +44,14 @@
       "execution": { "name": "Execution", "caption": "for execution", "decimals": 1 }
     }
   },
+  "olympic_qualifying_pattern": "Qualifying OG",
   "competitions": [
-    { "pattern": "Test Event", "name": "Olympic Test Event", "champion": "Test Event winner", "importance": { "olympic": 6, "other": 6 } },
-    { "pattern": "Games of the|Olympic Games", "name": "Olympic Games", "champion": "Olympic champion", "importance": { "olympic": 0, "other": 0 } },
-    { "pattern": "World Championships", "name": "World Championships", "champion": "World champion", "importance": { "olympic": 1, "other": 1 } },
-    { "pattern": "European Championships", "name": "European Championships", "champion": "European champion", "importance": { "olympic": 2, "other": 2 } },
-    { "pattern": "World Games", "name": "World Games", "champion": "World Games champion", "importance": { "olympic": 3, "other": 0 } },
-    { "pattern": "European Games", "name": "European Games", "champion": "European Games champion", "importance": { "olympic": 4, "other": 3 } },
-    { "pattern": "World Cup", "name": "World Cup", "champion": "World Cup winner", "importance": { "olympic": 5, "other": 4 } }
+    { "pattern": "Test Event", "name": "Olympic Test Event", "champion": "Test Event winner", "code": "" },
+    { "pattern": "Games of the|Olympic Games", "name": "Olympic Games", "champion": "Olympic champion", "code": "OG" },
+    { "pattern": "World Championships", "name": "World Championships", "champion": "World champion", "code": "W" },
+    { "pattern": "European Championships", "name": "European Championships", "champion": "European champion", "code": "E" },
+    { "pattern": "World Games", "name": "World Games", "champion": "World Games champion", "code": "WG" },
+    { "pattern": "European Games", "name": "European Games", "champion": "European Games champion", "code": "G" },
+    { "pattern": "World Cup", "name": "World Cup", "champion": "World Cup winner", "code": "WC" }
   ]
 }

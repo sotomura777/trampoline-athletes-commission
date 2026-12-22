@@ -4,7 +4,8 @@ import sqlite3
 import pytest
 
 from stats import common, share_cards
-from stats.share_card_results import ordinal, person
+from stats.common import rule_json
+from stats.share_card_results import importance, ordinal, person
 
 GABRIEL_ALBUQUERQUE = 68540
 PEDRO_FERREIRA = 30376
@@ -95,3 +96,14 @@ def test_button_offers_the_latest_moment(athletes):
     for card in athletes.values():
         if card['highlight']:
             assert card['highlight']['moment'] in {item['id'] for item in card['moments']}
+
+
+def test_medals_follow_the_order_of_the_owner():
+    """European champion, then a medal at an Olympic-qualifying World Cup, then silver or bronze at the Europeans (medal_order.json)."""
+    rules = rule_json('share_cards.json') | {'medal_order': rule_json('medal_order.json')}
+    europeans = {'event': '2026 Senior European Championships'}
+    qualifying = {'event': 'FIG World Cup 2024 - Qualifying OG 2024'}
+    ranked = [importance(europeans, 'Individual', 1, rules), importance(qualifying, 'Individual', 2, rules),
+              importance(europeans, 'Individual', 2, rules), importance({'event': 'FIG World Cup 2026'}, 'Individual', 1, rules)]
+    assert ranked == sorted(set(ranked))
+    assert importance({'event': 'The World Games 2025'}, 'Tumbling', 1, rules) == 0

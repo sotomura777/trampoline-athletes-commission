@@ -23,6 +23,23 @@ def competition(event, rules):
     return None
 
 
+def importance(row, kind, place, rules):
+    """Place of the competition in the order decided by the owner (`medal_order.json`): the smaller, the more important.
+    One career mixes the Olympic event with the others, so both are read on the longer list, the one of the Olympic event."""
+    olympic = kind == 'Individual'
+    order = rules['medal_order']['olympic_event']
+    rule = competition(row['event'], rules)
+    code = rule['code'] if rule else ''
+    if olympic and code == 'E' and place == 1:
+        code = 'E1'
+    if olympic and code == 'WC' and rules['olympic_qualifying_pattern'] in row['event']:
+        code = 'OQ'
+    if code in order:
+        return order.index(code)
+    is_first_of_the_other_events = not olympic and code == rules['medal_order']['other_events'][0]
+    return 0 if is_first_of_the_other_events else len(order)
+
+
 def competition_title(event, rules):
     rule = competition(event, rules)
     if rule:
@@ -99,7 +116,6 @@ def as_moment(row, wg_id, rules):
     phase, label, place, score = reached
     medal = phase == 'final' and place <= 3
     rule = competition(row['event'], rules)
-    event_order = 'olympic' if kind == 'Individual' else 'other'
     if medal:
         label = rule['champion'] if place == 1 and rule else MEDALS[place]
     moment = {
@@ -112,7 +128,7 @@ def as_moment(row, wg_id, rules):
         'event': city_title(competition_title(row['event'], rules), row['year'], row['city']),
         'place': place,
         'individual': kind in INDIVIDUAL,
-        'importance': rule['importance'][event_order] if rule else len(rules['competitions']),
+        'importance': importance(row, kind, place, rules),
         'date': row['start'],
         'final': phase == 'final',
         'scores': single_scores(row, kind, rules),
