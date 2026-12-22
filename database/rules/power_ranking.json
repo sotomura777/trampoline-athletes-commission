@@ -5,7 +5,14 @@
     "olympic_event": { "OG": 1500, "W": 1000, "OQ": 600, "E": 500, "G": 400, "WC": 300, "C": 150 },
     "other_events": { "WG": 1200, "W": 1000, "E": 600, "G": 400, "WC": 300, "C": 150 }
   },
-  "european_champion_olympic_event": 650,
+  "value_for_the_winner": {
+    "olympic_event": { "OG": 1950, "W": 1300, "E": 700, "OQ": 660, "WC": 350 },
+    "other_events": { "WG": 1560, "W": 1300, "E": 750, "WC": 350 }
+  },
+  "best_results_that_count": [
+    { "competitions": ["WC", "OQ"], "best": 3 },
+    { "competitions": ["E", "G", "C"], "best": 1 }
+  ],
   "percent_by_final_place": [100, 80, 70, 60, 55, 50, 45, 40],
   "percent_in_semifinal": { "9": 25, "24": 10 },
   "percent_in_qualification": { "25": 5, "30": 2 },
