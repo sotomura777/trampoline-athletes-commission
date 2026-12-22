@@ -27,7 +27,7 @@ def test_an_athlete_who_changed_country(db):
 
 
 def test_the_medal_leaves_the_country_of_today(countries):
-    assert countries['POR']['total'] == {'gold': 19, 'silver': 36, 'bronze': 48}
+    assert countries['POR']['total'] == {'gold': 19, 'silver': 36, 'bronze': 49}   # 2008: Ganchinho and Merino, synchronised
     assert 'BRA' not in countries
 
 

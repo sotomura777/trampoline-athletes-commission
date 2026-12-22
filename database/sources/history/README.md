@@ -6,7 +6,7 @@ Collected by hand and by script in the research of December 2026. One row per pl
 | File | Covers | Source | What is missing |
 |---|---|---|---|
 | `world_championships_1964-2007_top8.csv` | All the World Championships from 1964 to 2007, up to 8 places | USA Gymnastics archive, Wikipedia, trampolinehistory.blogspot.com | Some years have only the medals; most scores before 2001 |
-| `world_cup_finals_1993-2008_medals.csv` | Medals of the nine World Cup Finals | Wikipedia | Names of the pairs (only the country is printed), scores, cities |
+| `world_cup_finals_1993-2008_medals.csv` | The nine World Cup Finals: medals until 2000, first 8 places from 2002 | Official timing sheets from 2002, Wikipedia until 2000 | Names of the pairs and scores until 2000 |
 | `world_games_1981-2025_places.csv` | All the World Games. Trampoline individual until 1997 | World Gymnastics results, result book of 2022, Wikipedia until 1997 | Names of some pairs until 1997, two partners in 2005 |
 
 - `wg_id`: the number in the file when the source gives it. If not, the build looks for it by name, gender, country and age, and leaves it
@@ -14,5 +14,7 @@ Collected by hand and by script in the research of December 2026. One row per pl
   took the place of a former one in `former_countries.csv`. Before 1990 almost nobody is in the official register.
 - Scores of different years are not comparable, because the rules changed (`database/rules/record_periods.csv`).
 - `history_competitions.in_results = 1`: `results` already had the competition. The other World Championships and World Games are added to it by
-  the build; World Cup Finals stay only here until the owner decides how they count.
+  the build, and so are the World Cup Finals, except the winners: they are the champions of the circuit (`world_cup_titles`).
+- `status`: `official`, `two_sources`, `one_source` (shown with a warning) or `disputed` (not shown). `other_sources`: what else was read.
+  The other two files do not have these columns yet.
 - The collection scripts stay with the research files and come with the routine by routine data, the next source to be loaded.
