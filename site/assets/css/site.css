@@ -890,7 +890,7 @@ button.hm-n{cursor:pointer}button.hm-n:hover{color:#0f23a0;text-decoration:under
 @media (max-width:900px){.hm-evs{grid-template-columns:1fr}.hm-ev,.hm-ev.first{grid-column:1}.hm-ev.first{grid-row:auto;min-height:240px;padding:24px 22px 28px;margin-bottom:6px}.hm-ev.first .hm-tt{font-size:36px}
 .hm-ev{grid-template-columns:1fr auto;grid-template-areas:"dt tg" "tt tt" "ci ci"}.hm-rc u{margin-left:0}.hm-grp.oly .hm-c>b{font-size:29px}}
 
-.hm-pt{margin-bottom:10px}.hm-pv{margin-bottom:18px}.hm-pv .chip2{font-size:15px;padding:6px 14px}.hm-pp{display:none}.hm-pp.on{display:block}.hm-ps{font:700 11px 'Inter Tight';letter-spacing:.14em;text-transform:uppercase;color:#b98512;margin:0 0 14px}
+.hm-pt,.hm-pz{margin-bottom:10px}.hm-pv{margin-bottom:18px}.hm-pv .chip2{font-size:15px;padding:6px 14px}.hm-pp{display:none}.hm-pp.on{display:block}.hm-ps{font:700 11px 'Inter Tight';letter-spacing:.14em;text-transform:uppercase;color:#b98512;margin:0 0 14px}
 .hm-pk .hm-n{font:inherit}.hm-pk .amp{font-style:normal;opacity:.55}
 .hm-tb{width:100%;border-collapse:collapse;margin:18px 0 6px;font:500 14px 'Inter Tight';color:#000f3c}.hm-tb th{text-align:left;font:700 10.5px 'Inter Tight';letter-spacing:.12em;text-transform:uppercase;color:#4a5578;padding:8px 10px;border-bottom:2px solid #000f3c}
 .hm-tb td{padding:9px 10px;border-bottom:1px solid rgba(0,15,60,.12)}.hm-tb td:first-child{font-weight:700}

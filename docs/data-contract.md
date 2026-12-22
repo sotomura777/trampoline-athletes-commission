@@ -156,6 +156,29 @@ Seniors since 2009. Competitions that are not major count here and in no other s
 verify, and interrupted trampoline exercises (estimated, `database/rules/completed_routine.json`).
 "National best" is the highest value of that federation in these results, in one period of the rules.
 
+### `site/data/world/index.json` and `site/data/world_athletes/<wg_id>.json`
+
+Athletes of the federations outside Europe. Written by `stats/world_athletes.py`, read by `site/assets/js/world/athletes.js`.
+The list is downloaded when somebody searches or opens an athlete who is not in `athletes.js`; the small file, when that athlete is opened.
+
+The list has `athletes`: `id`, `name`, `first` (letters of the first name), `country`, `gender` (`W`, `M`), `results` (how many) and, when
+known, `born` and `retired` (1). `leaders`: `<discipline>-<female|male>-<active|retired>` → the `wg_id` of the eight best of the whole
+world, Europe included, in the order of `database/rules/medal_order.json`.
+
+The small file has:
+
+- `results`: `competition_id` (as in `represented.json`), `category`, `final`, `final_score`, `qualification`, `qualification_score`.
+- `best_results`: up to five senior finals, medals first: `place`, `event`, `year`, `competition`.
+- `form`, `left_out`, `completed_routines`, `series_titles` (each only when there is something): the same rows as `RF`, `QT`, `EF` and `WS`
+  of `athletes.js`, from `stats/athlete_extras.py`. They are lists read by position while the athlete page is in the prototype.
+
+### `site/data/world_ranking.json`
+
+The power ranking of every federation. Written by `stats/power_ranking.py`, read by the ranking page when "World" is chosen.
+
+`seasons` → year → event (`Men Individual`...) → `athletes`: the first ten, `{"wg_ids", "name", "country", "points"}` (a pair has two
+`wg_ids`), and `countries`: the first ten, `{"country", "points"}`, with the points of all their athletes.
+
 ### `site/data/previews/index.json`
 
 The competitions with a preview, the latest first: `event_id`, `name` (short, as the site says it), `city`, `start` and `end` (`null` when not

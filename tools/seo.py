@@ -52,8 +52,9 @@ def rewrite_js(js):
              ("const aq=/[?&]a=([^&#]+)/.exec(location.search);if(aq)",
               "const iq=/[?&]id=(\\d+)/.exec(location.search),ii=iq?A.findIndex(a=>a[0]==iq[1]):-1;"
               "addEventListener('popstate',()=>{const q=/[?&]id=(\\d+)/.exec(location.search),k=q?A.findIndex(a=>a[0]==q[1]):-1;"
-              "if(k>=0&&k!==cur)show(k)});"
-              "const aq=/[?&]a=([^&#]+)/.exec(location.search);if(ii>=0)show(ii);else if(aq)", 1)]
+              "if(q&&k!==cur)openId(q[1])});"
+              "const aq=/[?&]a=([^&#]+)/.exec(location.search);if(ii>=0)show(ii);"
+              "else if(iq)openId(iq[1]).then(ok=>{if(!ok&&sug.length)show(sug[0])});else if(aq)", 1)]
     for old, new, count in swaps:
         assert js.count(old) == count, (old, js.count(old))
         js = js.replace(old, new)

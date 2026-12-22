@@ -57,12 +57,10 @@ def order(best):
     return (DISCIPLINES.index(best['discipline']), MARKS.index(best['mark']), bool(best['compulsory']), -int(best['period'][:4]))
 
 
-def athletes(rows, europe, db):
-    shown = {row['wg_id'] for row in db.execute('SELECT * FROM athletes') if row['country_code'] in europe}
+def athletes(rows):
     found = defaultdict(list)
     for key, row in best_marks(rows, 'wg_id').items():
-        if key[0] in shown:
-            found[key[0]].append(entry(key, row))
+        found[key[0]].append(entry(key, row))
     return {wg_id: sorted(bests, key=order) for wg_id, bests in found.items()}
 
 
@@ -89,7 +87,7 @@ def build():
     db = common.database()
     europe = common.european_federations()
     rows = performances(db)
-    own = {wg_id: {'bests': bests} for wg_id, bests in athletes(rows, europe, db).items()}
+    own = {wg_id: {'bests': bests} for wg_id, bests in athletes(rows).items()}
     national = {country: {'records': records} for country, records in countries(rows, europe, db).items()}
     db.close()
     return write_folder(FOLDER, own), write_folder(COUNTRY_FOLDER, national)

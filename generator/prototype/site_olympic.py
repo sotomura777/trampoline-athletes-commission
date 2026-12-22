@@ -131,7 +131,7 @@ CSS=r'''
 
 JS=r"""
 /* road to Paris 2024: replay drawn from D.OQ (all numbers arrive computed) */
-{const O=D.OQ||{cats:{}},box=document.getElementById('oqbox'),ix=new Map(A.map((a,i)=>[String(a[0]),i]));let C='Women Individual',R=-1;
+{const O=D.OQ||{cats:{}},box=document.getElementById('oqbox'),ix={has:id=>/^\d+$/.test(id)};let C='Women Individual',R=-1;
 const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th'),ST={in:'In',out:'Out',W:'Via Worlds',X:'Country full'};
 const nm=r=>ix.has(r[1])?`<button type="button" class="hm-n" data-wg="${r[1]}">${esc(r[2])}</button>`:esc(r[2]);
 function big(r){const ps=r[2].split(' ');return `<small>${esc(ps.slice(0,-1).join(' '))}</small><span>${esc(ps.slice(-1)[0])}</span>`}

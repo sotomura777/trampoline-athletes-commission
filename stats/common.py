@@ -3,7 +3,7 @@ import json
 import sqlite3
 from pathlib import Path
 
-from database.read_rules import european_federations, rule_json, rule_rows  # noqa: F401 (used by every statistic)
+from database.read_rules import european_federations, is_regional, rule_json, rule_rows  # noqa: F401 (used by every statistic)
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE_DATA = ROOT / 'site' / 'data'
@@ -25,3 +25,11 @@ def write_site_data(name, content):
 def display_name(row):
     last = ' '.join(word.title() if word.isupper() else word for word in row['lastname'].split())
     return f"{row['firstname'] or ''} {last}".strip()
+
+
+def result_name(gymnast):
+    """'DA SILVA Rui', as printed in the official results, becomes 'Rui Da Silva'."""
+    words = gymnast.split()
+    capitals = next((at for at, word in enumerate(words) if not word.isupper()), len(words))
+    capitals = max(1, min(capitals, len(words) - 1))
+    return ' '.join(words[capitals:] + [word.title() for word in words[:capitals]])

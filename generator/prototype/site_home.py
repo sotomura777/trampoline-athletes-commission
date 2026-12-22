@@ -5,6 +5,7 @@
 import paths
 import read_rules
 import sqlite3, json, re, html as _h, datetime as _dt
+from stats import power_ranking
 DB=paths.DATABASE+'trampoline.sqlite'
 CALF=paths.DATA+'wg_events/calendar.json'
 WG_EV='https://www.gymnastics.sport/site/events/detail.php?id='
@@ -23,8 +24,7 @@ def _name(s):
     return ' '.join(t[k:]+[w.title() if len(w)>2 or w.isalpha() else w for w in t[:k]]).strip()
 def build(wrap,phero,NOTE,flag,lead_spring=None,lead_track=None):
     c=sqlite3.connect(DB); q=lambda s,*a: c.execute(s,a).fetchall()
-    EU=sorted(read_rules.european_federations())
-    known={w for (w,) in q('select distinct r.wg_id from results r join athletes a on a.wg_id=r.wg_id where a.country_code in (%s)'%','.join('?'*len(EU)),*EU)}
+    known={w for (w,) in q('select distinct r.wg_id from results r join athletes a on a.wg_id=r.wg_id ')}
     # ---------- calendar
     evs=sorted(json.load(open(CALF))['data'],key=lambda e:e['startevent'])
     def ev(e):
@@ -102,61 +102,11 @@ PR_YEARS=_PR['seasons_shown']   # results by event with semifinals are reliable 
 PR_BASE_OLY=_PR['value_of_competition']['olympic_event']
 PR_BASE_NON=_PR['value_of_competition']['other_events']
 PR_EURO_CHAMPION=_PR['european_champion_olympic_event']      # above gold at an Olympic-qualifying World Cup
-PR_FINAL=dict(enumerate(_PR['percent_by_final_place'],start=1))   # % of the base, final
-PR_SEMI=tuple(_PR['percent_in_semifinal'][k] for k in ('9','24'))   # step down between the two places: a jump below the final
-PR_QUAL=tuple(_PR['percent_in_qualification'][k] for k in ('25','30'))   # a jump below the semifinal
-# athletes who earned the next phase but were left out by the country quota (3 per country in the semifinal, 2 in the final, 1 pair in synchro):
-# 'last' = points of the last place of the phase they earned (24th / 8th); 'phase' = best place of the phase they stayed in (25th / 9th); 'merit' = the place they earned
-PR_QUOTA=_PR['left_out_by_country_limit']
 PR_LEVELS=[(r['name'],r['code']) for r in read_rules.rule_rows('competition_names.csv')]
-def _lvl(e):
-    if 'World Championships' in e: return 'W'
-    if 'European Championships' in e: return 'E'
-    if 'World Cup' in e: return 'OQ' if 'Qualifying OG' in e else 'WC'
-    if 'World Games' in e: return 'WG'
-    if 'European Games' in e or 'Asian Games' in e: return 'G'
-    if 'Olympiad' in e: return 'OG'
-    if 'Championships' in e: return 'C'
-def _pct(place):
-    if place<=8: return PR_FINAL[place]
-    if place<=24: return PR_SEMI[0]-(PR_SEMI[0]-PR_SEMI[1])*(place-9)/15
-    if place<=30: return PR_QUAL[0]-(PR_QUAL[0]-PR_QUAL[1])*(place-25)/5
-    return 0
+def _pct(place): return power_ranking.percent(place)
 def power_rows(year=None):
-    import pandas as pd
-    c=sqlite3.connect(DB); EU=read_rules.european_federations()
-    d=pd.read_sql("select * from event_results where level='senior' and year=?",c,params=(year or PR_YEAR,))
-    d['lv']=d.event.map(_lvl); d=d[d.lv.notna()&~d.category.str.contains('Team')&d.wg_ids.notna()].copy()
-    out=[]
-    for (eid,cat),g in d.groupby(['event_id','category']):
-        oly=cat in ('Men Individual','Women Individual'); base=(PR_BASE_OLY if oly else PR_BASE_NON).get(g.lv.iloc[0])
-        if not base: continue
-        nf=int(g.rank_final.notna().sum()); ns=int(g.rank_semifinal.notna().sum())
-        for r in g.itertuples():
-            f,s,q=r.rank_final,r.rank_semifinal,r.rank_qualif
-            if f==f: place=int(f)
-            elif s==s:
-                place=max(int(s),nf+1 if nf else 9)
-                if nf and int(s)<=nf: place={'last':nf,'phase':nf+1,'merit':int(s)}[PR_QUOTA]   # earned the final, out by quota
-            elif q==q:
-                place=int(q)
-                if ns:
-                    place=max(place,ns+1)
-                    if int(q)<=ns: place={'last':ns,'phase':ns+1,'merit':max(int(q),nf+1)}[PR_QUOTA]   # earned the semifinal, out by quota
-                elif nf: place=max(place,nf+1)
-            else: continue
-            p=_pct(place)*base/100
-            if oly and r.lv=='E' and place==1: p=PR_EURO_CHAMPION
-            if p>0: out.append((cat,r.wg_ids,r.gymnasts,r.country,round(p)))
-    x=pd.DataFrame(out,columns=['cat','ids','names','cc','pts'])
-    res={}
-    for cat,g in x.groupby('cat'):
-        t=g.groupby('ids').agg(names=('names','last'),cc=('cc',lambda s:([k for k in s if k!='AIN'] or ['AIN'])[-1]),pts=('pts','sum'),n=('pts','size')).reset_index()
-        cco={r.wg_id:r.country_code for r in pd.read_sql('select wg_id,country_code from athletes',c).itertuples()}
-        t['cc']=[cco.get(int(str(i).split('|')[0]),k) if k=='AIN' else k for i,k in zip(t.ids,t.cc)]
-        t=t[t.cc.isin(EU)].sort_values(['pts','names'],ascending=[False,True]).reset_index(drop=True)
-        res[cat]=[(r.ids,r.names,r.cc,int(r.pts),int(r.n)) for r in t.itertuples()]
-    return res
+    """{event: [(wg_ids, names, country, points)]} of the European federations. The points are worked out in stats/power_ranking.py."""
+    return power_ranking.season(power_ranking.common.database(),year or PR_YEAR,read_rules.european_federations())
 PR_TABS=[('tra','Trampoline','Individual · Olympic event',[('Women','Women Individual'),('Men','Men Individual')]),
          ('syn','Synchronised','Pairs',[('Women','Women Synchro'),('Men','Men Synchro'),('Mixed','Mixed Synchro')]),
          ('dmt','Double mini','',[('Women','Women Double-Mini'),('Men','Men Double-Mini')]),
@@ -169,11 +119,12 @@ def power(wrap,phero,NOTE,flag,lead_spring,lead_track,known):
     def board(k,gen,cat,top=10):
         rows=R.get(cat,[])[:top]
         if not rows: return ''
-        mx=rows[0][3]; data=[(v,round(100*v/mx),nm(i,n),cc,rk+1) for rk,(i,n,cc,v,_) in enumerate(rows)]
+        mx=rows[0][3]; data=[(v,round(100*v/mx),nm(i,n),cc,rk+1) for rk,(i,n,cc,v) in enumerate(rows)]
         inner=(lead_track if k=='tum' else lead_spring)(data,' pts','%d')
         return f'<article class="poll voted lead hm-pk"><div class="phd"><span class="tg {"tra" if k=="syn" else k}">{("TRA" if k=="syn" else k.upper())}</span><span class="stt">{gen} · {PR_YEAR}</span></div><h3>{gen}</h3><div class="opts">{inner}</div></article>'
     years='<div class="ytabs hm-py">'+''.join(f'<button class="ybib{" on" if y==PR_YEAR else ""}" data-y="{y}"><small>Season</small><b>{y}</b></button>' for y in PR_YEARS)+'</div>'
     tabs=years+'<div class="filt hm-pt">'+''.join(f'<button type="button" class="chip2{" on" if i==0 else ""}" data-t="{k}">{t}</button>' for i,(k,t,_,_) in enumerate(PR_TABS))+'</div>'
+    tabs='<div class="filt hm-pz"><button type="button" class="chip2 on" data-z="eu">Europe</button><button type="button" class="chip2" data-z="w">World</button></div>'+tabs
     tabs+='<div class="filt hm-pv"><button type="button" class="chip2 on" data-v="ath">Athletes</button><button type="button" class="chip2" data-v="nat">Countries</button></div>'
     panels='<div id="hmpk"></div>'
     pl=[1,2,3,4,5,6,7,8,9,16,24,25,30]
@@ -184,7 +135,7 @@ def power(wrap,phero,NOTE,flag,lead_spring,lead_track,known):
          '<p class="hm-src">Each competition has a value and each place takes a share of it: finalists first to eighth, then a step down for semifinalists (9th to 24th) and another for places 25 to 30. '
          'Everything an athlete did in the season is added up. Individual events only; in synchronised a pair is ranked as a pair. The country ranking adds up the points of all the athletes of each federation in that event. An athlete who earned the next phase but was left out by the limit per country takes the points of the last place of that phase.</p>'+pt+'</section>')
     PAGE=wrap('pk',False,phero('hpk','Power ranking','Who had the best season','Every final, semifinal and place of the season, weighed by how much each competition matters.'),
-              'Season by season','Power ranking','',tabs+panels+how+NOTE('European federations only. Results from the official World Gymnastics event pages; points and values set by the commission and open to tuning.'))
+              'Season by season','Power ranking','',tabs+panels+how+NOTE('Europe shows the European federations only, World shows every federation. Results from the official World Gymnastics event pages; points and values set by the commission and open to tuning. In the World list, these competitions outside Europe are still missing: the Pan American and African Championships of 2022, the Asian Games and the Pan American Championships and Games of 2023, and the African Championships of 2024 and 2026. South American, Central American and Pacific Rim competitions give no points.'))
     def top1(cat):
         r=R.get(cat,[]); 
         return f'{flag(r[0][2])}{_h.escape(" & ".join(_name(n.strip()) for n in r[0][1].split(" / ")))}<i>{r[0][3]}</i>' if r else '—'
@@ -192,7 +143,7 @@ def power(wrap,phero,NOTE,flag,lead_spring,lead_track,known):
           +''.join(f'<span><small>{t}</small><b>{top1(g[0][1])}</b><b>{top1(g[1][1])}</b></span>' for k,t,_,g in PR_TABS if k!='syn')+'<u>Full ranking →</u></a>')
     return PAGE,HOME
 PCSS=r'''
-.hm-pt{margin-bottom:10px}.hm-pv{margin-bottom:18px}.hm-pv .chip2{font-size:15px;padding:6px 14px}.hm-pp{display:none}.hm-pp.on{display:block}.hm-ps{font:700 11px 'Inter Tight';letter-spacing:.14em;text-transform:uppercase;color:#b98512;margin:0 0 14px}
+.hm-pt,.hm-pz{margin-bottom:10px}.hm-pv{margin-bottom:18px}.hm-pv .chip2{font-size:15px;padding:6px 14px}.hm-pp{display:none}.hm-pp.on{display:block}.hm-ps{font:700 11px 'Inter Tight';letter-spacing:.14em;text-transform:uppercase;color:#b98512;margin:0 0 14px}
 .hm-pk .hm-n{font:inherit}.hm-pk .amp{font-style:normal;opacity:.55}
 .hm-tb{width:100%;border-collapse:collapse;margin:18px 0 6px;font:500 14px 'Inter Tight';color:#000f3c}.hm-tb th{text-align:left;font:700 10.5px 'Inter Tight';letter-spacing:.12em;text-transform:uppercase;color:#4a5578;padding:8px 10px;border-bottom:2px solid #000f3c}
 .hm-tb td{padding:9px 10px;border-bottom:1px solid rgba(0,15,60,.12)}.hm-tb td:first-child{font-weight:700}
@@ -256,7 +207,7 @@ if(n>5)e.classList.add('off');n++});
 const al=document.querySelector('.hm-al.live');if(al&&lv.length){al.hidden=false;al.querySelector('span').textContent=lv.map(e=>e.querySelector('.hm-tt').textContent+' · '+e.querySelector('.hm-ci').textContent).join('  |  ')+' →'}
 if(!n){const b=document.querySelector('.hm-evs');if(b)b.innerHTML='<p class="hm-src">No competitions announced yet. See the full calendar.</p>'}
 const tb=document.querySelector('.hm-tabs');if(tb)tb.addEventListener('click',e=>{const b=e.target.closest('.ybib');if(!b)return;tb.querySelectorAll('.ybib').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.hm-p').forEach(p=>p.classList.toggle('on',p.dataset.t===b.dataset.t))});
-document.addEventListener('click',e=>{const t=e.target.closest('button.hm-n');if(!t)return;const i=A.findIndex(a=>a[0]==t.dataset.wg);if(i>=0){show(i);location.hash='#athlete';scrollTo(0,0)}});}
+document.addEventListener('click',e=>{const t=e.target.closest('button.hm-n');if(!t)return;openId(t.dataset.wg).then(ok=>{if(ok){location.hash='#athlete';scrollTo(0,0)}})});}
 '''
 def apply(SD):
     k='function find(q){'
@@ -269,26 +220,29 @@ def power_data():
     out={}
     for y in PR_YEARS:
         R=power_rows(y)
-        out[y]={cat:[[str(i),' & '.join(_name(n.strip()) for n in names.split(' / ')),cc,pts] for i,names,cc,pts,_ in R.get(cat,[])[:10]] for _,_,_,gens in PR_TABS for _,cat in gens}
+        out[y]={cat:[[str(i),' & '.join(_name(n.strip()) for n in names.split(' / ')),cc,pts] for i,names,cc,pts in R.get(cat,[])[:10]] for _,_,_,gens in PR_TABS for _,cat in gens}
         nat={}
         for _,_,_,gens in PR_TABS:
             for _,cat in gens:
                 t={}
-                for i,names,cc,pts,_ in R.get(cat,[]): t[cc]=t.get(cc,0)+pts
+                for i,names,cc,pts in R.get(cat,[]): t[cc]=t.get(cc,0)+pts
                 nat[cat]=sorted(([cc,p] for cc,p in t.items()),key=lambda x:-x[1])[:10]
         out[y]['NAT']=nat
     return out
 PJS=r"""
 /* power ranking: boards drawn from D.PK */
-{const box=document.getElementById('hmpk'),TABS="""+json.dumps([[k,sub,gens] for k,_,sub,gens in PR_TABS])+r""",ix=new Map(A.map((a,i)=>[String(a[0]),i]));let V='ath',Y='"""+str(PR_YEAR)+r"""',T='tra';
+{const box=document.getElementById('hmpk'),TABS="""+json.dumps([[k,sub,gens] for k,_,sub,gens in PR_TABS])+r""",ix={has:id=>/^\d+$/.test(id)};let V='ath',W=null,Z='eu',Y='"""+str(PR_YEAR)+r"""',T='tra';
 const nm=r=>{const ids=r[0].split('|'),ns=r[1].split(' & ');return ns.map((n,k)=>ix.has(ids[k])?`<button type="button" class="hm-n" data-wg="${ids[k]}">${esc(n)}</button>`:esc(n)).join(' <i class="amp">&amp;</i> ')};
-function draw(){if(!box)return;const t=TABS.find(x=>x[0]===T),P0=(D.PK||{})[Y]||{},P=V==='nat'?(P0.NAT||{}):P0;
+function draw(){if(!box)return;const t=TABS.find(x=>x[0]===T),P0=(Z==='w'?W:D.PK||{})[Y]||{},P=V==='nat'?(P0.NAT||{}):P0;
 box.innerHTML=(t[1]?`<p class="hm-ps">${t[1]}</p>`:'')+'<div class="pgrid">'+t[2].map(g=>{const rows=P[g[1]]||[];if(!rows.length)return `<article class="poll lead soonb hm-pk"><div class="phd"><span class="stt">${g[0]} · ${Y}</span></div><h3>${g[0]}</h3><div class="psub">No results for this season in our data yet.</div></article>`;const mx=V==='nat'?rows[0][1]:rows[0][3];
 return `<article class="poll voted lead hm-pk"><div class="phd"><span class="tg ${T==='syn'?'tra':T}">${T==='syn'?'TRA':T.toUpperCase()}</span><span class="stt">${g[0]} · ${Y}</span></div><h3>${g[0]}</h3><div class="opts">`+rows.map((r,k)=>{if(V==='nat')r=['',D.CN[r[0]]||r[0],r[0],r[1]];const p=Math.round(100*r[3]/mx),who=`<i class="rk">${k+1}</i>${V==='nat'?esc(r[1]):nm(r)} <small>${fl(r[2])}${r[2]}</small>`;
 return T==='tum'?`<div class="lane${k?'':' win'}" style="--n:${p}"><i class="fill"></i><span class="lb">${who}</span><em><b>${r[3]}</b> pts</em></div>`:`<div class="spo${k?'':' win'}" style="--p:${p}%"><span class="sl">${who}</span><span class="sline"><i class="spad"></i><span class="sp">${sp}</span><i class="knob"></i><em>${r[3]}<small> pts</small></em></span></div>`}).join('')+'</div></article>'}).join('')+'</div>'}
 const py=document.querySelector('.hm-py'),pt=document.querySelector('.hm-pt');
 if(py)py.addEventListener('click',e=>{const b=e.target.closest('.ybib');if(!b)return;Y=b.dataset.y;py.querySelectorAll('.ybib').forEach(x=>x.classList.toggle('on',x===b));draw()});
 if(pt)pt.addEventListener('click',e=>{const b=e.target.closest('.chip2');if(!b)return;T=b.dataset.t;pt.querySelectorAll('.chip2').forEach(x=>x.classList.toggle('on',x===b));draw()});
+/* the world: site/data/world_ranking.json, in the shape of D.PK */
+const world=()=>W?Promise.resolve():fetch('/data/world_ranking.json').then(r=>r.json()).then(j=>{W={};for(const y in j.seasons){W[y]={NAT:{}};for(const c in j.seasons[y]){const e=j.seasons[y][c];W[y][c]=e.athletes.map(x=>[x.wg_ids.join('|'),x.name,x.country,x.points]);W[y].NAT[c]=e.countries.map(x=>[x.country,x.points])}}});
+const pz=document.querySelector('.hm-pz');if(pz)pz.addEventListener('click',e=>{const b=e.target.closest('.chip2');if(!b)return;(b.dataset.z==='w'?world():Promise.resolve()).then(()=>{Z=b.dataset.z;pz.querySelectorAll('.chip2').forEach(x=>x.classList.toggle('on',x===b));draw()}).catch(()=>{})});
 const pv=document.querySelector('.hm-pv');if(pv)pv.addEventListener('click',e=>{const b=e.target.closest('.chip2');if(!b)return;V=b.dataset.v;pv.querySelectorAll('.chip2').forEach(x=>x.classList.toggle('on',x===b));draw()});
 draw()}
 """
