@@ -130,8 +130,8 @@ These were decided by the owner. Do not change them without asking him.
 - A cycle is the Olympic cycle and ends on the closing day of the Games.
 - Importance of competitions. Olympic event: Olympic Games, World Championships, World Games (until 1997), European champion, medal at an Olympic-qualifying World Cup, silver or bronze at the Europeans, European and Asian Games, other World Cups, other continental championships. Other events: World Games, World Championships, Europeans, European and Asian Games, World Cups, other continental championships. The World Cup series title is shown apart.
 - Reaching a final also counts as a semifinal when the format had one.
-- Athletes of the whole world are shown (owner, 22 December 2026). Europe first with a "World" button beside it is our choice, not yet
-  confirmed by him. `athletes.js` keeps only the Europeans: the others are in `site/data/world/` and `world_athletes/`, downloaded when asked for.
+- Athletes of the whole world are shown (owner, 22 December 2026). Europe comes first, with a "World" button beside it, approved
+  by him the same day. `athletes.js` keeps only the Europeans: the others are in `site/data/world/` and `world_athletes/`, downloaded when asked for.
 - South American, Central American and Pacific Rim competitions are shown but give no medals or points
   (`regional_competitions.json`): our choice too, not yet confirmed by him.
 - World Gymnastics is the official source. Say "the extraction needs checking", never "to be confirmed with official sources".
