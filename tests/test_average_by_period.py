@@ -14,5 +14,4 @@ def test_the_owner_has_one_average_for_each_period(db):
     assert [period for period, _, _ in rows] == ['2011-2016', '2017-2024', '2025-']
     career, = db.execute('SELECT AVG(total) FROM major_routines WHERE wg_id = ? AND completed = 1 AND compulsory = 0',
                          (PEDRO_FERREIRA,)).fetchone()
-    assert round(career, 2) == 58.88
-    assert round(sum(count * average for _, count, average in rows) / sum(count for _, count, _ in rows), 2) == 58.88
+    assert round(sum(count * average for _, count, average in rows) / sum(count for _, count, _ in rows), 2) == round(career, 2)

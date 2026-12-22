@@ -6,6 +6,7 @@ from build.average_by_period import save_average_by_period
 from build.book_places import add_missing
 from build.entries import save_entries, with_new_results
 from build.exercises import save_exercises
+from build.major_routines import save_major_routines
 from build.history import save_history, save_world_cup_titles
 from build.junior_results import separate_juniors
 from build.performances import save_performances
@@ -89,7 +90,7 @@ event_results.to_sql('event_results',db,index=False)
 save_entries(db,SOURCES)
 use_second_finals(db,SOURCES)
 save_history(db,SOURCES/'history',ath,comp)
-add_missing(db,save_exercises(db,SOURCES/'exercises'),SOURCES/'competitions.csv',SOURCES/'places')
+add_missing(db,save_exercises(db,SOURCES/'exercises'),SOURCES)
 join_second_profiles(db)
 save_world_cup_titles(db)
 save_represented(db)
@@ -119,47 +120,7 @@ INSERT INTO sources VALUES
 # the average counts completed routines only. period_type = year | cycle | all time.
 _EFF="SELECT '{pt}' AS period_type,{pv} AS period,discipline,gender,athlete_name,country_code,wg_id,COUNT(*) AS routines,SUM(completed) AS completed_routines,ROUND(100.0*SUM(completed)/COUNT(*),1) AS hit_rate_pct,ROUND(AVG(CASE WHEN completed=1 THEN total END),3) AS avg_total_completed,MAX(completed_source) AS completed_source FROM europeans_qualification_routines WHERE completed IS NOT NULL GROUP BY {pv},discipline,gender,athlete_name,country_code"
 db.executescript('CREATE VIEW v_efficiency AS '+' UNION ALL '.join(_EFF.format(pt=a,pv=b) for a,b in (('year','CAST(year AS TEXT)'),('cycle','olympic_cycle'),('all time',"'all time'")))+';')
-# Efficiency over ALL major competitions (Pedro, 20/12: not only the Europeans qualification). TRAMPOLINE INDIVIDUAL, seniors.
-# A routine = one exercise with its own score: every SEMIFINAL (Q2) and FINAL score of event_results (one exercise each), plus the Europeans qualification routines we have one by one.
-# Qualification scores of other events are left out: they are the best of two exercises (2022+) or the sum of two (before), so a missed routine cannot be seen.
-# Completed (ESTIMATED from the score): score >= 88% of the median of the better half of that event, category and phase. Scores of 0 or missing = not performed, not counted.
-_mr=pd.read_sql("select event_id,year,event,category,wg_ids,gymnasts,country,score_semifinal,score_final from event_results where level='senior' and category in ('Men Individual','Women Individual') and wg_ids not like '%|%'",db)
-_mr=_mr[_mr.event.str.contains('Olympiad|World Championships|World Cup|World Games|European Games|Asian Games|Championships')&~_mr.event.str.contains('Youth')]
-_ph=[]
-for _p in ('semifinal','final'):
-    _x=_mr[_mr['score_'+_p]>0].rename(columns={'score_'+_p:'total'})[['event_id','year','event','category','wg_ids','gymnasts','country','total']].copy(); _x['phase']=_p
-    _x['_m']=_x.groupby(['event_id','category']).total.transform(lambda v:v[v>=v.median()].median()); _x['completed']=(_x.total>=COMPLETED['share_of_median_score']*_x._m).astype(int); _x['completed_source']='estimated from the score of the phase'
-    _ph.append(_x.drop(columns='_m'))
-_x=pd.concat(_ph); _x['wg_id']=_x.wg_ids.astype(int); _x['gender']=_x.category.str.split().str[0]; _x=_x.rename(columns={'gymnasts':'athlete_name','country':'country_code'})
-_q=pd.read_sql("select year,athlete_name,country_code,gender,wg_id,total,completed,completed_source,compulsory,difficulty,execution,time_of_flight,horizontal_displacement from europeans_qualification_routines where discipline='TRA' and completed is not null and wg_id is not null",db)
-_q['phase']='qualification'; _q['event']='European Championships'; _q['event_id']=None
-_K=['wg_id','athlete_name','country_code','gender','year','event_id','event','phase','total','completed','completed_source']
-# Qualification exercises one by one from the result books (World Championships 2018-2026 so far; data/wg_events/parse_books.py): D, E, T (time of flight), H, total.
-# Completed (ESTIMATED): time-of-flight score >= 85% of the median of the full exercises of that event and gender AND H score > 8.0 (same rule as the Europeans). Not performed exercises are not counted.
-# Compulsory first exercises (until 2021) count for the hit rate but not for the average score (different scale).
-_b=pd.read_csv(B+'data/worldgymnastics_qualification_exercises.csv'); _b=_b[(_b.performed==1)&(_b.n_values>=5)].copy()
-_v=_b['values'].str.split(' ',expand=True).astype(float); _b['T']=_v[2]; _b['H']=_v[3]; _b['difficulty']=_v[0]; _b['execution']=_v[1]; _b['time_of_flight']=_v[2]; _b['horizontal_displacement']=_v[3]; _b['total']=_b.exercise_score
-_b['_m']=_b[_b['T']>FULL_TOF].groupby(['event_id','gender'])['T'].median().reindex(pd.MultiIndex.from_frame(_b[['event_id','gender']])).values
-_b['completed']=((_b['T']>=MEDIAN_TOF*_b._m)&(_b['H']>MIN_HD)).astype(int); _b['completed_source']='estimated from time of flight and horizontal displacement'
-_ids=pd.read_sql("select event_id,upper(gymnasts) k,wg_ids from event_results where level='senior' and category in ('Men Individual','Women Individual')",db).drop_duplicates(['event_id','k'])
-_b['k']=_b.athlete.str.upper(); _b=_b.merge(_ids,on=['event_id','k'],how='left'); _b=_b[_b.wg_ids.notna()].copy(); _b['wg_id']=_b.wg_ids.astype(int)
-_b['phase']='qualification'; _b=_b.rename(columns={'athlete':'athlete_name','noc':'country_code'}); _b['compulsory']=((_b.year<=COMPLETED['special_first_routine_until'])&(_b.exercise==1)).astype(int)
-_x['compulsory']=0; _K=_K+['compulsory','difficulty','execution','time_of_flight','horizontal_displacement']
-for _c in _K[-4:]: _x[_c]=None
-_q=pd.concat([_q[_K],_b[_K]])
-_all=pd.concat([_x[_K],_q[_K]]); _all['discipline']='TRA'
-# OLYMPIC CYCLE (Pedro, 20/12): a cycle ends with its Olympic Games. In an Olympic year, everything up to the closing day of the Games belongs to the
-# cycle that ends there; everything after it already belongs to the next cycle (e.g. the World Championships of November 2021 are in the Paris cycle).
-OLYMPIC_GAMES_END=[(c['last_day'],c['cycle']) for c in CYCLES]  # Los Angeles 2028: planned closing day
-def _cycle(d):
-    for end,lab in OLYMPIC_GAMES_END:
-        if d<=end: return lab
-    return 'after 2028'
-_st=dict(db.execute("select event_id,min(start) from event_results group by 1").fetchall())
-_all['date']=[_st.get(i) if i==i and i is not None else None for i in _all.event_id]
-_all['date']=_all['date'].fillna(_all.year.astype(int).astype(str)+'-05-01')   # Europeans qualification rows have no event id: the Europeans are always held in spring, before the Games
-_all['olympic_cycle']=_all['date'].map(_cycle)
-_all.to_sql('major_routines',db,index=False)
+save_major_routines(db,SOURCES/'competitions.csv')
 save_average_by_period(db)
 save_performances(db)
 # One average only inside one year: a cycle or a career mixes scores under different rules (see average_by_period)

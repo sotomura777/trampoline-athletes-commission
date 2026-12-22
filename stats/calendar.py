@@ -43,13 +43,22 @@ def official_ids(row):
     return [int(row[key][2:]) for key in ('event_id', 'other_event_id') if row[key].startswith('wg')]
 
 
-def past(row):
+def counted_in_exercises(db):
+    """Athletes of each World Championships before the result books, where `competitions.csv` counts only the first places."""
+    names = {}
+    for event_id, athlete in db.execute("SELECT DISTINCT event_id, athlete FROM exercises WHERE event_id LIKE 'world_championships_%'"):
+        names.setdefault(event_id, set()).update(athlete.split(' / '))
+    return {event_id: len(found) for event_id, found in names.items()}
+
+
+def past(row, counted):
     numbers = official_ids(row)
+    in_exercises = counted.get(f"world_championships_{row['year']}", 0) if row['event'] == 'World Championships' else 0
     return {
         'event_id': numbers[0] if numbers else None, 'start': row['first_day'], 'end': row['last_day'] or row['first_day'],
         'name': clean(row['event']), 'city': row['city'], 'country': row['country'] or None,
         'disciplines': row['disciplines'].split(), 'levels': row['levels'].split(),
-        'athletes': int(row['athletes']), 'smaller': row['event_type'] in common.SMALL['event_types'],
+        'athletes': max(int(row['athletes']), in_exercises), 'smaller': row['event_type'] in common.SMALL['event_types'],
     }
 
 
@@ -83,9 +92,10 @@ def season(year, competitions):
 
 
 def every_competition(db):
-    rows = catalogue()
+    rows, counted = catalogue(), counted_in_exercises(db)
     known = {number for row in rows for number in official_ids(row)}
-    return [past(row) for row in rows] + [only_in_results(row) for row in db.execute(ONLY_IN_RESULTS) if row['event_id'] not in known]
+    return [past(row, counted) for row in rows] + [
+        only_in_results(row) for row in db.execute(ONLY_IN_RESULTS) if row['event_id'] not in known]
 
 
 def build():

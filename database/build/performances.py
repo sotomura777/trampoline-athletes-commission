@@ -48,10 +48,10 @@ def from_books(db):
 
 
 def from_qualification_lists(db):
-    """The older extraction: qualifications of the World Championships and the Europeans, semifinals and finals of every major event."""
+    """Trampoline semifinals and finals of the official results, and the older extraction of the qualifications of the Europeans."""
     routines = pd.read_sql('''SELECT m.*, m.country_code AS country, 
             (SELECT city FROM event_results e WHERE e.event_id = m.event_id) AS city
-        FROM major_routines m WHERE completed = 1''', db)
+        FROM official_finals m''', db)
     passes = pd.read_sql('''SELECT *, country_code AS country, 'European Championships' AS event, 'qualification' AS phase
         FROM europeans_qualification_routines WHERE discipline IN ('DMT', 'TUM') AND wg_id IS NOT NULL AND total > 0''', db)
     return pd.concat([routines, passes.assign(gender=passes.gender.str.title())])

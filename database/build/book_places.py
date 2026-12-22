@@ -43,17 +43,40 @@ def by_phase(rows):
     return phases
 
 
+def partial_lists(folder):
+    """The qualifications of which only a part of the list is known: a place there counts only when it is printed."""
+    rows = pd.read_csv(folder / 'partial_lists.csv', dtype=str, keep_default_na=False)
+    return set(rows[['event_id', 'discipline', 'gender']].itertuples(index=False, name=None))
+
+
+def printed_only(entries, rows):
+    printed = {row.athlete for row in rows if row.rank}
+    return [entry if entry.name in printed else entry._replace(place=None) for entry in entries]
+
+
+def disputed_places(db):
+    """(competition, event) -> places that the sources give to different athletes: they stay out, whichever sheet has them."""
+    found = defaultdict(set)
+    for history_id, gender, discipline, place in db.execute("""SELECT history_id, gender, discipline, rank FROM history_places
+            WHERE status = 'disputed' AND kind <> 'team'"""):
+        found[history_id, f'{gender} {EVENTS[discipline]}'].add(place)
+    return found
+
+
 def qualification_places(phases, discipline):
     rows = phases.get('qualification') or phases.get('all exercises') or []
     best = rows and rows[0].year >= QUALIFICATION['best_exercise_counts_since'] and discipline in QUALIFICATION['disciplines']
     return places_of(rows, max if best else sum)
 
 
-def places_of_event(rows, discipline, gender):
+def places_of_event(rows, discipline, gender, partial=False, disputed=()):
     """(category, is_team, wg_id, country, final place, final score, qualification place, qualification score) of one event."""
     phases = by_phase(rows)
     found = defaultdict(dict)
     final, qualification = final_places(phases), qualification_places(phases, discipline)
+    final = [entry for entry in final if entry.place not in disputed]
+    if partial:
+        qualification = printed_only(qualification, phases['qualification'])
     if 'qualification' not in phases:   # one list for everything: a finalist has no place of the qualification
         finalists = {entry.name for entry in final}
         qualification = [entry for entry in qualification if entry.name not in finalists]
@@ -104,10 +127,10 @@ class Competitions:
         return number
 
 
-def add_missing(db, exercises, competitions_file, lists_folder):
+def add_missing(db, exercises, sources):
     """Fills `book_places`, and `results` where the profile has nothing."""
     profiles = {wg_id for wg_id, in db.execute('SELECT wg_id FROM athletes WHERE profile_downloaded = 1')}
-    counted = pd.read_csv(competitions_file, dtype=str, keep_default_na=False)
+    counted = pd.read_csv(sources / 'competitions.csv', dtype=str, keep_default_na=False)
     counted = counted[(counted.counts_for_medals == 'yes') & (counted.event != CIRCUIT_FINAL)]
     known = {(row.event_type, int(row.year), capitals(row.city)): row for row in counted.itertuples()}
     db.execute('''CREATE TABLE book_places(event_id TEXT, competition_id INTEGER, wg_id INTEGER, category TEXT, country TEXT,
@@ -115,7 +138,8 @@ def add_missing(db, exercises, competitions_file, lists_folder):
     db.execute('CREATE INDEX i_result ON results(wg_id, competition_id, category)')
     competitions = Competitions(db)
     add_europeans(db, known, competitions)
-    listed = add_lists(db, known, competitions, read_place_lists(lists_folder), profiles)
+    listed = add_lists(db, known, competitions, read_place_lists(sources / 'places'), profiles)
+    partial, disputed = partial_lists(sources), disputed_places(db)
     seniors = exercises[(exercises.level == 'senior') & exercises.gender.isin(['Men', 'Women', 'Mixed'])]
     events = defaultdict(lambda: defaultdict(list))
     for row in seniors.itertuples():
@@ -129,7 +153,8 @@ def add_missing(db, exercises, competitions_file, lists_folder):
         if event_id in listed:
             continue
         places = [place for (discipline, gender), rows in lists.items()
-                  for place in places_of_event(rows, discipline, gender) if place[2] in profiles]
+                  for place in places_of_event(rows, discipline, gender, (event_id, discipline, gender) in partial,
+                                               disputed[event_id, f'{gender} {EVENTS[discipline]}']) if place[2] in profiles]
         book = book._replace(event_id=event_id)
         found = {category: competitions.find(book, category) for category in dict.fromkeys(place[0] for place in places)}
         for place in places:

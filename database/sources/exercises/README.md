@@ -1,6 +1,6 @@
 # Exercises of the result books
 
-One file per year, one row per exercise, closed by the research of 22 December 2026: 104,967 exercises of 238 competitions. Loaded by
+One file per year, one row per exercise, closed by the research of 22 December 2026: 111,538 exercises of 257 competitions. Loaded by
 `database/build/exercises.py`; the places come out of it in `database/build/book_places.py`, except for the
 competitions of `../places/`.
 
@@ -8,11 +8,13 @@ competitions of `../places/`.
 |---|---|---|
 | European Championships 1969-2012 and European Youth Championships 1972-1998 | Result books of European Gymnastics | The places of the teams and the tumbling medals of 1987, 1995 and 1997 are in `../history/` |
 | Olympic Games 2000-2016 | Olympedia and result books | |
+| World Championships 1966-2001 | Result sheets published by USA Gymnastics | Whole lists of 1988, 1990 and 1992, and parts of others: `../partial_lists.csv` |
 | World Championships 2003, 2005, 2007 and World Cup Finals 2002-2008 | Official timing sheets | |
 | 64 more competitions of 2002-2026: World Cup stages, games and continental championships outside Europe, World Age Group Competitions | Official result sheets; five games from Wikipedia | `exercise_type`; most World Cup stages before 2014 |
 | 124 competitions of 2009-2026 | Result books of World Gymnastics and European Gymnastics | 42 competitions have only totals (`../competitions.csv`, `what_we_have`) |
 
 - `2026_age_groups.csv` is apart only to keep each file under 5 MB: the World Age Group Competitions and the Junior Worlds of Nanjing.
+- `age_group` = `B`: the B competition held beside the Worlds of 1972, which gives no place.
 - Join by `wg_id`. A pair is one row: `123|456`, in the order of the names; `123|` means that the second one is not in the official register.
 - `event_type` = `Other international competition` (Loule Cup, Scalabis Cup...) counts only for personal bests and national records.
 - `check` says how each row was verified. Not for a best mark: `interrupted`, `not verified` and `printed total differs from the sum`.
