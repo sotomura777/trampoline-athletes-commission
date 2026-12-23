@@ -27,7 +27,7 @@ function rows(ctx, games, box, q) {
   const start = box.x + size * 2.1;
   const wide = (box.x + box.w - start) / most;
   games.forEach((one, row) => {
-    const from = row ? 0.75 + row * 0.09 : 0;
+    const from = row ? 0.75 + row * 0.09 : -1; // the first row is there from the start
     const y = box.y + (row + 0.5) * tall;
     ctx.globalAlpha *= ease(part(q, from, from + 0.2));
     label(ctx, one.year, box.x, y, size);
