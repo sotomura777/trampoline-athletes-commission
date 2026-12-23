@@ -148,8 +148,9 @@ def test_the_written_page_has_a_section_for_each_line_of_its_table():
     assert {f'{name}.html' for name in lines} == {file.name for file in (vision_pages.CONTENT / 'writing').iterdir()}
 
 
-def test_the_opinion_is_signed_and_is_not_of_the_group():
-    assert 'personal opinion of Pedro, trampoline athlete. It is not a position of the European Trampoline' in WRITING
+def test_the_opinion_is_in_the_first_person_without_a_name():
+    assert 'my personal opinion, as a trampoline athlete. It is not a position of the European Trampoline' in WRITING
+    assert not any('Pedro' in page for page in PAGES.values())
 
 
 def test_the_group_does_not_sound_official():
