@@ -2,5 +2,19 @@
  "first_worlds": {
   "year": 1964, "city": "London", "athletes": 41, "countries": 12,
   "timeline_date": "1964-03-21", "source": "database/sources/facts/history_timeline.csv"
+ },
+ "trampoline_parks": {
+  "first_year": 2011, "first_parks": 40, "latest_year": 2017, "latest_parks": 1000, "jumpers_in_millions": 50,
+  "note": "well over 1,000 parks in the world; over 50 million jumpers in North America alone in 2017",
+  "source": "https://www.prlog.org/12733497-iatp-response-to-cbcs-marketplace-the-truth-about-trampoline-parks.html"
+ },
+ "training": {
+  "hours_on_trampoline": 12, "athlete": "Bryony Page", "year": 2024,
+  "note": "four sessions a week, around 12 hours in the trampoline hall; gym, physiotherapy, pool and yoga come on top",
+  "source": "https://www.stylist.co.uk/fitness-health/sport/bryony-page-trampolinist-paris-2024/897919"
+ },
+ "agreement": {
+  "date": "2018-01-29", "between": "British Gymnastics and Oxygen Freejumping, a chain of trampoline parks",
+  "source": "https://www.attractionsmanagement.com/attractions-news/British-Gymnastics-Oxygen-Freejumping-trampolining-safety-David-Stalker-Dave-Marshall-National-Governing-Body-for-Gymnastics-and-Trampolining/336143"
  }
 }

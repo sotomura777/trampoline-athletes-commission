@@ -13,6 +13,7 @@ import seo
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / 'generator/vision'
+RULES = ROOT / 'database/rules/vision.json'
 THEMES = json.loads((CONTENT / 'themes.json').read_text(encoding='utf-8'))
 WRITING = {'address': 'vision/in-writing', 'title': 'Our vision, in writing',
            'description': 'What trampoline athletes see in their sport today, what they stand for and why, with the numbers behind it.'}
@@ -36,6 +37,16 @@ def words_of(theme):
     return {'slug': theme['slug'], 'theme': html.escape(theme['theme']), 'title': '<br>'.join(lines), 'link': f'/vision/{theme["slug"]}'}
 
 
+def shared_numbers():
+    """The numbers that a theme and the written page have in common."""
+    data = read_data('vision.json')
+    games, parks = data['after_games'], data['parks']
+    return {f'games_{key}': value for key, value in games.items()} | {f'parks_{key}': value for key, value in parks.items()} | {
+        'parks_latest_words': f'{parks["latest_parks"]:,}', 'share_parks': round(100 * parks['first_parks'] / parks['latest_parks'], 1),
+        'share_back': round(100 * games['back'] / games['athletes'], 1), 'hours_on_trampoline': data['training']['hours_on_trampoline'],
+        'source_agreement': json.loads(RULES.read_text(encoding='utf-8'))['agreement']['source']}
+
+
 def front_page(home):
     page = seo.PAGES['vision']
     content = fill('front', {'doors': '\n'.join(fill('door', words_of(theme)).strip() for theme in THEMES)})
@@ -44,7 +55,7 @@ def front_page(home):
 
 def theme_page(home, theme):
     head = page_shell.head(' '.join(theme['lines']).rstrip('.'), theme['description'], f'/vision/{theme["slug"]}', 'vision')
-    return page_shell.assemble(home, fill(theme['slug'], words_of(theme)), head, f'vision/{theme["slug"]}')
+    return page_shell.assemble(home, fill(theme['slug'], words_of(theme) | shared_numbers()), head, f'vision/{theme["slug"]}')
 
 
 def difficulty_in_words(chart):
@@ -80,7 +91,7 @@ def numbers():
 
 def written_page(home):
     head = page_shell.head(WRITING['title'], WRITING['description'], '/' + WRITING['address'], 'vision-writing')
-    return page_shell.assemble(home, fill('in-writing', numbers()), head, 'vision/difficulty')
+    return page_shell.assemble(home, fill('in-writing', numbers() | shared_numbers()), head, 'vision/difficulty')
 
 
 def build(home):

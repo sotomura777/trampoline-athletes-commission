@@ -89,8 +89,15 @@ body:has(.vs-wall) .top.clear { background: rgba(15, 35, 160, 0.92); }
 .vs-wall-say p { font-size: 22px; font-weight: 600; }
 .vs-air { background: #bfe3ff; }
 .vs-air button { min-width: 150px; background: var(--red); }
+.vs-joy { background: #ffb38a; }
+.vs-sources { padding: 56px var(--side); background: var(--paper); }
+.vs .vs-sources h2 { font-size: 32px; }
+.vs .vs-sources p { max-width: 44em; margin-top: 12px; font-size: 16px; }
+.vs-sources a { text-decoration: underline; text-underline-offset: 3px; }
 .vs-back { display: block; padding: 60px var(--side); background: var(--ink); color: var(--paper); }
 .vs-back { font: italic 800 44px/1 'Barlow Condensed', sans-serif; }
+
+@media (min-width: 761px) { [data-scene="parks"] .vs-beat { width: 39vw; } }
 
 @media (max-width: 760px) {
   .vs h1 { font-size: 52px; }

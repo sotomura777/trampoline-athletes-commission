@@ -70,5 +70,30 @@ def test_the_season_counts_only_major_senior_competitions():
     assert all(one['start'][:4] > str(season['year']) for one in calendar['to_come'])
 
 
+def test_who_came_back_after_paris():
+    """Checked by hand on 23 December 2026: 32 athletes, two without a result since then, 27 at the Worlds of Pamplona."""
+    games = NUMBERS['after_games']
+    assert (games['city'], games['athletes'], games['worlds_city'], games['at_worlds']) == ('Paris', 32, 'Pamplona', 27)
+    assert 30 <= games['back'] <= games['athletes']
+    assert f'{games["back"]} of {games["athletes"]} have competed again' in PAGES['vision/for-life']
+
+
+def test_the_champions_of_paris_came_back_when_the_page_says(db):
+    """Litvinovich in the first World Cup of the cycle; Page in the second, not in the first."""
+    cups = db.execute("""SELECT event_id FROM exercises WHERE event_type = 'World Cup' AND level = 'senior' AND discipline = 'TRA'
+        AND date > '2024-08-11' GROUP BY event_id ORDER BY MIN(date) LIMIT 2""").fetchall()
+    first, second = ({row[0] for row in db.execute('SELECT wg_id FROM exercises WHERE event_id = ?', (cup[0],))} for cup in cups)
+    litvinovich, page = '67041', '30152'
+    assert litvinovich in {str(one) for one in first}
+    assert page in {str(one) for one in second} - {str(one) for one in first}
+
+
+def test_numbers_from_outside_have_their_source_on_the_page():
+    rules = json.loads((ROOT / 'database/rules/vision.json').read_text(encoding='utf-8'))
+    assert rules['trampoline_parks']['source'] in PAGES['vision/everyone'] and rules['trampoline_parks']['source'] in WRITING
+    assert rules['training']['source'] in PAGES['vision/for-life']
+    assert rules['agreement']['source'] in WRITING
+
+
 def test_the_group_does_not_sound_official():
     assert 'no official\nstatus in any federation' in WRITING

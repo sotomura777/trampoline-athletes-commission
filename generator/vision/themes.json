@@ -1,5 +1,14 @@
 [
  {
+  "slug": "for-life",
+  "theme": "long careers and a balanced life",
+  "lines": [
+   "A sport",
+   "for life."
+  ],
+  "description": "Why trampoline athletes stay for so long, and how the sport leaves room to study, to work and to enjoy it."
+ },
+ {
   "slug": "visibility",
   "theme": "visibility",
   "lines": [
@@ -7,5 +16,14 @@
    "Hard to find."
   ],
   "description": "Why trampoline is so easy to miss among the other kinds of gymnastics, and what would change if it had the whole screen."
+ },
+ {
+  "slug": "everyone",
+  "theme": "trampoline for everyone",
+  "lines": [
+   "Let everyone",
+   "jump."
+  ],
+  "description": "Millions of people already jump for fun. How that joy can make the sport grow, from the first park to the great champions."
  }
 ]
