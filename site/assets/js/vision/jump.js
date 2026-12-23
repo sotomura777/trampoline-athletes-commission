@@ -4,19 +4,21 @@ import { sunAndRays } from './light.js';
 import { BED, LOOK, NIGHT, colourAt, narrow, print, salto, standOn } from './tools.js';
 
 const { athlete, bed } = eras;
-const DOWN = 4; // problems
+const DOWN = 5; // problems
 const SKY = [
-  '#1b49d8', '#1a3cc0', '#142a96', '#0f1c6c', '#0a0f3c', '#1d44cf', '#2a5bf0', '#4482f8', '#62a4ff', '#86bfff', '#a9d8ff',
-  '#ffd9a8', '#ffb38a',
+  '#1b49d8', '#1a3cc0', '#142a96', '#101f74', '#0c1552', '#0a0f3c', '#1d44cf', '#2a5bf0', '#4482f8', '#62a4ff',
+  '#7ab5ff', '#8cc3ff', '#9bceff', '#a9d8ff', '#ffd9a8', '#ffb38a',
 ];
 const TRICKS = [
-  ['tuck', 1], ['pike', 1], ['straight', 1], ['tuck', 2], ['pike', 2], ['straight', 1], ['tuck', 3], ['up', 0],
+  ['tuck', 1], ['pike', 1], ['straight', 1], ['tuck', 2], ['pike', 2], ['straight', 1], ['tuck', 3], ['pike', 2], ['straight', 1],
+  ['up', 0],
 ];
 
 // flat clouds that fall behind as the athlete climbs
 const CLOUDS = [
-  [0.62, 6.6, 1], [0.93, 7.2, 0.8], [0.64, 8, 1.2], [0.98, 8.6, 1], [0.6, 9.3, 0.9], [0.94, 9.9, 1.1], [0.64, 10.6, 1.2], [0.63, 11.3, 0.8],
-  [0.9, 11.8, 1.3],
+  [0.62, 7.6, 1], [0.93, 8.2, 0.8], [0.64, 9, 1.2], [0.98, 9.6, 1], [0.6, 10.3, 0.9], [0.94, 10.9, 1.1], [0.64, 11.6, 1.2],
+  [0.95, 12.2, 1], [0.6, 13, 1], [0.95, 13.6, 0.9], [0.63, 14.2, 0.8],
+  [0.9, 14.8, 1.3],
 ];
 function clouds(ctx, W, H, q) {
   ctx.fillStyle = '#fffaf4';
@@ -43,7 +45,7 @@ export function jumpScene(ctx, W, H, q, time) {
   const size = phone ? Math.min(H * 0.27, W * 0.5) : Math.min(H * 0.38, W * 0.27);
   ctx.fillStyle = colourAt(SKY, q - 0.5);
   ctx.fillRect(0, 0, W, H);
-  sunAndRays(ctx, W, H, x, H * (phone ? 0.68 : 0.5), part(q, 10.6, 11.8), time);
+  sunAndRays(ctx, W, H, x, H * (phone ? 0.68 : 0.5), part(q, 13.6, 14.8), time);
   clouds(ctx, W, H, q);
 
   const launch = DOWN + 1; // the moment the bed gives everything back
@@ -104,4 +106,4 @@ function flying(ctx, W, H, x, size, climb, phone) {
   const now = salto(t, turns, trick);
   athlete(ctx, x, y, size, now.turn, now.pose, LOOK);
 }
-export const lightWords = (q) => q < 8;
+export const lightWords = (q) => q < 9;

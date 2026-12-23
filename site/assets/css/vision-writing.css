@@ -44,12 +44,18 @@ body .fl-end { display: none; }
 .vs-pair { margin-top: 12px; font-size: 16px; }
 .vs-pair i { display: flex; align-items: center; gap: 10px; font-style: normal; font-weight: 600; white-space: nowrap; }
 .vs-pair i::before { content: ''; width: calc(var(--share) * 0.72); height: 22px; background: var(--blue); }
+.vs-pair.vs-wide { grid-template-columns: 5.4em minmax(0, 1fr); }
 .vs-pair .vs-old::before { background: #9db2ea; }
 
 .vs-names { margin: 14px 0 0; padding: 0; list-style: none; }
 .vs-names li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; font-size: 17px; }
 .vs-names li { border-bottom: 1px solid var(--rule); }
 .vs-changes li { justify-content: flex-start; padding: 7px 0; font-size: 16px; }
+.vs-list,
+.vs-steps { margin: 12px 0 0; padding-left: 1.2em; font-size: 17px; line-height: 1.5; }
+.vs-list { font-weight: 600; }
+.vs-list li + li,
+.vs-steps li + li { margin-top: 8px; }
 #vs-difficulty { display: block; width: 100%; height: 290px; margin-top: 10px; font: 600 14px 'Inter Tight', sans-serif; }
 .vs-about { margin-top: 84px; padding-top: 30px; border-top: 2px solid var(--ink); }
 .vs-about p { margin-top: 14px; }

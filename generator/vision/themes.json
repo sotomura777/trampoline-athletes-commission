@@ -1,5 +1,23 @@
 [
  {
+  "slug": "olympics",
+  "theme": "our place at the Olympic Games",
+  "lines": [
+   "Let us grow",
+   "at the Games."
+  ],
+  "description": "Trampoline has had the same number of Olympic places since 2004. Four questions about more athletes, synchro and a team event."
+ },
+ {
+  "slug": "plan",
+  "theme": "where we want to go",
+  "lines": [
+   "A goal.",
+   "And a plan."
+  ],
+  "description": "Before the next change of the rules, one question: what does trampoline want to become, and what takes it there?"
+ },
+ {
   "slug": "for-life",
   "theme": "long careers and a balanced life",
   "lines": [
@@ -34,5 +52,23 @@
    "jump."
   ],
   "description": "Millions of people already jump for fun. How that joy can make the sport grow, from the first park to the great champions."
+ },
+ {
+  "slug": "stories",
+  "theme": "selling the sport",
+  "lines": [
+   "Every sport",
+   "needs heroes."
+  ],
+  "description": "Why people follow athletes before they follow scores, and how a trampoline competition could be told before, during and after."
+ },
+ {
+  "slug": "all-year",
+  "theme": "clubs, leagues and big cities",
+  "lines": [
+   "Alive",
+   "all year."
+  ],
+  "description": "A trampoline season with regular club leagues, clubs that stand on their own and competitions in great cities."
  }
 ]

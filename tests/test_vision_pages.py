@@ -93,6 +93,11 @@ def test_numbers_from_outside_have_their_source_on_the_page():
     assert rules['trampoline_parks']['source'] in PAGES['vision/everyone'] and rules['trampoline_parks']['source'] in WRITING
     assert rules['training']['source'] in PAGES['vision/for-life']
     assert rules['agreement']['source'] in WRITING
+    selling = {'stories': rules['series'], 'all-year': rules['club_league'], 'plan': rules['plans']['triathlon']}
+    for theme, number in selling.items():
+        assert number['source'] in PAGES[f'vision/{theme}'] and number['source'] in WRITING
+    for part in ('next', 'artistic', 'after_next'):
+        assert rules['olympic_games'][part]['source'] in PAGES['vision/olympics'] and rules['olympic_games'][part]['source'] in WRITING
 
 
 def test_the_changes_of_the_rules_are_in_the_timeline():
@@ -112,6 +117,39 @@ def test_the_triples_are_the_ones_of_the_facts():
     for year, count in chosen['steps']:
         assert words[count] in told and str(year) in told
     assert [one['triples'] for one in NUMBERS['triples']] == [count for _, count in chosen['steps']]
+
+
+def test_the_places_at_the_games_have_not_grown_since_athens():
+    """Checked on 23 December 2026: 24 athletes in Sydney, 32 since Athens and 32 places in the official system of Los Angeles."""
+    games = [one['athletes'] for one in NUMBERS['games']]
+    assert (NUMBERS['games'][0]['year'], games[0], set(games[1:])) == (2000, 24, {32})
+    assert '32 places. Still 32.' in PAGES['vision/olympics']
+
+
+def test_the_finalists_who_were_not_in_paris(db):
+    """Birmingham 2023, individual: Alice Gomes, Pedro Ferreira and Ryosuke Sakai were in a final and not at the Games."""
+    finals = db.execute("""SELECT DISTINCT athlete FROM exercises WHERE event_type = 'World Championships' AND year = 2023
+        AND phase = 'final' AND discipline = 'TRA' AND level = 'senior' AND wg_id NOT IN
+        (SELECT wg_id FROM exercises WHERE event_type = 'Olympic Games' AND year = 2024)""")
+    assert {row[0] for row in finals} == {'GOMES Alice', 'FERREIRA Pedro', 'SAKAI Ryosuke'}
+    assert (NUMBERS['finalists']['finalists'], NUMBERS['finalists']['absent']) == (16, 3)
+
+
+def test_the_weeks_of_2026():
+    """Six World Cups, the Europeans and the Worlds: eight different weeks."""
+    if NUMBERS['weeks']['year'] == 2026:
+        assert len(NUMBERS['weeks']['with_competition']) == 8
+    assert all(0 <= week < NUMBERS['weeks']['weeks'] for week in NUMBERS['weeks']['with_competition'])
+
+
+def test_the_written_page_has_a_section_for_each_line_of_its_table():
+    lines = re.findall(r'<th scope="row"><a href="#(\w+)">', WRITING)
+    assert lines == re.findall(r'<section class="vs-position" id="(\w+)">', WRITING)
+    assert {f'{name}.html' for name in lines} == {file.name for file in (vision_pages.CONTENT / 'writing').iterdir()}
+
+
+def test_the_opinion_is_signed_and_is_not_of_the_group():
+    assert 'personal opinion of Pedro, trampoline athlete. It is not a position of the European Trampoline' in WRITING
 
 
 def test_the_group_does_not_sound_official():

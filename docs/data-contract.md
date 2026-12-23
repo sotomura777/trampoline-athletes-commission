@@ -339,7 +339,12 @@ The numbers of `/vision/in-writing`, written into the page when the site is buil
 seniors and how many were at the next World Championships; `parks`: `{"first_year", "first_parks", "latest_year", "latest_parks",
 "jumpers_in_millions"}` and `training`: `{"hours_on_trampoline"}`, from outside sources written in `database/rules/vision.json`;
 `rule_changes`: `[{"year", "short"}]`, the changes of the mark or of the format of individual trampoline since 2001; `triples`:
-`[{"year", "triples"}]`, the most triple somersaults in one routine of men.
+`[{"year", "triples"}]`, the most triple somersaults in one routine of men; `weeks`: `{"year", "weeks", "with_competition"}`, the weeks of
+the last season (0 is the first one of January) when the Olympic Games, the Worlds, the Europeans or a World Cup started; `series`:
+`{"year", "major_reason", "some_part"}`, % of the Formula 1 fans of a survey who follow it because of a series; `club_league`: `{"since",
+"year", "clubs"}`, the club league of Germany; `games`: `[{"year", "athletes"}]`, individual trampoline at each Olympic Games, the last one
+being the places of the next Games; `finalists`: `{"worlds_year", "games_year", "games_city", "finalists", "absent"}`, the individual
+finalists of the last Worlds before the last Games, and how many were not at those Games.
 
 ### `site/data/open_questions.json`
 
