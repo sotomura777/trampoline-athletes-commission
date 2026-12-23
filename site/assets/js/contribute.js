@@ -170,7 +170,7 @@
     }
   }
 
-  find('.cb-open').addEventListener('click', () => open());
+  document.addEventListener('click', (event) => event.target.closest('.cb-open, [data-contribute]') && open());
   addEventListener('tac:answer', event => open(null, event.detail));
   const shrink = () => find('.cb-open').classList.toggle('small', scrollY > 160);
   addEventListener('scroll', shrink, { passive: true });

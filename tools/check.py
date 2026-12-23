@@ -87,7 +87,7 @@ def problems_of(names, limits):
         text = path.read_text(encoding='utf-8')
         if SECRETS.search(text):
             yield f'{name}: looks like it holds a key or password. Remove it and change that key.'
-        if path.suffix in CODE and name not in limits['generated']:
+        if path.suffix in CODE and not name.startswith(tuple(limits['generated'])):
             yield from check_code_size(name, text, limits)
         if name.startswith('site/') and path.suffix in {'.html', '.css'}:
             yield from check_page(name, text, limits['allowed_hosts'])

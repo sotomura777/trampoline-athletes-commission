@@ -8,15 +8,15 @@ with contextlib.redirect_stdout(io.StringIO()):
 T=M['T']; H=T['H']; ns=H['ns']
 CSS=H['CSS']; FCSS=H['FCSS']; TCSS=T['TCSS']; ACSS=M['ACSS']; suf=H['suf']; HERO_PLAIN=H['HERO_PLAIN']; LOGO=H['LOGO']; HINT=H['HINT']; sec=H['sec']
 icon=ns['icon']; MEMBERS=ns['MEMBERS']; bhtml=ns['html']; tag=ns['tag']
-NAV=[('home','Home'),('roadmap','Vision & Roadmap'),('stats','Statistics'),('tra','TRA'),('dmt','DMT'),('tum','TUM'),('about','Who we are'),('news','News')]
+NAV=[('home','Home'),('stats','Statistics'),('tra','TRA'),('dmt','DMT'),('tum','TUM'),('about','Who we are'),('news','News')]
 navl=''.join(f'<a href="#{k}" data-r="{k}">{t}</a>' for k,t in NAV)
-MOB=[('home','Home','Home'),('roadmap','Roadmap','Proposals'),('stats','Stats','Statistics'),('tra','Apparatus','Results'),('about','Who we are','Commission'),('news','News','Calendar')]
+MOB=[('home','Home','Home'),('stats','Stats','Statistics'),('tra','Apparatus','Results'),('about','Who we are','Commission'),('news','News','Calendar')]
 mob=''.join(f'<a href="#{k}" data-r="{k}"><span class="mi">{icon(ic,26)}</span><span>{t}</span></a>' for k,t,ic in MOB)
 HEADER=f'''<header class="top clear"><div class="top-in"><a class="brand" href="#home"><span class="mark">{LOGO}</span><span class="bname">Athletes' Group<small>Trampoline · DMT · Tumbling</small></span></a>
 <nav class="nav">{navl}</nav><a class="btn red cta" href="#submit">Have your say</a></div></header>'''
 # ---- home + apparatus (fix links)
 home=H['FINAL']
-for a,b in [('href="#">Have your say','href="#submit">Have your say'),('href="#">See the roadmap','href="#roadmap">See the roadmap'),('href="#">How we work','href="#about">How we work'),('href="#">All news','href="#news">All news'),
+for a,b in [('href="#">Have your say','href="#submit">Have your say'),('href="#">See the roadmap','href="#vision">Read our vision'),('href="#">How we work','href="#about">How we work'),('href="#">All news','href="#news">All news'),
             ('href="#trampoline"','href="#tra"'),('href="#double-mini"','href="#dmt"'),('href="#tumbling"','href="#tum"'),('class="ncard" href="#news"','class="ncard" href="#news"')]:
     home=home.replace(a,b)
 apps=''
@@ -25,14 +25,6 @@ for p in (M['TRA'],M['DMT'],M['TUM']):
     apps+=p
 def phero(pre,kick,title,intro,extra=''):
     return f'<div class="hero heroS">{suf(HERO_PLAIN,"_"+pre)}<div class="hero-in sin"><div class="htxt"><div class="lab">{kick}</div><h1>{title}</h1><p>{intro}</p></div>{extra}</div></div>'
-# ---- roadmap
-themes=ns['themes']
-stations=''.join(f'<button class="st{" on" if i==0 else ""}" data-i="{i}"><span>0{i+1}</span>{t}</button>' for i,(t,d,ic) in enumerate(themes))
-th=''.join(f'''<section class="theme" id="th-{i}"><div class="th-h"><div class="thn">0{i+1}</div><div><div class="kick">Theme {i+1}</div><h3>{t}</h3><p>{d}</p></div></div>
-<div class="empty"><div class="trackstrip"></div><div><b>Proposals coming soon</b><span>We are preparing our first data-based proposals for this theme.</span></div><a class="btn ghost" href="#submit">Have your say</a></div></section>''' for i,(t,d,ic) in enumerate(themes))
-ROAD=f'''<div class="var" id="v-roadmap">{phero('rd','Vision & Roadmap','Where we want<br>the sport to go','Our proposals, grouped by theme and backed by data. We take each one to the technical committee.')}
-<div class="wrap"><section class="block" style="padding-top:44px"><div class="lab" style="color:#0f23a0;margin-bottom:10px">Three themes · run down the track</div>
-<div class="tsel"><i class="cl"></i><i class="l1"></i><i class="l2"></i><i class="seams"></i><i class="runner2"></i>{stations}<span class="tend"></span></div></section>{th}</div></div>'''
 # ---- stats: the charts are drawn by site/assets/js/numbers/page.js from site/data/sport_numbers.json
 SPORT_KINDS=[{'id':k,'name':n} for k,n in (('worlds','Worlds'),('europeans','Europeans'),('olympics','Olympic Games'),
                                               ('world_cups','World Cups'),('all','All major'))]
@@ -107,7 +99,6 @@ SCSS=r'''
 
 .heroS{height:520px}.sin{grid-template-columns:1fr;padding-top:120px}.heroS h1{font-size:76px}
 .nav a{padding:8px 12px;font-size:16px}
-.thn{font-family:'Barlow Condensed';font-weight:900;font-style:italic;font-size:64px;line-height:1;color:#e60046;min-width:70px}
 .tsel{position:relative;height:96px;background:#d81e3a;box-shadow:inset 0 7px 0 #a8142c,inset 0 -7px 0 #a8142c;display:flex;align-items:center;gap:0;padding-right:150px}
 .tsel>i{position:absolute;left:0;right:150px}
 .tsel .cl{top:calc(50% - 3px);height:6px;background:#fff}.tsel .l1{top:20px;height:2px;background:rgba(255,255,255,.7)}.tsel .l2{bottom:20px;height:2px;background:rgba(255,255,255,.7)}
@@ -116,7 +107,6 @@ SCSS=r'''
 .tsel>.runner2{left:40px;right:auto;top:calc(50% - 15px);width:30px;height:30px;border-radius:50%;background:#fff;border:6px solid #000f3c;z-index:3;transition:left .7s cubic-bezier(.3,1.3,.5,1),transform .7s;box-shadow:0 6px 12px rgba(0,0,0,.3)}
 .st{position:relative;z-index:2;flex:1;margin:0 12px 0 60px;border:0;cursor:pointer;background:rgba(255,255,255,.94);border-radius:14px;padding:12px 16px;font-family:'Barlow Condensed';font-weight:800;font-size:22px;color:#000f3c;text-align:left;box-shadow:0 14px 30px -14px rgba(60,0,10,.6)}
 .st span{color:#e60046;margin-right:10px}.st.on{background:#0f23a0;color:#fff}.st.on span{color:#ff3d73}
-.fprog{height:64px}.fprog .l1{top:13px}.fprog .l2{bottom:13px}
 .s2 .sph span{white-space:nowrap}
 .filt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
 .chip2{display:flex;align-items:center;gap:9px;border:0;background:#fff;border-radius:12px;padding:10px 16px;font-family:'Barlow Condensed';font-weight:800;font-size:18px;color:#000f3c;cursor:pointer;box-shadow:0 10px 24px -18px rgba(0,15,60,.5)}
@@ -153,9 +143,6 @@ seats.forEach(s=>{s.addEventListener('mouseenter',()=>sel(s));s.addEventListener
 document.querySelectorAll('.zone').forEach(z=>z.addEventListener('click',e=>{e.preventDefault();document.querySelector(z.getAttribute('href')).scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}));
 document.querySelectorAll('.var').forEach(v=>{const ns=[...v.querySelectorAll('.tn')],box=v.querySelector('.tline');if(!box)return;let i=0;function go(k){i=Math.max(0,Math.min(ns.length-1,k));ns.forEach((n,j)=>n.classList.toggle('on',j===i));box.scrollTo({left:ns[i].offsetLeft,behavior:RM?'auto':'smooth'})}
 ns.forEach((n,j)=>n.onclick=()=>go(j));v.querySelectorAll('.ta').forEach(b=>b.onclick=()=>go(i+ +b.dataset.d))});
-/* roadmap: stations on the track */
-(function(){const ts=document.querySelector('#v-roadmap .tsel'),r=ts.querySelector('.runner2'),st=[...ts.querySelectorAll('.st')];function go(i,scroll){st.forEach((s,j)=>s.classList.toggle('on',j===i));r.style.left=(st[i].offsetLeft-46)+'px';r.style.transform='rotate('+(i*360)+'deg)';if(scroll)document.getElementById('th-'+i).scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}
-st.forEach((s,i)=>s.onclick=()=>go(i,true));window._rd=()=>go(0,false)})();
 /* stats: spring between two views */
 (function(){const sp=document.querySelector('.s2'),kn=sp.querySelector('.sknob'),coil=sp.querySelector('#coil'),coilB=sp.querySelector('#coilB'),hk=sp.querySelector('#hk'),labs=[...sp.querySelectorAll('.sph span')];let sx=0,cur=0;
 function snaps(){const w=sp.clientWidth-60;return [.38,.86].map(f=>30+w*f)}
@@ -171,8 +158,8 @@ labs.forEach((l,i)=>l.onclick=()=>set(i));window._st=()=>{sx=snaps()[cur];draw(s
 /* news filter */
 document.querySelectorAll('.chip2').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip2').forEach(x=>x.classList.toggle('on',x===c));const k=c.dataset.k;document.querySelectorAll('#v-news .nrow').forEach(r=>r.classList.toggle('hide',k!=='all'&&!r.querySelector('.tg.'+k)&&!r.querySelector('.tg.all')))});
 /* router */
-const R={home:'v-a',tra:'v-tra',dmt:'v-dmt',tum:'v-tum',roadmap:'v-roadmap',stats:'v-stats',about:'v-about',news:'v-news',};
-function route(){const h=(location.hash||'#home').slice(1);if(!R[h])return;document.querySelectorAll('.var').forEach(v=>v.classList.toggle('on',v.id===R[h]));document.querySelectorAll('[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===h));scrollTo(0,0);tc();if(h==='stats')_st();if(h==='roadmap')_rd()}
+const R={home:'v-a',tra:'v-tra',dmt:'v-dmt',tum:'v-tum',stats:'v-stats',about:'v-about',news:'v-news',};
+function route(){const h=(location.hash||'#home').slice(1);if(!R[h])return;document.querySelectorAll('.var').forEach(v=>v.classList.toggle('on',v.id===R[h]));document.querySelectorAll('[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===h));scrollTo(0,0);tc();if(h==='stats')_st();}
 addEventListener('hashchange',route);route();
 '''
 html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -180,7 +167,7 @@ html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="
 <meta name="claude:search" content="Clickable website prototype for an athletes' commission in trampoline, double mini-trampoline and tumbling. A blue trampoline-bed landing that bounces, a competition floor that opens a page for each apparatus, a themed roadmap on a tumbling track, statistics charts switched with a steel spring, the commission members and how proposals travel, a proposal form and news.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}{FCSS}{TCSS}{ACSS}{SCSS}</style></head><body>
-{HEADER}<main>{home}{apps}{ROAD}{STATS}{COM}{NEWS}</main>
+{HEADER}<main>{home}{apps}{STATS}{COM}{NEWS}</main>
 <footer><div class="fin"><div><b>European Trampoline Athletes' Group</b><br>An independent group of athletes, not an official body of any federation.<br><a class="flink" href="#why">Why we built this</a></div><div>Trampoline · Double mini-trampoline · Tumbling</div><div>Prototype · content to be confirmed</div></div></footer>
 <nav class="mnav">{mob}</nav>
 <script>{JS}</script></body></html>'''

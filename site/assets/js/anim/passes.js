@@ -1,4 +1,4 @@
-// The three passes a gymnast does while the page scrolls or a proposal advances: tumbling, double mini and trampoline.
+// The three passes a gymnast does while the page scrolls: tumbling, double mini and trampoline.
 // Each function receives how far the pass is (0 to 1) and says where the hips are (pixels), the pose, the rotation and the side.
 import { POSE, STRIDE_LENGTH, between, hipsFrom, balance, running, standing } from './gymnast.js';
 import { arc, clamp, ease, mix, part } from './pen.js';

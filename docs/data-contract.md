@@ -32,6 +32,7 @@ Changing a shape means changing this page, the writer, the reader and the test i
 | `site/data/one_source.json` | `stats/one_source.py` | `site/assets/js/result-notes.js` (`/athlete`) |
 | `site/data/senior_seasons.json` | `stats/senior_seasons.py` | `site/assets/js/seasons.js` (`/athlete`) |
 | `site/data/feats.json` | `stats/feats.py` | `site/assets/js/feats.js` (`/feats`) |
+| `site/data/vision.json` | `stats/vision.py` | `tools/vision_pages.py`, when the site is built (`/vision/in-writing`) |
 | `site/data/open_questions.json` | `stats/open_questions.py` | `site/assets/js/questions.js` (`/questions`) and `worker/answers.js` |
 | `site/data/photos.json` | `tools/photos/build.py` | `site/assets/js/photos.js`, `site/assets/js/eras/people.js` |
 
@@ -328,6 +329,22 @@ How much data there is, for `/data`, written into the page when the site is buil
 `athletes_with_results`, `competitions`, `competitions_by_level` (name of the group → number), `competitions_with_totals_only`, `first_year`,
 `last_year`, `routines`, `routines_that_add_up` (the marks give the printed total), `historic_places`, `historic_places_confirmed` (official or
 in two sources) and `routines_by_kind`: `{"name", "routines", "from", "to"}`, in the order of `database/rules/about_data.json`.
+
+### `site/data/vision.json`
+
+The numbers of `/vision/in-writing`, written into the page when the site is built. Written by `stats/vision.py`: `worlds` → `first` and
+`latest`: `{"year", "city", "athletes", "countries"}` of the individual trampoline, women and men together; `season`: `{"year",
+"competitions", "countries"}`, the major senior competitions of the last season that is over; `after_games`: `{"year", "city",
+"athletes", "back", "worlds_year", "worlds_city", "at_worlds"}`, the athletes of the last Olympic Games, how many have competed again as
+seniors and how many were at the next World Championships; `parks`: `{"first_year", "first_parks", "latest_year", "latest_parks",
+"jumpers_in_millions"}` and `training`: `{"hours_on_trampoline"}`, from outside sources written in `database/rules/vision.json`;
+`rule_changes`: `[{"year", "short"}]`, the changes of the mark or of the format of individual trampoline since 2001; `triples`:
+`[{"year", "triples"}]`, the most triple somersaults in one routine of men; `weeks`: `{"year", "weeks", "with_competition"}`, the weeks of
+the last season (0 is the first one of January) when the Olympic Games, the Worlds, the Europeans or a World Cup started; `series`:
+`{"year", "major_reason", "some_part"}`, % of the Formula 1 fans of a survey who follow it because of a series; `club_league`: `{"since",
+"year", "clubs"}`, the club league of Germany; `games`: `[{"year", "athletes"}]`, individual trampoline at each Olympic Games, the last one
+being the places of the next Games; `finalists`: `{"worlds_year", "games_year", "games_city", "finalists", "absent"}`, the individual
+finalists of the last Worlds before the last Games, and how many were not at those Games.
 
 ### `site/data/open_questions.json`
 

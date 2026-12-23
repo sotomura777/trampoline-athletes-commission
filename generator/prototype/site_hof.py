@@ -13,7 +13,7 @@ banners=''.join(G['banner'](i,k,e) for i,(k,e) in enumerate(G['IND']))
 HOF=f'''<div class="var" id="v-hof" data-hf>{G['HERO']('hof')}<div class="wrap"><section class="block" style="padding-top:44px">
 <div class="sh"><div><div class="kick">The legends</div><h2 style="margin-top:8px">Their banners hang over the arena</h2></div>{G['HINT']("Pick a banner to lower it")}</div>
 <div class="filt">{G['filt']()}</div><div class="hall"><div class="truss"></div><div class="lights"></div><div class="bans">{banners}</div><div class="hfloor"><i class="b-pad pad"></i><i class="meshsoft"></i><i class="redline"></i></div></div>
-{G['panel']('wide')}</section>{G['CRIT'].replace('href="#">Nominate','href="#submit">Nominate')}</div></div>'''
+{G['panel']('wide')}</section>{G['CRIT']}</div></div>'''
 rep('<a href="#tum" data-r="tum">TUM</a>','<a href="#tum" data-r="tum">TUM</a><a href="#hof" data-r="hof">Hall of Fame</a>')
 rep('</main>',HOF+'</main>')
 rep('</style></head>',G['HCSS']+'.nav a{padding:8px 11px;font-size:16px}#v-news .chip2,#v-hof .chip2{}</style></head>')

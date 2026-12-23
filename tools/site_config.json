@@ -1,7 +1,7 @@
 {
   "site_url": "https://trampoline-athletes-commission.pedro-r-f.workers.dev",
   "site_name": "European Trampoline Athletes' Group",
-  "old_addresses": { "/commission": "/about", "/assets/img/share.png": "/assets/img/share-group.jpg" },
+  "old_addresses": { "/commission": "/about", "/roadmap": "/vision", "/proposals": "/vision", "/assets/img/share.png": "/assets/img/share-group.jpg" },
   "indexable": true,
   "cloudflare_analytics_token": ""
 }

@@ -21,11 +21,10 @@ def between(html, start, end):
     return html[first:html.index(end, first) + len(end)]
 
 
-def head(route):
-    title = seo.full_title(route)
-    description = seo.PAGES[route]['description']
-    address = seo.CONFIG['site_url'] + seo.path_of(route)
-    styles = '\n'.join(f'<link rel="stylesheet" href="/assets/css/{name}.css">' for name in (*STYLES, route))
+def head(title, description, path, style):
+    title = f"{title} · {seo.CONFIG['site_name']}"
+    address = seo.CONFIG['site_url'] + path
+    styles = '\n'.join(f'<link rel="stylesheet" href="/assets/css/{name}.css">' for name in (*STYLES, style))
     robots = '' if seo.CONFIG['indexable'] else '\n<meta name="robots" content="noindex">'
     return f'''<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -43,17 +42,24 @@ def head(route):
 {styles}'''
 
 
-def scripts(route):
+def scripts(script):
     plain = [f'<script src="/assets/js/{name}.js"></script>' for name in SCRIPTS]
-    modules = [f'<script type="module" src="/assets/js/{name}.js"></script>' for name in (*MODULES, route)]
+    modules = [f'<script type="module" src="/assets/js/{name}.js"></script>' for name in (*MODULES, *([script] if script else []))]
     return '\n'.join(plain + modules) + seo.body_tags()
 
 
 def build(route, home):
-    """home: the finished HTML of index.html."""
+    """One page of generator/pages/. home: the finished HTML of index.html."""
+    page = seo.PAGES[route]
+    content = (CONTENT / f'{route}.html').read_text(encoding='utf-8')
+    return assemble(home, content, head(page['title'], page['description'], seo.path_of(route), route), route)
+
+
+def assemble(home, content, head_tags, script=None):
+    """The menu, the bed, the footer and the scripts around the text of a page."""
     inner_page = home[home.index('id="v-ab"'):]
     bed = between(inner_page, '<svg aria-hidden="true" class="hsvg"', '</svg>')
-    content = (CONTENT / f'{route}.html').read_text(encoding='utf-8').replace('{{bed}}', bed)
+    content = content.replace('{{bed}}', bed)
     menu = between(home, '<header class="top', '</header>')
     footer = between(home, '<footer>', '</footer>')
     phone_menu = between(home, '<div class="msheet"', '<nav class="mnav">')
@@ -61,7 +67,7 @@ def build(route, home):
     return f'''<!doctype html>
 <html lang="en">
 <head>
-{head(route)}
+{head_tags}
 </head>
 <body>
 {menu}
@@ -70,7 +76,7 @@ def build(route, home):
 </div></main>
 {footer}
 {phone_menu}
-{scripts(route)}
+{scripts(script)}
 </body>
 </html>
 '''

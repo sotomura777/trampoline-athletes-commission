@@ -40,11 +40,6 @@
   .sx-side,
   .sx-nm { min-width: 0; max-width: 100%; }
   .arow2 { flex-wrap: wrap; }
-
-  /* proposal form: the track stays a track, with the runner and the landing mat at its end */
-  .tsel.fprog { flex-direction: row; height: 74px; padding: 0 110px 0 0; }
-  .tsel.fprog > i { display: block; right: 110px; }
-  .tsel.fprog .tend { left: auto; right: 0; top: -6px; bottom: -6px; width: 110px; height: auto; }
 }
 
 @media (max-width: 680px) {
@@ -59,7 +54,7 @@
   /* the bed of the landing stays behind the text */
   .heroA .dent { opacity: 0.32; }
 
-  /* roadmap: the "coming soon" box reads as text, not as a column of single words */
+  /* the "coming soon" box reads as text, not as a column of single words */
   .empty { flex-wrap: wrap; gap: 14px; }
   .empty > div:not(.trackstrip) { flex: 1 1 180px; }
   .empty .btn { margin-left: 0; }

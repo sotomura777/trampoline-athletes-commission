@@ -1,0 +1,130 @@
+/* Our vision: the story (/vision) and one page for each theme (/vision/<theme>). Class prefix: vs.
+   The written page has a file of its own: vision-writing.css. The floating gymnast stays out: these pages have athletes of their own. */
+body .fl-line,
+body .fl-end { display: none; }
+.vs {
+  --ink: #0a0f3c;
+  --paper: #fffaf4;
+  --red: #e60046;
+  --side: clamp(22px, 6vw, 110px);
+  margin-top: -76px;
+  color: var(--ink);
+  font-size: 18px;
+}
+.vs h1,
+.vs h2 {
+  margin: 0;
+  font: italic 900 clamp(46px, 6.4vw, 104px)/0.88 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.vs h2 { font-size: clamp(42px, 5.4vw, 86px); }
+.vs p { max-width: 25em; margin: 18px 0 0; line-height: 1.5; text-wrap: pretty; }
+.vs canvas { display: block; }
+.vs :focus-visible { outline: 4px solid var(--red); outline-offset: -4px; }
+body:has(.vs-wall) .top.clear { background: rgba(15, 35, 160, 0.92); }
+
+/* ---- a drawing that stays while its texts pass */
+.vs-tall { height: calc(var(--beats) * 100vh + 40vh); }
+.vs-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.vs-pin canvas,
+.vs-door canvas,
+.vs-wall canvas,
+.vs-air canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vs-words { transition: color 0.3s; }
+.vs-words.light { color: var(--paper); }
+.vs-beat {
+  position: absolute;
+  top: 50%;
+  left: var(--side);
+  width: min(44vw, 660px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(-50% + 46px));
+  transition: opacity 0.3s, visibility 0.3s, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.vs-beat.past { transform: translateY(calc(-50% - 46px)); }
+.vs-beat.on { opacity: 1; visibility: visible; transform: translateY(-50%); }
+.vs-beat em { display: block; margin-bottom: 14px; font: italic 800 25px/1 'Barlow Condensed', sans-serif; }
+.vs-beat p { font-size: clamp(17px, 1.5vw, 22px); line-height: 1.42; }
+.vs-hint { font-weight: 700; }
+.vs-hint a { display: inline-block; padding: 8px 0; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---- the doors at the end of the story */
+.vs-door { position: relative; display: block; min-height: 92vh; overflow: hidden; background: #ffc1cf; }
+.vs-door > div { position: absolute; top: 50%; left: var(--side); transform: translateY(-50%); }
+.vs-go,
+.vs-air button {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 15px 24px;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: italic 800 24px/1 'Barlow Condensed', sans-serif;
+  cursor: pointer;
+}
+.vs-door:hover .vs-go,
+.vs-writing:hover .vs-go,
+.vs-air button:hover { background: var(--red); }
+.vs .vs-more {
+  max-width: none;
+  margin: 0;
+  padding: 64px var(--side) 70px;
+  background: var(--paper);
+  font: italic 800 32px/1.1 'Barlow Condensed', sans-serif;
+}
+.vs-writing { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding: 56px var(--side); background: #fff; }
+.vs .vs-writing h2 { font-size: clamp(34px, 3.6vw, 56px); }
+.vs-writing .vs-go { flex: none; margin: 0; }
+
+/* ---- the theme "visibility" */
+.vs-wall,
+.vs-air { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; }
+.vs-wall { background: #ffc1cf; }
+.vs-wall canvas { cursor: pointer; }
+.vs-wall-say,
+.vs-air > div { position: absolute; top: 50%; left: var(--side); width: min(42vw, 660px); transform: translateY(-50%); }
+.vs-wall-say { pointer-events: none; }
+.vs-wall-say p { font-size: 22px; font-weight: 600; }
+.vs-air { background: #bfe3ff; }
+.vs-air button { min-width: 150px; background: var(--red); }
+.vs-joy { background: #ffb38a; }
+.vs-sources { padding: 56px var(--side); background: var(--paper); }
+.vs .vs-sources h2 { font-size: 32px; }
+.vs .vs-sources p { max-width: 44em; margin-top: 12px; font-size: 16px; }
+.vs-sources a { text-decoration: underline; text-underline-offset: 3px; }
+.vs .vs-changes { margin: 18px 0 0; padding: 0; list-style: none; }
+.vs .vs-changes li { display: flex; gap: 18px; padding: 5px 0; }
+.vs-back { display: block; padding: 60px var(--side); background: var(--ink); color: var(--paper); }
+.vs-back { font: italic 800 44px/1 'Barlow Condensed', sans-serif; }
+
+@media (min-width: 761px) { [data-scene="parks"] .vs-beat { width: 39vw; } }
+
+@media (max-width: 760px) {
+  .vs h1 { font-size: 52px; }
+  .vs h2 { font-size: 46px; }
+  .vs p { margin-top: 12px; }
+  .vs-beat,
+  .vs-door > div,
+  .vs-wall-say,
+  .vs-air > div { top: 92px; right: 22px; width: auto; }
+  .vs-beat { transform: translateY(30px); }
+  .vs-beat.past { transform: translateY(-30px); }
+  .vs-beat.on,
+  .vs-door > div,
+  .vs-wall-say,
+  .vs-air > div { transform: none; }
+  .vs-beat em { margin-bottom: 8px; font-size: 21px; }
+  .vs-wall-say p { font-size: 18px; }
+  .vs-writing { display: block; padding-block: 44px; }
+  .vs-writing .vs-go { margin-top: 22px; }
+  .vs-back { padding-block: 44px; font-size: 34px; }
+}
+@media (max-width: 340px) {
+  .vs h1 { font-size: 42px; }
+  .vs h2 { font-size: 40px; }
+  .vs-beat p,
+  .vs-air p { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .vs-beat { transition: none; } }

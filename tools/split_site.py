@@ -13,6 +13,7 @@ What it does
 """
 import base64, hashlib, json, os, re, shutil, sys
 import page_shell
+import vision_pages
 import seo
 from fontTools import subset
 from fontTools.ttLib import TTFont
@@ -61,7 +62,7 @@ m = re.search(r'<script>(.*?)</script>\s*</body>', html, flags=re.S)
 js = m.group(1)
 assert "JSON.parse(document.getElementById('axdata').textContent)" in js
 js = js.replace("JSON.parse(document.getElementById('axdata').textContent)", 'window.TAC_DATA')
-# inline handlers become listeners. The proposal form is NOT connected yet: it must never pretend it sent something.
+# inline handlers become listeners
 n = len(re.findall(r'\son[a-z]+="', html))
 html = re.sub(r'\sonsubmit="[^"]*"', '', html)
 assert not re.search(r'\son[a-z]+="', html), 'inline handler left'
@@ -93,7 +94,10 @@ sprite = open(os.path.join(ROOT, 'generator/prototype/flags/sprite.svg.html'), e
 write('assets/img/flags.svg', sprite.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1).strip() + '\n')
 for route in page_shell.routes():
     write(route + '.html', page_shell.build(route, html))
-write('sitemap.xml', seo.sitemap(data['A']))
+os.makedirs(os.path.join(SITE, 'vision'), exist_ok=True)
+for address, page in vision_pages.build(html).items():
+    write(address + '.html', page)
+write('sitemap.xml', seo.sitemap(data['A'], vision_pages.ADDRESSES))
 for f in ('share-group.jpg', 'icon-512.png'):
     shutil.copy(os.path.join(ROOT, 'assets/logo', f), os.path.join(SITE, 'assets/img' if f == 'share-group.jpg' else 'assets/logo', f))
 

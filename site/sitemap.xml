@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/</loc><priority>1.0</priority></url>
-<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/roadmap</loc><priority>0.8</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/tra</loc><priority>0.8</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/dmt</loc><priority>0.8</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/tum</loc><priority>0.8</priority></url>
@@ -29,6 +28,16 @@
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/feats</loc><priority>0.8</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/questions</loc><priority>0.8</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/why</loc><priority>0.8</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/vision</loc><priority>0.8</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/vision/olympics</loc><priority>0.7</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/vision/plan</loc><priority>0.7</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/vision/for-life</loc><priority>0.7</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/vision/visibility</loc><priority>0.7</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/vision/perfection</loc><priority>0.7</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/vision/everyone</loc><priority>0.7</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/vision/stories</loc><priority>0.7</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/vision/all-year</loc><priority>0.7</priority></url>
+<url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/vision/in-writing</loc><priority>0.7</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Irina%20Karavaeva&amp;id=697</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Rusudan%20Khoperia&amp;id=749</loc><priority>0.5</priority></url>
 <url><loc>https://trampoline-athletes-commission.pedro-r-f.workers.dev/athlete?a=Simon%20Mark%20Flannery&amp;id=1003</loc><priority>0.5</priority></url>

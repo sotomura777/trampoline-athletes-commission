@@ -3,10 +3,6 @@
     "title": "Home",
     "description": "The European Trampoline Athletes' Group: the voice of European trampoline, double mini-trampoline and tumbling athletes. Results, records and statistics."
   },
-  "roadmap": {
-    "title": "Vision and roadmap",
-    "description": "What the European Trampoline Athletes' Group is working on: visibility and media, competitions and athletes."
-  },
   "tra": {
     "title": "Trampoline: history, records and athletes",
     "description": "Trampoline gymnastics: the apparatus, the history, the milestones and the athletes of reference."
@@ -83,11 +79,6 @@
     "description": "Votes of the athletes on competitions, visibility and the future of trampoline gymnastics.",
     "hidden": true
   },
-  "proposals": {
-    "title": "Proposal status",
-    "description": "Follow the proposals of the athletes on their way to the technical committee.",
-    "hidden": true
-  },
   "guide": {
     "title": "Trampoline athlete guide",
     "description": "A guide for trampoline athletes: how scores are built, the competition format and what the rules say."
@@ -148,6 +139,11 @@
   "why": {
     "title": "Why we built this",
     "description": "Why athletes are building one place for the records, the history and the heroes of trampoline, and how you can help complete it.",
+    "standalone": true
+  },
+  "vision": {
+    "title": "Our vision",
+    "description": "How an athlete sees trampoline, double mini-trampoline and tumbling today, and how the sport could grow.",
     "standalone": true
   }
 }
