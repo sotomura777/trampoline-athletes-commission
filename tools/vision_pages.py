@@ -37,13 +37,19 @@ def words_of(theme):
     return {'slug': theme['slug'], 'theme': html.escape(theme['theme']), 'title': '<br>'.join(lines), 'link': f'/vision/{theme["slug"]}'}
 
 
+def change_list(changes):
+    return '\n'.join(f'<li><b>{one["year"]}</b><span>{html.escape(one["short"])}</span></li>' for one in changes)
+
+
 def shared_numbers():
     """The numbers that a theme and the written page have in common."""
     data = read_data('vision.json')
-    games, parks = data['after_games'], data['parks']
+    games, parks, changes = data['after_games'], data['parks'], data['rule_changes']
     return {f'games_{key}': value for key, value in games.items()} | {f'parks_{key}': value for key, value in parks.items()} | {
         'parks_latest_words': f'{parks["latest_parks"]:,}', 'share_parks': round(100 * parks['first_parks'] / parks['latest_parks'], 1),
         'share_back': round(100 * games['back'] / games['athletes'], 1), 'hours_on_trampoline': data['training']['hours_on_trampoline'],
+        'change_years': len({one['year'] for one in changes}), 'rule_changes': html.escape(json.dumps(changes)),
+        'triples': html.escape(json.dumps(data['triples'])), 'change_list': change_list(changes),
         'source_agreement': json.loads(RULES.read_text(encoding='utf-8'))['agreement']['source']}
 
 

@@ -95,5 +95,24 @@ def test_numbers_from_outside_have_their_source_on_the_page():
     assert rules['agreement']['source'] in WRITING
 
 
+def test_the_changes_of_the_rules_are_in_the_timeline():
+    chosen = json.loads((ROOT / 'database/rules/vision.json').read_text(encoding='utf-8'))['rule_changes']
+    with (ROOT / chosen['source']).open(encoding='utf-8', newline='') as file:
+        told = {(row['date'], row['topic']) for row in csv.DictReader(file) if 'TRA' in row['discipline'].split(';')}
+    assert all((one['date'], one['topic']) in told for one in chosen['changes'])
+    years = {one['year'] for one in NUMBERS['rule_changes']}
+    assert len(years) == len(NUMBERS['rule_changes']) and f'{len(years)} years with changes' in WRITING
+
+
+def test_the_triples_are_the_ones_of_the_facts():
+    words = {1: 'One', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 10: 'ten'}
+    chosen = json.loads((ROOT / 'database/rules/vision.json').read_text(encoding='utf-8'))['triples']
+    with (ROOT / chosen['source']).open(encoding='utf-8', newline='') as file:
+        told = next(' '.join(row) for row in csv.reader(file) if row[0] == chosen['fact'])
+    for year, count in chosen['steps']:
+        assert words[count] in told and str(year) in told
+    assert [one['triples'] for one in NUMBERS['triples']] == [count for _, count in chosen['steps']]
+
+
 def test_the_group_does_not_sound_official():
     assert 'no official\nstatus in any federation' in WRITING

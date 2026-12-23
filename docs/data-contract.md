@@ -337,7 +337,9 @@ The numbers of `/vision/in-writing`, written into the page when the site is buil
 "competitions", "countries"}`, the major senior competitions of the last season that is over; `after_games`: `{"year", "city",
 "athletes", "back", "worlds_year", "worlds_city", "at_worlds"}`, the athletes of the last Olympic Games, how many have competed again as
 seniors and how many were at the next World Championships; `parks`: `{"first_year", "first_parks", "latest_year", "latest_parks",
-"jumpers_in_millions"}` and `training`: `{"hours_on_trampoline"}`, from outside sources written in `database/rules/vision.json`.
+"jumpers_in_millions"}` and `training`: `{"hours_on_trampoline"}`, from outside sources written in `database/rules/vision.json`;
+`rule_changes`: `[{"year", "short"}]`, the changes of the mark or of the format of individual trampoline since 2001; `triples`:
+`[{"year", "triples"}]`, the most triple somersaults in one routine of men.
 
 ### `site/data/open_questions.json`
 

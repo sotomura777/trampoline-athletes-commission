@@ -94,6 +94,8 @@ body:has(.vs-wall) .top.clear { background: rgba(15, 35, 160, 0.92); }
 .vs .vs-sources h2 { font-size: 32px; }
 .vs .vs-sources p { max-width: 44em; margin-top: 12px; font-size: 16px; }
 .vs-sources a { text-decoration: underline; text-underline-offset: 3px; }
+.vs .vs-changes { margin: 18px 0 0; padding: 0; list-style: none; }
+.vs .vs-changes li { display: flex; gap: 18px; padding: 5px 0; }
 .vs-back { display: block; padding: 60px var(--side); background: var(--ink); color: var(--paper); }
 .vs-back { font: italic 800 44px/1 'Barlow Condensed', sans-serif; }
 

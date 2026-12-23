@@ -49,6 +49,7 @@ body .fl-end { display: none; }
 .vs-names { margin: 14px 0 0; padding: 0; list-style: none; }
 .vs-names li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; font-size: 17px; }
 .vs-names li { border-bottom: 1px solid var(--rule); }
+.vs-changes li { justify-content: flex-start; padding: 7px 0; font-size: 16px; }
 #vs-difficulty { display: block; width: 100%; height: 290px; margin-top: 10px; font: 600 14px 'Inter Tight', sans-serif; }
 .vs-about { margin-top: 84px; padding-top: 30px; border-top: 2px solid var(--ink); }
 .vs-about p { margin-top: 14px; }

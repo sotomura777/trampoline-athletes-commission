@@ -3,7 +3,8 @@
 `worlds`: individual trampoline at the first World Championships (database/rules/vision.json, from the researched timeline) and at the
 latest one we hold. `after_games`: how many of the athletes of the last Olympic Games have competed again, and how many were at the
 first World Championships after them. `parks` and `training`: from outside sources, kept with their address in the rules.
-`season`: the major senior competitions of the last season that is over, and how many countries had one.
+`rule_changes` and `triples`: chosen in the rules from the researched timeline and facts. `season`: the major
+senior competitions of the last season that is over, and how many countries had one.
 The build writes them into the page: nothing more to download. Runs after stats/calendar.py.
 """
 import json
@@ -53,6 +54,8 @@ def build():
         'after_games': after_games(db),
         'parks': {key: parks[key] for key in ('first_year', 'first_parks', 'latest_year', 'latest_parks', 'jumpers_in_millions')},
         'training': {'hours_on_trampoline': rules['training']['hours_on_trampoline']},
+        'rule_changes': [{'year': int(one['date'][:4]), 'short': one['short']} for one in rules['rule_changes']['changes']],
+        'triples': [{'year': year, 'triples': count} for year, count in rules['triples']['steps']],
         'season': last_season(calendar),
     }
     db.close()
