@@ -1,0 +1,17 @@
+id,what,value,unit,source,url
+bed_height,Height of the bed of a competition trampoline,1.15,m,Eurotramp Ultimate 4x4,https://www.kuebler-sport.com/eurotramp-ultimate-4x4-with-roller-stands-config-g3492.html
+contact,Time on the bed between two maximal jumps,0.33,s,"Dyas and others, 2023",https://doi.org/10.1080/17461391.2023.2227128
+push,Average peak force on the bed in maximal jumps (± 1381),7757,N,"Dyas and others, 2021, as quoted in Dyas and others, 2023",https://researchportal.northumbria.ac.uk/ws/portalfiles/portal/104256065/FINAL_EJSS_Full_manuscript_FULL_The_physical_determinants_of_maximal_jumping_time_of_flight_in_elite_trampolining.pdf
+trampoline_g,Peak measured on a gymnastics trampoline (more than),9,g,"Pendrill and Eager, 2015",https://www.nrcf.lu.se/sites/nrcf.lu.se/files/2022-07/Studsmatta%20-%20Pendrill_Eager_Phys_Ed_50_p64.pdf
+fighter_g,Fighter jet in normal flight (up to),9,g,SlashGear on fighter pilots,https://www.slashgear.com/1782426/fighter-jet-how-many-gs-what-can-pilot-handle
+shuttle_g,Space Shuttle at launch,3,g,"Wikipedia, g-force",https://en.wikipedia.org/wiki/G-force
+formula_g,Formula 1 car under heavy braking,6.3,g,"Wikipedia, g-force",https://en.wikipedia.org/wiki/G-force
+coaster_g,Tower of Terror roller coaster,6.3,g,"Wikipedia, g-force",https://en.wikipedia.org/wiki/G-force
+giraffe,Tallest giraffes,5.7,m,"Wikipedia, giraffe",https://en.wikipedia.org/wiki/Giraffe
+said_height,What World Gymnastics calls the colloquial answer (8 to 10),8,m,World Gymnastics on height,https://www.gymnastics.sport/site/news/displaynews.php?urlNews=4339572
+bolt_200,World record of the 200 metres,19.19,s,"World Athletics, Bolt in Berlin, 2009",https://worldathletics.org/news/news/bolt-again-and-again-1919-world-record-in-ber
+weightless,Weightlessness in each parabola of a training aeroplane,22,s,European Space Agency,https://www.esa.int/Education/Fly_Your_Thesis/Parabolic_manoeuvres
+ten_triples,Somersaults in the routine of ten triples,30,somersaults,World Gymnastics on the ten triples,https://www.gymnastics.sport/site/news/displaynews.php?urlNews=4915477
+first_trampoline,First modern trampoline,1934,year,"Smithsonian, the first trampoline",https://www.smithsonianmag.com/innovation/how-trampoline-came-be-180974343/
+oldest_veteran,"Heinrich Wilms, Turnfest of 2017 (one source)",83,years old,"trampolin-city.de, 2017",https://trampolin-city.de/2017/turnfest-oldies-pokal/
+longest_flight,"Results of the World Cup of Valladolid, 2015",19.685,s,"Results, Valladolid, 2015",https://static.usagym.org/PDFs/Results/t_15spainworldcup.pdf

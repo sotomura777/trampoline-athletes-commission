@@ -21,3 +21,7 @@ database has, so that the count of titles is complete. One source each. Read by 
 
 `world_cup_stages_1991-2013_coverage.csv`: the 88 stages of the World Cup calendar of those years and how much is known of each one (`known`:
 `medals`, `part` or `nothing`), from the same research. The stages with nothing are what `/questions` asks for. Read by `stats/open_questions.py`.
+
+`body_comparisons.csv`: the measurements of other people and the things the gymnasts are compared with in the first part of `/feats` (a
+giraffe, a fighter jet, the 200 metres, the first trampoline), collected on 24 December 2026, each with its unit and source. Two come from
+Wikipedia pages, and the age of 83 has one source. Read by `stats/body_facts.py`; the words are in `database/rules/body_facts.json`.

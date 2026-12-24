@@ -32,6 +32,7 @@ Changing a shape means changing this page, the writer, the reader and the test i
 | `site/data/one_source.json` | `stats/one_source.py` | `site/assets/js/result-notes.js` (`/athlete`) |
 | `site/data/senior_seasons.json` | `stats/senior_seasons.py` | `site/assets/js/seasons.js` (`/athlete`) |
 | `site/data/feats.json` | `stats/feats.py` | `site/assets/js/feats.js` (`/feats`) |
+| `site/data/body_facts.json` | `stats/body_facts.py` | `site/assets/js/feats/body.js` (`/feats`) |
 | `site/data/vision.json` | `stats/vision.py` | `tools/vision_pages.py`, when the site is built (`/vision/in-writing`) |
 | `site/data/open_questions.json` | `stats/open_questions.py` | `site/assets/js/questions.js` (`/questions`) and `worker/answers.js` |
 | `site/data/photos.json` | `tools/photos/build.py` | `site/assets/js/photos.js`, `site/assets/js/eras/people.js` |
@@ -310,6 +311,19 @@ Feats that are not scores, for `/feats`: `{"coverage", "estimated", "facts", "gr
 - `groups`: the questions of the complete list, in order.
 - `drawn`: the feats with a drawing, in order. `drawing` says which one, and the numbers it needs come with it.
 - `jumps`: discipline → `[{"id", "big"}]`, the feats shown one jump at a time, with the number written large.
+
+### `site/data/body_facts.json`
+
+The body in the air, told with comparisons, the first part of `/feats`: `{"coverage", "estimated", "panels", "heights", "gravity", "bed",
+"contact", "speed_limit", "loads", "race", "spin", "ages"}`. Metres, seconds and km/h.
+
+- `panels`, in order: `{"id", "title", "text", "hint", "detail": [paragraphs], "sources": [{"name", "url"}]}`. `hint` is only in some. The
+  panel `height` has no title or text of its own: they are in `heights`.
+- `heights`: whose jump it is, one for each button: `{"button", "title", "beside", "text", "woman", "air", "rise", "feet", "speed"}`. `air` is
+  the average time of flight of one jump; `rise` (above the bed), `feet` (above the floor) and `speed` are estimates worked out from it.
+- `loads`: `{"name", "g"}`; `more` is only there, `true`, when the real number is higher than `g`.
+- `race`: seconds of the ten jumps (`gymnast`) and of the 200 metres (`runner`). `spin`: turns a minute of the `gymnast` and of the `vinyl`.
+- `ages`: `{"id", "age", "name"}`, from the youngest to the oldest.
 
 ### `site/data/calendar.json`
 

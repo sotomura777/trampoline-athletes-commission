@@ -1,0 +1,108 @@
+/* The body in the air, the first part of /feats. Class prefix: bf. The detail and the buttons are the ones of feats.css. */
+.bf-nav { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 10px; }
+.bf-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (min-width: 1241px) {
+  .heroS:has(.bf-nav) { height: 580px; }
+}
+#ft-body, #ft-drawn { scroll-margin-top: 60px; }
+#ft-body { min-height: 100vh; background: #bfe3ff; color: #0a0f3c; }
+.bf-band {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: 20px 5vw;
+  min-height: min(100vh, 900px);
+  padding: 84px max(6vw, calc(50vw - 700px));
+  font-size: 17px;
+  line-height: 1.5;
+}
+.bf-wide { grid-template-columns: minmax(0, 1fr); align-content: center; }
+.bf-sky { background: #bfe3ff; }
+.bf-peach { background: #ffdca3; }
+.bf-rose { background: #ffc9b5; }
+.bf-lilac { background: #dfe6ff; }
+.bf-sun { background: #ffe57a; }
+.bf-band h2 {
+  max-width: 9em;
+  margin: 0;
+  font: italic 900 clamp(44px, 5.6vw, 92px) / 0.88 'Barlow Condensed', sans-serif;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.bf-wide h2 { max-width: 15em; }
+.bf-text { max-width: 31em; margin: 18px 0 0; font-size: clamp(17px, 1.5vw, 21px); }
+.bf-hint { margin: 12px 0 0; font-weight: 600; }
+.bf-band canvas { display: block; width: 100%; height: min(66vh, 600px); }
+.bf-band .ft-more { margin-top: 6px; }
+.bf-band .ft-more p + p { margin-top: 8px; }
+.bf-band .ft-chips { flex-wrap: wrap; margin-top: 20px; }
+.bf-band :focus-visible { outline: 3px solid #1f4fd8; outline-offset: 3px; }
+.bf-go {
+  min-height: 52px;
+  margin-top: 20px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 14px;
+  background: #e60046;
+  color: #fff;
+  font: italic 900 22px/1 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* the height: the scene is the whole band */
+.bf-tall { align-items: start; height: max(780px, min(100vh, 960px)); }
+.bf-tall .bf-say { position: relative; z-index: 1; max-width: 480px; }
+.bf-tall canvas { position: absolute; inset: 0; height: 100%; }
+.bf-tall .ft-more[open] { max-width: 390px; padding: 0 18px 12px; border-radius: 16px; background: #fff; }
+
+/* the load */
+.bf-weigh { display: block; max-width: 440px; margin-top: 24px; font-weight: 600; }
+.bf-weigh b { font: italic 900 30px/1 'Barlow Condensed', sans-serif; }
+.bf-weigh input { display: block; width: 100%; height: 44px; margin: 0; padding: 0; accent-color: #e60046; cursor: pointer; }
+.bf-answer { margin: 0; font-weight: 600; }
+.bf-answer b {
+  display: block;
+  color: #e60046;
+  font: italic 900 clamp(72px, 9vw, 140px) / 0.86 'Barlow Condensed', sans-serif;
+  letter-spacing: -0.02em;
+}
+.bf-springs { display: grid; gap: 18px; }
+.bf-springs p { margin: 0; }
+.bf-springs span { display: flex; justify-content: space-between; font: 700 21px/1.1 'Barlow Condensed', sans-serif; }
+.bf-springs i { font: italic 900 30px/0.8 'Barlow Condensed', sans-serif; }
+.bf-springs svg { display: block; overflow: visible; width: 100%; height: 34px; margin-top: 6px; }
+.bf-us { color: #e60046; }
+.bf-us i { font-size: 46px; }
+
+.bf-lilac canvas { height: 400px; }
+.bf-rose.bf-wide canvas { height: 380px; }
+.bf-ages { display: none; margin: 0; padding: 0; list-style: none; }
+.bf-ages b { display: inline-block; width: 1.7em; font: italic 900 24px/1.35 'Barlow Condensed', sans-serif; }
+
+@media (max-width: 1180px) {
+  .bf-tall { display: block; height: auto; padding-right: 0; padding-bottom: 0; padding-left: 0; }
+  .bf-tall .bf-say { max-width: none; padding: 0 max(6vw, 20px); }
+  .bf-tall canvas { position: static; height: 560px; }
+  .bf-tall .ft-more[open] { max-width: 640px; }
+}
+@media (max-width: 820px) {
+  .bf-band { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 56px 20px; }
+  .bf-band canvas { width: calc(100% + 40px); height: 400px; margin: 0 -20px; }
+  .bf-tall { padding: 56px 0 0; }
+  .bf-tall .bf-say { padding: 0 20px; }
+  .bf-tall canvas { width: 100%; height: 480px; margin: 0; }
+  .bf-band .ft-chips { flex-wrap: nowrap; margin: 20px -20px 0; padding: 0 20px; }
+  .bf-lilac canvas { height: 330px; }
+  .bf-rose.bf-wide canvas { height: 270px; }
+  .bf-ages { display: block; }
+}
