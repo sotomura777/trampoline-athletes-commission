@@ -22,7 +22,8 @@ body .fl-end { display: none; }
 .vs p { max-width: 25em; margin: 18px 0 0; line-height: 1.5; text-wrap: pretty; }
 .vs canvas { display: block; }
 .vs :focus-visible { outline: 4px solid var(--red); outline-offset: -4px; }
-body:has(.vs-wall) .top.clear { background: rgba(15, 35, 160, 0.92); }
+/* the pages of the themes start on light colours, where the white menu needs its blue bar */
+body:has(.vs-tall):not(:has([data-scene='jump'])) .top.clear { background: rgba(15, 35, 160, 0.92); }
 
 /* ---- a drawing that stays while its texts pass */
 .vs-tall { height: calc(var(--beats) * 100vh + 40vh); }
