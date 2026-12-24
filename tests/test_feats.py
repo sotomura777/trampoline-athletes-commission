@@ -8,7 +8,7 @@ from stats import common, feats
 RULES = common.rule_json('feats.json')
 SITE = feats.collect(RULES)
 DRAWN = {feat['id']: feat for feat in SITE['drawn']}
-GANCHINHO, ZALOMIN, JIA = 18104, 23617, 35000
+GANCHINHO, ZALOMIN, JIA, DONG = 18104, 23617, 35000, 24785
 WORLD_TITLES = '''SELECT DISTINCT h.year FROM history_places p JOIN history_competitions h USING(history_id)
     JOIN history_members m USING(place_id)
     WHERE h.family = 'World Championships' AND p.kind = 'individual' AND p.discipline = 'TRA' AND p.rank = 1 AND m.name LIKE ?
@@ -26,14 +26,14 @@ def years_in(db, query, *values):
 def test_only_confirmed_facts_are_shown():
     shown = {fact['id'] for fact in SITE['facts']}
     rows = {row['id']: row for row in feats.read_facts()}
-    assert len(shown) == len(SITE['facts']) == 140
+    assert len(shown) == len(SITE['facts']) == 142
     assert all(rows[fact_id]['status'] != 'one_source' for fact_id in shown)
 
 
 def test_the_scope_changes_in_one_place():
     europe = feats.collect(RULES | {'scope': 'europe'})
     rows = {row['id']: row for row in feats.read_facts()}
-    assert len(europe['facts']) == 97   # the facts about countries stay
+    assert len(europe['facts']) == 98   # the facts about countries stay
     assert all(rows[fact['id']]['european'] != 'no' for fact in europe['facts'])
     assert 'closest-final' not in {feat['id'] for feat in europe['drawn']}
 
@@ -88,6 +88,31 @@ def test_the_world_final_decided_by_one_hundredth(db):
         WHERE year = 2023 AND discipline = 'TRA' AND gender = 'Men' AND event LIKE '%World Championships%' AND level = 'senior'
         AND phase = 'final' AND CAST(rank AS INTEGER) <= 3 ORDER BY 1''').fetchall()
     assert [score for _, score in podium] == [place['score'] for place in DRAWN['closest-final']['places']]
+
+
+def test_dong_dong_won_fifteen_of_sixteen(db):
+    places = db.execute('''SELECT c.year, c.family, r.rank_final FROM results r JOIN competitions c USING(competition_id)
+        WHERE r.wg_id = ? AND r.category = 'Men Individual' AND c.year BETWEEN 2009 AND 2012''', (DONG,)).fetchall()
+    assert len(places) == 16
+    assert [place for place in places if place[2] != 1] == [(2011, 'World Championships', 2)]
+
+
+@pytest.mark.parametrize('gender, mark, best', [
+    ('Women', 'score', (1999, 'World Championships', 'final', '2', 40.0)),   # Oxana Tsyhuleva
+    ('Men', 'difficulty', (1991, 'European Championships', 'final', '2', 14.6)),   # Dimitri Polyarush
+])
+def test_the_best_marks_of_the_scoring_used_until_2000(db, gender, mark, best):
+    assert db.execute(f'''SELECT year, event, phase, rank, {mark} FROM exercises WHERE discipline = 'TRA' AND gender = ?
+        AND entry = 'individual' AND year <= 2000 ORDER BY {mark} DESC LIMIT 1''', (gender,)).fetchone() == best
+
+
+def test_a_place_in_the_final_by_the_country_limit_is_not_a_comeback(db):
+    # Owner, 24 December 2026: 9th in the semifinal of the 2023 Worlds went in as 8th, because China had three athletes in front
+    countries = [country for country, in db.execute('''SELECT country FROM exercises WHERE year = 2023 AND discipline = 'TRA'
+        AND gender = 'Women' AND level = 'senior' AND event LIKE '%World Championships%' AND phase = 'qualification 2'
+        ORDER BY CAST(rank AS INTEGER) LIMIT 9''')]
+    assert countries.count('CHN') == 3 and countries[8] == 'GBR'
+    assert 'comeback-page' not in {row['id'] for row in feats.read_facts()}
 
 
 @pytest.mark.parametrize('category, medals', [
