@@ -75,6 +75,12 @@ test('the records of trampoline are the highest official marks of full routines'
   assert.match(dataHTML(ERAS.find((era) => era.id === 'hangtime'), 2), /Full routines only/);
 });
 
+test('the beds of trampoline are told with every width of the timeline of the rules', () => {
+  const beds = Object.values(pages.trampoline.CHANGES).flat().filter((change) => change.detail?.sources?.includes('beds'));
+  const widths = beds.map(({ detail }) => `${detail.before} ${detail.after}`).join(' ').match(/\d+(×\d+)? mm/g);
+  assert.deepEqual([...new Set(widths)], ['45 mm', '13 mm', '6 mm', '6×4 mm', '4×4 mm']);
+});
+
 test('time of flight is explained in one easy sentence and in detail', () => {
   const html = pages.trampoline.changesHTML('hangtime');
   assert.match(html, /Time of flight now counts/);

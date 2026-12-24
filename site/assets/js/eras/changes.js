@@ -56,7 +56,7 @@ const CHANGES = {
       year: 1994,
       easy: 'The bed becomes a net of thin strings.',
       detail: {
-        before: 'Bands 13 mm wide.',
+        before: 'Bands 13 mm wide and, since 1976, 6 mm.',
         after: 'Strings of 6×4 mm.',
         sources: ['beds'],
       },
