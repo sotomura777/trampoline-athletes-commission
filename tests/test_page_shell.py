@@ -29,4 +29,6 @@ def test_the_links_of_the_text_lead_to_pages_that_exist():
 
 
 def test_the_page_is_in_the_menus_and_the_footer():
-    assert HOME.count('href="/why"') == 3
+    menus = (('<nav class="nav">', '</nav>'), ('id="msheet"', '<nav class="mnav">'), ('<footer>', '</footer>'))
+    for start, end in menus:
+        assert page_shell.between(HOME, start, end).count('href="/why"') == 1
