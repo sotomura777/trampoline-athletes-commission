@@ -15,6 +15,8 @@ propose() {
     echo
     cat "$report"
     if [ "$2" = ok ] && grep -q '^- Official results' "$report"; then python3 tools/medal_links.py "$1"; fi
+    # the facts of /feats that these results beat: only a warning, the page changes after the owner's yes
+    if [ "$2" = ok ]; then python3 tools/fact_news.py || echo '- ⚠ The facts of /feats could not be compared with these results.'; fi
     [ "$2" = ok ] || echo "- ⚠ The tests failed with this data. Do not merge before a person looks at it."
   } > "$body"
   git checkout -q -B "$branch"
