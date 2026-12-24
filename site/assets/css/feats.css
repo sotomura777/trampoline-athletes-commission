@@ -1,3 +1,4 @@
+@import url("body-facts.css");
 /* "Feats and firsts" (/feats). Class prefix: ft. The floating gymnast stays out: this page has athletes of its own. */
 body .fl-line { display: none; }
 .ft-jump, .ft-list { scroll-margin-top: 76px; }

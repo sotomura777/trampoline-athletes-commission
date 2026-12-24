@@ -1,0 +1,177 @@
+{
+  "decided": "Owner, 24 December 2026: these seven, in this order. The eighth of the mock-up (where gymnasts look) stays out.",
+  "gravity": 9.81,
+  "jumps_in_a_routine": 10,
+  "person_kg": 60,
+  "vinyl_turns": 33.33,
+  "speed_limit_kmh": 30,
+  "routines": {
+    "man": {"wg_id": 34094, "event_id": "wg12096", "phase": "qualification", "exercise": 1},
+    "woman": {"wg_id": 24790, "event_id": "wg12096", "phase": "qualification", "exercise": 1},
+    "triples": {"wg_id": 71482, "event_id": "wg18302", "phase": "final", "exercise": 1}
+  },
+  "final_of": {"event_id": "wg18189", "year": 2026},
+  "heights": [
+    {
+      "who": "man",
+      "button": "Gao Lei, the longest",
+      "woman": false,
+      "title": "Higher than a giraffe",
+      "beside": "The tallest giraffes reach {giraffe}.",
+      "text": "With the longest flight we have, Gao Lei jumped {rise:.2f} metres above the bed, on average, ten times in a row."
+    },
+    {
+      "who": "woman",
+      "button": "He Wenna, women’s longest",
+      "woman": true,
+      "title": "Higher than a double-decker",
+      "beside": "A double-decker bus has 4.4.",
+      "text": "He Wenna has the longest flight of the women: {rise:.1f} metres above the bed, on average, ten times in a row."
+    },
+    {
+      "who": "Men",
+      "button": "Average men’s final",
+      "woman": false,
+      "title": "Higher than a double-decker",
+      "beside": "A double-decker bus has 4.4.",
+      "text": "In the men’s final of the {year} Worlds the average jump was {rise:.1f} metres above the bed."
+    },
+    {
+      "who": "Women",
+      "button": "Average women’s final",
+      "woman": true,
+      "title": "Higher than a basketball hoop",
+      "beside": "The hoop is at 3.05.",
+      "text": "In the women’s final of the {year} Worlds the average jump was {rise:.1f} metres above the bed."
+    }
+  ],
+  "loads": [
+    {"name": "Standing still", "g": 1},
+    {"name": "Space Shuttle, launch", "from": "shuttle_g"},
+    {"name": "Formula 1, hard braking", "from": "formula_g"},
+    {"name": "Tower of Terror roller coaster", "from": "coaster_g"},
+    {"name": "Fighter jet", "from": "fighter_g"},
+    {"name": "Trampoline", "from": "trampoline_g", "more": true}
+  ],
+  "oldest_olympian": {"wg_id": 18489, "year": 2012},
+  "ages": [
+    {"from": "youngest", "name": "youngest, Worlds {year}"},
+    {"from": "medallists", "name": "average Olympic medallist"},
+    {"from": "oldest_olympian", "name": "Anna Dogonadze, oldest Olympian"},
+    {"from": "oldest", "name": "oldest at the Worlds"},
+    {"from": "veteran", "name": "Heinrich Wilms"}
+  ],
+  "panels": [
+    {
+      "id": "height",
+      "detail": [
+        [
+          "Nobody measures the height of a jump in competition. What is measured is the time in the air, and time gives the",
+          "height: an estimate of ours, the average of the ten jumps of a routine, without air resistance. The feet are",
+          "counted with the body straight and the bed {bed_height} m above the floor. The two longest flights come from the",
+          "first routine of a qualification, the simpler one that existed until 2021."
+        ],
+        [
+          "You will often read “8 to 10 metres”. World Gymnastics itself calls that the colloquial answer. With the arms",
+          "stretched up, the fingertips of the longest flight get to about 8 m."
+        ]
+      ],
+      "sources": ["longest_flight", "said_height", "giraffe"]
+    },
+    {
+      "id": "load",
+      "title": "As many G as a fighter pilot",
+      "text": [
+        "At the bottom of the bed the body gets heavier. More than {trampoline_g} G has been measured on a gymnastics",
+        "trampoline. The pilot holds it for seconds. The gymnast takes it for an instant, ten times in a row."
+      ],
+      "detail": [
+        [
+          "The feet are on the bed for about a third of a second, and the peak is shorter still. We found no measurement made",
+          "with the best gymnasts in the world: from their flight times we estimate a peak of about 10 G."
+        ]
+      ],
+      "sources": ["trampoline_g", "fighter_g", "shuttle_g"]
+    },
+    {
+      "id": "push",
+      "title": "Thirteen people standing on the bed",
+      "text": [
+        "In their highest jumps, gymnasts push the bed with about 7,750 newtons. That is what {push_kg} kg weigh: thirteen",
+        "people of {person_kg} kg, on the same spot."
+      ],
+      "detail": [
+        [
+          "Average peak force in a test of twenty straight jumps, as high as possible, by national and international",
+          "gymnasts: 7,757 newtons, give or take 1,381."
+        ]
+      ],
+      "sources": ["push"]
+    },
+    {
+      "id": "race",
+      "title": "Usain Bolt finishes the 200 m. Gao Lei is still in the air",
+      "text": [
+        "Add up the ten jumps of the longest flight we have: {flight:.2f} seconds off the bed. The world record of the 200",
+        "metres is {bolt_200:.2f}."
+      ],
+      "detail": [
+        [
+          "Only the time in the air is counted, as in the score. The touches on the bed, about a third of a second each, are",
+          "left out. On an aeroplane that trains astronauts, each stretch without weight lasts about {weightless} seconds: a",
+          "routine gives almost the same, in ten pieces."
+        ]
+      ],
+      "sources": ["longest_flight", "bolt_200", "weightless"]
+    },
+    {
+      "id": "speed",
+      "title": "Too fast for a 30 zone",
+      "text": [
+        "Gao Lei came back to the bed at about {speed:.0f} km/h, feet first, like someone who had dropped from {rise:.2f}",
+        "metres up. Then did it again, nine more times."
+      ],
+      "detail": [
+        [
+          "Our estimate, from the same flight time, without air resistance. The longest flight of a woman in our results, by",
+          "He Wenna, gives {speed_woman:.0f} km/h: also over the limit."
+        ]
+      ],
+      "sources": ["longest_flight"]
+    },
+    {
+      "id": "spin",
+      "title": "Three times faster than a record",
+      "text": [
+        "In the routine with ten triples, Hayato Miyano turned {ten_triples} somersaults in {triples_flight} seconds of flight.",
+        "That is {turns:.0f} turns a minute. A vinyl record does {vinyl_turns:.0f}."
+      ],
+      "hint": "Both are turning at their real speed.",
+      "detail": [
+        [
+          "An average over the whole time in the air, World Cup in Riccione, October 2026. In the middle of each jump, tucked",
+          "or piked, the body turns faster than this. Twists are not counted."
+        ]
+      ],
+      "sources": ["ten_triples"]
+    },
+    {
+      "id": "ages",
+      "title": "As old as the trampoline",
+      "text": [
+        "The first modern trampoline was built in {first_trampoline}. Heinrich Wilms was born at about the same time, and was",
+        "still competing at {oldest_veteran}, in a veterans’ event in Germany in 2017."
+      ],
+      "detail": [
+        [
+          "{youngest} and {oldest} are the youngest and the oldest at the Worlds of {year}. {oldest} is also the highest age",
+          "we found at any senior Worlds: Miguel Marquez (Spain, 2023) and Matias Borjas (Argentina, 2026), both in tumbling.",
+          "Many years of birth before 2001 are missing. Olympic medallists average {medallists_women:.1f} years (women) and",
+          "{medallists_men:.1f} (men). Ages are counted by year of birth."
+        ],
+        ["The {oldest_veteran} has one source. The other ages come from the official results."]
+      ],
+      "sources": ["oldest_veteran", "first_trampoline"]
+    }
+  ]
+}
