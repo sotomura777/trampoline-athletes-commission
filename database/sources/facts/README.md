@@ -9,6 +9,8 @@ with its source. Read by `stats/feats.py` for the page `/feats`.
 - `topic`: the question the fact answers. The groups of the page are in `database/rules/feats.json`.
 - `topic` `families`: only brothers and sisters who won world titles or medals, chosen by the owner on 22 December 2026. Couples, birthdays
   and other careers go beyond names, countries and results, and are not in this file.
+- Left out by the owner on 24 December 2026: the ten titles of China at the Asian Games, and Bryony Page from 9th in the semifinal to the
+  world title of 2023. China had three athletes in front and only two can go to the final, so Page went in as 8th: it was not a comeback.
 - What is missing: nobody publishes the skills of each routine, so the counts of triples come from the news of each competition, and a
   routine that no news mentioned may be missing. The federation says "first ever" without looking at the years before 1999.
 
