@@ -14,6 +14,10 @@ with its source. Read by `stats/feats.py` for the page `/feats`.
 - What is missing: nobody publishes the skills of each routine, so the counts of triples come from the news of each competition, and a
   routine that no news mentioned may be missing. The federation says "first ever" without looking at the years before 1999.
 
+When new results beat a fact, `tools/fact_news.py` says so (`database/rules/fact_watch.json` has what it counts, 78 of the facts and panels). Not
+watched: what no result sheet tells (who did a skill first, how many triples), closed stories and the families. The runs of completed
+routines are counted since 2009 and without team finals, so a new record there may be told late.
+
 `history_timeline.csv`: 131 changes of the sport between 1886 and 2026 (equipment, format, difficulty, execution, competitions,
 organisation), from the same research, each with its reason, its source and how sure we are (`confidence`). Read by `stats/apparatus.py`.
 Rules printed in a code or norm are `printed rule`, the rest is `reported` or `seen in the scores`. Years that the sources do not give are said so.
