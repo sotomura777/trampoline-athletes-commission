@@ -8,6 +8,7 @@ from stats import common, personal_bests
 GABRIEL_ALBUQUERQUE = 68540
 RYAN_MACCAGNAN = 68587
 INGRID_MAIOR = 29820
+GAO_LEI = 34094
 
 
 @pytest.fixture(scope='module')
@@ -106,3 +107,9 @@ def test_a_mark_of_a_small_competition_says_so(athletes, countries):
     assert small and all(best['small'] for best in small)
     major = [best for best in everything if best['event'].startswith(('World Championships', 'World Cup', 'European Championships'))]
     assert major and not any('small' in best for best in major)
+
+
+def test_the_longest_flight_of_all_is_not_taken_for_a_mistake(athletes):
+    """19.685 on the official sheet of the World Cup of Valladolid in 2015. The limit of a possible flight used to be 19.5."""
+    flights = [best for best in athletes[GAO_LEI] if best['mark'] == 'time_of_flight' and best['period'] == '2011-2016']
+    assert [(best['value'], best['year'], best['event']) for best in flights if best['compulsory']] == [(19.685, 2015, 'World Cup Cat. A')]
