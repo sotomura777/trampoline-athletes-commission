@@ -31,7 +31,7 @@ MX={}; exec(open(P+'site_more.py').read(),MX); MP=MX['build'](A['wrap'],A['phero
 HP=HM['build'](A['wrap'],A['phero'],A['NOTE'],A['flag'],A['lead_spring'],A['lead_track'])
 pages+=SX['page'](A['wrap'],A['phero'],A['NOTE'])+HP['PAGE']+WR['build'](A['wrap'],A['phero'],A['NOTE'],A['flag']).replace('<!--OQPANE-->',OQ['pane']())+PD['build'](A['wrap'],A['phero'],A['NOTE'],A['flag'])+MP['CAL']+MP['GUIDE']+MP['DATA']
 rep('</main>',pages+'</main>')
-_h0=html.index('id="v-a"'); _h1=html.index('<div class="wrap">',_h0)+len('<div class="wrap">'); html=html[:_h1]+HP['HOME']+html[_h1:]
+_h0=html.index('id="v-a"'); _h1=html.index('<div class="wrap">',_h0)+len('<div class="wrap">'); html=html[:_h1]+open(P+'../about_us/message.html').read()+HP['HOME']+html[_h1:]
 rep('<body>','<body>'+open(P+'flags/sprite.svg.html').read())
 # ---- grouped menu (desktop)
 old=html[html.index('<nav class="nav">'):html.index('</nav>',html.index('<nav class="nav">'))+6]

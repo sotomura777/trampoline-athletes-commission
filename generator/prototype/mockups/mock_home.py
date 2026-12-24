@@ -25,7 +25,7 @@ HEADER=f'''<header class="top clear"><div class="top-in"><a class="brand" href="
 <nav class="nav">{navl}</nav><a class="btn red cta" href="#">Have your say</a></div></header>'''
 HTXT='''<div class="lab">Trampoline · Double mini · Tumbling</div>
 <h1>Every jump<br>counts. <span>So does<br>every voice.</span></h1>
-<p>The independent voice of European trampoline, double mini-trampoline and tumbling athletes. We listen, look at the data and take what you tell us to the technical committee.</p>
+<p>The results, the records and the history of our sport in one place. Independent, started by one athlete and built by all of us.</p>
 <div class="btns"><a class="btn red" href="#">Have your say</a><a class="btn glassb" href="#">See the roadmap</a></div>'''
 SEARCH='''<form class="tsearch" onsubmit="event.preventDefault()"><div class="trk"><i class="cl"></i><i class="l1"></i><i class="l2"></i><i class="seams"></i><i class="runner"></i>
 <label class="glw sbox"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="#0f23a0" fill-rule="evenodd" d="M10 1.5a8.5 8.5 0 0 1 6.8 13.6l5.2 5.2-2 2-5.2-5.2A8.5 8.5 0 1 1 10 1.5Zm0 3.5a5 5 0 1 0 0 10a5 5 0 1 0 0-10Z"></path></svg><input class="sq" placeholder="Search athletes, nations" aria-label="Search"></label></div>
@@ -82,7 +82,7 @@ A=f'''<div class="var" id="v-a">
 <div class="hcardA">{HINT("Press the bed, it bounces back")}</div></div></div>
 <div class="wrap">
 <section class="block" style="padding-top:44px"><div class="sh" style="margin-bottom:10px"><div class="lab" style="color:#0f23a0">Search · the tumbling track</div></div>{SEARCH}</section>
-{sec("How it works","From the athletes to the technical committee",f'<div class="dmtbox">{dmt_svg}<div class="dsteps">{steps_html}</div></div>')}
+{sec("Your voice","From the athletes to the technical committee",f'<div class="dmtbox">{dmt_svg}<div class="dsteps">{steps_html}</div></div>')}
 {MEMSEC}{NEWSSEC}</div></div>'''
 
 # ---------- B: Scoreboard ----------
@@ -321,7 +321,7 @@ ARSEC=f"""<section class="block"><div class="sh"><div><div class="kick">Explore 
 <div class="arsec"><div class="arleft">{arena_nav}{HINT("Click an apparatus to open its page")}</div><div class="arright glw">{ainf}</div></div></section>"""
 APPC={'TRA':'tra','DMT':'dmt','TUM':'tum'}
 mini=''.join(f'<a class="mini" href="#"><span class="mav m{APPC[k]}"><span class="av2"></span></span><span><b>Member name</b><small>{k} · POR</small></span></a>' for k in ['TRA','TRA','DMT','DMT','TUM','TUM'])
-COMSEC=f"""<section class="block"><div class="comsmall"><div class="chead"><div><div class="kick">Who we are</div><h3>Six athletes, two per apparatus</h3></div><a class="more" href="#">How we work →</a></div><div class="minis">{''.join(member(k) for k in ['TRA','TRA','DMT','DMT','TUM','TUM'])}</div></div></section>"""
+COMSEC=f"""<section class="block"><div class="comsmall"><div class="chead"><div><div class="kick">The Athletes' Group</div><h3>Six athletes, two per apparatus</h3></div><a class="more" href="#">How we work →</a></div><div class="minis">{''.join(member(k) for k in ['TRA','TRA','DMT','DMT','TUM','TUM'])}</div></div></section>"""
 FINAL=A.replace(MEMSEC+NEWSSEC,ARSEC+COMSEC).replace('<div class="var" id="v-a">','<div class="var on" id="v-a">')
 FCSS=XCSS+r'''
 .arsec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:start}

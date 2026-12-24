@@ -48,8 +48,9 @@ places=''.join(f'<span class="place" style="transform:rotate({a+90}deg) translat
 TABLE=f"""<div class="room"><div class="rt"><div class="tbl"><span class="sec meshsoft sT"></span><span class="sec pad sD"></span><span class="sec sU"></span><span class="rim"></span>{places}
 <div class="hub"><div class="hub0"><span class="mark">{LOGO}</span><b>6 athletes</b><small>3 apparatus · 1 voice</small></div><div class="hub1"><small class="hk"></small><b class="hn">Member name</b><small class="hc">Portugal</small><span class="hl">Bio and role to be added</span></div></div></div>{seats}</div>
 <div class="rlegend"><span><i class="ctra"></i>Trampoline</span><span><i class="cdmt"></i>Double mini</span><span><i class="ctum"></i>Tumbling</span>{HINT("Pick a seat to meet the member")}</div></div>"""
-COM=f"""<div class="var" id="v-about">{phero('cm','About us','Who we are and<br>how we work','Six athletes, two per apparatus. We are an independent group, and we take the voice of the athletes to the technical committee.')}
-<div class="wrap"><section class="block" style="padding-top:50px"><div class="sh"><div><div class="kick">Who we are</div><h2 style="margin-top:8px">One round table, six athletes</h2></div></div>{TABLE}</section>
+COM=f"""<div class="var" id="v-about">{phero('cm','About us','Who we are and<br>how we work','An independent site, made by an athlete for athletes and the community, and the group that takes our voice to the technical committee.')}
+<div class="wrap">{open(os.path.join(paths.PROTO,"../about_us/project.html")).read()}<section class="block"><div class="sh"><div><div class="kick">The Athletes' Group</div><h2 style="margin-top:8px">One round table, six athletes</h2>
+<p class="us-group">The six of us are in contact with the trampoline technical committee of European Gymnastics. We are not an official body of European Gymnastics, or of any other federation.</p></div></div>{TABLE}</section>
 <section class="block"><div class="sh"><div><div class="kick">How it works</div><h2 style="margin-top:8px">From the athletes to the technical committee</h2></div></div><div class="flow">{ns['flow_html']}</div></section></div></div>"""
 # ---- news
 a=bhtml.index('<a class="feat"'); b=bhtml.index('</main>',a); newsb=bhtml[a:b]
@@ -168,7 +169,7 @@ html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}{FCSS}{TCSS}{ACSS}{SCSS}</style></head><body>
 {HEADER}<main>{home}{apps}{STATS}{COM}{NEWS}</main>
-<footer><div class="fin"><div><b>European Trampoline Athletes' Group</b><br>An independent group of athletes, not an official body of any federation.<br><a class="flink" href="#why">Why we built this</a></div><div>Trampoline · Double mini-trampoline · Tumbling</div><div>Prototype · content to be confirmed</div></div></footer>
+<footer><div class="fin"><div><b>European Trampoline Athletes' Group</b><br>An independent site, made by an athlete for athletes and the community. Not the official site of any federation.<br><a class="flink" href="#why">Why we built this</a></div><div>Trampoline · Double mini-trampoline · Tumbling</div><div>Prototype · content to be confirmed</div></div></footer>
 <nav class="mnav">{mob}</nav>
 <script>{JS}</script></body></html>'''
 os.makedirs(paths.WORK+'site2',exist_ok=True); open(paths.WORK+'site2/index.html','w').write(html); print('site',len(html))
