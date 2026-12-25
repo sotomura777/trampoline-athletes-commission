@@ -27,3 +27,11 @@ def test_the_logo_files_have_the_name_of_the_group(logo):
 def test_links_already_shared_keep_working():
     redirects = (ROOT / 'site/_redirects').read_text(encoding='utf-8')
     assert '/commission /about 301' in redirects
+
+
+def test_the_site_presents_itself_as_independent():
+    home = (ROOT / 'site/index.html').read_text(encoding='utf-8')
+    assert 'Independent, started by one athlete and built by all of us.' in home
+    assert 'This site is independent on purpose' in home
+    assert 'Not the official site of any federation.' in home
+    assert 'We are not an official body of European Gymnastics' in home

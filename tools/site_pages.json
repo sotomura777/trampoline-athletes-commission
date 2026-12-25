@@ -1,7 +1,7 @@
 {
   "home": {
     "title": "Home",
-    "description": "The European Trampoline Athletes' Group: the voice of European trampoline, double mini-trampoline and tumbling athletes. Results, records and statistics."
+    "description": "An independent site made by an athlete, for athletes and the community: results, records, history and statistics of trampoline, double mini and tumbling."
   },
   "tra": {
     "title": "Trampoline: history, records and athletes",
@@ -93,7 +93,7 @@
   },
   "about": {
     "title": "Who we are",
-    "description": "Who the European Trampoline Athletes' Group is and how the voice of the athletes reaches the technical committee."
+    "description": "An independent site started by one athlete and built by the community, and the group that takes the voice of the athletes to the technical committee."
   },
   "news": {
     "title": "News",
@@ -138,7 +138,7 @@
   },
   "why": {
     "title": "Why we built this",
-    "description": "Why athletes are building one place for the records, the history and the heroes of trampoline, and how you can help complete it.",
+    "description": "Why an athlete started building one place for the records, the history and the heroes of trampoline, and how you can help complete it.",
     "standalone": true
   },
   "vision": {
