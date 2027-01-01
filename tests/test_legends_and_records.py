@@ -53,6 +53,13 @@ def test_champions_without_an_official_profile_have_a_card(cards, discipline, ge
     assert card['athletes'][0]['wg_id'] is None
 
 
+def test_the_medals_of_the_teams_are_apart(cards):
+    """Levon Petrosian: nine titles with the teams, five in the individual event. Trampoline already showed them apart."""
+    card = next(card for card in cards['TUM']['Men'] if card['athletes'][0]['last'] == 'Petrosian')
+    assert (card['gold'], card['silver'], card['bronze']) == (5, 1, 1)
+    assert card['teams'] == {'gold': 4, 'silver': 0, 'bronze': 0}
+
+
 def test_nobody_has_two_cards(cards):
     for genders in cards.values():
         for group in genders.values():

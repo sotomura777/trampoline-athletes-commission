@@ -211,7 +211,8 @@ The golden cards of `/legends`: retired athletes of the whole world with a senio
 
 `disciplines` → discipline (`TRA`, `SYN`, `DMT`, `TUM`) → `Women`, `Men` or `Mixed` → cards, the first is the best.
 A card: `athletes` (`{"wg_id", "first", "last"}`, two for a pair; `wg_id` is null for a champion of before the official profiles), `country`, `from`, `to` (years with finals), `finals`, `gold`, `silver`,
-`bronze` and, in trampoline, `teams` (the medals of the team events, only when there are some). Trampoline counts the individual event only.
+`bronze` and, except for pairs, `teams` (the medals of the team events, only when there are some). Every other number of the card counts
+the individual event only.
 
 ### `site/data/apparatus.json`
 
