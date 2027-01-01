@@ -22,6 +22,7 @@ Changing a shape means changing this page, the writer, the reader and the test i
 | `site/data/posts/<event_id>.json` | `stats/competition_posts.py` | `/preview`, "Were you there?" |
 | `site/data/country_medals.json` | `stats/country_medals.py` | `site/assets/js/country-medals.js` (`/countries`) |
 | `site/data/world/country_medals.json` | `stats/country_medals.py` | `site/assets/js/country-medals.js` (`/countries`, outside Europe) |
+| `site/data/all_europe.json` | `stats/all_europe.py` | `site/assets/js/awards.js` (`/awards`) |
 | `site/data/legends.json` | `stats/legends.py` | `site/assets/js/legends.js` (`/legends`) |
 | `site/data/apparatus.json` | `stats/apparatus.py` | `generator/apparatus/sections.py`, when the site is built (`/tra`, `/dmt`, `/tum`) |
 | `site/data/leaders.json` | `stats/leaders.py` | `site/assets/js/leaders.js` (`/leaders`) |
@@ -203,6 +204,13 @@ results enter the total of a season.
 
 `seasons` → year → event (`Men Individual`...) → `athletes`: the first ten, `{"wg_ids", "name", "country", "points"}` (a pair has two
 `wg_ids`), and `countries`: the first ten, `{"country", "points"}`, with the points of all their athletes.
+
+### `site/data/all_europe.json`
+
+The All-Europe Teams of the season, for `/awards`. Written by `stats/all_europe.py`, rules: `database/rules/all_europe.json`.
+`{"season", "coverage", "estimated", "teams"}`. A team: `name` and `disciplines`, in the order they are shown: `{"code", "name",
+"places"}`. A place: `gender`, `athletes` (`{"wg_id", "first", "last"}`, two for a pair), `country`, `points` (the same as in the power
+ranking) and `honours`, the best results of the season already in words, the most important first.
 
 ### `site/data/legends.json`
 

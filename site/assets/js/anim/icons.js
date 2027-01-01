@@ -14,7 +14,7 @@ const PAGE_ICON = {
   about: 'commission', vision: 'guide', why: 'ideas',
   calendar: 'calendar', predict: 'predictions', live: 'live', news: 'ideas',
 };
-const TITLED = ['ranking', 'race', 'preview', 'leaders', 'records', 'athlete', 'countries', 'rules', 'data', 'awards', 'champions', 'hof',
+const TITLED = ['ranking', 'race', 'preview', 'leaders', 'records', 'athlete', 'countries', 'rules', 'data', 'champions', 'hof',
   'legends', 'votes', 'guide', 'calendar', 'predict', 'live'];
 const COUNT_MS = 800;
 

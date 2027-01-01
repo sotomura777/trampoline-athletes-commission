@@ -6,9 +6,6 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Cross-Origin-Opener-Policy: same-origin
 
-/awards
-  X-Robots-Tag: noindex
-
 /hof
   X-Robots-Tag: noindex
 
