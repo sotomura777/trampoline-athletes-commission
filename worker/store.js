@@ -4,8 +4,9 @@ import { DurableObject } from 'cloudflare:workers';
 import { reply } from './http.js';
 import * as predictions from './predictions.js';
 import * as contributions from './contributions.js';
+import * as awards from './awards.js';
 
-const AREAS = { predictions, contributions };
+const AREAS = { predictions, contributions, awards };
 
 // The few database calls the handlers use: prepare(sql).bind(...values) then first(), all() or run().
 export function openDatabase(sql) {

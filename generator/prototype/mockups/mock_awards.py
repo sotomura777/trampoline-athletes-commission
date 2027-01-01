@@ -1,4 +1,4 @@
-# NBA-style pages: season awards (All-Europe teams, MVP...), stat leaders, athlete card, live streams
+# NBA-style pages: stat leaders, athlete card, live streams
 # Rule (Pedro, 19/12): bars are steel springs for trampoline, DMT and general data; the tumbling track for tumbling.
 import paths
 import scope
@@ -12,19 +12,6 @@ def wrap(v,on,hero,kick,title,hint,body):
     return f'''<div class="var{" on" if on else ""}" id="v-{v}" data-head="-">{hero}<div class="wrap"><section class="block" style="padding-top:44px">
 <div class="sh"><div><div class="kick">{kick}</div><h2 style="margin-top:8px">{title}</h2></div>{HINT(hint) if hint else ''}</div>{body}</section></div></div>'''
 NOTE=lambda t:f'<div class="disclaim"><i></i>Prototype: {t}</div>'
-bibs=lambda ys:'<div class="ytabs">'+''.join(f'<button class="ybib{" on" if i==0 else ""}"><small>Season</small><b>{y}</b></button>' for i,y in enumerate(ys))+'</div>'
-# ---- awards
-SLOTS=[('tra','TRA','Women'),('tra','TRA','Men'),('tra','SYN','Women'),('tra','SYN','Men'),('dmt','DMT','Women'),('dmt','DMT','Men'),('tum','TUM','Women'),('tum','TUM','Men')]
-team=''.join(f'<div class="tm">{portrait(k)}<b>{"Pair names" if t=="SYN" else "Athlete name"}</b><small><span class="tg {t.lower()}">{t}</span>{g} · Country</small></div>' for k,t,g in SLOTS)
-TEAM=f'''<div class="team"><div class="team-h"><div><small>Voted by the athletes</small><h3>All-Europe <em>1st Team</em></h3></div><div class="tabs2"><button class="on">1st Team</button><button>2nd Team</button></div></div><div class="tgrid">{team}</div></div>'''
-def awc(name,how,k,sub,video=False):
-    body=f'<div class="vid {k}"><i></i><span>Watch the routine</span></div>' if video else portrait(k)
-    return f'<article class="awc"><div class="aw-h"><h4>{name}</h4><span class="how {"num" if how=="By the numbers" else ""}">{how}</span></div><div class="aw-b">{body}<div><b>Athlete name</b><small>{sub}</small></div></div></article>'
-AW=''.join([awc('MVP · Women','Athletes\' vote','tra','Athlete of the Year'),awc('MVP · Men','Athletes\' vote','tum','Athlete of the Year'),awc('Rookie of the Year','Athletes\' vote','dmt','Best first senior season'),
- awc('Routine of the Year','Athletes\' vote','tum','Final · competition name',True),awc('Most Improved','By the numbers','tra','Biggest rise in score, season to season'),awc('Clutch Award','By the numbers','dmt','Biggest gain from qualification to final'),
- awc('Coach of the Year','Athletes\' vote','tra','Chosen by the athletes'),awc('Sportsmanship Award','Athletes\' vote','tum','Fair play, voted by rivals')])
-AWARDS=wrap('aw',True,phero('haw','Season awards','The best<br>of the season','Voted by the athletes or decided by the numbers. One 1st Team, one MVP, one season to remember.'),'Season awards','The All-Europe teams','Pick a season',
- bibs(['2026','2025','2024'])+TEAM+f'<div class="sh" style="margin-top:54px"><div><div class="kick">Individual awards</div><h2 style="margin-top:8px">The trophies of the season</h2></div></div><div class="awgrid">{AW}</div>'+NOTE('awards, names and criteria still to be decided.'))
 # ---- leaders
 _FL=set(__import__('json').load(open(paths.PROTO+'flags/codes.json')))
 def flag(c): return f'<svg class="flg" aria-hidden="true"><use href="#fl-{c}"/></svg>' if c in _FL else ''
@@ -60,29 +47,8 @@ ACSS=r'''
 .lead .lane .lb small{margin-left:5px;font-weight:600;opacity:.7}.tie{font:600 12px 'Inter Tight';color:#5a6490;margin-top:10px}.soonb{opacity:.72}.soonb h3{color:#5a6490}.dgrid{display:none}.dgrid.on{display:grid}
 
 .ybib small+b{font-size:40px}
-/* team */
-.team{background:radial-gradient(120% 120% at 50% 0,#2a4fe0 0,#0f23a0 50%,#000f3c 100%);border-radius:30px;padding:34px;color:#fff}
-.team-h{display:flex;justify-content:space-between;align-items:end;margin-bottom:26px}
-.team-h small{font:800 12px 'Inter Tight';letter-spacing:.16em;text-transform:uppercase;color:#9fb2ff}
-.team-h h3{font:italic 900 64px/1 'Barlow Condensed';text-transform:uppercase;color:#fff;margin-top:6px}.team-h h3 em{color:#ff4d82;font-style:italic}
 .tabs2{display:flex;gap:4px;background:rgba(255,255,255,.12);padding:5px;border-radius:14px}
 .tabs2 button{border:0;background:none;color:#fff;font:800 17px 'Barlow Condensed';letter-spacing:.06em;text-transform:uppercase;padding:9px 16px;border-radius:10px;cursor:pointer}.tabs2 button.on{background:#fff;color:#0f23a0}
-.tgrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px}.tm b{font-size:21px!important}
-.tm .hfp{aspect-ratio:4/4.8;border-radius:14px;box-shadow:0 0 0 4px #fff,0 22px 30px -18px rgba(0,5,30,.9)}
-.tm b{display:block;font:700 24px/1 'Barlow Condensed';margin-top:16px}
-.tm small{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:11px;font-weight:600;color:#c9d2ef}.tm .tg{font-size:9px;padding:2px 5px;box-shadow:0 0 0 1px rgba(255,255,255,.5)}
-/* award cards */
-.awgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.awc{background:#fff;border-radius:22px;padding:20px;box-shadow:0 22px 44px -32px rgba(0,15,60,.55)}
-.aw-h{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.aw-h h4{font:italic 900 28px/1 'Barlow Condensed';text-transform:uppercase;color:#000f3c}
-.how{font:800 10px 'Inter Tight';letter-spacing:.12em;text-transform:uppercase;color:#e60046;border:1.5px solid currentColor;border-radius:999px;padding:3px 8px}.how.num{color:#1f4fd8}
-.aw-b{display:flex;gap:14px;align-items:center;margin-top:16px}
-.aw-b .hfp{width:78px;height:94px;flex:none;border-radius:12px}
-.aw-b b{display:block;font:700 22px/1 'Barlow Condensed'}.aw-b small{display:block;font-size:12px;font-weight:600;color:#5a6490;margin-top:5px;line-height:1.35}
-.vid{position:relative;width:78px;height:94px;flex:none;border-radius:12px;background:linear-gradient(90deg,transparent 44%,#fff 44% 56%,transparent 56%),#d81e3a;display:grid;place-items:center}
-.vid i{width:36px;height:36px;border-radius:50%;background:#000f3c;position:relative}.vid i:after{content:"";position:absolute;left:14px;top:10px;border:8px solid transparent;border-left:12px solid #fff}
-.vid span{display:none}
 /* leaders */
 .rk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#000f3c;color:#fff;font:800 12px 'Inter Tight';font-style:normal;margin-right:8px}
 .win .rk{background:#e60046}
@@ -116,21 +82,20 @@ ACSS=r'''
 .ev-t{margin-right:auto}.ev-t b{display:block;font:700 26px/1 'Barlow Condensed'}.ev-t small{font-size:13px;font-weight:600;color:#5a6490}
 .evrow .btn{margin-left:0;min-width:128px;justify-content:center}
 .soonl{min-width:128px;text-align:center;font:800 13px 'Inter Tight';letter-spacing:.1em;text-transform:uppercase;color:#8a93b5}
-@media (max-width:1240px){.tgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.awgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.acard{grid-template-columns:1fr}}
-@media (max-width:680px){.team{padding:20px;border-radius:22px}.team-h{display:block}.team-h h3{font-size:44px}.tabs2{margin-top:14px;display:inline-flex}.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.awgrid{grid-template-columns:1fr}
+@media (max-width:1240px){.acard{grid-template-columns:1fr}}
+@media (max-width:680px){.tabs2{margin-top:14px;display:inline-flex}
 .livebar,.evrow{flex-wrap:wrap;gap:12px}.l-t,.ev-t{flex:1 1 60%}.livebar .btn,.evrow .btn{width:100%}.soonl{width:100%}}
 '''
 JS=V['JS']+r'''
-document.querySelectorAll('.tabs2').forEach(t=>t.querySelectorAll('button').forEach(b=>b.onclick=()=>{t.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));t.closest('.team').querySelector('h3 em').textContent=b.textContent}));
 document.querySelectorAll('.var').forEach(v=>{v.querySelectorAll('.ytabs .ybib:not([data-y])').forEach(b=>b.onclick=()=>v.querySelectorAll('.ybib').forEach(x=>x.classList.toggle('on',x===b)));v.querySelectorAll('.filt .chip2:not([data-t])').forEach(c=>c.onclick=()=>v.querySelectorAll('.filt .chip2').forEach(x=>x.classList.toggle('on',x===c)))});
 '''
 html=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Awards, stat leaders, athlete card and live · visual</title>
-<meta name="claude:search" content="Visual mockups for an athletes' commission website in trampoline, double mini-trampoline and tumbling, inspired by basketball league pages: season awards with All-Europe first and second teams and MVP, stat leaders shown as steel springs and tumbling tracks, an athlete card with season averages and career highs, and a page with live stream links and replays.">
+<meta name="claude:search" content="Visual mockups for an athletes' commission website in trampoline, double mini-trampoline and tumbling, inspired by basketball league pages: stat leaders shown as steel springs and tumbling tracks, an athlete card with season averages and career highs, and a page with live stream links and replays.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}{HCSS}{XCSS}{ACSS}</style></head><body>
-{header('-')}<div class="vsw" role="tablist" aria-label="Pages"><button class="on" data-v="aw">Awards</button><button data-v="ld">Leaders</button><button data-v="at">Athlete</button><button data-v="lv">Live</button></div>
-<main>{AWARDS}{LEAD}{ATH}{LIVE}</main>
+{header('-')}<div class="vsw" role="tablist" aria-label="Pages"><button data-v="ld">Leaders</button><button data-v="at">Athlete</button><button data-v="lv">Live</button></div>
+<main>{LEAD}{ATH}{LIVE}</main>
 <footer><div class="fin"><div><b>European Trampoline Athletes' Group</b><br>An independent project by the athletes, for the athletes.</div><div>Trampoline · Double mini-trampoline · Tumbling</div><div>Prototype · content to be confirmed</div></div></footer>
 <script>{JS}</script></body></html>'''
 os.makedirs(paths.WORK+'awards',exist_ok=True); open(paths.WORK+'awards/index.html','w').write(html); print('awards',len(html))

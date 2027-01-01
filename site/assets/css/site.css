@@ -612,29 +612,8 @@ footer b{color:#fff}
 .lead .lane .lb small{margin-left:5px;font-weight:600;opacity:.7}.tie{font:600 12px 'Inter Tight';color:#5a6490;margin-top:10px}.soonb{opacity:.72}.soonb h3{color:#5a6490}.dgrid{display:none}.dgrid.on{display:grid}
 
 .ybib small+b{font-size:40px}
-/* team */
-.team{background:radial-gradient(120% 120% at 50% 0,#2a4fe0 0,#0f23a0 50%,#000f3c 100%);border-radius:30px;padding:34px;color:#fff}
-.team-h{display:flex;justify-content:space-between;align-items:end;margin-bottom:26px}
-.team-h small{font:800 12px 'Inter Tight';letter-spacing:.16em;text-transform:uppercase;color:#9fb2ff}
-.team-h h3{font:italic 900 64px/1 'Barlow Condensed';text-transform:uppercase;color:#fff;margin-top:6px}.team-h h3 em{color:#ff4d82;font-style:italic}
 .tabs2{display:flex;gap:4px;background:rgba(255,255,255,.12);padding:5px;border-radius:14px}
 .tabs2 button{border:0;background:none;color:#fff;font:800 17px 'Barlow Condensed';letter-spacing:.06em;text-transform:uppercase;padding:9px 16px;border-radius:10px;cursor:pointer}.tabs2 button.on{background:#fff;color:#0f23a0}
-.tgrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px}.tm b{font-size:21px!important}
-.tm .hfp{aspect-ratio:4/4.8;border-radius:14px;box-shadow:0 0 0 4px #fff,0 22px 30px -18px rgba(0,5,30,.9)}
-.tm b{display:block;font:700 24px/1 'Barlow Condensed';margin-top:16px}
-.tm small{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:11px;font-weight:600;color:#c9d2ef}.tm .tg{font-size:9px;padding:2px 5px;box-shadow:0 0 0 1px rgba(255,255,255,.5)}
-/* award cards */
-.awgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.awc{background:#fff;border-radius:22px;padding:20px;box-shadow:0 22px 44px -32px rgba(0,15,60,.55)}
-.aw-h{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.aw-h h4{font:italic 900 28px/1 'Barlow Condensed';text-transform:uppercase;color:#000f3c}
-.how{font:800 10px 'Inter Tight';letter-spacing:.12em;text-transform:uppercase;color:#e60046;border:1.5px solid currentColor;border-radius:999px;padding:3px 8px}.how.num{color:#1f4fd8}
-.aw-b{display:flex;gap:14px;align-items:center;margin-top:16px}
-.aw-b .hfp{width:78px;height:94px;flex:none;border-radius:12px}
-.aw-b b{display:block;font:700 22px/1 'Barlow Condensed'}.aw-b small{display:block;font-size:12px;font-weight:600;color:#5a6490;margin-top:5px;line-height:1.35}
-.vid{position:relative;width:78px;height:94px;flex:none;border-radius:12px;background:linear-gradient(90deg,transparent 44%,#fff 44% 56%,transparent 56%),#d81e3a;display:grid;place-items:center}
-.vid i{width:36px;height:36px;border-radius:50%;background:#000f3c;position:relative}.vid i:after{content:"";position:absolute;left:14px;top:10px;border:8px solid transparent;border-left:12px solid #fff}
-.vid span{display:none}
 /* leaders */
 .rk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#000f3c;color:#fff;font:800 12px 'Inter Tight';font-style:normal;margin-right:8px}
 .win .rk{background:#e60046}
@@ -668,8 +647,8 @@ footer b{color:#fff}
 .ev-t{margin-right:auto}.ev-t b{display:block;font:700 26px/1 'Barlow Condensed'}.ev-t small{font-size:13px;font-weight:600;color:#5a6490}
 .evrow .btn{margin-left:0;min-width:128px;justify-content:center}
 .soonl{min-width:128px;text-align:center;font:800 13px 'Inter Tight';letter-spacing:.1em;text-transform:uppercase;color:#8a93b5}
-@media (max-width:1240px){.tgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.awgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.acard{grid-template-columns:1fr}}
-@media (max-width:680px){.team{padding:20px;border-radius:22px}.team-h{display:block}.team-h h3{font-size:44px}.tabs2{margin-top:14px;display:inline-flex}.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.awgrid{grid-template-columns:1fr}
+@media (max-width:1240px){.acard{grid-template-columns:1fr}}
+@media (max-width:680px){.tabs2{margin-top:14px;display:inline-flex}
 .livebar,.evrow{flex-wrap:wrap;gap:12px}.l-t,.ev-t{flex:1 1 60%}.livebar .btn,.evrow .btn{width:100%}.soonl{width:100%}}
 
 .cmpf{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px auto 4px;max-width:860px;position:relative;z-index:2}.cmpf button{font:800 12px 'Inter Tight';letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#cfd8ff;cursor:pointer}.cmpf button.on{background:#fff;color:#0f23a0;border-color:#fff}.wr-tp li.cmpe{justify-content:center;color:#cfd8ff;font-weight:600}

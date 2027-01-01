@@ -38,7 +38,7 @@ Limits of the free plan of Cloudflare, read on 21/12/2026:
 |---|---|---|
 | Pages, styles, data, images | [no limit on requests](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/) | Reading the site does not run out, however many visitors |
 | Files | [20,000 per version, 25 MB each](https://developers.cloudflare.com/workers/platform/limits/) | One file per athlete fits (9,420 in the database) |
-| Calls to `/api/*` | [100,000 a day](https://developers.cloudflare.com/workers/platform/limits/) | Only predictions, contributions and the inbox use it |
+| Calls to `/api/*` | [100,000 a day](https://developers.cloudflare.com/workers/platform/limits/) | Only predictions, contributions, the vote of `/awards` and the inbox use it |
 | Rows read by the storage | [5 million a day](https://developers.cloudflare.com/durable-objects/platform/pricing/) | The weak point: the summary of predictions reads every saved prediction each time |
 | Rows written by the storage | [100,000 a day](https://developers.cloudflare.com/durable-objects/platform/pricing/) | Enough |
 

@@ -57,8 +57,9 @@
     "description": "Where the statistics of the European Trampoline Athletes' Group come from, how they are checked and how to report a mistake."
   },
   "awards": {
-    "title": "Season awards",
-    "description": "Season awards of European trampoline gymnastics: teams of the year and individual awards.",
+    "title": "All-Europe Teams",
+    "description": "The All-Europe 1st and 2nd Teams of the season in trampoline, synchronised, double mini-trampoline and tumbling, five places for women and five for men.",
+    "standalone": true,
     "hidden": true
   },
   "hof": {

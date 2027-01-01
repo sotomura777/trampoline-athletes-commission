@@ -1,4 +1,4 @@
-# FULL SITE (20/12): site v2 + Hall of Fame + Votes + Awards + Stat leaders (real data) + Athlete card + Live, with a grouped menu.
+# FULL SITE (20/12): site v2 + Hall of Fame + Votes + Stat leaders (real data) + Athlete card + Live, with a grouped menu.
 # Run this to build the full site. Chain: site_hof.py (-> mock_hof -> site.py ...) and mockups/mock_awards.py (-> mock_votes).
 import paths
 import io, contextlib, os, re
@@ -26,7 +26,7 @@ _i=html.index('<form class="tsearch"'); TS=html[_i:html.index('</form>',_i)+7]
 ATHR,RULES,RECORDS,COUNTRIES=SD['build'](A['spring'],A['phero'],A['wrap'],A['NOTE'],TS)
 # ---- pages
 V4=V['V4'].replace('Votes · springs and track','Open votes').replace('Springs for trampoline and double mini, the track for tumbling','Have your say')
-pages=V4+''.join((ATHR if k=='ATH' else A[k]).replace('class="var on"','class="var"') for k in ('AWARDS','LEAD','ATH','LIVE'))+RULES+RECORDS+COUNTRIES+'<script type="application/json" id="axdata">'+SD['DATA']+'</script>'
+pages=V4+''.join((ATHR if k=='ATH' else A[k]).replace('class="var on"','class="var"') for k in ('LEAD','ATH','LIVE'))+RULES+RECORDS+COUNTRIES+'<script type="application/json" id="axdata">'+SD['DATA']+'</script>'
 MX={}; exec(open(P+'site_more.py').read(),MX); MP=MX['build'](A['wrap'],A['phero'],A['NOTE'],A['spring'],A['flag'])
 HP=HM['build'](A['wrap'],A['phero'],A['NOTE'],A['flag'],A['lead_spring'],A['lead_track'])
 pages+=SX['page'](A['wrap'],A['phero'],A['NOTE'])+HP['PAGE']+WR['build'](A['wrap'],A['phero'],A['NOTE'],A['flag']).replace('<!--OQPANE-->',OQ['pane']())+PD['build'](A['wrap'],A['phero'],A['NOTE'],A['flag'])+MP['CAL']+MP['GUIDE']+MP['DATA']
@@ -61,10 +61,10 @@ NCSS=r'''
 '''
 rep('</style></head>','.flg{display:inline-block;width:1.5em;height:1em;border-radius:2px;box-shadow:0 0 0 1px rgba(0,15,60,.18);vertical-align:-.14em;margin-right:.4em;flex:none}'+V['XCSS']+A['ACSS']+SD['CSS']+NCSS+MX['CSS']+HM['CSS']+HM['PCSS']+WR['CSS']+LS['CSS']+PD['CSS']+OQ['CSS']+'.ng>button .ldot{width:7px;height:7px;border:0;transform:none;opacity:1}'+'</style></head>')
 # ---- js
-rep("hof:'v-hof',","hof:'v-hof',votes:'v-v4',awards:'v-aw',leaders:'v-ld',athlete:'v-at',legends:'v-lg',champions:'v-ch',ranking:'v-pk',race:'v-wr',predict:'v-pd',live:'v-lv',rules:'v-rl',records:'v-rc',countries:'v-co',calendar:'v-cal',guide:'v-gd',data:'v-ab',")
+rep("hof:'v-hof',","hof:'v-hof',votes:'v-v4',leaders:'v-ld',athlete:'v-at',legends:'v-lg',champions:'v-ch',ranking:'v-pk',race:'v-wr',predict:'v-pd',live:'v-lv',rules:'v-rl',records:'v-rc',countries:'v-co',calendar:'v-cal',guide:'v-gd',data:'v-ab',")
 vj=V['JS']; vj=vj[vj.index('/* votes */'):]
-aj=A['JS'][len(V['JS']):].replace("document.querySelectorAll('.tabs2')","document.querySelectorAll('.team .tabs2')")
-NEW='#v-v4,#v-aw,#v-ld,#v-at,#v-lv'
+aj=A['JS'][len(V['JS']):]
+NEW='#v-v4,#v-ld,#v-at,#v-lv'
 XJS='{'+(vj+aj).replace("document.querySelectorAll('.var')",f"document.querySelectorAll('{NEW}')")+r'''
 /* grouped menu */
 const ngs=[...document.querySelectorAll('.ng')];ngs.forEach(g=>{g.querySelector('button').onclick=e=>{e.stopPropagation();ngs.forEach(x=>x.classList.toggle('open',x===g&&!g.classList.contains('open')))};g.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{g.classList.remove('open');a.blur()}))});
