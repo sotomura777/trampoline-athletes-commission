@@ -58,24 +58,38 @@
 </svg><div class="hero-in sin"><div class="htxt">
 <div class="lab">All-Europe Teams</div>
 <h1>The best<br>of the season</h1>
-<p>Two teams for each discipline, with five places for women and five for men.</p>
+<p id="ae-intro">Two teams for each discipline, with five places for women and five for men.</p>
 </div></div></div>
-<div class="wrap">
+<div class="wrap" id="ae-page" data-state="undecided">
 <section class="block ae-first">
-<div id="ae-team" class="ae-team" aria-live="polite">
+<div class="ae-team">
 <header>
-<div><small>Season <span id="ae-season"></span></small><h2>All-Europe <em id="ae-name">1st Team</em></h2></div>
-<div id="ae-tabs" class="ae-tabs" role="group" aria-label="Which team?"></div>
+<div><small>Season <span id="ae-season"></span></small><h2>All-Europe <em>Teams</em></h2></div>
+<div id="ae-teams" class="ae-tabs ae-when-closed" role="group" aria-label="Which team?"></div>
 </header>
-<div id="ae-disciplines" class="ae-disciplines" role="group" aria-label="Which discipline?"></div>
-<div id="ae-places"></div>
+<div class="ae-choices">
+<div id="ae-disciplines" class="ae-tabs" role="group" aria-label="Which discipline?"></div>
+<div id="ae-events" class="ae-tabs" role="group" aria-label="Women or men?"></div>
+</div>
+<ul id="ae-places" class="ae-cards"></ul>
+</div>
+<ul id="ae-nominees" class="ae-nominees" aria-label="Nominees"></ul>
+<div class="ae-action">
+<p id="ae-status" role="status"></p>
+<button id="ae-send" class="btn red ae-when-open" type="button">Send my vote</button>
 </div>
 <p id="ae-credits" class="ae-credits"></p>
 </section>
 <section class="block ae-how">
-<h2>How they are chosen</h2>
-<p>The teams will be chosen by vote. For now this page shows an example: the ten Europeans with the most points in the
-<a href="/ranking">power ranking</a> of the season in each event, in that order.</p>
+<h2>How it works</h2>
+<p>Choose five in each event, and send one vote for each. The five with the most votes are the 1st Team. The next five are the 2nd.</p>
+<p>Anybody can vote, without a name or an account: one vote for each device. Nobody sees the count before the vote closes.</p>
+<details>
+<summary>The detail</summary>
+<p>The nominees are the Europeans with the most points in the <a href="/ranking">power ranking</a> of the season, in that order. In
+synchronised each nominee is a pair, so an athlete with two partners can be there twice. If two have the same votes, the one with more
+points in the ranking goes first. The server keeps the key of your device only as a code that cannot be read back.</p>
+</details>
 </section>
 </div>
 <template id="ae-drawing"><svg class="ae-figure" viewBox="0 0 200 520" aria-hidden="true">

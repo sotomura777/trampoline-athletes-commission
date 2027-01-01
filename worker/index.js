@@ -4,7 +4,7 @@ import { reply } from './http.js';
 
 export { Store } from './store.js';
 
-const AREAS = ['predictions', 'contributions'];
+const AREAS = ['predictions', 'contributions', 'awards'];
 
 export default {
   async fetch(request, env) {

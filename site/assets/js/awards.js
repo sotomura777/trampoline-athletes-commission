@@ -1,83 +1,96 @@
-// The page /awards: the All-Europe Teams. Reads /data/all_europe.json, where the athletes arrive chosen and in order.
-import { flagIcon, make } from './preview/parts.js';
+// The page /awards: the vote of the All-Europe Teams and, when it closes, the two teams.
+// The nominees come from /data/all_europe.json, chosen and in order. The votes are counted by the server (worker/awards.js).
+import { make } from './preview/parts.js';
+import { credits, teamPlace } from './awards/cards.js';
+import { nomineeList, showBallot } from './awards/ballot.js';
+import { createVotes, fetchTeams } from './awards/votes.js';
 
-const APPARATUS = { TRA: 'trampoline', SYN: 'trampoline', DMT: 'double-mini', TUM: 'tumbling' };
-const [data, photos] = await Promise.all(['all_europe', 'photos'].map(async (name) => (await fetch(`/data/${name}.json`)).json()));
+const data = await (await fetch('/data/all_europe.json')).json();
 const byId = (id) => document.getElementById(id);
+const votes = createVotes(data.season);
+const chosen = { discipline: 0, event: 0, team: 0 };
+const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+let teams = null;
 
-function picture(athlete, code) {
-  const photo = photos[athlete.wg_id]?.portrait;
-  if (photo) {
-    const image = make('img', 'ae-photo');
-    Object.assign(image, { src: photo.src, width: photo.width, height: photo.height, alt: '' });
-    return make('span', 'ae-athlete', image);
-  }
-  const apparatus = make('img', 'ae-apparatus');
-  Object.assign(apparatus, { src: `/assets/img/apparatus/${APPARATUS[code]}.svg`, alt: '' });
-  return make('span', 'ae-athlete', byId('ae-drawing').content.cloneNode(true), apparatus);
+function stateNow() {
+  const { opens, closes } = data.voting;
+  if (!opens || !closes) return 'undecided';
+  if (Date.now() < Date.parse(opens)) return 'before';
+  return Date.now() <= Date.parse(closes) ? 'open' : 'closed';
 }
 
-function nameLink(athlete) {
-  const link = make('a', 'ae-name', make('small', '', athlete.first), ' ', make('b', '', athlete.last));
-  link.href = `/athlete?id=${athlete.wg_id}`;
-  return link;
-}
+const INTRO = {
+  undecided: () => 'These are the nominees. The vote opens soon.',
+  before: () => `These are the nominees. The vote opens on ${day.format(new Date(data.voting.opens))}.`,
+  open: () => `Choose your five in each event. The vote closes on ${day.format(new Date(data.voting.closes))}.`,
+  closed: () => 'The vote is closed. These are the teams you chose.',
+};
 
-function placeCard(place, code) {
-  const pair = place.athletes.length > 1;
-  return make('li', pair ? 'ae-card ae-pair' : 'ae-card',
-    make('div', 'ae-picture', ...place.athletes.map((athlete) => picture(athlete, code))),
-    make('div', 'ae-names', ...place.athletes.map(nameLink)),
-    make('p', 'ae-country', flagIcon(place.country), `${place.country} · ${place.points} points`),
-    make('ul', 'ae-honours', ...place.honours.map((honour) => make('li', '', honour))));
-}
-
-function eventBlock(event, code) {
-  return make('section', `ae-event ae-${code.toLowerCase()}`, make('h3', '', event.gender),
-    make('ul', 'ae-cards', ...event.places.map((place) => placeCard(place, code))));
-}
-
-// the licence of the photos asks for the name of the author beside them
-function credits(discipline) {
-  const athletes = discipline.events.flatMap((event) => event.places.flatMap((place) => place.athletes));
-  const shown = new Map(athletes.filter(({ wg_id: id }) => photos[id]?.portrait).map((athlete) => [athlete.wg_id, athlete]));
-  return [...shown.values()].flatMap((athlete) => {
-    const { credit } = photos[athlete.wg_id].portrait;
-    const author = make(credit.source ? 'a' : 'span', '', credit.author);
-    if (credit.source) author.href = credit.source;
-    return [`Photo of ${athlete.first} ${athlete.last}: `, author, credit.licence ? `, ${credit.licence}, edited. ` : '. '];
-  });
-}
-
-const chosen = { team: 0, discipline: 0 };
-
-function press(tabs, at) {
-  [...tabs.children].forEach((tab, place) => tab.setAttribute('aria-pressed', String(place === at)));
-}
-
-function show() {
-  const team = data.teams[chosen.team];
-  const discipline = team.disciplines[chosen.discipline];
-  byId('ae-name').textContent = team.name;
-  byId('ae-places').replaceChildren(...discipline.events.map((event) => eventBlock(event, discipline.code)));
-  byId('ae-credits').replaceChildren(...credits(discipline));
-  press(byId('ae-tabs'), chosen.team);
-  press(byId('ae-disciplines'), chosen.discipline);
-}
-
-function addTabs(holder, kind, options) {
-  holder.append(...options.map((option, at) => {
-    const tab = make('button', '', option.name);
+function tabs(holder, names, at, done, choose) {
+  holder.replaceChildren(...names.map((name, place) => {
+    const tab = make('button', done(place) ? 'ae-done' : '', name);
     tab.type = 'button';
-    tab.addEventListener('click', () => {
-      chosen[kind] = at;
-      show();
-    });
+    tab.setAttribute('aria-pressed', String(place === at));
+    if (done(place)) tab.append(make('span', 'ae-hidden', ' (voted)'));
+    tab.addEventListener('click', () => choose(place));
     return tab;
   }));
 }
 
+function showTabs(discipline, state) {
+  const voted = (event) => state === 'open' && votes.wasSent(event.id);
+  tabs(byId('ae-disciplines'), data.disciplines.map((one) => one.name), chosen.discipline,
+    (at) => data.disciplines[at].events.every(voted), (at) => {
+      chosen.discipline = at;
+      chosen.event = 0;
+      draw();
+    });
+  tabs(byId('ae-events'), discipline.events.map((event) => event.gender), chosen.event, (at) => voted(discipline.events[at]), (at) => {
+    chosen.event = at;
+    draw();
+  });
+  tabs(byId('ae-teams'), data.teams, chosen.team, () => false, (at) => {
+    chosen.team = at;
+    draw();
+  });
+}
+
+function showTeam(event, code) {
+  const byNominee = new Map(event.nominees.map((nominee) => [nominee.id, nominee]));
+  const members = (teams?.[event.id]?.[chosen.team] ?? []).map((id) => byNominee.get(id)).filter(Boolean);
+  byId('ae-places').replaceChildren(...members.map((nominee) => teamPlace(nominee, code)));
+  const problem = teams ? 'Not enough votes to make this team.' : 'The teams could not be loaded. Try again in a minute.';
+  byId('ae-status').textContent = members.length ? '' : problem;
+  return members;
+}
+
+// redrawing replaces the buttons, so the one in use gets the focus back
+function keepingFocus(redraw) {
+  const holder = document.activeElement?.closest('#ae-nominees, .ae-tabs');
+  const at = holder ? [...holder.querySelectorAll('button')].indexOf(document.activeElement) : -1;
+  redraw();
+  if (at >= 0) holder.querySelectorAll('button')[at]?.focus({ preventScroll: true });
+}
+
+function draw(notice) {
+  const state = stateNow();
+  const discipline = data.disciplines[chosen.discipline];
+  const event = discipline.events[chosen.event];
+  byId('ae-page').dataset.state = state;
+  byId('ae-intro').textContent = INTRO[state]();
+  let inPlaces = [];
+  keepingFocus(() => {
+    showTabs(discipline, state);
+    if (state === 'open') {
+      inPlaces = showBallot({ votes, event, code: discipline.code, places: data.athletes_per_team, changed: draw, notice });
+    } else if (state === 'closed') inPlaces = showTeam(event, discipline.code);
+    else byId('ae-nominees').replaceChildren(...nomineeList(event.nominees));
+  });
+  byId('ae-credits').replaceChildren(...credits(inPlaces));
+}
+
 byId('ae-season').textContent = data.season;
-addTabs(byId('ae-tabs'), 'team', data.teams);
-addTabs(byId('ae-disciplines'), 'discipline', data.teams[0].disciplines);
-show();
+draw();
+if (stateNow() === 'open') await votes.load().catch(() => {});
+if (stateNow() === 'closed') teams = await fetchTeams().catch(() => null);
+draw();

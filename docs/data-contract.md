@@ -22,7 +22,7 @@ Changing a shape means changing this page, the writer, the reader and the test i
 | `site/data/posts/<event_id>.json` | `stats/competition_posts.py` | `/preview`, "Were you there?" |
 | `site/data/country_medals.json` | `stats/country_medals.py` | `site/assets/js/country-medals.js` (`/countries`) |
 | `site/data/world/country_medals.json` | `stats/country_medals.py` | `site/assets/js/country-medals.js` (`/countries`, outside Europe) |
-| `site/data/all_europe.json` | `stats/all_europe.py` | `site/assets/js/awards.js` (`/awards`) |
+| `site/data/all_europe.json` | `stats/all_europe.py` | `site/assets/js/awards.js` (`/awards`) and `worker/awards.js` |
 | `site/data/legends.json` | `stats/legends.py` | `site/assets/js/legends.js` (`/legends`) |
 | `site/data/apparatus.json` | `stats/apparatus.py` | `generator/apparatus/sections.py`, when the site is built (`/tra`, `/dmt`, `/tum`) |
 | `site/data/leaders.json` | `stats/leaders.py` | `site/assets/js/leaders.js` (`/leaders`) |
@@ -207,10 +207,16 @@ results enter the total of a season.
 
 ### `site/data/all_europe.json`
 
-The All-Europe Teams of the season, for `/awards`: until there is a vote, the best of the power ranking. Written by `stats/all_europe.py`, rules: `database/rules/all_europe.json`.
-`{"season", "coverage", "estimated", "teams"}`. A team: `name` and `disciplines`, in the order they are shown: `{"code", "name",
-"events"}`. An event: `gender` and `places`, in the order of the power ranking. A place: `athletes` (`{"wg_id", "first", "last"}`, two for a pair), `country`, `points` (the same as in the power
-ranking) and `honours`, the best results of the season already in words, the most important first.
+The nominees of the All-Europe Teams of the season, for the vote of `/awards`. Written by `stats/all_europe.py`, rules:
+`database/rules/all_europe.json`. `{"season", "coverage", "estimated", "voting", "teams", "athletes_per_team", "disciplines"}`.
+
+- `voting`: `{"opens", "closes"}`, moments in UTC (`2027-01-31T23:59:59Z`), or null while the days are not decided: nobody can vote then.
+- `teams`: the names of the teams, the first is the best.
+- `disciplines`: `{"code", "name", "events"}`. An event: `id` (the name of the event in the results), `gender` and `nominees`, in the order
+  of the power ranking. A nominee: `id` (the `wg_id`, two joined by `-` for a pair: what a vote sends), `athletes` (`{"wg_id", "first",
+  "last"}`), `country`, `points` (of the power ranking) and `honours`, the best results of the season already in words.
+
+The votes are on the server (`worker/awards.js`), never in a file.
 
 ### `site/data/legends.json`
 
