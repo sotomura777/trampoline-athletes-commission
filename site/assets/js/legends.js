@@ -4,6 +4,7 @@ import { choose, once, whenSeen } from './world/scope.js';
 
 const TITLES = { TRA: 'Individual trampoline · Olympic event', SYN: 'Synchronised pairs', DMT: 'Double mini', TUM: 'Tumbling' };
 const APPARATUS = { TRA: 'sxtra', SYN: 'sxtra', DMT: 'sxdmt', TUM: 'sxtum' };
+const TEAMS = { TRA: 'Trampoline teams', DMT: 'Double mini teams', TUM: 'Tumbling teams' };
 const GENDERS = ['Women', 'Men', 'Mixed'];
 const page = document.getElementById('v-lg');
 const place = document.getElementById('sxlbody');
@@ -36,7 +37,7 @@ function single(card, rank, discipline) {
   const [athlete] = card.athletes;
   const picture = figure(discipline);
   picture.className = 'in';
-  const teams = card.teams && make('small', '', `Trampoline teams ${card.teams.gold} · ${card.teams.silver} · ${card.teams.bronze}`);
+  const teams = card.teams && make('small', '', `${TEAMS[discipline]} ${card.teams.gold} · ${card.teams.silver} · ${card.teams.bronze}`);
   const link = linkOrText(athlete, 'sx-lc', make('span', 'rk', String(rank)), picture, make('b', '', athlete.last || athlete.first),
     make('small', '', ...[flagIcon(card.country), `${athlete.first} · ${card.from}–${card.to}`].filter(Boolean)), medals(card), teams);
   if (athlete.wg_id) link.dataset.lg = athlete.wg_id;

@@ -39,16 +39,21 @@ def senior_finals(results):
     return {wg_id: [row for row in rows if row['level'] == 'senior' and row['rank_final']] for wg_id, rows in results.items()}
 
 
+def is_individual(row):
+    return bool(row['is_olympic_event']) if row['discipline'] == 'TRA' else not row['is_team']
+
+
 def single_athletes(athletes, finals):
-    """(discipline, gender, order, card). In trampoline only the individual event counts: the teams are shown apart."""
+    """(discipline, gender, order, card). Only the individual event counts: the medals of the teams are shown apart."""
     for wg_id, rows in finals.items():
         athlete = athletes[wg_id]
         for discipline in ('TRA', 'DMT', 'TUM'):
-            own = [row for row in rows if row['discipline'] == discipline and (discipline != 'TRA' or row['is_olympic_event'])]
+            events = [row for row in rows if row['discipline'] == discipline]
+            own = [row for row in events if is_individual(row)]
             if not has_medal(own):
                 continue
             card = {'athletes': [person(athlete)], 'country': athlete['country_code'], **career(own)}
-            teams = [row for row in rows if discipline == 'TRA' == row['discipline'] and not row['is_olympic_event']]
+            teams = [row for row in events if not is_individual(row)]
             if has_medal(teams):
                 card['teams'] = count_medals(teams)
             yield discipline, GENDERS[athlete['gender']], (medal_key(own), wg_id), card
