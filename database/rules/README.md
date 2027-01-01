@@ -5,7 +5,7 @@ Changing a rule is editing one of these files and running `python3 generator/bui
 | File | What it decides |
 |---|---|
 | `power_ranking.json` | Value of each competition, percent of it for each place, value for the winner, how many World Cups and continental results count, what an athlete left out by the country limit receives, seasons shown |
-| `all_europe.json` | Season, teams and positions of the All-Europe Teams (`/awards`), and which results are written under each name. The order is the one of the power ranking |
+| `all_europe.json` | Season, teams, athletes per team and events of the All-Europe Teams (`/awards`), and which results are written under each name. Until there is a vote, the names follow the power ranking |
 | `competition_names.csv` | Code, name and order of the competitions in the table of the power ranking |
 | `world_cup.json` | Official World Cup points per place (World Cup Rules 2025-2028, art. 16), rounds of the season and how many results count |
 | `olympic_qualification_2024.json` | Rounds and places of the road to Paris 2024 |

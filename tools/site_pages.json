@@ -58,8 +58,9 @@
   },
   "awards": {
     "title": "All-Europe Teams",
-    "description": "The All-Europe 1st and 2nd Teams of the season in trampoline, synchronised, double mini-trampoline and tumbling, chosen by results.",
-    "standalone": true
+    "description": "The All-Europe 1st and 2nd Teams of the season in trampoline, synchronised, double mini-trampoline and tumbling, five places for women and five for men.",
+    "standalone": true,
+    "hidden": true
   },
   "hof": {
     "title": "Hall of Fame",

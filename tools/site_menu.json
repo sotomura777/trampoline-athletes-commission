@@ -10,7 +10,6 @@
     { "name": "Athletes", "tab": "athlete", "pages": [
       { "route": "athlete", "name": "Find an athlete" },
       { "route": "ranking", "name": "Power ranking" },
-      { "route": "awards", "name": "All-Europe Teams" },
       { "route": "leaders", "name": "Stat leaders" },
       { "route": "countries", "name": "Countries" }
     ] },

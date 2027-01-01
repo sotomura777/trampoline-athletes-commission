@@ -207,9 +207,9 @@ results enter the total of a season.
 
 ### `site/data/all_europe.json`
 
-The All-Europe Teams of the season, for `/awards`. Written by `stats/all_europe.py`, rules: `database/rules/all_europe.json`.
+The All-Europe Teams of the season, for `/awards`: until there is a vote, the best of the power ranking. Written by `stats/all_europe.py`, rules: `database/rules/all_europe.json`.
 `{"season", "coverage", "estimated", "teams"}`. A team: `name` and `disciplines`, in the order they are shown: `{"code", "name",
-"places"}`. A place: `gender`, `athletes` (`{"wg_id", "first", "last"}`, two for a pair), `country`, `points` (the same as in the power
+"events"}`. An event: `gender` and `places`, in the order of the power ranking. A place: `athletes` (`{"wg_id", "first", "last"}`, two for a pair), `country`, `points` (the same as in the power
 ranking) and `honours`, the best results of the season already in words, the most important first.
 
 ### `site/data/legends.json`

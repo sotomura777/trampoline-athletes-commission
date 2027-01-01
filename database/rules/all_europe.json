@@ -1,11 +1,12 @@
 {
   "season": 2026,
   "teams": ["1st Team", "2nd Team"],
+  "athletes_per_team": 5,
   "disciplines": [
-    { "code": "TRA", "name": "Trampoline", "places": { "Women": "Women Individual", "Men": "Men Individual" } },
-    { "code": "SYN", "name": "Synchronised", "places": { "Women": "Women Synchro", "Men": "Men Synchro", "Mixed": "Mixed Synchro" } },
-    { "code": "DMT", "name": "Double mini", "places": { "Women": "Women Double-Mini", "Men": "Men Double-Mini" } },
-    { "code": "TUM", "name": "Tumbling", "places": { "Women": "Women Tumbling", "Men": "Men Tumbling" } }
+    { "code": "TRA", "name": "Trampoline", "events": { "Women": "Women Individual", "Men": "Men Individual" } },
+    { "code": "SYN", "name": "Synchronised", "events": { "Women": "Women Synchro", "Men": "Men Synchro", "Mixed": "Mixed Synchro" } },
+    { "code": "DMT", "name": "Double mini", "events": { "Women": "Women Double-Mini", "Men": "Men Double-Mini" } },
+    { "code": "TUM", "name": "Tumbling", "events": { "Women": "Women Tumbling", "Men": "Men Tumbling" } }
   ],
   "honours_by_place": {
     "W": ["World champion", "World silver", "World bronze"],

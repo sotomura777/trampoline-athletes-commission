@@ -27,13 +27,24 @@
 }
 .ae-tabs [aria-pressed='true'] { background: #fff; color: #0f23a0; }
 
-.ae-places { display: flex; flex-wrap: wrap; gap: 36px 32px; margin-top: 32px; }
-.ae-discipline { flex: var(--places) 1 calc(var(--places) * 170px); min-width: 0; }
-.ae-discipline h3 { font: 700 24px/1 'Barlow Condensed', sans-serif; color: #fff; }
+.ae-disciplines { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.ae-disciplines button {
+  min-height: 44px;
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font: 700 19px 'Barlow Condensed', sans-serif;
+  cursor: pointer;
+}
+.ae-disciplines [aria-pressed='true'] { background: #fff; color: #0f23a0; }
+.ae-event { margin-top: 32px; }
+.ae-event h3 { font: 700 28px/1 'Barlow Condensed', sans-serif; color: #fff; }
 .ae-cards {
   display: grid;
-  grid-template-columns: repeat(var(--places), minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 28px 16px;
   margin: 14px 0 0;
   padding: 0;
   list-style: none;
@@ -52,18 +63,6 @@
   border-radius: 16px;
   background: linear-gradient(170deg, #4a74f5, #1f4fd8 50%, #0f2c9a);
   box-shadow: 0 0 0 3px #fff, 0 22px 30px -18px rgba(0, 5, 30, 0.9);
-}
-.ae-gender {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  z-index: 2;
-  padding: 3px 9px;
-  border-radius: 7px;
-  background: #fff;
-  color: #000f3c;
-  font-size: 12px;
-  font-weight: 700;
 }
 .ae-athlete { display: block; flex: 1; min-width: 0; max-width: 230px; padding-bottom: 10px; }
 .ae-figure { display: block; height: 160px; margin: 0 auto -10px; color: #fff; position: relative; }
@@ -97,7 +96,7 @@
 .ae-how summary { margin-top: 18px; font-size: 16px; font-weight: 700; color: #1f4fd8; cursor: pointer; }
 
 @media (max-width: 1000px) {
-  .ae-discipline { flex-basis: 100%; }
+  .ae-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 680px) {
   .ae-first { padding-top: 32px; }
@@ -106,6 +105,7 @@
   .ae-team h2 { font-size: min(9.2vw, 52px); white-space: nowrap; }
   .ae-tabs { margin-top: 16px; }
   .ae-tabs button { flex: 1; }
+  .ae-disciplines { display: grid; grid-template-columns: 1fr 1fr; }
   .ae-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
   .ae-picture { height: 200px; }
   .ae-figure { height: 140px; }
