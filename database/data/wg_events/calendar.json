@@ -308,6 +308,45 @@
      "code": "WAG"
     }
    ]
+  },
+  {
+   "id": 18651,
+   "startevent": "2029-07-19",
+   "endevent": "2029-07-29",
+   "title": "The World Games 2029",
+   "city": {
+    "name": "KARLSRUHE",
+    "country": {
+     "code": "GER"
+    }
+   },
+   "status": "approved",
+   "disciplines": [
+    {
+     "code": "ACRO"
+    },
+    {
+     "code": "AER"
+    },
+    {
+     "code": "DMT"
+    },
+    {
+     "code": "PKFS"
+    },
+    {
+     "code": "PKSP"
+    },
+    {
+     "code": "RGI"
+    },
+    {
+     "code": "TRA"
+    },
+    {
+     "code": "TUM"
+    }
+   ]
   }
  ]
 }
